@@ -859,7 +859,11 @@ function enrich(p){
   var latestByRetailer = {};
   priced.forEach(function(r){
     var cur = latestByRetailer[r.retailer];
-    if(!cur || r.readDate > cur.readDate) latestByRetailer[r.retailer] = r;
+    /* Same date tie-break: a later read in the record on the same
+       date supersedes an earlier one (a corrected midday read is
+       the current price, not the morning read it corrected), so
+       the comparison is >=, never strict >. */
+    if(!cur || r.readDate >= cur.readDate) latestByRetailer[r.retailer] = r;
   });
   var oosByRetailer = {};
   for(var oname in latestByRetailer){
@@ -1321,7 +1325,7 @@ function scorecardEntries(){
     p.reads.forEach(function(r){
       if(r.priceCad == null) return;
       var cur = byRetailer[r.retailer];
-      if(!cur || r.readDate > cur.readDate) byRetailer[r.retailer] = r;
+      if(!cur || r.readDate >= cur.readDate) byRetailer[r.retailer] = r;
     });
     var names = Object.keys(byRetailer);
     if(names.length < 2) return;
@@ -2410,7 +2414,13 @@ function productHTML(skuId){
   var storeRows = [];
   storeOrder.forEach(function(retailer){
     var storeReads = readsByStore[retailer];
-    var newestFirst = storeReads.slice().sort(function(a,b){ return b.readDate.localeCompare(a.readDate); });
+    /* Newest first; on the same date the last read in the record
+       stands first, matching the enrich pick, so a corrected
+       same day read is this store's current read here too. */
+    var newestFirst = storeReads.slice().sort(function(a,b){
+      var byDate = b.readDate.localeCompare(a.readDate);
+      return byDate !== 0 ? byDate : storeReads.indexOf(b) - storeReads.indexOf(a);
+    });
     var current = null;
     newestFirst.forEach(function(r){ if(current == null && r.priceCad != null) current = r; });
     if(!current || current.priceCad == null) return;
