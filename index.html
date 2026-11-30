@@ -1460,8 +1460,8 @@ function flaggedListHTML(){
     ? DROPS.slice()
     : DROPS.filter(function(p){ return p.category === flaggedState.category; });
   var list = sortDropList(base, flaggedState.sort);
-  if(flaggedState.category === "All") list = list.slice(0,3);
-  return '<div class="tile-grid">' + list.map(tileHTML).join("") + '</div>';
+  if(flaggedState.category === "All") list = list.slice(0,6);
+  return '<div class="tile-grid">' + list.map(function(p){ return tileHTML(p, true); }).join("") + '</div>';
 }
 function bindFlaggedCategoryChips(){
   var chips = document.querySelectorAll("[data-flagged-category]");
