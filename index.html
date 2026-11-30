@@ -402,6 +402,33 @@
   .history li:first-child{border-top:none}
   .history .hwhen{font-family:var(--sans);font-size:14px}
   .history .hprice{font-size:16px}
+  .ph-list{margin-top:12px;border:1px solid var(--border);background:#fff;list-style:none;padding:0}
+  .ph-list li{
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;
+    padding:10px 16px;border-top:1px solid var(--border);
+  }
+  .ph-list li:first-child{border-top:none}
+  .ph-k{font-family:var(--sans);font-size:14px}
+  .ph-v{font-family:var(--sans);font-size:14px;text-align:right}
+  @media(max-width:767px){
+    .ph-list li{flex-direction:column;gap:2px}
+    .ph-v{text-align:left}
+  }
+  .ph-none{margin:12px 0 0;font-family:var(--sans);font-size:14px;line-height:1.65}
+  .ph-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0;list-style:none;padding:0;font-family:var(--sans);font-size:13px}
+  .ph-legend li{display:flex;align-items:center;gap:8px}
+  .ph-swatch{width:18px;height:4px;flex:none}
+  .ph-chart{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--border);background:#fff}
+  .ph-chart text{font-family:var(--sans);font-size:11px;fill:var(--dim)}
+  .ph-chart .ph-chart-big{font-size:14px;fill:var(--text)}
+  .ph-toggle{
+    margin-top:20px;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;
+    border:1px solid var(--green);color:var(--green);
+    font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.08em;
+  }
+  .ph-toggle:hover{background:#F3EFE0}
+  .ph-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .ph-checks{margin-top:12px}
   .notes-text{margin:16px 0 0;max-width:768px;font-size:16px;line-height:1.7}
   .notes-text + .notes-text{margin-top:8px}
   .price-box .offer-line{margin:8px 0 0;font-family:var(--sans);font-size:14px;line-height:1.65}
@@ -2499,6 +2526,187 @@ function perBallText(p, price){
 }
 
 /* Product page */
+/* Price history display, computed from this product's own reads in
+   the record, per store: a saving is never computed across stores,
+   and no stock element appears anywhere in the display, because the
+   record holds no per check stock state to show. Reads keep their
+   record order within a date, so the last appended read on a date is
+   that store's latest read for that date, the same pick the store
+   table above makes. */
+var HISTORY_COLORS = ["#0B382B","#C8102E","#B07E2E","#2E5E7E","#5B7A29","#8C4A2F","#3E7C7B","#6E5A7E","#4A4A44","#A03D63","#7A6A2F","#1F7A8C"];
+function dayNum(iso){
+  var p = String(iso || "").split("-");
+  return Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
+}
+function historyChartSVG(byStore, storeOrder, lowest, averageCad, priced){
+  var minIso = priced[0].readDate, maxIso = priced[0].readDate;
+  var minP = priced[0].priceCad, maxP = priced[0].priceCad;
+  priced.forEach(function(r){
+    if(r.readDate < minIso) minIso = r.readDate;
+    if(r.readDate > maxIso) maxIso = r.readDate;
+    if(r.priceCad < minP) minP = r.priceCad;
+    if(r.priceCad > maxP) maxP = r.priceCad;
+  });
+  if(priced.length === 1){
+    var r0 = priced[0];
+    var c0 = HISTORY_COLORS[storeOrder.indexOf(r0.retailer) % HISTORY_COLORS.length];
+    return '<svg class="ph-chart" viewBox="0 0 680 108" role="img" aria-label="' +
+      esc("One recorded price: " + money(r0.priceCad) + " at " + r0.retailer + ", read " + fmtDate(r0.readDate) + ".") + '">' +
+      '<circle cx="46" cy="54" r="10" fill="none" stroke="#C8102E" stroke-width="2"></circle>' +
+      '<circle cx="46" cy="54" r="4.5" fill="' + c0 + '"></circle>' +
+      '<text x="70" y="59" class="ph-chart-big">' +
+      esc(money(r0.priceCad) + " at " + r0.retailer + ", read " + fmtDate(r0.readDate)) + '</text></svg>';
+  }
+  var W = 680, H = 264, L = 66, R = 14, T = 16, B = 30;
+  var iw = W - L - R, ih = H - T - B;
+  var minD = dayNum(minIso), maxD = dayNum(maxIso), spanD = maxD - minD;
+  var padP = (maxP - minP) * 0.08;
+  if(padP <= 0) padP = Math.max(1, maxP * 0.02);
+  var loP = minP - padP, hiP = maxP + padP;
+  function X(d){ return spanD === 0 ? L + iw / 2 : L + (d - minD) / spanD * iw; }
+  function Y(v){ return T + (hiP - v) / (hiP - loP) * ih; }
+  function pt(x, y){ return x.toFixed(1) + "," + y.toFixed(1); }
+  var s = '<svg class="ph-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+    esc("Step chart of recorded prices by store, " + fmtDate(minIso) + " to " + fmtDate(maxIso) +
+      ". Lowest recorded price " + money(lowest.priceCad) + " at " + lowest.retailer +
+      ", read " + fmtDate(lowest.readDate) + ".") + '">';
+  var ticks = [minP];
+  if(maxP > minP){ ticks.push((minP + maxP) / 2); ticks.push(maxP); }
+  ticks.forEach(function(v){
+    var y = Y(v);
+    s += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) +
+      '" stroke="#E3DCC8" stroke-width="1"></line>' +
+      '<text x="' + (L - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + esc(money(v)) + '</text>';
+  });
+  var ay = Y(averageCad);
+  s += '<line x1="' + L + '" y1="' + ay.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ay.toFixed(1) +
+    '" stroke="#B07E2E" stroke-width="1.5" stroke-dasharray="6 4"></line>' +
+    '<text x="' + (W - R) + '" y="' + (ay - 6).toFixed(1) + '" text-anchor="end">Average ' + esc(money(averageCad)) + '</text>';
+  s += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '" stroke="#E3DCC8" stroke-width="1"></line>' +
+    '<text x="' + L + '" y="' + (H - 8) + '">' + esc(fmtDay(minIso)) + '</text>' +
+    '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(fmtDay(maxIso)) + '</text>';
+  storeOrder.forEach(function(name, i){
+    var reads = byStore[name];
+    if(!reads.length) return;
+    var color = HISTORY_COLORS[i % HISTORY_COLORS.length];
+    if(reads.length > 1 && spanD > 0){
+      var dAttr = "M " + pt(X(dayNum(reads[0].readDate)), Y(reads[0].priceCad));
+      for(var j = 1; j < reads.length; j++){
+        dAttr += " L " + pt(X(dayNum(reads[j].readDate)), Y(reads[j - 1].priceCad)) +
+          " L " + pt(X(dayNum(reads[j].readDate)), Y(reads[j].priceCad));
+      }
+      s += '<path d="' + dAttr + '" fill="none" stroke="' + color + '" stroke-width="2"></path>';
+    }
+    reads.forEach(function(r){
+      s += '<circle cx="' + X(dayNum(r.readDate)).toFixed(1) + '" cy="' + Y(r.priceCad).toFixed(1) +
+        '" r="2.6" fill="' + color + '"></circle>';
+    });
+  });
+  s += '<circle cx="' + X(dayNum(lowest.readDate)).toFixed(1) + '" cy="' + Y(lowest.priceCad).toFixed(1) +
+    '" r="6.5" fill="none" stroke="#C8102E" stroke-width="2"></circle>';
+  return s + "</svg>";
+}
+function priceHistoryHTML(p, storeRows){
+  var priced = [];
+  p.reads.forEach(function(r, idx){
+    if(r.priceCad == null) return;
+    priced.push({ retailer:r.retailer, priceCad:r.priceCad, readDate:r.readDate, idx:idx });
+  });
+  if(!priced.length) return "";
+  /* Store order follows the store table above (current price first);
+     a store missing from that table keeps its record order after. */
+  var storeOrder = [];
+  storeRows.forEach(function(row){ if(storeOrder.indexOf(row.retailer) === -1) storeOrder.push(row.retailer); });
+  priced.forEach(function(r){ if(storeOrder.indexOf(r.retailer) === -1) storeOrder.push(r.retailer); });
+  var byStore = {};
+  storeOrder.forEach(function(name){ byStore[name] = []; });
+  priced.forEach(function(r){ byStore[r.retailer].push(r); });
+  storeOrder.forEach(function(name){
+    byStore[name].sort(function(a, b){
+      var byDate = a.readDate.localeCompare(b.readDate);
+      return byDate !== 0 ? byDate : a.idx - b.idx;
+    });
+  });
+  /* The lowest recorded price across the product's reads, with its
+     store and its date; a tie goes to the earliest read in the record. */
+  var lowest = priced[0];
+  priced.forEach(function(r){ if(cents(r.priceCad) < cents(lowest.priceCad)) lowest = r; });
+  var totalCents = 0;
+  priced.forEach(function(r){ totalCents += cents(r.priceCad); });
+  var averageCad = totalCents / priced.length / 100;
+  var h = '<h3 class="history-head">Summary</h3><ul class="ph-list">';
+  h += '<li><span class="ph-k">Lowest recorded price</span><span class="ph-v">' +
+    money(lowest.priceCad) + " at " + esc(lowest.retailer) + ", read " + fmtDate(lowest.readDate) + ".</span></li>";
+  /* Per store, the current price has held since the first read of the
+     unbroken run at that price ending at that store's latest read;
+     the day count is that latest read date minus the run start date. */
+  storeOrder.forEach(function(name){
+    var reads = byStore[name];
+    if(!reads.length) return;
+    var current = reads[reads.length - 1];
+    var start = current;
+    for(var i = reads.length - 1; i >= 0; i--){
+      if(cents(reads[i].priceCad) !== cents(current.priceCad)) break;
+      start = reads[i];
+    }
+    var days = dayNum(current.readDate) - dayNum(start.readDate);
+    h += '<li><span class="ph-k">Current price held at ' + esc(name) + '</span><span class="ph-v">' +
+      money(current.priceCad) + (days > 0
+        ? ", held for " + days + (days === 1 ? " day" : " days") + " since " + fmtDate(start.readDate) + "."
+        : ", held since " + fmtDate(start.readDate) + ".") + "</span></li>";
+  });
+  h += '<li><span class="ph-k">Average recorded price</span><span class="ph-v">' +
+    money(averageCad) + " across " + priced.length + (priced.length === 1 ? " check." : " checks.") + "</span></li>";
+  h += "</ul>";
+  h += '<h3 class="history-head">Recorded prices</h3>' +
+    '<ul class="ph-legend">' + storeOrder.map(function(name, i){
+      var reads = byStore[name];
+      return '<li><span class="ph-swatch" style="background:' + HISTORY_COLORS[i % HISTORY_COLORS.length] + '"></span>' +
+        esc(name) + " · " + money(reads[reads.length - 1].priceCad) + "</li>";
+    }).join("") + "</ul>";
+  h += historyChartSVG(byStore, storeOrder, lowest, averageCad, priced);
+  /* The change log: only the checks where a store's price moved from
+     that store's previous read, latest first. */
+  var changes = [];
+  storeOrder.forEach(function(name){
+    var reads = byStore[name];
+    for(var i = 1; i < reads.length; i++){
+      if(cents(reads[i].priceCad) !== cents(reads[i - 1].priceCad)){
+        changes.push({ retailer:name, readDate:reads[i].readDate, idx:reads[i].idx,
+          from:reads[i - 1].priceCad, to:reads[i].priceCad });
+      }
+    }
+  });
+  changes.sort(function(a, b){
+    var byDate = b.readDate.localeCompare(a.readDate);
+    return byDate !== 0 ? byDate : b.idx - a.idx;
+  });
+  h += '<h3 class="history-head">Price changes</h3>';
+  if(changes.length){
+    h += '<ul class="ph-list">' + changes.map(function(c){
+      return '<li><span class="ph-k">' + esc(c.retailer) + " · " + fmtDate(c.readDate) + '</span>' +
+        '<span class="ph-v">Price ' + (cents(c.to) < cents(c.from) ? "fell" : "rose") +
+        " from " + money(c.from) + " to " + money(c.to) + ".</span></li>";
+    }).join("") + "</ul>";
+  } else {
+    h += '<p class="ph-none">No price change has been recorded for this product.</p>';
+  }
+  /* Every read in the record, latest first, behind the expand control. */
+  var checks = p.reads.map(function(r, idx){
+    return { retailer:r.retailer, priceCad:r.priceCad, readDate:r.readDate, idx:idx };
+  }).sort(function(a, b){
+    var byDate = b.readDate.localeCompare(a.readDate);
+    return byDate !== 0 ? byDate : b.idx - a.idx;
+  });
+  h += '<button type="button" class="ph-toggle" data-checks-toggle aria-expanded="false">See all checks</button>' +
+    '<div class="ph-checks" data-checks-panel hidden><ul class="ph-list">' +
+    checks.map(function(r){
+      return '<li><span class="ph-k">' + fmtDate(r.readDate) + " · " + esc(r.retailer) + '</span>' +
+        '<span class="ph-v">' + (r.priceCad != null ? money(r.priceCad) : "Price not yet recorded") + "</span></li>";
+    }).join("") + "</ul></div>";
+  return h;
+}
+
 function productHTML(skuId){
   var p = BY_SKU[skuId];
   if(!p){
@@ -2778,54 +2986,9 @@ function productHTML(skuId){
     h += '<p class="empty-note" style="margin-top:16px">No price reads recorded yet for this model.</p>';
   }
 
-  /* Price history, folded for display: consecutive reads at the same
-     store with the same price become one row spanning the date range,
-     and a new row starts only when the price changes. The full daily
-     record stays in the data underneath. Newest first. */
-  var seenHistory = {}, deduped = [];
-  p.reads.slice().sort(function(a,b){ return b.readDate.localeCompare(a.readDate); })
-    .forEach(function(r){
-      var key = r.retailer + "|" + r.readDate + "|" + r.priceCad;
-      if(seenHistory[key]) return;
-      seenHistory[key] = true;
-      deduped.push(r);
-    });
-  var byStoreHistory = {}, historyStores = [];
-  deduped.forEach(function(r){
-    if(!byStoreHistory[r.retailer]){ byStoreHistory[r.retailer] = []; historyStores.push(r.retailer); }
-    byStoreHistory[r.retailer].push(r);
-  });
-  var history = [];
-  historyStores.forEach(function(retailer){
-    var storeReads = byStoreHistory[retailer].slice().sort(function(a,b){ return b.readDate.localeCompare(a.readDate); });
-    var open = null;
-    storeReads.forEach(function(r){
-      if(open && open.priceCad === r.priceCad){
-        open.startDate = r.readDate;
-      } else {
-        open = { retailer:retailer, priceCad:r.priceCad, startDate:r.readDate, endDate:r.readDate };
-        history.push(open);
-      }
-    });
-  });
-  history.sort(function(a,b){ return b.endDate.localeCompare(a.endDate); });
-  /* Price history shows only real price changes: a folded read whose
-     price equals that store's current price in the table is the
-     present, not history, so it drops out of the list. When no read
-     differs, the section does not render at all. */
-  var currentPriceByRetailer = {};
-  storeRows.forEach(function(r){ currentPriceByRetailer[r.retailer] = r.current.priceCad; });
-  var priceHistory = history.filter(function(r){
-    return r.priceCad != null && currentPriceByRetailer[r.retailer] !== r.priceCad;
-  });
-  if(priceHistory.length){
-    h += '<h3 class="history-head">Price history</h3><ul class="history">' +
-      priceHistory.map(function(r){
-        return '<li><span class="hwhen">' + fmtRange(r.startDate, r.endDate) + ' · ' + esc(r.retailer) + '</span>' +
-          '<span class="hprice">' + (r.priceCad != null ? money(r.priceCad) : 'Price not yet recorded') + '</span></li>';
-      }).join("") + '</ul>';
-  }
+  h += priceHistoryHTML(p, storeRows);
   h += '</section>';
+  h += '<p class="verify-line">' + VERIFY_LINE + '</p>';
 
   /* Notes as rendered: when a comparison row on this page already
      shows a sale end, a leading "Sale ends <date>." sentence in the
@@ -3651,6 +3814,24 @@ document.addEventListener("click", function(e){
   }
   if(!tile) return;
   navigateTo("product", tile.getAttribute("data-tile-sku"));
+});
+/* The See all checks control on a product page opens that product's
+   full dated check list in place. One delegated handler covers every
+   product page, since the product route binds no handlers of its own. */
+document.addEventListener("click", function(e){
+  var node = e.target, btn = null;
+  while(node && node !== document){
+    if(node.getAttribute && node.getAttribute("data-checks-toggle") != null){ btn = node; break; }
+    node = node.parentNode;
+  }
+  if(!btn) return;
+  var panel = btn.nextElementSibling;
+  if(!panel || panel.getAttribute("data-checks-panel") == null) return;
+  var open = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", open ? "false" : "true");
+  btn.textContent = open ? "See all checks" : "Hide all checks";
+  if(open) panel.setAttribute("hidden", "");
+  else panel.removeAttribute("hidden");
 });
 /* The masthead and slim header links are written with the clean paths
    of the live domain; under a sub path base they gain the base, so the
