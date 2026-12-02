@@ -1491,6 +1491,7 @@ function tileHTML(p, roundSaves, useFlag){
     var showGrade = p.anchorGrade != null && p.priceCad != null && cents(p.lowestPriceCad) === cents(p.priceCad);
     h += '<p class="price">';
     if(showGrade) h += '<span class="grade">' + esc(p.anchorGrade) + ' \u00b7</span>';
+    if(hasRange) h += 'Prices run ';
     h += money(p.lowestPriceCad);
     if(hasRange){
       h += '<span class="to"> to ' + money(p.highestPriceCad) + '</span>';
@@ -1745,7 +1746,7 @@ function homeHTML(){
     scorecardHTML() +
     '</div></section>';
   h += '<section class="block" aria-label="Price drops">' +
-    sectionHead("Flagged today", "Price drops carry the red flag. Nothing else on the site wears it.");
+    sectionHead("Flagged drops", "Flagged on reads from the last four days. Every card shows its read date.");
   if(DROPS.length === 0){
     h += '<p class="empty-note">No drops in the record yet. The first reads were taken on ' + fmtDate(LATEST_DATE) + '.</p>';
   } else {
