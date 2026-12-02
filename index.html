@@ -2751,7 +2751,7 @@ function dayNum(iso){
   var p = String(iso || "").split("-");
   return Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
 }
-function historyChartSVG(byStore, storeOrder, lowest, averageCad, priced){
+function historyChartSVG(byStore, storeOrder, lowest, priced){
   var minIso = priced[0].readDate, maxIso = priced[0].readDate;
   var minP = priced[0].priceCad, maxP = priced[0].priceCad;
   priced.forEach(function(r){
@@ -2791,10 +2791,6 @@ function historyChartSVG(byStore, storeOrder, lowest, averageCad, priced){
       '" stroke="#E3DCC8" stroke-width="1"></line>' +
       '<text x="' + (L - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + esc(money(v)) + '</text>';
   });
-  var ay = Y(averageCad);
-  s += '<line x1="' + L + '" y1="' + ay.toFixed(1) + '" x2="' + (W - R) + '" y2="' + ay.toFixed(1) +
-    '" stroke="#B07E2E" stroke-width="1.5" stroke-dasharray="6 4"></line>' +
-    '<text x="' + (W - R) + '" y="' + (ay - 6).toFixed(1) + '" text-anchor="end">Average ' + esc(money(averageCad)) + '</text>';
   s += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '" stroke="#E3DCC8" stroke-width="1"></line>' +
     '<text x="' + L + '" y="' + (H - 8) + '">' + esc(fmtDay(minIso)) + '</text>' +
     '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(fmtDay(maxIso)) + '</text>';
@@ -2844,9 +2840,6 @@ function priceHistoryHTML(p, storeRows){
      store and its date; a tie goes to the earliest read in the record. */
   var lowest = priced[0];
   priced.forEach(function(r){ if(cents(r.priceCad) < cents(lowest.priceCad)) lowest = r; });
-  var totalCents = 0;
-  priced.forEach(function(r){ totalCents += cents(r.priceCad); });
-  var averageCad = totalCents / priced.length / 100;
   var h = '<h3 class="history-head">Summary</h3><ul class="ph-list">';
   h += '<li><span class="ph-k">Lowest recorded price</span><span class="ph-v">' +
     money(lowest.priceCad) + " at " + esc(lowest.retailer) + ", read " + fmtDate(lowest.readDate) + ".</span></li>";
@@ -2868,8 +2861,6 @@ function priceHistoryHTML(p, storeRows){
         ? ", held for " + days + (days === 1 ? " day" : " days") + " since " + fmtDate(start.readDate) + "."
         : ", held since " + fmtDate(start.readDate) + ".") + "</span></li>";
   });
-  h += '<li><span class="ph-k">Average recorded price</span><span class="ph-v">' +
-    money(averageCad) + " across " + priced.length + (priced.length === 1 ? " check." : " checks.") + "</span></li>";
   h += "</ul>";
   h += '<h3 class="history-head">Recorded prices</h3>' +
     '<ul class="ph-legend">' + storeOrder.map(function(name, i){
@@ -2877,7 +2868,7 @@ function priceHistoryHTML(p, storeRows){
       return '<li><span class="ph-swatch" style="background:' + HISTORY_COLORS[i % HISTORY_COLORS.length] + '"></span>' +
         esc(name) + " · " + money(reads[reads.length - 1].priceCad) + "</li>";
     }).join("") + "</ul>";
-  h += historyChartSVG(byStore, storeOrder, lowest, averageCad, priced);
+  h += historyChartSVG(byStore, storeOrder, lowest, priced);
   /* The change log: only the checks where a store's price moved from
      that store's previous read, latest first. */
   var changes = [];
