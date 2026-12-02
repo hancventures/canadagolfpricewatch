@@ -1649,7 +1649,7 @@ function homeHTML(){
     sectionHead("Local rules", "Posted in the clubhouse, binding on the house.") +
     '<div class="rules">' +
     '<div class="rule"><h3>Prices as listed</h3><p>Prices are before tax, exactly as each store lists them. Tax is added at checkout and differs by province.</p></div>' +
-    '<div class="rule"><h3>Read, not fed</h3><p>Prices are read on the retailer own page and dated. Feeds and marketplace listings never enter the record.</p></div>' +
+    '<div class="rule"><h3>From the store itself</h3><p>Prices are read from the retailer own store and dated. Marketplace listings never enter the record.</p></div>' +
     '<div class="rule"><h3>Commission blind</h3><p>Stores are ordered by price, never by what a store pays us. The flag stands behind every number equally.</p></div>' +
     '</div></section>';
   h += '<div class="friday-band"><h2>The Friday Price Report</h2>' +
@@ -3905,7 +3905,7 @@ window.addEventListener("scroll", function(){
 window.addEventListener("resize", function(){
   scheduleChromeUpdate();
 });
-document.getElementById("to-top").addEventListener("click", function(){
+function onToTopClick(){
   window.scrollTo({ top:0, behavior:"smooth" });
   var els = pageScrollerElements();
   for(var i = 0; i < els.length; i++){
@@ -3916,7 +3916,30 @@ document.getElementById("to-top").addEventListener("click", function(){
   if(scrollerEl && els.indexOf(scrollerEl) === -1 && typeof scrollerEl.scrollTo === "function"){
     scrollerEl.scrollTo({ top:0, behavior:"smooth" });
   }
-});
+}
+/* Back to top renders on every view except home: the render condition
+   is route name !== "home". On home the element is removed from the
+   document; on any other view it is restored with its original markup,
+   style class and click behaviour if it is not already present. */
+function syncToTopButton(routeName){
+  var existing = document.getElementById("to-top");
+  if(routeName === "home"){
+    if(existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    toTopVisible = false;
+    return;
+  }
+  if(existing) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "to-top";
+  btn.id = "to-top";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" stroke="#FAF7EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.addEventListener("click", onToTopClick);
+  document.body.appendChild(btn);
+}
+var initialToTop = document.getElementById("to-top");
+if(initialToTop) initialToTop.addEventListener("click", onToTopClick);
 var scrollBehaviorTimer = null;
 function resetScrollToTop(){
   /* The stylesheet sets scroll-behavior:smooth for in page jumps, and
@@ -4107,6 +4130,7 @@ function route(){
   else if(name === "alerts"){ app.innerHTML = alertsHTML(); }
   else if(name === "product"){ app.innerHTML = productHTML(current.sku || ""); navName = "shop"; }
   else { app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
+  syncToTopButton(navName);
   var links = document.querySelectorAll("#main-nav a, #slim-nav a");
   Array.prototype.forEach.call(links, function(a){
     if(a.getAttribute("data-nav") === navName) a.setAttribute("aria-current","page");
