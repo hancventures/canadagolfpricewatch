@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Canada Golf Price Watch">
 <meta name="twitter:description" content="Canadian golf gear prices read daily at Canadian stores, every price dated and the store named. Drivers, irons, putters, balls, bags, shoes and tech.">
 <meta name="twitter:image" content="https://canadagolfpricewatch.ca/og-image.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyMCIgZmlsbD0iIzBCMzgyQiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0LDEwKSBzY2FsZSgwLjc4KSI+CiAgICA8bGluZSB4MT0iNDQiIHkxPSIxNiIgeDI9IjQ0IiB5Mj0iOTkiIHN0cm9rZT0iI0ZBRjdFRSIgc3Ryb2tlLXdpZHRoPSI0LjIiLz4KICAgIDxwYXRoIGQ9Ik00NCAxOCBMODYgMTggTDEwMCAzMSBMODYgNDQgTDQ0IDQ0IFoiIGZpbGw9IiNDODEwMkUiLz4KICAgIDxjaXJjbGUgY3g9IjU1IiBjeT0iMzEiIHI9IjQuNiIgZmlsbD0iIzBCMzgyQiIgc3Ryb2tlPSIjQUU4QTNDIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPGVsbGlwc2UgY3g9IjQ0IiBjeT0iMTAwIiByeD0iMTAiIHJ5PSIyLjYiIGZpbGw9IiNGQUY3RUUiLz4KICAgIDxjaXJjbGUgY3g9IjU5IiBjeT0iOTYuNSIgcj0iMy44IiBmaWxsPSIjRkZGRkZGIi8+CiAgPC9nPgo8L3N2Zz4=">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <style>
   :root{
     color-scheme: light;
@@ -348,6 +348,18 @@
     letter-spacing:.18em;color:var(--dim);white-space:nowrap;
   }
   .empty-note{margin-top:32px;font-family:var(--sans);font-size:14px;color:var(--dim)}
+  /* Shop pagination */
+  .shop-pagination{margin-top:28px}
+  .shop-page-info{margin:0 0 6px;font-family:var(--sans);font-size:14px;color:var(--dim)}
+  .shop-page-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .shop-page-btns button{
+    border:1px solid var(--green);background:var(--ivory);color:var(--green);padding:6px 12px;
+    font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;min-height:36px;min-width:40px;
+    text-transform:uppercase;text-align:center;
+  }
+  .shop-page-btns button.active{background:var(--green);color:var(--ivory)}
+  .shop-page-btns button:disabled{opacity:.45;cursor:default}
+  .shop-page-gap{font-family:var(--sans);font-size:13px;color:var(--dim);align-self:center;padding:0 2px}
   .brand-search{margin-top:16px}
   .brand-search label{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--dim)}
   .brand-search input{margin-top:4px;width:100%;border:1px solid var(--border);background:#fff;padding:9px 12px;font-family:var(--sans);font-size:16px;color:var(--text);min-height:44px;border-radius:0}
@@ -1778,7 +1790,7 @@ var shopState = {
   category:"All", generation:"All", audience:"All",
   catSort:null, hideUnpriced:false, filtersOpen:false, activeCategory:null,
   search:"", techSub:"All", ballsSub:"All", brandSearch:"", retailer:null,
-  buildHand:"All", buildLoft:"All", buildFlex:"All"
+  buildHand:"All", buildLoft:"All", buildFlex:"All", page:1
 };
 /* The category the shop results were last painted for. The in category
    brand search lives only in a single category view, so a change of
@@ -2109,53 +2121,118 @@ function filterChipsHTML(){
     (shopState.hideUnpriced ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>Hide price not yet recorded</button>';
   return h;
 }
+/* Shop paging: the full catalogue is searched, filtered and sorted
+   first, exactly as before, and only the resulting list is paged, 24
+   products to a page. The order paged is the order the Shop rendered
+   before paging: in the all categories view with no sort chosen, each
+   category in catalogue order with its products in the default order;
+   with a sort chosen, the whole filtered set sorted as one flat list;
+   in a single category view, that category's filtered set, with the
+   in category brand search applied on top. */
+var SHOP_PAGE_SIZE = 24;
+function shopOrderedList(){
+  var filtered = shopFiltered();
+  if(shopState.category !== "All"){
+    return sortByChip(filtered.filter(function(p){ return p.category === shopState.category; }));
+  }
+  if(shopState.catSort != null) return sortByChip(filtered);
+  var ordered = [];
+  CATEGORY_ORDER.forEach(function(c){
+    sortByChip(filtered.filter(function(p){ return p.category === c; }))
+      .forEach(function(p){ ordered.push(p); });
+  });
+  return ordered;
+}
+function shopPageCount(total){
+  return Math.max(1, Math.ceil(total / SHOP_PAGE_SIZE));
+}
+function shopPaginationHTML(total){
+  var totalPages = shopPageCount(total);
+  var page = shopState.page;
+  var start = total === 0 ? 0 : (page - 1) * SHOP_PAGE_SIZE + 1;
+  var end = Math.min(total, page * SHOP_PAGE_SIZE);
+  var nums = [];
+  for(var n = 1; n <= totalPages; n++){
+    if(n === 1 || n === totalPages || (n >= page - 2 && n <= page + 2)) nums.push(n);
+  }
+  var btns = '<button type="button" data-shop-page="prev"' +
+    (page <= 1 ? ' disabled' : '') + '>Previous</button>';
+  var lastNum = 0;
+  nums.forEach(function(n){
+    if(lastNum && n > lastNum + 1) btns += '<span class="shop-page-gap" aria-hidden="true">\u2026</span>';
+    btns += '<button type="button" data-shop-page="' + n + '"' +
+      (n === page ? ' class="active" aria-current="page"' : '') + '>' + n + '</button>';
+    lastNum = n;
+  });
+  btns += '<button type="button" data-shop-page="next"' +
+    (page >= totalPages ? ' disabled' : '') + '>Next</button>';
+  return '<div class="shop-pagination">' +
+    '<p class="shop-page-info" role="status">Showing ' + start + ' to ' + end + ' of ' + total + '</p>' +
+    '<p class="shop-page-info">Page ' + page + ' of ' + totalPages + '</p>' +
+    '<div class="shop-page-btns" role="group" aria-label="Shop pages">' + btns + '</div></div>';
+}
 function shopResultsHTML(){
   var counts = shopCounts();
-  var filtered = shopFiltered();
-  var query = shopState.search.trim().toLowerCase();
   var singleView = shopState.category !== "All";
+  var fullList = shopOrderedList();
+  var brandQuery = shopState.brandSearch.trim().toLowerCase();
+  /* The in category brand search narrows the single category list
+     before paging, the same set it narrowed before paging existed. */
+  var displayList = (singleView && brandQuery !== "")
+    ? fullList.filter(function(p){ return p.brand.toLowerCase().indexOf(brandQuery) !== -1; })
+    : fullList;
+  var total = displayList.length;
+  if(singleView && brandQuery !== "" && total === 0){
+    var bc = shopState.category;
+    return '<section class="cat-section" id="' + catId(bc) + '" aria-label="' + esc(bc) + '">' +
+      '<div class="cat-head"><h3>' + esc(bc) + '</h3>' +
+      '<span class="count">0 of ' + (counts[bc] || 0) + '</span></div>' +
+      '<div class="brand-search"><label for="brand-search-' + bc.replace(/[^a-z0-9]+/gi,"-") + '">SEARCH BRANDS IN ' + esc(bc.toUpperCase()) + '</label>' +
+      '<input type="search" id="brand-search-' + bc.replace(/[^a-z0-9]+/gi,"-") + '" data-brand-search="' + esc(bc) + '"' +
+      ' placeholder="Search brands in ' + esc(bc) + '" value="' + esc(shopState.brandSearch) + '" autocomplete="off"></div>' +
+      '<p class="empty-note" style="margin-top:20px" role="status">No brands in ' + esc(bc) + ' match your search.</p></section>';
+  }
+  if(!total) return '<p class="empty-note">No products match those filters in the record.</p>';
+  var totalPages = shopPageCount(total);
+  if(shopState.page > totalPages) shopState.page = totalPages;
+  if(shopState.page < 1) shopState.page = 1;
+  var startIdx = (shopState.page - 1) * SHOP_PAGE_SIZE;
+  var pageList = displayList.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
+  var pagination = shopPaginationHTML(total);
   /* All categories view with a sort chosen: the category bands drop
      away and the whole filtered catalogue renders as one flat grid
      sorted across every category, so Highest price puts the dearest
      product on the site at the top. Clearing the sort (catSort null)
      brings the bands back. */
   if(shopState.category === "All" && shopState.catSort != null){
-    if(!filtered.length) return '<p class="empty-note">No products match those filters in the record.</p>';
-    var flatList = sortByChip(filtered);
-    return '<div class="tile-grid">' + flatList.map(function(p){ return tileHTML(p, true); }).join("") + '</div>';
+    return '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div>' + pagination;
   }
   /* When a single category is selected, the search searches within
      that category only, so only its section can render. */
-  var visible = CATEGORY_ORDER.filter(function(c){
-    return (shopState.category === "All" || shopState.category === c) &&
-      filtered.some(function(p){ return p.category === c; });
-  });
-  if(!visible.length) return '<p class="empty-note">No products match those filters in the record.</p>';
-  return visible.map(function(c){
-    var inCategory = filtered.filter(function(p){ return p.category === c; });
-    var list = sortByChip(inCategory);
-    var brandQuery = shopState.brandSearch.trim().toLowerCase();
-    var displayList = (singleView && brandQuery !== "")
-      ? list.filter(function(p){ return p.brand.toLowerCase().indexOf(brandQuery) !== -1; })
-      : list;
+  if(singleView){
+    var c = shopState.category;
     var h = '<section class="cat-section" id="' + catId(c) + '" aria-label="' + esc(c) + '">';
-    if(singleView){
-      h += '<div class="cat-head"><h3>' + esc(c) + '</h3>' +
-        '<span class="count">' + displayList.length + ' of ' + (counts[c] || 0) + '</span></div>';
-      h += '<div class="brand-search"><label for="brand-search-' + c.replace(/[^a-z0-9]+/gi,"-") + '">SEARCH BRANDS IN ' + esc(c.toUpperCase()) + '</label>' +
-        '<input type="search" id="brand-search-' + c.replace(/[^a-z0-9]+/gi,"-") + '" data-brand-search="' + esc(c) + '"' +
-        ' placeholder="Search brands in ' + esc(c) + '" value="' + esc(shopState.brandSearch) + '" autocomplete="off"></div>';
-      if(brandQuery !== "" && displayList.length === 0){
-        h += '<p class="empty-note" style="margin-top:20px" role="status">No brands in ' + esc(c) + ' match your search.</p>';
-      }
-    } else {
-      h += '<button type="button" class="cat-band" data-open-category="' + esc(c) + '" aria-label="Shop ' + esc(c) + ' on its own">' +
-        '<span class="bname">' + esc(c) + '</span>' +
-        '<span class="bcount">' + list.length + ' of ' + (counts[c] || 0) + '</span></button>';
-    }
-    h += '<div class="tile-grid">' + displayList.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
+    h += '<div class="cat-head"><h3>' + esc(c) + '</h3>' +
+      '<span class="count">' + total + ' of ' + (counts[c] || 0) + '</span></div>';
+    h += '<div class="brand-search"><label for="brand-search-' + c.replace(/[^a-z0-9]+/gi,"-") + '">SEARCH BRANDS IN ' + esc(c.toUpperCase()) + '</label>' +
+      '<input type="search" id="brand-search-' + c.replace(/[^a-z0-9]+/gi,"-") + '" data-brand-search="' + esc(c) + '"' +
+      ' placeholder="Search brands in ' + esc(c) + '" value="' + esc(shopState.brandSearch) + '" autocomplete="off"></div>';
+    h += '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
+    return h + pagination;
+  }
+  /* All categories view, no sort: the page's products render under
+     their category bands, each band keeping its true filtered count. */
+  return CATEGORY_ORDER.map(function(c){
+    var inPage = pageList.filter(function(p){ return p.category === c; });
+    if(!inPage.length) return "";
+    var catTotal = fullList.filter(function(p){ return p.category === c; }).length;
+    var h = '<section class="cat-section" id="' + catId(c) + '" aria-label="' + esc(c) + '">';
+    h += '<button type="button" class="cat-band" data-open-category="' + esc(c) + '" aria-label="Shop ' + esc(c) + ' on its own">' +
+      '<span class="bname">' + esc(c) + '</span>' +
+      '<span class="bcount">' + catTotal + ' of ' + (counts[c] || 0) + '</span></button>';
+    h += '<div class="tile-grid">' + inPage.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
     return h;
-  }).join("");
+  }).join("") + pagination;
 }
 var SORT_SUBLINE = {
   lowest:"lowest price first", highest:"highest price first", saving:"biggest saving first",
@@ -2308,6 +2385,7 @@ function bindShop(){
     var inputs = document.querySelectorAll("[data-brand-search]");
     Array.prototype.forEach.call(inputs, function(input){
       input.addEventListener("input", function(){
+        shopState.page = 1;
         shopState.brandSearch = input.value;
         var pos = null;
         try{ pos = input.selectionStart; }catch(e){}
@@ -2324,9 +2402,22 @@ function bindShop(){
   }
   function bindResultButtons(){
     bindBrandSearch();
+    var pageBtns = document.querySelectorAll("[data-shop-page]");
+    Array.prototype.forEach.call(pageBtns, function(btn){
+      btn.addEventListener("click", function(){
+        var v = btn.getAttribute("data-shop-page");
+        var totalPages = shopPageCount(shopOrderedList().length);
+        if(v === "prev") shopState.page = Math.max(1, shopState.page - 1);
+        else if(v === "next") shopState.page = Math.min(totalPages, shopState.page + 1);
+        else shopState.page = parseInt(v, 10) || 1;
+        refresh();
+        resetScrollToTop();
+      });
+    });
     var bands = document.querySelectorAll("[data-open-category]");
     Array.prototype.forEach.call(bands, function(btn){
       btn.addEventListener("click", function(){
+        shopState.page = 1;
         shopState.search = "";
         var input = document.getElementById("shop-search");
         if(input) input.value = "";
@@ -2346,6 +2437,7 @@ function bindShop(){
         /* Tapping the active sort chip again clears the sort; in the
            all categories view that brings the category bands back. */
         shopState.catSort = (shopState.catSort === key) ? null : key;
+        shopState.page = 1;
         refresh();
       });
     });
@@ -2368,6 +2460,7 @@ function bindShop(){
       btn.addEventListener("click", function(){
         var name = btn.getAttribute("data-tech-sub");
         shopState.techSub = (shopState.techSub === name) ? "All" : name;
+        shopState.page = 1;
         paintTechChips();
         refresh();
       });
@@ -2391,6 +2484,7 @@ function bindShop(){
       btn.addEventListener("click", function(){
         var name = btn.getAttribute("data-balls-sub");
         shopState.ballsSub = (shopState.ballsSub === name) ? "All" : name;
+        shopState.page = 1;
         paintBallsChips();
         refresh();
       });
@@ -2423,6 +2517,7 @@ function bindShop(){
         btn.addEventListener("click", function(){
           var name = btn.getAttribute(pair[0]);
           shopState[pair[1]] = (shopState[pair[1]] === name) ? "All" : name;
+          shopState.page = 1;
           refresh();
         });
       });
@@ -2447,6 +2542,7 @@ function bindShop(){
     Array.prototype.forEach.call(chips, function(btn){
       btn.addEventListener("click", function(){
         shopState.audience = btn.getAttribute("data-audience");
+        shopState.page = 1;
         refresh();
       });
     });
@@ -2493,12 +2589,14 @@ function bindShop(){
       btn.addEventListener("click", function(){
         var g = btn.getAttribute("data-generation-chip");
         shopState.generation = (shopState.generation === g) ? "All" : g;
+        shopState.page = 1;
         refresh();
       });
     });
     var hide = document.querySelector("[data-hide-unpriced]");
     if(hide) hide.addEventListener("click", function(){
       shopState.hideUnpriced = !shopState.hideUnpriced;
+      shopState.page = 1;
       refresh();
     });
   }
@@ -2555,6 +2653,7 @@ function bindShop(){
          and with it the wrong subcategory row showing.) The All chip
          returns to the full catalogue. Selecting clears any catalogue
          search, like the band does. */
+      shopState.page = 1;
       shopState.search = "";
       var input = document.getElementById("shop-search");
       if(input) input.value = "";
@@ -2573,6 +2672,7 @@ function bindShop(){
   });
   var searchInput = document.getElementById("shop-search");
   if(searchInput) searchInput.addEventListener("input", function(){
+    shopState.page = 1;
     shopState.search = searchInput.value;
     var query = shopState.search.trim().toLowerCase();
     /* A catalogue wide search leaves the single category view, so the
@@ -2609,6 +2709,7 @@ function bindShop(){
   var clearBtn = document.getElementById("clear-retailer-filter");
   if(clearBtn) clearBtn.addEventListener("click", function(){
     shopState.retailer = null;
+    shopState.page = 1;
     shopState.category = "All";
     shopState.activeCategory = null;
     shopState.brandSearch = "";
@@ -3766,6 +3867,7 @@ function bindRetailers(){
     Array.prototype.forEach.call(cards, function(card){
       card.addEventListener("click", function(){
         shopState.retailer = card.getAttribute("data-retailer-card");
+        shopState.page = 1;
         shopState.search = "";
         shopState.category = "All";
         shopState.activeCategory = null;
