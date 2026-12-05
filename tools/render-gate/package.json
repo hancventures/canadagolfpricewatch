@@ -1,0 +1,1 @@
+{"dependencies":{"jsdom":"^31.0.1"},"description":"Pre publish render gate for Canada Golf Price Watch: renders the exact publish candidate with its own page code and fails the publish on named faults.","name":"render-gate","private":true,"version":"1.0.0"}

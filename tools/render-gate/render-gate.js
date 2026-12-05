@@ -1,0 +1,435 @@
+#!/usr/bin/env node
+/* render-gate.js — pre publish render gate for Canada Golf Price
+   Watch (built Dec 4, 2026, mirroring the gym site's gate, which was
+   built after the gym data split first shipped a page whose product
+   pages had no price history and whose Drops view was empty while
+   every existing check passed, because verification ran on a harness
+   twin instead of the file being published).
+
+   This gate renders the EXACT publish candidate (the index.html that
+   will be committed, plus its assets/detail folder when the
+   candidate is a split build) with the page's own code in a DOM,
+   and fails on named faults:
+
+     1. The hero stays embedded: data:image/webp present and zero
+        references to assets/hero-dawn.webp (the Dec 1, 2026 break).
+     2. The home Scorecard renders exactly the rows the record
+        proves (the page's own scorecardEntries over the full
+        record, hold included), in order.
+     3. The home Flagged drops section renders min(6, drops) tiles.
+     4. The Drops view renders exactly the record's drop count (the
+        page's own filter over the full record). An empty Drops
+        view while the record holds drops is a FAIL.
+     4b. Every detail file exists and holds exactly the readCount
+        its product's summary carries (the count the extract tool
+        proved against the record), so the gate never judges the
+        page against the very files under test.
+     5. Sampled product pages (the longest history product, the
+        TaylorMade Qi35 driver, a Scorecard product, and a seeded
+        random sample of 20 more) each load their full history from
+        their detail file: the See all checks panel holds exactly
+        the product's recorded read count, the Summary and Price
+        changes sections render, and no loading line remains.
+     6. On each sampled product page the rendered stock claims agree
+        with the record: every store row's Out of stock line is
+        present exactly when the page's own readIsOutOfStock says
+        that retailer's current read is the recorded out of stock
+        read, and any price box stock claim (the cheaper recorded
+        out of stock line, the stock note line) agrees with that
+        retailer's row.
+     7. The Shop view renders 24 cards on page 1 with a working
+        pager: clicking page 2 renders the next 24 and the range
+        line moves to Showing 25 onward. A search for the last
+        product in catalogue order returns that product.
+
+   Usage:
+     node render-gate.js [candidate]
+   [candidate] is the index.html file to publish, or the directory
+   holding it (its assets/detail folder is used when present).
+   Defaults to ~/workspace/golf-price-watch/public.
+   Run from the repo root it is: node tools/render-gate/render-gate.js .
+
+   Exit code 0 when every check passes, 1 when any check fails.
+   Every check prints one PASS or FAIL line naming the product or
+   view, so a failed publish names its fault. */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const { JSDOM, VirtualConsole } = require("jsdom");
+
+const SEED = 20261204;
+const SAMPLE_RANDOM = 20;
+
+const results = [];
+function report(ok, name, detail) {
+  results.push({ ok, name });
+  console.log((ok ? "PASS " : "FAIL ") + name + (detail ? " — " + detail : ""));
+}
+function failAll(msg) {
+  console.log("FAIL gate — " + msg);
+  process.exit(1);
+}
+
+/* Deterministic PRNG so the random sample is the same on every run. */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function main() {
+  const arg = process.argv[2] || path.join(process.env.HOME, "workspace/golf-price-watch/public");
+  const stat = fs.statSync(arg);
+  /* Resolve to an absolute path before deriving baseDir: with a
+     relative candidate ("." from the repo root, as the publish runs
+     it), baseDir came out as "." and the fetch stub's
+     file.startsWith(baseDir) guard then rejected every detail file,
+     so every split history fetch 404ed and the gate failed a good
+     candidate. Absolute paths make the guard judge real containment
+     in both invocation forms. */
+  const htmlPath = path.resolve(stat.isDirectory() ? path.join(arg, "index.html") : arg);
+  const baseDir = path.dirname(htmlPath);
+  if (!fs.existsSync(htmlPath)) failAll("candidate not found: " + htmlPath);
+  const html = fs.readFileSync(htmlPath, "utf8");
+  console.log("render gate: candidate " + htmlPath + " (" + Buffer.byteLength(html, "utf8") + " bytes)");
+
+  /* Check 1: the hero stays embedded (string level, the Dec 1 break). */
+  const heroRefs = (html.match(/assets\/hero-dawn\.webp/g) || []).length;
+  const heroData = (html.match(/data:image\/webp/g) || []).length;
+  report(heroData >= 1 && heroRefs === 0, "hero embedded",
+    "data:image/webp occurrences " + heroData + ", assets/hero-dawn.webp references " + heroRefs);
+
+  /* Split candidates carry the full record in assets/detail/<sku>.json.
+     Load it: it is the reference the rendered page is judged against,
+     and the fetch stub below serves it to the page exactly as the
+     live site would serve the same files. */
+  const detailDir = path.join(baseDir, "assets", "detail");
+  const detail = {};
+  if (fs.existsSync(detailDir)) {
+    for (const f of fs.readdirSync(detailDir)) {
+      if (!f.endsWith(".json")) continue;
+      try { detail[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(detailDir, f), "utf8")); }
+      catch (e) { failAll("unreadable detail file " + f + ": " + e.message); }
+    }
+    console.log("render gate: split candidate, " + Object.keys(detail).length + " detail files");
+  }
+  /* (Whether the candidate is split is judged from the page's own
+     __HIST_SPLIT global once the page has loaded, below.) */
+
+  const vc = new VirtualConsole();
+  let pageErrors = 0;
+  vc.on("jsdomError", () => { pageErrors++; });
+  vc.on("error", () => {});
+
+  const dom = new JSDOM(html, {
+    url: "https://canadagolfpricewatch.ca/index.html",
+    runScripts: "dangerously",
+    pretendToBeVisual: true,
+    virtualConsole: vc,
+    beforeParse(window) {
+      /* Serve same site files (the split detail JSONs) from the
+         candidate folder, as the live host serves them. Anything
+         else 404s, like a missing asset on the live site. */
+      window.fetch = function (input) {
+        const raw = typeof input === "string" ? input : (input && input.url) || "";
+        let rel = raw;
+        try { rel = new URL(raw, "https://canadagolfpricewatch.ca/").pathname; } catch (e) {}
+        rel = decodeURIComponent(rel).replace(/^\/+/, "");
+        const file = path.join(baseDir, rel);
+        const ok = file.startsWith(baseDir) && fs.existsSync(file) && fs.statSync(file).isFile();
+        const body = ok ? fs.readFileSync(file, "utf8") : "";
+        return Promise.resolve({
+          ok, status: ok ? 200 : 404,
+          text: () => Promise.resolve(body),
+          json: () => Promise.resolve(ok ? JSON.parse(body) : null)
+        });
+      };
+    }
+  });
+  const w = dom.window;
+  const doc = w.document;
+  await sleep(300);
+
+  if (!w.PRODUCTS || !Array.isArray(w.PRODUCTS) || !w.PRODUCTS.length) {
+    failAll("the candidate's page code did not load its product record (PRODUCTS missing or empty); no view can be trusted");
+  }
+  const products = w.PRODUCTS;
+  console.log("render gate: record loaded, " + products.length + " products");
+
+  /* Split is a property of the page (its __HIST_SPLIT global), not
+     of the folder: a split candidate whose detail folder went
+     missing must fail, not quietly fall back to judging the page
+     against its own summaries. The summaries' readCount fields are
+     the anchor the extract tool proved against the record: every
+     detail file must exist and hold exactly readCount reads, or
+     this gate is judging the page against the very files under
+     test and a truncated or missing file would pass itself. */
+  const isSplit = !!(w.__HIST_SPLIT && Array.isArray(w.__HIST_SPLIT.products));
+  const readCountBySku = {};
+  if (isSplit) {
+    w.__HIST_SPLIT.products.forEach(s => { readCountBySku[s.skuId] = s.readCount; });
+    const bad = [];
+    let detailReads = 0;
+    for (const p of products) {
+      const d = detail[p.skuId];
+      if (!d || !Array.isArray(d.reads)) { bad.push(p.skuId + ": detail file missing"); continue; }
+      detailReads += d.reads.length;
+      if (d.reads.length !== readCountBySku[p.skuId]) {
+        bad.push(p.skuId + ": detail holds " + d.reads.length + " reads, record holds " + readCountBySku[p.skuId]);
+      }
+    }
+    report(bad.length === 0, "detail files match record read counts",
+      bad.length
+        ? bad.slice(0, 5).join("; ") + (bad.length > 5 ? "; and " + (bad.length - 5) + " more" : "")
+        : products.length + " detail files, " + detailReads + " reads, every count matches its summary readCount");
+  }
+
+  /* Expected figures from the FULL record: the detail files where
+     the candidate is split, the embedded reads otherwise. The
+     page's own functions do the maths with the full reads injected;
+     the candidate's loaded state is restored untouched afterwards,
+     so every render below is the candidate exactly as published. */
+  const fullReads = {};
+  for (const p of products) {
+    fullReads[p.skuId] = (detail[p.skuId] && Array.isArray(detail[p.skuId].reads))
+      ? detail[p.skuId].reads
+      : (p.reads || []);
+  }
+  const expectedReads = {}, expectedPriced = {};
+  for (const p of products) {
+    /* The expected check count is the summary readCount (proved
+       against the record by the extract tool), never the detail
+       file's own length: a truncated detail file must fail its
+       product page, not redefine what the page should show. */
+    expectedReads[p.skuId] = isSplit ? readCountBySku[p.skuId] : fullReads[p.skuId].length;
+    expectedPriced[p.skuId] = fullReads[p.skuId].filter(r => r.priceCad != null).length;
+  }
+  function withFullReads(fn) {
+    if (!isSplit) return fn();
+    return w.eval(`(function(){
+      var saved = {};
+      PRODUCTS.forEach(function(p){ saved[p.skuId] = p.reads; p.reads = window.__GATE_READS[p.skuId] || []; });
+      var out = (${fn.toString()})();
+      PRODUCTS.forEach(function(p){ p.reads = saved[p.skuId]; });
+      return out;
+    })()`);
+  }
+  w.__GATE_READS = fullReads;
+  const expected = withFullReads(function () {
+    var drops = PRODUCTS.filter(function (p) {
+      if (!p.flagRetailer) return false;
+      if (DROPS_DEAD_PHOTO_SKUS[p.skuId]) return false;
+      if (!isRealDate(p.flagReadDate) || p.flagReadDate < DROPS_FRESH_FROM) return false;
+      return true;
+    }).length;
+    var sc = scorecardEntries().map(function (e) { return e.product.skuId; });
+    return { drops: drops, scorecard: sc };
+  });
+  delete w.__GATE_READS;
+  const loadedDrops = w.eval("DROPS.length");
+  console.log("render gate: record holds " + expected.drops + " drops (page loaded " + loadedDrops +
+              "), scorecard rows " + expected.scorecard.length);
+
+  /* ---- Check 2: home Scorecard (the initial render is home) ---- */
+  const scRows = Array.from(doc.querySelectorAll(".scorecard .r-row"));
+  const scSkus = scRows.map(a => {
+    const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
+    return m ? decodeURIComponent(m[1]) : "";
+  });
+  report(JSON.stringify(scSkus) === JSON.stringify(expected.scorecard), "scorecard home section",
+    "rendered rows [" + scSkus.join(", ") + "], record proves [" + expected.scorecard.join(", ") + "]");
+
+  /* ---- Check 3: home Flagged drops ---- */
+  const flagTiles = doc.querySelectorAll("#flagged-results article.tile").length;
+  const flagWanted = Math.min(6, expected.drops);
+  report(flagTiles === flagWanted, "flagged home section",
+    "rendered " + flagTiles + " tiles, expected " + flagWanted + " (record holds " + expected.drops + " drops)");
+
+  /* ---- Check 4: Drops view ---- */
+  w.eval('navigateTo("drops")');
+  await sleep(60);
+  const dropTiles = doc.querySelectorAll("#drops-results article.tile").length;
+  report(dropTiles === expected.drops && loadedDrops === expected.drops, "drops view",
+    "rendered " + dropTiles + " tiles, record holds " + expected.drops + " drops, page loaded " + loadedDrops +
+    (expected.drops > 0 && dropTiles === 0 ? " — Drops view is empty while the record holds drops" : ""));
+
+  /* ---- Sample for checks 5 and 6 ---- */
+  const bySku = {};
+  products.forEach(p => { bySku[p.skuId] = p; });
+  const named = [];
+  let longest = null;
+  for (const p of products) if (!longest || expectedReads[p.skuId] > expectedReads[longest.skuId]) longest = p;
+  if (longest) named.push(longest);
+  const qi35 = bySku["tm-qi35-driver"];
+  if (qi35 && !named.includes(qi35)) named.push(qi35);
+  else if (!qi35) report(false, "history tm-qi35-driver", "product missing from the candidate");
+  const scFirst = expected.scorecard.length ? bySku[expected.scorecard[0]] : null;
+  if (scFirst && !named.includes(scFirst)) named.push(scFirst);
+  const pool = products.filter(p => expectedReads[p.skuId] >= 1 && !named.includes(p));
+  const rnd = mulberry32(SEED);
+  const sample = named.slice();
+  const picked = new Set();
+  while (sample.length < named.length + SAMPLE_RANDOM && picked.size < pool.length) {
+    const p = pool[Math.floor(rnd() * pool.length)];
+    if (picked.has(p.slug)) continue;
+    picked.add(p.skuId);
+    sample.push(p);
+  }
+  console.log("render gate: sampling " + sample.length + " product pages (seed " + SEED + ")");
+
+  /* ---- Checks 5 and 6: product pages ---- */
+  for (const p of sample) {
+    const sku = p.skuId;
+    w.eval('navigateTo("product", ' + JSON.stringify(sku) + ')');
+    /* Wait for the detail load to settle (split candidates fetch
+       the product's detail file, then re-render). */
+    for (let i = 0; i < 40; i++) {
+      await sleep(50);
+      if (!isSplit) break;
+      const st = w.eval('DETAIL_LOAD_STATE[' + JSON.stringify(sku) + ']');
+      if (st === "loaded" || st === "failed") break;
+    }
+    await sleep(30);
+    const want = expectedReads[sku];
+    const priced = expectedPriced[sku];
+    const panel = doc.querySelector("[data-checks-panel]");
+    const panelCount = panel ? panel.querySelectorAll("li").length : null;
+    const appText = doc.querySelector("#app") ? doc.querySelector("#app").textContent : "";
+    const loadingShown = /Loading the full record for this product/.test(appText);
+    const failedShown = /could not be loaded, so the price history is not shown/.test(appText);
+    let histOk, histDetail;
+    if (priced === 0) {
+      histOk = !panel && !loadingShown;
+      histDetail = "record holds no priced read; history block correctly absent";
+    } else {
+      const hasSummary = /Lowest recorded price/.test(appText);
+      let changesOk = false, changeRows = 0;
+      const heads = Array.from(doc.querySelectorAll("h3.history-head"));
+      const chHead = heads.find(h => h.textContent.trim() === "Price changes");
+      if (chHead) {
+        const sib = chHead.nextElementSibling;
+        if (sib && sib.classList.contains("ph-list")) { changeRows = sib.querySelectorAll("li").length; changesOk = changeRows >= 1; }
+        else if (sib && sib.classList.contains("ph-none")) { changesOk = true; }
+      }
+      histOk = !!panel && panelCount === want && hasSummary && changesOk && !loadingShown && !failedShown;
+      histDetail = "expected " + want + " recorded checks; panel holds " + (panelCount === null ? "none" : panelCount) +
+        ", summary " + (hasSummary ? "yes" : "no") + ", change rows " + changeRows +
+        (loadingShown ? ", LOADING LINE STILL SHOWN" : "") + (failedShown ? ", FAILED LINE SHOWN" : "");
+    }
+    report(histOk, "history " + sku, histDetail);
+
+    /* Stock agreement, per retailer, against the full record. */
+    if (priced > 0) {
+      const reads = fullReads[sku];
+      const byRetailer = {};
+      reads.forEach(r => {
+        if (!(r.retailer in byRetailer)) byRetailer[r.retailer] = { priced: null, any: false };
+        byRetailer[r.retailer].any = true;
+        const cur = byRetailer[r.retailer].priced;
+        if (r.priceCad != null && (!cur || r.readDate >= cur.readDate)) byRetailer[r.retailer].priced = r;
+      });
+      const problems = [];
+      const rowByRetailer = {};
+      doc.querySelectorAll("#app .r-row").forEach(row => {
+        const sn = row.querySelector(".sname");
+        if (!sn) return;
+        rowByRetailer[sn.textContent.trim().toUpperCase()] = row;
+      });
+      for (const name of Object.keys(byRetailer)) {
+        const cur = byRetailer[name].priced;
+        if (!cur) continue;
+        const row = rowByRetailer[name.toUpperCase()];
+        if (!row) { problems.push(name + ": no store row rendered"); continue; }
+        const expectedOos = w.eval('readIsOutOfStock(DETAILS_BY_SKU[' + JSON.stringify(sku) + '], ' +
+          JSON.stringify(name) + ', ' + JSON.stringify(cur.readDate) + ')');
+        const renderedOos = !!row.querySelector(".oos-line");
+        if (!!expectedOos !== renderedOos) {
+          problems.push(name + ": record says current read " + (expectedOos ? "is" : "is not") +
+            " the recorded out of stock read, page shows " + (renderedOos ? "Out of stock" : "no stock line"));
+        }
+      }
+      const box = doc.querySelector(".price-box");
+      if (box) {
+        const boxText = box.textContent;
+        for (const name of Object.keys(byRetailer)) {
+          if (boxText.indexOf("Cheaper at " + name + ",") >= 0) {
+            const row = rowByRetailer[name.toUpperCase()];
+            if (!row || !row.querySelector(".oos-line")) {
+              problems.push(name + ": price box names it recorded out of stock, its store row does not");
+            }
+          }
+        }
+        const det = w.eval('DETAILS_BY_SKU[' + JSON.stringify(sku) + ']');
+        const lowestRetailer = w.eval('BY_SKU[' + JSON.stringify(sku) + '].lowestRetailer');
+        if (det && det.stockNote && boxText.indexOf(det.stockNote) >= 0 && lowestRetailer) {
+          const row = rowByRetailer[String(lowestRetailer).toUpperCase()];
+          if (!row || !row.querySelector(".oos-line")) {
+            problems.push(lowestRetailer + ": price box carries the stock note, its store row shows no Out of stock line");
+          }
+        }
+      }
+      report(problems.length === 0, "stock " + sku,
+        problems.length ? problems.join("; ") : "store rows and price box stock claims agree with the record");
+    }
+  }
+
+  /* ---- Check 7: Shop view, 24 cards, working pager, search ---- */
+  w.eval('navigateTo("shop")');
+  await sleep(60);
+  const total = products.length;
+  const totalPages = Math.ceil(total / 24);
+  const cards1 = doc.querySelectorAll("#app article.tile").length;
+  const range1 = /Showing 1 to 24 of ([\d,]+)/.exec(doc.body.textContent);
+  /* Both pager paragraphs carry .shop-page-info; the Page line is
+     the one whose text starts with "Page". */
+  const info1 = Array.from(doc.querySelectorAll(".shop-page-info"))
+    .find(el => /^Page \d+ of \d+$/.test(el.textContent.trim())) || null;
+  let shopOk = cards1 === 24 && !!range1 && Number(range1[1].replace(/,/g, "")) === total &&
+    !!info1 && info1.textContent.trim() === "Page 1 of " + totalPages;
+  let shopDetail = "page 1 cards " + cards1 + ", range " + (range1 ? JSON.stringify(range1[0]) : "absent") +
+    ", info " + (info1 ? JSON.stringify(info1.textContent.trim()) : "absent");
+  if (shopOk) {
+    const btn2 = doc.querySelector('[data-shop-page="2"]');
+    if (!btn2) { shopOk = false; shopDetail += "; no page 2 button"; }
+    else {
+      btn2.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+      await sleep(60);
+      const cards2 = doc.querySelectorAll("#app article.tile").length;
+      const range2 = /Showing 25 to 48 of/.test(doc.body.textContent);
+      shopOk = cards2 === 24 && range2;
+      shopDetail += "; page 2 cards " + cards2 + ", range moved " + (range2 ? "yes" : "no");
+    }
+  }
+  report(shopOk, "shop view", shopDetail);
+
+  /* Search returns the last product in catalogue order. */
+  const last = products[products.length - 1];
+  const lastTitle = w.eval('productTitle(BY_SKU[' + JSON.stringify(last.skuId) + '].brand, BY_SKU[' +
+    JSON.stringify(last.skuId) + '].model)');
+  const expectedMatches = w.eval('PRODUCTS.filter(function(p){ return productTitle(p.brand, p.model).toLowerCase().indexOf(' +
+    JSON.stringify(lastTitle.toLowerCase()) + ') !== -1; }).length');
+  w.eval('shopState.search = ' + JSON.stringify(lastTitle) + '; shopState.category = "All"; shopState.page = 1; route();');
+  await sleep(60);
+  const searchTiles = Array.from(doc.querySelectorAll("#app article.tile"));
+  const foundLast = searchTiles.some(t => t.getAttribute("data-tile-sku") === last.skuId);
+  report(foundLast && searchTiles.length === Math.min(24, expectedMatches), "shop search",
+    "query " + JSON.stringify(lastTitle) + ": rendered " + searchTiles.length + " tiles, record matches " +
+    expectedMatches + ", last catalogue product " + last.skuId + (foundLast ? " found" : " NOT FOUND"));
+
+  const failed = results.filter(r => !r.ok);
+  console.log("render gate: " + (results.length - failed.length) + "/" + results.length + " checks passed" +
+    (pageErrors ? " (" + pageErrors + " page script errors logged by the DOM, informational)" : ""));
+  if (failed.length) {
+    console.log("render gate: FAILED — publish must not proceed");
+    process.exit(1);
+  }
+  console.log("render gate: PASSED");
+  process.exit(0);
+}
+
+main().catch(e => { console.error("render gate: crashed: " + (e && e.stack || e)); process.exit(1); });
