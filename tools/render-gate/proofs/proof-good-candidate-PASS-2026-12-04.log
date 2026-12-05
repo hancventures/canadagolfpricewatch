@@ -1,0 +1,60 @@
+render gate: candidate /home/hatch/workspace/golf-price-watch/split-stage/index.html (3053289 bytes)
+PASS hero embedded — data:image/webp occurrences 1, assets/hero-dawn.webp references 0
+render gate: split candidate, 1702 detail files
+render gate: record loaded, 1702 products
+PASS detail files match record read counts — 1702 detail files, 15861 reads, every count matches its summary readCount
+render gate: record holds 60 drops (page loaded 60), scorecard rows 3
+PASS scorecard home section — rendered rows [xxio-prime-royal-edition-irons, garmin-approach-r50, cobra-king-cb-mb-irons], record proves [xxio-prime-royal-edition-irons, garmin-approach-r50, cobra-king-cb-mb-irons]
+PASS flagged home section — rendered 6 tiles, expected 6 (record holds 60 drops)
+PASS drops view — rendered 60 tiles, record holds 60 drops, page loaded 60
+render gate: sampling 23 product pages (seed 20261204)
+PASS history cal-quantum-td-max-driver — expected 79 recorded checks; panel holds 79, summary yes, change rows 1
+PASS stock cal-quantum-td-max-driver — store rows and price box stock claims agree with the record
+PASS history tm-qi35-driver — expected 49 recorded checks; panel holds 49, summary yes, change rows 2
+PASS stock tm-qi35-driver — store rows and price box stock claims agree with the record
+PASS history xxio-prime-royal-edition-irons — expected 7 recorded checks; panel holds 7, summary yes, change rows 0
+PASS stock xxio-prime-royal-edition-irons — store rows and price box stock claims agree with the record
+PASS history golfballs-tit-pro-v1x-mixed-100-pack — expected 8 recorded checks; panel holds 8, summary yes, change rows 0
+PASS stock golfballs-tit-pro-v1x-mixed-100-pack — store rows and price box stock claims agree with the record
+PASS history ody-ai-one-ch-putter — expected 15 recorded checks; panel holds 15, summary yes, change rows 0
+PASS stock ody-ai-one-ch-putter — store rows and price box stock claims agree with the record
+PASS history golfballs-cal-mix-100-pack — expected 9 recorded checks; panel holds 9, summary yes, change rows 0
+PASS stock golfballs-cal-mix-100-pack — store rows and price box stock claims agree with the record
+PASS history top-flite-assorted-colors-recycled-balls — expected 1 recorded checks; panel holds 1, summary yes, change rows 0
+PASS stock top-flite-assorted-colors-recycled-balls — store rows and price box stock claims agree with the record
+PASS history cobra-ds-adapt-hybrid — expected 11 recorded checks; panel holds 11, summary yes, change rows 1
+PASS stock cobra-ds-adapt-hybrid — store rows and price box stock claims agree with the record
+PASS history clev-hb-soft-milled-14-steel-putter — expected 2 recorded checks; panel holds 2, summary yes, change rows 0
+PASS stock clev-hb-soft-milled-14-steel-putter — store rows and price box stock claims agree with the record
+PASS history miz-pro-s1-irons — expected 13 recorded checks; panel holds 13, summary yes, change rows 0
+PASS stock miz-pro-s1-irons — store rows and price box stock claims agree with the record
+PASS history golfballs-wilson-triad-yellow-recycled — expected 7 recorded checks; panel holds 7, summary yes, change rows 0
+PASS stock golfballs-wilson-triad-yellow-recycled — store rows and price box stock claims agree with the record
+PASS history clev-lightweight-stand-bag — expected 1 recorded checks; panel holds 1, summary yes, change rows 0
+PASS stock clev-lightweight-stand-bag — store rows and price box stock claims agree with the record
+PASS history adidas-s2g-26-leather-spikeless-shoes — expected 8 recorded checks; panel holds 8, summary yes, change rows 0
+PASS stock adidas-s2g-26-leather-spikeless-shoes — store rows and price box stock claims agree with the record
+PASS history cobra-ultralight-2-carry-bag — expected 1 recorded checks; panel holds 1, summary yes, change rows 0
+PASS stock cobra-ultralight-2-carry-bag — store rows and price box stock claims agree with the record
+PASS history golfballs-cal-erc-soft-truvis-blue-recycled — expected 7 recorded checks; panel holds 7, summary yes, change rows 0
+PASS stock golfballs-cal-erc-soft-truvis-blue-recycled — store rows and price box stock claims agree with the record
+PASS history golfballs-tit-pro-v1x-left-dash-rct-recycled — expected 2 recorded checks; panel holds 2, summary yes, change rows 0
+PASS stock golfballs-tit-pro-v1x-left-dash-rct-recycled — store rows and price box stock claims agree with the record
+PASS history skechers-slip-ins-golf-waterproof-flow-si-shoes — expected 1 recorded checks; panel holds 1, summary yes, change rows 0
+PASS stock skechers-slip-ins-golf-waterproof-flow-si-shoes — store rows and price box stock claims agree with the record
+PASS history tit-gts300-mini-driver — expected 45 recorded checks; panel holds 45, summary yes, change rows 0
+PASS stock tit-gts300-mini-driver — store rows and price box stock claims agree with the record
+PASS history tit-pro-v1-2023-recycled-balls — expected 2 recorded checks; panel holds 2, summary yes, change rows 0
+PASS stock tit-pro-v1-2023-recycled-balls — store rows and price box stock claims agree with the record
+PASS history wilson-d300-sl-driver — expected 1 recorded checks; panel holds 1, summary yes, change rows 0
+PASS stock wilson-d300-sl-driver — store rows and price box stock claims agree with the record
+PASS history golfballs-nike-color-mix-recycled — expected 6 recorded checks; panel holds 6, summary yes, change rows 0
+PASS stock golfballs-nike-color-mix-recycled — store rows and price box stock claims agree with the record
+PASS history miz-jpx-one-select-driver — expected 20 recorded checks; panel holds 20, summary yes, change rows 0
+PASS stock miz-jpx-one-select-driver — store rows and price box stock claims agree with the record
+PASS history golfballs-tit-pro-v1x-left-dash-100-pack — expected 6 recorded checks; panel holds 6, summary yes, change rows 0
+PASS stock golfballs-tit-pro-v1x-left-dash-100-pack — store rows and price box stock claims agree with the record
+PASS shop view — page 1 cards 24, range "Showing 1 to 24 of 1702", info "Page 1 of 71"; page 2 cards 24, range moved yes
+PASS shop search — query "Honma Beres Aizu 5-Star Ladies": rendered 1 tiles, record matches 1, last catalogue product honma-beres-aizu-5-star-ladies-irons found
+render gate: 53/53 checks passed (290 page script errors logged by the DOM, informational)
+render gate: PASSED
