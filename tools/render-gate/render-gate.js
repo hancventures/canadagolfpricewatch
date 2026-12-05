@@ -41,6 +41,19 @@
         pager: clicking page 2 renders the next 24 and the range
         line moves to Showing 25 onward. A search for the last
         product in catalogue order returns that product.
+     8. The Iron Sets build filters (added Dec 4, 2026 with the
+        Iron Sets build pass): the iron build filter rows render
+        in the Iron Sets view in the order Hand, Flex, Shaft, Set
+        makeup, the Hand chips carry the counts the candidate's
+        own PRODUCT_BUILD record proves, and clicking the Left
+        hand chip narrows the rendered set to exactly the Iron
+        Sets whose build rows carry Left. When the environment
+        variable GATE_BUILDS_CSV points at the record's
+        builds.csv, the candidate's PRODUCT_BUILD is also cross
+        checked against that file row for row (the staging proof
+        sets it; the Codespace run does not, so a record edit
+        that has not reached the page yet never blocks a sync
+        publish on this check alone).
 
    Usage:
      node render-gate.js [candidate]
@@ -81,6 +94,36 @@ function mulberry32(a) {
 }
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+/* Minimal RFC 4180 CSV parser (builds.csv quotes fields that
+   carry commas, e.g. set_makeup "5-PW,AW"). Returns row objects
+   keyed by the header row. */
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQ = false;
+      } else field += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n") { row.push(field); field = ""; rows.push(row); row = []; }
+    else if (c !== "\r") field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.filter(r => r.length && r[0]).map(r => {
+    const o = {};
+    head.forEach((h, i) => { o[h] = r[i] == null ? "" : r[i]; });
+    return o;
+  });
+}
+function splitField(v) {
+  return (v || "").split(";").map(s => s.trim()).filter(Boolean);
+}
 
 async function main() {
   const arg = process.argv[2] || path.join(process.env.HOME, "workspace/golf-price-watch/public");
@@ -420,6 +463,97 @@ async function main() {
   report(foundLast && searchTiles.length === Math.min(24, expectedMatches), "shop search",
     "query " + JSON.stringify(lastTitle) + ": rendered " + searchTiles.length + " tiles, record matches " +
     expectedMatches + ", last catalogue product " + last.skuId + (foundLast ? " found" : " NOT FOUND"));
+
+  /* ---- Check 8: Iron Sets build filters ---- */
+  const PB = w.eval("PRODUCT_BUILD") || {};
+  const ironProducts = products.filter(p => p.category === "Iron Sets");
+  const ironWithBuild = ironProducts.filter(p => PB[p.skuId]);
+  function ironCount(field, value) {
+    return ironProducts.filter(p => {
+      const rec = PB[p.skuId];
+      return rec && Array.isArray(rec[field]) && rec[field].indexOf(value) !== -1;
+    }).length;
+  }
+
+  /* 8a: cross check PRODUCT_BUILD against builds.csv when the
+     record file is pointed at by GATE_BUILDS_CSV. */
+  const buildsPath = process.env.GATE_BUILDS_CSV || "";
+  if (buildsPath) {
+    if (!fs.existsSync(buildsPath)) {
+      report(false, "iron builds record cross-check", "GATE_BUILDS_CSV set but not readable: " + buildsPath);
+    } else {
+      const csvRows = parseCsv(fs.readFileSync(buildsPath, "utf8"));
+      const mism = [];
+      let compared = 0;
+      for (const r of csvRows) {
+        const rec = PB[r.sku_id];
+        if (!rec) { mism.push(r.sku_id + ": in builds.csv, missing from PRODUCT_BUILD"); continue; }
+        compared++;
+        const pairs = [["hands", "hands"], ["lofts", "lofts"], ["flexes", "flexes"],
+                       ["shafts", "shafts"], ["set_makeup", "makeups"]];
+        for (const [csvKey, pageKey] of pairs) {
+          const a = splitField(r[csvKey]).slice().sort().join("|");
+          const b = (rec[pageKey] || []).slice().sort().join("|");
+          if (a !== b) mism.push(r.sku_id + " " + pageKey + ": builds.csv [" + a + "] != page [" + b + "]");
+        }
+      }
+      const extra = Object.keys(PB).filter(sku => !csvRows.some(r => r.sku_id === sku));
+      if (extra.length) mism.push("PRODUCT_BUILD rows with no builds.csv row: " + extra.slice(0, 5).join(", "));
+      report(mism.length === 0, "builds record cross-check",
+        mism.length ? mism.slice(0, 5).join("; ") + (mism.length > 5 ? "; and " + (mism.length - 5) + " more" : "")
+                    : compared + " builds.csv rows match PRODUCT_BUILD field for field");
+    }
+  }
+
+  /* 8b: the filter rows render in the Iron Sets view, in order,
+     with the Hand counts the build record proves. */
+  w.eval('shopState.search = ""; shopState.category = "Iron Sets"; shopState.page = 1; route();');
+  await sleep(60);
+  const ironWrap = doc.querySelector("#iron-build-filters");
+  const labels = ironWrap ? Array.from(ironWrap.querySelectorAll(".build-label")).map(el => el.textContent.trim()) : [];
+  const rightChip = doc.querySelector('[data-iron-hand="Right"]');
+  const leftChip = doc.querySelector('[data-iron-hand="Left"]');
+  function chipCount(btn) {
+    if (!btn) return null;
+    const m = /·\s*([\d,]+)/.exec(btn.textContent);
+    return m ? Number(m[1].replace(/,/g, "")) : null;
+  }
+  const wantRight = ironCount("hands", "Right");
+  const wantLeft = ironCount("hands", "Left");
+  const rowsOk = !!ironWrap && !ironWrap.hasAttribute("hidden") &&
+    JSON.stringify(labels) === JSON.stringify(["Hand", "Flex", "Shaft", "Set makeup"]) &&
+    chipCount(rightChip) === wantRight && chipCount(leftChip) === wantLeft &&
+    !!doc.querySelector("[data-iron-flex]") && !!doc.querySelector("[data-iron-shaft]") &&
+    !!doc.querySelector("[data-iron-makeup]");
+  report(rowsOk, "iron build filter rows",
+    "labels [" + labels.join(", ") + "], Right chip " + chipCount(rightChip) + " (record " + wantRight +
+    "), Left chip " + chipCount(leftChip) + " (record " + wantLeft + "), " +
+    ironWithBuild.length + " of " + ironProducts.length + " iron sets carry a build row");
+
+  /* 8c: selecting the Left hand chip narrows the rendered set to
+     exactly the iron sets whose build rows carry Left. */
+  let narrowOk = false, narrowDetail = "";
+  if (leftChip && wantLeft > 0) {
+    leftChip.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    await sleep(60);
+    const rangeM = /Showing \d+ to \d+ of ([\d,]+)/.exec(doc.body.textContent);
+    const shownTotal = rangeM ? Number(rangeM[1].replace(/,/g, "")) : null;
+    const leftSkus = new Set(ironProducts.filter(p => {
+      const rec = PB[p.skuId];
+      return rec && Array.isArray(rec.hands) && rec.hands.indexOf("Left") !== -1;
+    }).map(p => p.skuId));
+    const tiles = Array.from(doc.querySelectorAll("#app article.tile"));
+    const badTiles = tiles.filter(t => !leftSkus.has(t.getAttribute("data-tile-sku")));
+    narrowOk = shownTotal === wantLeft && tiles.length === Math.min(24, wantLeft) && badTiles.length === 0;
+    narrowDetail = "after Left: range total " + shownTotal + " (record " + wantLeft + "), tiles " + tiles.length +
+      ", tiles outside the Left set " + badTiles.length;
+    /* Reset the filter so the gate leaves the page as it found it. */
+    const allChip = doc.querySelector('[data-iron-hand="All"]');
+    if (allChip) { allChip.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); await sleep(30); }
+  } else {
+    narrowDetail = "no Left chip rendered or the record holds no Left iron sets";
+  }
+  report(narrowOk, "iron hand filter narrows", narrowDetail);
 
   const failed = results.filter(r => !r.ok);
   console.log("render gate: " + (results.length - failed.length) + "/" + results.length + " checks passed" +
