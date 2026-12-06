@@ -504,6 +504,19 @@
   .alert-note{margin-top:24px;max-width:768px;font-family:var(--sans);font-size:14px;line-height:1.65;color:var(--dim)}
   .alert-note + .alert-note{margin-top:8px}
 
+  /* Coming soon (Just Landed) */
+  .cs-grid{display:grid;gap:20px;margin-top:24px}
+  @media(min-width:768px){.cs-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.cs-grid{grid-template-columns:repeat(3,1fr)}}
+  .cs-card{border:1px solid var(--border);background:#fff;padding:24px;display:flex;flex-direction:column}
+  .cs-card .cs-cat{margin:0;font-family:var(--sans);font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--dim)}
+  .cs-card h3{margin:8px 0 0;font-size:20px;font-weight:400;line-height:1.3}
+  .cs-card .cs-status{margin:10px 0 0;font-family:var(--sans);font-size:14px;font-weight:600;line-height:1.55;color:var(--green)}
+  .cs-card .cs-window{margin:2px 0 0;font-family:var(--sans);font-size:14px;line-height:1.55}
+  .cs-card .cs-basis{margin:10px 0 0;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
+  .cs-card .signup-form{margin-top:auto;padding-top:20px}
+  .cs-card .signup-done{margin-top:20px}
+
   /* Signup forms (Friday report, flag alerts, product watch) */
   .signup-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .signup-form{text-align:left}
@@ -3589,6 +3602,10 @@ function productHTML(skuId){
    product, never a retail launch claim). Paging reuses the Shop
    pager at 24 products per page. */
 var NEW_RELEASES = [{"skuId":"tm-qi4d-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-ls-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-rescue","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-womens-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-tour-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-rescue","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-womens-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-shadowfall-driver","line":"TaylorMade Qi4D"},{"skuId":"cal-quantum-max-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-max-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-womens-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-spinner-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-spinner-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-titanium-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-max-fast-driver","line":"Callaway Quantum"},{"skuId":"tit-gts3-driver","line":"Titleist GTS"},{"skuId":"tit-gts2-driver","line":"Titleist GTS"},{"skuId":"tit-gts2-fairway","line":"Titleist GTS"},{"skuId":"tit-gts3-fairway","line":"Titleist GTS"},{"skuId":"tit-gts4-driver","line":"Titleist GTS"},{"skuId":"tit-gts300-mini-driver","line":"Titleist GTS"},{"skuId":"ping-g440-k-driver","line":"PING G440"},{"skuId":"ping-g440-max-driver","line":"PING G440"},{"skuId":"ping-g440-max-fairway","line":"PING G440"},{"skuId":"ping-g440-hybrid","line":"PING G440"},{"skuId":"ping-g440-irons","line":"PING G440"},{"skuId":"ping-g440-k-hl-driver","line":"PING G440"},{"skuId":"ping-g440-hl-hybrid","line":"PING G440"},{"skuId":"ping-g440-sft-driver","line":"PING G440"},{"skuId":"ping-g440-lst-driver","line":"PING G440"},{"skuId":"ping-g440-max-hl-driver","line":"PING G440"},{"skuId":"ping-g440-sft-hl-driver","line":"PING G440"},{"skuId":"ping-g440-sft-fairway","line":"PING G440"},{"skuId":"ping-g440-lst-fairway","line":"PING G440"},{"skuId":"srixon-zxi-rkt-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-max-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-ls-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-max-womens-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-fairway","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-hybrid","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-ladies-hybrid","line":"Srixon ZXi RKT"},{"skuId":"cobra-optm-x-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-x-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-hybrid","line":"Cobra OPTM"},{"skuId":"cobra-optm-ls-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-k-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-d-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-ls-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-x-arnold-palmer-driver","line":"Cobra OPTM"},{"skuId":"tit-vokey-sm11-wedge","line":"Titleist SM11"},{"skuId":"sc-phantom-5-putter","line":"Scotty Cameron Phantom"},{"skuId":"sc-phantom-7-putter","line":"Scotty Cameron Phantom"},{"skuId":"cal-quantum-max-irons","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-irons","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-irons","line":"Callaway Quantum"}];
+/* Coming soon: confirmed lines not yet priced in Canada, read from
+   coming-soon.csv at build time and embedded here the same way
+   new-releases.csv is embedded above as NEW_RELEASES. */
+var COMING_SOON = [{"name":"PING G450 drivers (MAX, LST, SFT, MiniMax)","brand":"PING","category":"Drivers","status":"On the conforming list","expected_window":"Expected January 2027","basis":"PING has announced no date or price. January is the pattern from the G440 launch and the PGA Show.","source":"USGA conforming list, Nov 2, 2026"},{"name":"Callaway Quantum 2 drivers","brand":"Callaway","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"Callaway has announced no date or price.","source":"USGA conforming list, reported Dec 2, 2026"},{"name":"Cobra SVT drivers","brand":"Cobra","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"Cobra has announced no date or price.","source":"USGA conforming list, reported Dec 2026"},{"name":"PXG Raptor drivers","brand":"PXG","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"PXG has announced no date or price.","source":"USGA conforming list, reported Dec 2026"},{"name":"Titleist Pro V1 and Pro V1x 2027","brand":"Titleist","category":"Balls","status":"In tour testing","expected_window":"No date announced","basis":"Spotted in tour testing only. Titleist has announced no release date.","source":"Tour testing reports, Dec 2026"},{"name":"TaylorMade P7TW irons","brand":"TaylorMade","category":"Iron Sets","status":"Announced, limited","expected_window":"Limited availability","basis":"Announced Nov 30, 2026 as a limited custom order release. Canadian store listings not yet seen.","source":"TaylorMade announcement, Nov 30, 2026"}];
 var jlState = { page:1 };
 function jlProducts(){
   var lineOrder = [];
@@ -3683,7 +3700,27 @@ function justLandedHTML(){
   return '<div class="wrap"><div class="page">' +
     sectionHead("Just landed", "The newest gear in Canadian golf stores, priced across every store we read. Prices are read and dated. Watch any product and we email you when its price first drops.") +
     '<div id="jl-results">' + jlResultsHTML() + '</div>' +
+    comingSoonHTML() +
     '</div></div>';
+}
+/* Coming soon: one card per COMING_SOON row, in file order, below the
+   Just Landed grid. No prices anywhere in this section. When the
+   coming-soon.csv file holds no data rows, this renders nothing. */
+function comingSoonHTML(){
+  if(!COMING_SOON || !COMING_SOON.length) return "";
+  var cards = COMING_SOON.map(function(r){
+    return '<article class="cs-card">' +
+      '<p class="cs-cat">' + esc(r.brand) + ' · ' + esc(r.category) + '</p>' +
+      '<h3>' + esc(r.name) + '</h3>' +
+      '<p class="cs-status">' + esc(r.status) + '</p>' +
+      '<p class="cs-window">' + esc(r.expected_window) + '</p>' +
+      '<p class="cs-basis">' + esc(r.basis) + '</p>' +
+      signupFormHtml({ subject:"Coming watch: " + r.name, success:"We will email you the day Canadian stores first price " + r.name + ".", buttonLabel:"Watch for launch", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":r.name } }) +
+      '</article>';
+  }).join("");
+  return '<section class="block" aria-label="Coming soon">' +
+    sectionHead("Coming soon", "Confirmed on the way, not yet priced in Canada. Watch one and we email you the day Canadian stores price it, with the price at every store we read.") +
+    '<div class="cs-grid">' + cards + '</div></section>';
 }
 function bindJustLanded(){
   var btns = document.querySelectorAll("[data-jl-page]");
