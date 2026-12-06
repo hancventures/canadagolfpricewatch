@@ -463,6 +463,10 @@
     margin:48px 0 0;border-top:1px solid var(--border);padding-top:16px;
     font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--dim);
   }
+  .lowest-note{
+    margin:12px 0 0;
+    font-family:var(--sans);font-size:13px;line-height:1.65;color:var(--dim);
+  }
 
   /* Retailers */
   .ret-grid{display:grid;gap:16px;margin-top:16px}
@@ -3517,7 +3521,7 @@ function productHTML(skuId){
   } else {
     h += '<p class="empty-note" style="margin-top:16px">No price reads recorded yet for this model.</p>';
   }
-
+  h += '<p class="lowest-note">Lowest is the lowest delivered price we have read. If stores tie, the most recent read is marked.</p>';
   h += priceHistoryHTML(p, storeRows);
   }
   h += '</section>';
