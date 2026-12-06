@@ -261,6 +261,8 @@
   .tile .price .per-ball{margin-left:8px;font-family:var(--sans);font-size:14px;color:var(--dim);vertical-align:middle;white-space:nowrap}
   .tile .price .grade{margin-right:8px;font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.4;color:var(--green);vertical-align:middle;white-space:nowrap}
   .tile .storecount{margin:4px 0 0;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
+  .tile .spread{margin:4px 0 0;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
+  .tile .tracked{margin:4px 0 0;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
   .tile .saves{margin:8px 0 0;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--red)}
   .tile .unpriced{margin:8px 0 0;font-size:18px;color:var(--dim)}
   .tile .see{
@@ -587,6 +589,7 @@
         <a href="/" data-nav="home" tabindex="-1">HOME</a>
         <a href="/shop" data-nav="shop" tabindex="-1">SHOP</a>
         <a href="/drops" data-nav="drops" tabindex="-1">DROPS</a>
+        <a href="/just-landed" data-nav="just-landed" tabindex="-1">JUST LANDED</a>
         <a href="/gifts" data-nav="gifts" tabindex="-1">GIFTS</a>
         <a href="/prior" data-nav="prior" tabindex="-1">PRIOR GEN</a>
         <a href="/retailers" data-nav="retailers" tabindex="-1">RETAILERS</a>
@@ -617,6 +620,7 @@
         <a href="/" data-nav="home">HOME</a>
         <a href="/shop" data-nav="shop">SHOP</a>
         <a href="/drops" data-nav="drops">DROPS</a>
+        <a href="/just-landed" data-nav="just-landed">JUST LANDED</a>
         <a href="/gifts" data-nav="gifts">GIFTS</a>
         <a href="/prior" data-nav="prior">PRIOR GEN</a>
         <a href="/retailers" data-nav="retailers">RETAILERS</a>
@@ -3572,6 +3576,132 @@ function productHTML(skuId){
   return h;
 }
 
+/* Just Landed: the current release lines, flagged in the record's
+   new-releases.csv and baked in here at build time the same way
+   builds.csv is baked in for the build filters, in that file's own
+   order. A flagged product shows only while it holds a current price
+   in the record. The order is by line, in the order the lines first
+   appear in new-releases.csv, keeping file order within each line.
+   Cards are the Shop cards, with two lines these cards alone carry:
+   the spread of current prices across stores when two or more stores
+   currently price the product, and a Tracked since line carrying the
+   product's earliest read date in the record (our first read of the
+   product, never a retail launch claim). Paging reuses the Shop
+   pager at 24 products per page. */
+var NEW_RELEASES = [{"skuId":"tm-qi4d-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-ls-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-rescue","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-womens-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-tour-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-rescue","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-womens-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-shadowfall-driver","line":"TaylorMade Qi4D"},{"skuId":"cal-quantum-max-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-max-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-womens-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-spinner-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-spinner-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-titanium-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-max-fast-driver","line":"Callaway Quantum"},{"skuId":"tit-gts3-driver","line":"Titleist GTS"},{"skuId":"tit-gts2-driver","line":"Titleist GTS"},{"skuId":"tit-gts2-fairway","line":"Titleist GTS"},{"skuId":"tit-gts3-fairway","line":"Titleist GTS"},{"skuId":"tit-gts4-driver","line":"Titleist GTS"},{"skuId":"tit-gts300-mini-driver","line":"Titleist GTS"},{"skuId":"ping-g440-k-driver","line":"PING G440"},{"skuId":"ping-g440-max-driver","line":"PING G440"},{"skuId":"ping-g440-max-fairway","line":"PING G440"},{"skuId":"ping-g440-hybrid","line":"PING G440"},{"skuId":"ping-g440-irons","line":"PING G440"},{"skuId":"ping-g440-k-hl-driver","line":"PING G440"},{"skuId":"ping-g440-hl-hybrid","line":"PING G440"},{"skuId":"ping-g440-sft-driver","line":"PING G440"},{"skuId":"ping-g440-lst-driver","line":"PING G440"},{"skuId":"ping-g440-max-hl-driver","line":"PING G440"},{"skuId":"ping-g440-sft-hl-driver","line":"PING G440"},{"skuId":"ping-g440-sft-fairway","line":"PING G440"},{"skuId":"ping-g440-lst-fairway","line":"PING G440"},{"skuId":"srixon-zxi-rkt-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-max-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-ls-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-max-womens-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-fairway","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-hybrid","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-ladies-hybrid","line":"Srixon ZXi RKT"},{"skuId":"cobra-optm-x-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-x-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-hybrid","line":"Cobra OPTM"},{"skuId":"cobra-optm-ls-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-k-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-d-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-ls-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-x-arnold-palmer-driver","line":"Cobra OPTM"},{"skuId":"tit-vokey-sm11-wedge","line":"Titleist SM11"},{"skuId":"sc-phantom-5-putter","line":"Scotty Cameron Phantom"},{"skuId":"sc-phantom-7-putter","line":"Scotty Cameron Phantom"},{"skuId":"cal-quantum-max-irons","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-irons","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-irons","line":"Callaway Quantum"}];
+var jlState = { page:1 };
+function jlProducts(){
+  var lineOrder = [];
+  NEW_RELEASES.forEach(function(r){
+    if(lineOrder.indexOf(r.line) === -1) lineOrder.push(r.line);
+  });
+  var picked = [];
+  NEW_RELEASES.forEach(function(r, idx){
+    var p = BY_SKU[r.skuId];
+    if(!p || p.lowestPriceCad == null) return;
+    picked.push({ p:p, lineIdx:lineOrder.indexOf(r.line), idx:idx });
+  });
+  picked.sort(function(a, b){
+    if(a.lineIdx !== b.lineIdx) return a.lineIdx - b.lineIdx;
+    return a.idx - b.idx;
+  });
+  return picked.map(function(x){ return x.p; });
+}
+/* A product's current prices: the latest priced read at each store,
+   the same latest per retailer rule the Shop card's prices rest on. */
+function jlCurrentPrices(p){
+  var latest = {};
+  p.reads.forEach(function(r){
+    if(r.priceCad == null) return;
+    var cur = latest[r.retailer];
+    if(!cur || r.readDate >= cur.readDate) latest[r.retailer] = r;
+  });
+  return Object.keys(latest).map(function(k){ return latest[k]; });
+}
+function jlTileHTML(p){
+  var extra = "";
+  var currents = jlCurrentPrices(p);
+  if(currents.length >= 2){
+    var low = null, high = null;
+    currents.forEach(function(r){
+      if(low == null || r.priceCad < low) low = r.priceCad;
+      if(high == null || r.priceCad > high) high = r.priceCad;
+    });
+    extra += '<p class="spread">Priced at ' + currents.length + ' stores, ' +
+      money(low) + ' to ' + money(high) + '.</p>';
+  }
+  var earliest = null;
+  p.reads.forEach(function(r){
+    if(r.readDate && (earliest == null || r.readDate < earliest)) earliest = r.readDate;
+  });
+  if(earliest) extra += '<p class="tracked">Tracked since ' + fmtDate(earliest) + '</p>';
+  var h = tileHTML(p, true);
+  if(extra) h = h.replace('<a class="see"', extra + '<a class="see"');
+  return h;
+}
+function jlPageCount(total){
+  return Math.max(1, Math.ceil(total / SHOP_PAGE_SIZE));
+}
+function jlPaginationHTML(total){
+  var totalPages = jlPageCount(total);
+  var page = jlState.page;
+  var start = total === 0 ? 0 : (page - 1) * SHOP_PAGE_SIZE + 1;
+  var end = Math.min(total, page * SHOP_PAGE_SIZE);
+  var nums = [];
+  for(var n = 1; n <= totalPages; n++){
+    if(n === 1 || n === totalPages || (n >= page - 2 && n <= page + 2)) nums.push(n);
+  }
+  var btns = '<button type="button" data-jl-page="prev"' +
+    (page <= 1 ? ' disabled' : '') + '>Previous</button>';
+  var lastNum = 0;
+  nums.forEach(function(n){
+    if(lastNum && n > lastNum + 1) btns += '<span class="shop-page-gap" aria-hidden="true">\u2026</span>';
+    btns += '<button type="button" data-jl-page="' + n + '"' +
+      (n === page ? ' class="active" aria-current="page"' : '') + '>' + n + '</button>';
+    lastNum = n;
+  });
+  btns += '<button type="button" data-jl-page="next"' +
+    (page >= totalPages ? ' disabled' : '') + '>Next</button>';
+  return '<div class="shop-pagination">' +
+    '<p class="shop-page-info" role="status">Showing ' + start + ' to ' + end + ' of ' + total + '</p>' +
+    '<p class="shop-page-info">Page ' + page + ' of ' + totalPages + '</p>' +
+    '<div class="shop-page-btns" role="group" aria-label="Just Landed pages">' + btns + '</div></div>';
+}
+function jlResultsHTML(){
+  var list = jlProducts();
+  var total = list.length;
+  if(!total) return '<p class="empty-note">No new releases in the record yet.</p>';
+  var totalPages = jlPageCount(total);
+  if(jlState.page > totalPages) jlState.page = totalPages;
+  if(jlState.page < 1) jlState.page = 1;
+  var startIdx = (jlState.page - 1) * SHOP_PAGE_SIZE;
+  var pageList = list.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
+  return '<div class="tile-grid">' + pageList.map(function(p){ return jlTileHTML(p); }).join("") + '</div>' +
+    jlPaginationHTML(total);
+}
+function justLandedHTML(){
+  return '<div class="wrap"><div class="page">' +
+    sectionHead("Just landed", "The newest gear in Canadian golf stores, priced across every store we read. Prices are read and dated. Watch any product and we email you when its price first drops.") +
+    '<div id="jl-results">' + jlResultsHTML() + '</div>' +
+    '</div></div>';
+}
+function bindJustLanded(){
+  var btns = document.querySelectorAll("[data-jl-page]");
+  Array.prototype.forEach.call(btns, function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-jl-page");
+      var totalPages = jlPageCount(jlProducts().length);
+      if(v === "prev") jlState.page = Math.max(1, jlState.page - 1);
+      else if(v === "next") jlState.page = Math.min(totalPages, jlState.page + 1);
+      else jlState.page = parseInt(v, 10) || 1;
+      var el = document.getElementById("jl-results");
+      if(el){ el.innerHTML = jlResultsHTML(); }
+      bindJustLanded();
+      resetScrollToTop();
+    });
+  });
+}
+
 /* Drops */
 var dropsState = { sort:"saving" };
 function dropsSortChipsHTML(){
@@ -4354,7 +4484,7 @@ function resetScrollToTop(){
 }
 
 /* Router: clean addresses. The address bar carries /, /shop, /drops,
-   /gifts, /prior, /retailers, /alerts and /product/<sku>. On the live domain those are
+   /just-landed, /gifts, /prior, /retailers, /alerts and /product/<sku>. On the live domain those are
    the whole path; anywhere the page is served from a sub path, the same
    routes hang off that base, so a cold load renders the page named by
    the path alone in both places. Every navigation goes through
@@ -4374,7 +4504,7 @@ function computeBasePath(){
   }
   var last = segs[segs.length - 1] || "", second = segs[segs.length - 2] || "";
   if(second === "product" && last) segs = segs.slice(0, -2);
-  else if(last === "shop" || last === "drops" || last === "gifts" || last === "prior" || last === "retailers" || last === "alerts") segs = segs.slice(0, -1);
+  else if(last === "shop" || last === "drops" || last === "just-landed" || last === "gifts" || last === "prior" || last === "retailers" || last === "alerts") segs = segs.slice(0, -1);
   return "/" + (segs.length ? segs.join("/") + "/" : "");
 }
 function decodeSeg(s){
@@ -4387,7 +4517,7 @@ function pathFor(name, sku){
 }
 function normalizeRoute(name, sku){
   if(name === "product") return { name:"product", sku:sku || "" };
-  if(name === "shop" || name === "drops" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts") return { name:name, sku:"" };
+  if(name === "shop" || name === "drops" || name === "just-landed" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts") return { name:name, sku:"" };
   return { name:"home", sku:"" };
 }
 function routeFromSegments(segs){
@@ -4425,7 +4555,7 @@ function routeFromHref(href){
   var segs = rest.split("/").filter(function(s){ return s !== ""; });
   if(!segs.length) return normalizeRoute("home", "");
   if(segs[0] === "product") return normalizeRoute("product", decodeSeg(segs[1] || ""));
-  if(segs[0] === "shop" || segs[0] === "drops" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "home") return normalizeRoute(segs[0], "");
+  if(segs[0] === "shop" || segs[0] === "drops" || segs[0] === "just-landed" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "home") return normalizeRoute(segs[0], "");
   return null;
 }
 /* One delegated handler sends every internal link through navigateTo,
@@ -4506,6 +4636,7 @@ function route(){
   if(name === "" || name === "home"){ app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
   else if(name === "shop"){ app.innerHTML = shopHTML(); bindShop(); }
   else if(name === "drops"){ app.innerHTML = dropsHTML(); bindDrops(); }
+  else if(name === "just-landed"){ app.innerHTML = justLandedHTML(); bindJustLanded(); }
   else if(name === "gifts"){ app.innerHTML = giftsHTML(); bindGifts(); }
   else if(name === "prior"){ app.innerHTML = priorHTML(); bindPrior(); }
   else if(name === "retailers"){ app.innerHTML = retailersHTML(); bindRetailers(); }
