@@ -1578,7 +1578,7 @@ function sectionHead(title, sub){
    store has no read for that product. */
 function scorecardEntries(){
   /* Held off the Scorecard until the cross store match is proven by the record. */
-  var SCORECARD_HOLD = ["srixon-zxi7-irons", "xxio-14-ladies-premium-set"];
+  var SCORECARD_HOLD = ["srixon-zxi7-irons", "xxio-14-ladies-premium-set", "xxio-prime-royal-edition-irons"];
   var entries = [];
   PRODUCTS.forEach(function(p){
     if(SCORECARD_HOLD.indexOf(p.skuId) !== -1) return;
