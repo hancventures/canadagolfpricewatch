@@ -1,0 +1,62 @@
+render gate: candidate /tmp/gate-broken/index.html (3192659 bytes)
+PASS hero embedded — data:image/webp occurrences 1, assets/hero-dawn.webp references 0
+render gate: split candidate, 1757 detail files
+render gate: record loaded, 1757 products
+PASS detail files match record read counts — 1757 detail files, 17291 reads, every count matches its summary readCount
+render gate: record holds 75 drops (page loaded 75), scorecard rows 3
+PASS scorecard home section — rendered rows [garmin-approach-r50, srixon-zxi5-irons, cal-reva-8-set], record proves [garmin-approach-r50, srixon-zxi5-irons, cal-reva-8-set]
+PASS flagged home section — rendered 6 tiles, expected 6 (record holds 75 drops)
+PASS drops view — rendered 75 tiles across 4 pages, record holds 75 drops, page loaded 75
+render gate: sampling 23 product pages (seed 20261204)
+FAIL history cal-quantum-td-max-driver — expected 89 recorded checks; panel holds 89, summary no, change rows 1
+PASS stock cal-quantum-td-max-driver — store rows and price box stock claims agree with the record
+FAIL history tm-qi35-driver — expected 52 recorded checks; panel holds 52, summary no, change rows 2
+PASS stock tm-qi35-driver — store rows and price box stock claims agree with the record
+FAIL history garmin-approach-r50 — expected 30 recorded checks; panel holds 30, summary no, change rows 1
+PASS stock garmin-approach-r50 — store rows and price box stock claims agree with the record
+FAIL history ct-mtrx-5-way-pu-stand-bag — expected 4 recorded checks; panel holds 4, summary no, change rows 0
+PASS stock ct-mtrx-5-way-pu-stand-bag — store rows and price box stock claims agree with the record
+FAIL history wilson-dynapwr-lite-hybrid — expected 1 recorded checks; panel holds 1, summary no, change rows 0
+PASS stock wilson-dynapwr-lite-hybrid — store rows and price box stock claims agree with the record
+FAIL history cobra-tour-trusty-satin-wedge — expected 1 recorded checks; panel holds 1, summary no, change rows 0
+PASS stock cobra-tour-trusty-satin-wedge — store rows and price box stock claims agree with the record
+FAIL history lpga-ladies-fit-all-gloves-3pack — expected 1 recorded checks; panel holds 1, summary no, change rows 0
+PASS stock lpga-ladies-fit-all-gloves-3pack — store rows and price box stock claims agree with the record
+FAIL history wilson-ladies-infinite-bean-putter — expected 3 recorded checks; panel holds 3, summary no, change rows 0
+PASS stock wilson-ladies-infinite-bean-putter — store rows and price box stock claims agree with the record
+FAIL history nike-pegasus-1-g-gtx-shoes — expected 12 recorded checks; panel holds 12, summary no, change rows 0
+PASS stock nike-pegasus-1-g-gtx-shoes — store rows and price box stock claims agree with the record
+FAIL history ping-i240-irons — expected 22 recorded checks; panel holds 22, summary no, change rows 0
+PASS stock ping-i240-irons — store rows and price box stock claims agree with the record
+FAIL history titleist-perma-soft-glove — expected 11 recorded checks; panel holds 11, summary no, change rows 0
+PASS stock titleist-perma-soft-glove — store rows and price box stock claims agree with the record
+FAIL history golf-trends-sidekick-combo-bag — expected 2 recorded checks; panel holds 2, summary no, change rows 0
+PASS stock golf-trends-sidekick-combo-bag — store rows and price box stock claims agree with the record
+FAIL history tm-tp5-stripe-balls — expected 1 recorded checks; panel holds 1, summary no, change rows 0
+PASS stock tm-tp5-stripe-balls — store rows and price box stock claims agree with the record
+FAIL history clev-smart-sole-full-face-womens-wedge — expected 16 recorded checks; panel holds 16, summary no, change rows 0
+PASS stock clev-smart-sole-full-face-womens-wedge — store rows and price box stock claims agree with the record
+FAIL history golfballs-cal-chrome-soft-2024-triple-track-recycled — expected 10 recorded checks; panel holds 10, summary no, change rows 0
+PASS stock golfballs-cal-chrome-soft-2024-triple-track-recycled — store rows and price box stock claims agree with the record
+FAIL history srixon-z-star-divide-balls — expected 9 recorded checks; panel holds 9, summary no, change rows 0
+PASS stock srixon-z-star-divide-balls — store rows and price box stock claims agree with the record
+FAIL history ecco-biom-shoes — expected 17 recorded checks; panel holds 17, summary no, change rows 3
+PASS stock ecco-biom-shoes — store rows and price box stock claims agree with the record
+FAIL history ody-s2s-tri-hot-cruiser-7-sb-putter — expected 3 recorded checks; panel holds 3, summary no, change rows 0
+PASS stock ody-s2s-tri-hot-cruiser-7-sb-putter — store rows and price box stock claims agree with the record
+FAIL history new-balance-fresh-foam-roav-v2-shoes — expected 1 recorded checks; panel holds 1, summary no, change rows 0
+PASS stock new-balance-fresh-foam-roav-v2-shoes — store rows and price box stock claims agree with the record
+FAIL history fj-stormwalker-shoes — expected 12 recorded checks; panel holds 12, summary no, change rows 0
+PASS stock fj-stormwalker-shoes — store rows and price box stock claims agree with the record
+FAIL history golfballs-wilson-mix-recycled — expected 9 recorded checks; panel holds 9, summary no, change rows 0
+PASS stock golfballs-wilson-mix-recycled — store rows and price box stock claims agree with the record
+FAIL history tm-qi4d-tour-fairway — expected 11 recorded checks; panel holds 11, summary no, change rows 0
+PASS stock tm-qi4d-tour-fairway — store rows and price box stock claims agree with the record
+FAIL history ping-scottsdale-anser-putter — expected 15 recorded checks; panel holds 15, summary no, change rows 0
+PASS stock ping-scottsdale-anser-putter — store rows and price box stock claims agree with the record
+PASS shop view — page 1 cards 24, range "Showing 1 to 24 of 1757", info "Page 1 of 74"; page 2 cards 24, range moved yes
+PASS shop search — query "Honma Beres Aizu 5-Star Ladies": rendered 1 tiles, record matches 1, last catalogue product honma-beres-aizu-5-star-ladies-irons found
+PASS iron build filter rows — labels [Hand, Flex, Shaft, Set makeup], Right chip 128 (record 128), Left chip 79 (record 79), 136 of 138 iron sets carry a build row
+PASS iron hand filter narrows — after Left: range total 79 (record 79), tiles 24, tiles outside the Left set 0
+render gate: 32/55 checks passed (300 page script errors logged by the DOM, informational)
+render gate: FAILED — publish must not proceed
