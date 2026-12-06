@@ -18,8 +18,11 @@
         record, hold included), in order.
      3. The home Flagged drops section renders min(6, drops) tiles.
      4. The Drops view renders exactly the record's drop count (the
-        page's own filter over the full record). An empty Drops
-        view while the record holds drops is a FAIL.
+        page's own filter over the full record) across its pages:
+        the view is paged at 24 since Dec 6, 2026, so the gate
+        walks every page with the pager's Next button and counts
+        every tile. An empty Drops view while the record holds
+        drops is a FAIL.
      4b. Every detail file exists and holds exactly the readCount
         its product's summary carries (the count the extract tool
         proved against the record), so the gate never judges the
@@ -293,12 +296,22 @@ async function main() {
   report(flagTiles === flagWanted, "flagged home section",
     "rendered " + flagTiles + " tiles, expected " + flagWanted + " (record holds " + expected.drops + " drops)");
 
-  /* ---- Check 4: Drops view ---- */
+  /* ---- Check 4: Drops view (paged at 24 since Dec 6, 2026: walk
+     every page and count every tile across the pages) ---- */
   w.eval('navigateTo("drops")');
   await sleep(60);
-  const dropTiles = doc.querySelectorAll("#drops-results article.tile").length;
+  let dropTiles = doc.querySelectorAll("#drops-results article.tile").length;
+  let dropPages = 1;
+  for (let guard = 0; guard < 100; guard++) {
+    const nextBtn = doc.querySelector('[data-drops-page="next"]');
+    if (!nextBtn || nextBtn.disabled) break;
+    nextBtn.click();
+    await sleep(30);
+    dropTiles += doc.querySelectorAll("#drops-results article.tile").length;
+    dropPages++;
+  }
   report(dropTiles === expected.drops && loadedDrops === expected.drops, "drops view",
-    "rendered " + dropTiles + " tiles, record holds " + expected.drops + " drops, page loaded " + loadedDrops +
+    "rendered " + dropTiles + " tiles across " + dropPages + " pages, record holds " + expected.drops + " drops, page loaded " + loadedDrops +
     (expected.drops > 0 && dropTiles === 0 ? " — Drops view is empty while the record holds drops" : ""));
 
   /* ---- Sample for checks 5 and 6 ---- */
