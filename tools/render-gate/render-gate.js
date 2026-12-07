@@ -314,6 +314,18 @@ async function main() {
     "rendered " + dropTiles + " tiles across " + dropPages + " pages, record holds " + expected.drops + " drops, page loaded " + loadedDrops +
     (expected.drops > 0 && dropTiles === 0 ? " — Drops view is empty while the record holds drops" : ""));
 
+  /* ---- Check 4b: back to top button placement (Dec 6, 2026).
+     Exactly one #to-top element may exist on a non home view and it
+     must sit at body level: a duplicate, or one trapped inside a
+     view container, is the shape that lets the button drift off the
+     phone screen while scrolling. ---- */
+  const topBtns = Array.from(doc.querySelectorAll("#to-top"));
+  const topParent = topBtns.length && topBtns[0].parentNode
+    ? (topBtns[0].parentNode === doc.body ? "body" : String(topBtns[0].parentNode.nodeName || "unknown").toLowerCase())
+    : "none";
+  report(topBtns.length === 1 && topParent === "body", "back to top button placement",
+    "found " + topBtns.length + " #to-top element(s) on the drops view, parent " + topParent);
+
   /* ---- Sample for checks 5 and 6 ---- */
   const bySku = {};
   products.forEach(p => { bySku[p.skuId] = p; });
