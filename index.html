@@ -3897,7 +3897,21 @@ function golfShowHTML(){
     h += '<div class="tile-grid">' + dropList.map(function(p){ return tileHTML(p, true, true); }).join("") + '</div>';
   }
   h += '</section>';
-  var jlList = jlProducts().slice(0, 12);
+  /* The Just Landed preview caps at 3 cards per release line, so one
+     line cannot fill the preview: walk the new-releases order, skip a
+     product once its line already holds 3 cards, and stop at 12. The
+     full Just Landed page keeps every release in order. */
+  var jlLineBySku = {};
+  NEW_RELEASES.forEach(function(r){ jlLineBySku[r.skuId] = r.line; });
+  var jlLineCounts = {};
+  var jlList = [];
+  jlProducts().forEach(function(p){
+    if(jlList.length >= 12) return;
+    var line = jlLineBySku[p.skuId];
+    if((jlLineCounts[line] || 0) >= 3) return;
+    jlLineCounts[line] = (jlLineCounts[line] || 0) + 1;
+    jlList.push(p);
+  });
   h += '<section class="block" aria-label="Just landed">' +
     sectionHead("Just Landed", "New models priced at Canadian stores, read and dated.");
   if(!jlList.length){
