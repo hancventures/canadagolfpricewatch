@@ -3219,7 +3219,7 @@ function dropsHTML(){
 /* Golf Show: the Toronto Golf and Travel Show landing page, reached by
    its own address and kept out of the top navigation. It renders from
    the same embedded record as the other section pages: the positioning
-   line and the show header, the Friday Price Report signup ahead of
+   line and the show header, the show facts block, the Friday Price Report signup ahead of
    the working sections, the Drops set in the Drops view order capped
    at 12 with the Drops card renderer, the Just Landed set in the Just
    Landed view order capped at 12 with the Just Landed card renderer,
@@ -3230,6 +3230,17 @@ function golfShowHTML(){
   var h = '<div class="wrap"><div class="page">';
   h += '<p class="coverage-line" style="color:var(--text);font-size:15px;padding-top:0">For golfers who want the real price before they buy. We read Canadian golf stores daily, date every price, and we never sell the ranking.</p>';
   h += '<div style="margin-top:28px">' + sectionHead("Toronto Golf and Travel Show", "January 29 to 31, 2027") + '</div>';
+  h += '<div class="show-facts">' +
+    '<p class="sf-line"><strong>Venue:</strong> The International Centre, Hall 5, 6900 Airport Road, Mississauga</p>' +
+    '<p class="sf-line"><strong>Hours:</strong></p>' +
+    '<ul class="sf-hours">' +
+    '<li>Friday, January 29: noon to 7 PM</li>' +
+    '<li>Saturday, January 30: 10 AM to 5 PM</li>' +
+    '<li>Sunday, January 31: 10 AM to 4 PM</li>' +
+    '</ul>' +
+    '<p class="sf-line">The show\u2019s 35th year: golf equipment, travel, demos and lessons under one roof.</p>' +
+    '<p class="sf-line">Tickets and full show details: <a href="https://www.torontogolfshow.com/">torontogolfshow.com</a></p>' +
+    '</div>';
   h += '<div class="alert-card" style="margin-top:32px"><h3>The Friday Price Report</h3>' +
     '<p>Subscribers get the week\u2019s biggest verified drops every Friday, and flag alerts when a product hits a new low.</p>' +
     signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card" }) + '</div>';
