@@ -57,6 +57,23 @@
         sets it; the Codespace run does not, so a record edit
         that has not reached the page yet never blocks a sync
         publish on this check alone).
+     9. The app asset split (added Dec 8, 2026): the candidate's
+        app code and CSS load from the external files
+        assets/app.js and assets/app.css, referenced root
+        absolutely (the live site serves this file at nested
+        routes, where a relative reference resolves under the
+        route and dies). The gate serves same site files from the
+        candidate folder through a request interceptor, exactly
+        as the live host serves them, and fails when a reference
+        is relative or missing, when either file is absent or
+        trivial, when an inline <style> block survives, when the
+        stylesheet did not load and parse, or when the app
+        functions the external script defines are not present.
+        This check raises the pass count by one in each
+        invocation form from Dec 8, 2026: the staging proof
+        (which sets GATE_BUILDS_CSV) goes 57 to 58, and the
+        Codespace run (which skips the builds cross check)
+        goes 56 to 57.
 
    Usage:
      node render-gate.js [candidate]
@@ -71,7 +88,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { JSDOM, VirtualConsole } = require("jsdom");
+const { JSDOM, VirtualConsole, requestInterceptor } = require("jsdom");
 
 const SEED = 20261204;
 const SAMPLE_RANDOM = 20;
@@ -172,11 +189,36 @@ async function main() {
   vc.on("jsdomError", () => { pageErrors++; });
   vc.on("error", () => {});
 
+  /* Serve the candidate's own files (the external app code, CSS,
+     favicon, and any other same site path) from the candidate
+     folder, exactly as the live host serves them, so the split
+     candidate renders with its external files loaded. Anything
+     else (retailer photos, the Google tag) answers empty and
+     never reaches the network. */
+  const CT_BY_EXT = { ".js": "application/javascript", ".css": "text/css",
+    ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png",
+    ".jpg": "image/jpeg", ".webp": "image/webp", ".html": "text/html" };
+  const localOnly = requestInterceptor((request) => {
+    try {
+      const u = new URL(request.url);
+      if (u.hostname === "canadagolfpricewatch.ca") {
+        const f = path.join(baseDir, decodeURIComponent(u.pathname).replace(/^\/+/, ""));
+        if (f.startsWith(baseDir) && fs.existsSync(f) && fs.statSync(f).isFile()) {
+          return new Response(fs.readFileSync(f), {
+            headers: { "Content-Type": CT_BY_EXT[path.extname(f).toLowerCase()] || "application/octet-stream" }
+          });
+        }
+      }
+    } catch (e) {}
+    return new Response("", { headers: { "Content-Type": "text/plain" } });
+  });
+
   const dom = new JSDOM(html, {
     url: "https://canadagolfpricewatch.ca/index.html",
     runScripts: "dangerously",
     pretendToBeVisual: true,
     virtualConsole: vc,
+    resources: { interceptors: [localOnly] },
     beforeParse(window) {
       /* Serve same site files (the split detail JSONs) from the
          candidate folder, as the live host serves them. Anything
@@ -199,7 +241,13 @@ async function main() {
   });
   const w = dom.window;
   const doc = w.document;
-  await sleep(300);
+  /* The app code now arrives as an external script, which the DOM
+     loads asynchronously; poll for the record instead of assuming
+     the old inline timing. */
+  for (let i = 0; i < 100; i++) {
+    if (w.PRODUCTS && Array.isArray(w.PRODUCTS) && w.PRODUCTS.length) break;
+    await sleep(50);
+  }
 
   if (!w.PRODUCTS || !Array.isArray(w.PRODUCTS) || !w.PRODUCTS.length) {
     failAll("the candidate's page code did not load its product record (PRODUCTS missing or empty); no view can be trusted");
@@ -233,6 +281,45 @@ async function main() {
       bad.length
         ? bad.slice(0, 5).join("; ") + (bad.length > 5 ? "; and " + (bad.length - 5) + " more" : "")
         : products.length + " detail files, " + detailReads + " reads, every count matches its summary readCount");
+  }
+
+  /* ---- Check 9: the app asset split (Dec 8, 2026). The app code
+     and CSS must load from assets/app.js and assets/app.css,
+     referenced root absolutely, with no inline <style> surviving,
+     and the loaded stylesheet must have parsed. ---- */
+  {
+    const problems = [];
+    if (!html.includes('<link rel="stylesheet" href="/assets/app.css">')) {
+      problems.push("no root absolute stylesheet reference to /assets/app.css");
+    }
+    if (!html.includes('<script src="/assets/app.js"></script>')) {
+      problems.push("no root absolute script reference to /assets/app.js");
+    }
+    if (html.includes('href="assets/') || html.includes('src="assets/')) {
+      problems.push("a relative asset reference survives in the candidate");
+    }
+    if (/<style[\s>]/.test(html)) problems.push("an inline <style> block survives in the candidate");
+    const appJsPath = path.join(baseDir, "assets", "app.js");
+    const appCssPath = path.join(baseDir, "assets", "app.css");
+    const appJsBytes = fs.existsSync(appJsPath) ? fs.statSync(appJsPath).size : 0;
+    const appCssBytes = fs.existsSync(appCssPath) ? fs.statSync(appCssPath).size : 0;
+    if (appJsBytes < 100000) problems.push("assets/app.js missing or trivial (" + appJsBytes + " bytes)");
+    if (appCssBytes < 10000) problems.push("assets/app.css missing or trivial (" + appCssBytes + " bytes)");
+    if (typeof w.navigateTo !== "function") {
+      problems.push("navigateTo is not defined; the external app script did not run");
+    }
+    let sheetRules = null;
+    try {
+      for (const sh of Array.from(doc.styleSheets)) {
+        if (sh.href && sh.href.endsWith("/assets/app.css")) { sheetRules = sh.cssRules.length; break; }
+      }
+    } catch (e) { sheetRules = null; }
+    if (sheetRules === null) problems.push("no loaded stylesheet carries the /assets/app.css address");
+    else if (sheetRules < 50) problems.push("the app.css stylesheet parsed to only " + sheetRules + " rules");
+    report(problems.length === 0, "app assets external",
+      problems.length ? problems.join("; ")
+        : "app.js " + appJsBytes + " bytes and app.css " + appCssBytes + " bytes loaded from the candidate folder, stylesheet parsed to " +
+          sheetRules + " rules, no inline style block, references root absolute");
   }
 
   /* Expected figures from the FULL record: the detail files where

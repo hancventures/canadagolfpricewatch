@@ -1,0 +1,4326 @@
+
+"use strict";
+if("scrollRestoration" in window.history){ window.history.scrollRestoration = "manual"; }
+
+
+
+var DETAILS = {"fj-weathersof-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Advanced Performance Leather","FiberSof material","ComforTab Closure","PowerNet mesh across the knuckles","breathable","perspiration resistance"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"fj-weathersof-2pack-gloves":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Advanced Performance Leather","FiberSof material","ComforTab Closure","PowerNet mesh across the knuckles","breathable","perspiration resistance"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"fj-stasof-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Premium advanced performance leather (APL Leather)","moisture resistance","hand crafted","moisture wicking elastics","PowerNet mesh and perforations across the knuckles"],"notIncluded":"None stated","notStated":"Closure type is not named on the page","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"fj-sofjoy-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["CabrettaSof premium leather palm","FiberSof MicroTac back of hand","PowerNet mesh insert","angled ComforTab Velcro closure","perspiration resistance"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"fj-f3-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Premium Cabretta Leather","FiberSof Microfiber back of hand","PowerNet Mesh","adjustable tab closure","breathable","perspiration resistance"],"notIncluded":"None stated","notStated":"None noted","offer":"2 For $35 - Add 2 items to cart to redeem offer","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"titleist-players-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Ultra thin, maximum feel","premium quality fit, seamless connection","proprietary breathable fabric","satin reinforcement at cuff and thumb"],"notIncluded":"None stated","notStated":"Leather or material type and closure type are not stated on the page","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"titleist-perma-soft-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["CoolMax Mesh Panel across the knuckles","exceptional breathability","comfort and support","premium quality fit, seamless connection","satin reinforcement at cuff and thumb"],"notIncluded":"None stated","notStated":"Material type and closure type are not stated on the page","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"cal-tour-authentic-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Ultra soft AAA cabretta leather infused with Griptac 2.0","increased engineered perforations for moisture reduction and breathability","Opti Fit perforated adjustable closure","Opti Dry cuff, quick dry, moisture wicking"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"cal-weather-spann-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["FUSETECH premium synthetic","leather palm and thumb for improved feel and durability","micro ventilation on palm, thumb, closure and fingers","moisture wicking and breathability"],"notIncluded":"None stated","notStated":"Closure type is not named on the page","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"cal-x-tech-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Cabretta leather palm, soft, seamless grip","Microfiber synthetic leather back of hand","Tech mesh, breathability and moisture wicking","perforations at fingers","strategically placed stretch fabric","angled tab design"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"tm-tp-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Premium leather (Tour Preferred)","AAA Cabretta Soft Tech Leather","engineered perforation for breathability","contoured fit wrist lining","stretch fit tab adjustment","moisture wicking wristband","antimicrobial"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"tm-tp-flex-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["AAA Cabretta Soft Tech Leather","strategic perforation for breathability","contoured fit wrist lining","stretch fit tab adjustment","4 way nylon stretch insert","moisture wicking wristband","antimicrobial"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"nike-tour-classic-iv-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Premium leather, soft feel","perforation and stretchy material zones for breathability and flexibility","angled tab closure","palm 100% sheepskin","back 61% goatskin, 32% sheepskin, 7% nylon"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"fj-weathersof-womens-2pack-gloves":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["Advanced Performance Leather","FiberSof material","ComforTab Closure","PowerNet mesh across the knuckles","breathable","perspiration resistance"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"titleist-perma-soft-womens-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["CoolMax Mesh Panel across the knuckles","exceptional breathability","comfort and support","premium quality fit, seamless connection","satin reinforcement at cuff and thumb"],"notIncluded":"None stated","notStated":"Material type and closure type are not stated on the page","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"cal-weather-spann-womens-glove":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":["FUSETECH premium synthetic","leather palm and thumb for improved feel and durability","micro ventilation on palm, thumb, closure and fingers","moisture wicking and breathability"],"notIncluded":"None stated","notStated":"Closure type is not named on the page","offer":"","deliveryTerms":"Pickup in store: Free. Home Delivery: Free standard shipping on orders over $99. Express Delivery may be available at checkout. Same Day Delivery: $9.99, delivered within 3 hours, available for GTA and Edmonton, order by 2PM.","stockNote":""},"kirkland-cabretta-gloves-4pack":{"sourceRetailer":"Costco","sourceDate":"2026-11-22","included":["Cabretta leather, designed to stay softer longer","one piece cabretta construction for grip, comfort and durability","closure tab for fit","wrist closure","white","sizes X Small to X Large with a palm to fingertip sizing guide on the page"],"notIncluded":"None stated","notStated":"Per glove price breakdown is not stated on the page","offer":"","deliveryTerms":"This item is subject to some delivery restrictions. Please proceed to checkout to verify if delivery is available to your postal code. Standard shipping via UPS is included in the quoted price.","stockNote":"Out of stock online, read Nov 22, 2026."},"ping-g430-max-10k-driver":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":[],"notIncluded":"","notStated":"","offer":"","deliveryTerms":"Home Delivery: Free standard shipping on orders over $99. Express shipping may be available. Standard Shipping: $9.99 delivery fee. Free on orders over $99. Estimated delivery in 3-5 business days. Express Shipping: $18.00 delivery fee. Estimated delivery in 2-4 business days.","stockNote":"Out of stock, read Nov 22, 2026."},"ping-g430-max-driver":{"sourceRetailer":"Golf Town","sourceDate":"2026-11-22","included":[],"notIncluded":"","notStated":"","offer":"","deliveryTerms":"Home Delivery: Free standard shipping on orders over $99. Express shipping may be available. Standard Shipping: $9.99 delivery fee. Free on orders over $99. Estimated delivery in 3-5 business days. Express Shipping: $18.00 delivery fee. Estimated delivery in 2-4 business days.","stockNote":"Out of stock, read Nov 22, 2026."},"ua-medal-glove":{"sourceRetailer":"Under Armour Canada","sourceDate":"2026-11-22","included":["Synthetic materials are comfortable and durable","Textured palm for enhanced grip","Lightweight fabrics are breathable and dry really fast","Built-in closure tab provides the perfect, customized fit","Sold as a single glove","Materials: 48% Polyester, 31% Nylon, 16% Polyurethane, 5% Elastane"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Home Delivery: Standard shipping $7.99, free on orders over $75. Free returns and exchanges within 60 days, extended to 90 days for purchases made Nov 1 to Dec 31.","stockNote":"Out of stock, read Nov 22, 2026."},"ua-coldgear-infrared-gloves":{"sourceRetailer":"Under Armour Canada","sourceDate":"2026-11-22","included":["Water-resistant 3-layer bonded exterior fabric for lightweight durability","ColdGear Infrared technology uses a soft, thermo-conductive coating to absorb and retain your body heat","Knit fleece fabric finger gussets for added stretch and mobility","Extended ribbed cuffs for added coverage and warmth","Uses a fluorine-free water repellent treatment","Odor control technology minimizes odor","Sold as a pair","100% Polyester"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Home Delivery: Standard shipping $7.99, free on orders over $75. Free returns and exchanges within 60 days, extended to 90 days for purchases made Nov 1 to Dec 31.","stockNote":"Out of stock, read Nov 22, 2026."},"ua-iso-chill-mens-glove":{"sourceRetailer":"Under Armour Canada","sourceDate":"2026-11-22","included":["UA Iso-Chill fabric pulls heat away from your skin, so you actually feel cooler","Soft cabretta leather palm delivers comfort, durability and grip","Micro perforations increase ventilation","Material wicks sweat and dries really fast","Built-in closure tab provides the perfect, customized fit","Seam taping provides a smooth fit and sleek look","Odor control technology minimizes odor","Sold as a single glove","Materials: 60% Leather, 22% Nylon, 11% Polyester, 5% Polyurethane, 2% Elastane"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Home Delivery: Standard shipping $7.99, free on orders over $75. Free returns and exchanges within 60 days, extended to 90 days for purchases made Nov 1 to Dec 31.","stockNote":"Out of stock, read Nov 22, 2026."},"ua-drive-tour-glove":{"sourceRetailer":"Under Armour Canada","sourceDate":"2026-11-22","included":["0.4 to 0.5mm tour-level Cabretta leather stays soft and feels right on every swing","Strategic perforations for breathability where you need it","Updated seamless thumb construction gives better feel when holding the club","Strategically-placed elastane material gives greater flexibility across the knuckles","Adjustable closure tab with brushed elastic for flexible support during your swing","Odor control technology minimizes odor","Sold as a single glove","100% Sheep Leather"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Home Delivery: Standard shipping $7.99, free on orders over $75. Free returns and exchanges within 60 days, extended to 90 days for purchases made Nov 1 to Dec 31.","stockNote":"Out of stock, read Nov 22, 2026."},"ua-iso-chill-womens-glove":{"sourceRetailer":"Under Armour Canada","sourceDate":"2026-11-22","included":["UA Iso-Chill fabric pulls heat away from your skin, so you actually feel cooler","Soft cabretta leather palm delivers comfort, durability and grip","Micro perforations increase ventilation","Material wicks sweat and dries really fast","Built-in closure tab provides the perfect, customized fit","Seam taping provides a smooth fit and sleek look","Odor control technology minimizes odor","Sold as a single glove","Materials: 60% Leather, 22% Nylon, 11% Polyester, 5% Polyurethane, 2% Elastane"],"notIncluded":"None stated","notStated":"None noted","offer":"","deliveryTerms":"Home Delivery: Standard shipping $7.99, free on orders over $75. Free returns and exchanges within 60 days, extended to 90 days for purchases made Nov 1 to Dec 31.","stockNote":"Out of stock, read Nov 22, 2026."}};
+var DETAILS_BY_SKU = DETAILS;
+
+var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var VERIFY_LINE = "Facts read from the retailer own page on the date shown. Prices and specs can change. The retailer page is the final word.";
+var CATEGORY_ORDER = ["Drivers","Fairways and Hybrids","Iron Sets","Wedges","Putters","Package Sets","Balls","Bags","Shoes","Gloves","Tech","Push Carts"];
+var SCORECARD_ORDER = ["Golf Town","GlobalGolf Canada","Canadian Pro Shop Online","Sporting Life","Niagara Golf Warehouse"];
+
+function isRealDate(iso){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return false;
+  var p = iso.split("-");
+  var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if(m < 1 || m > 12 || d < 1) return false;
+  var daysInMonth = [31, ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return d <= daysInMonth[m - 1];
+}
+function fmtDate(iso){
+  if(!isRealDate(iso)) return "";
+  var p = iso.split("-");
+  return MONTHS[Number(p[1]) - 1] + " " + Number(p[2]) + ", " + p[0];
+}
+function fmtDay(iso){
+  if(!isRealDate(iso)) return "";
+  var p = iso.split("-");
+  return MONTHS[Number(p[1]) - 1] + " " + Number(p[2]);
+}
+function fmtFullDate(iso){
+  if(!isRealDate(iso)) return "";
+  var p = iso.split("-");
+  return MONTHS_FULL[Number(p[1]) - 1] + " " + Number(p[2]) + ", " + p[0];
+}
+function cleanShippingLine(raw){
+  return String(raw == null ? "" : raw).replace(/\s+stated on site\.?\s*$/i, "").trim();
+}
+/* The store block shipping line, cleaned for a row that also carries
+   its own Pickup line below: the pickup clause comes out of the
+   shipping line so the same fact never prints twice in one block.
+   The pickup clause can be a whole segment ("free in store pickup")
+   or trail a shipping fact ("Free shipping over $99 and free in
+   store pickup"). Cut at the word pickup, then walk back over the
+   clause's own filler words (free, in store, and, also) so only the
+   shipping fact before it, if any, survives. */
+function rowShippingLine(raw, hasPickupLine){
+  var cleaned = cleanShippingLine(raw);
+  if(!hasPickupLine) return cleaned;
+  var parts = cleaned.split(";").map(function(part){ return part.trim(); })
+    .filter(function(part){ return part !== ""; });
+  var PICKUP_FILLER = { "free":1, "in":1, "store":1, "in-store":1, "and":1, "also":1, "with":1, "plus":1, "local":1, "or":1 };
+  var kept = [];
+  parts.forEach(function(part){
+    var idx = part.toLowerCase().indexOf("pickup");
+    if(idx === -1){ kept.push(part); return; }
+    var words = part.slice(0, idx).replace(/[,\s]+$/, "").trim().split(/\s+/)
+      .filter(function(w){ return w !== ""; });
+    while(words.length > 0 && PICKUP_FILLER[words[words.length - 1].toLowerCase()]){
+      words.pop();
+    }
+    var before = words.join(" ").replace(/[,\s]+$/, "").trim();
+    if(before) kept.push(before);
+  });
+  return kept.join("; ");
+}
+
+/* The inventory notes column in the record is internal bookkeeping:
+   shorthand tags and sourcing notes kept for the record keepers, never
+   copy for readers. cleanPublicNote strips those clauses where a note
+   reaches a page, keeping only the plain buyer facts a note mixes them
+   with, exactly as the working app does on its read path. A note that
+   is only bookkeeping becomes empty, and the product page then shows
+   no Notes section at all. The record itself keeps its bookkeeping;
+   it just never flows into the rendered Notes section. */
+function isInternalNoteClause(clause){
+  var c = clause.trim().toLowerCase().replace(/\.+$/, "");
+  if(!c) return true;
+  if(c.indexOf("sim crossover") !== -1) return true;
+  if(c.indexOf("private") !== -1 && (c.indexOf("watch") !== -1 || c.indexOf("record") !== -1)) return true;
+  if(c.indexOf("coverage expansion") !== -1) return true;
+  if(c.indexOf("nightly pulse") !== -1) return true;
+  if(c.indexOf("seeding") !== -1) return true;
+  if(c.indexOf("not read") !== -1) return true;
+  if(c.indexOf("price read") !== -1) return true;
+  if(c.indexOf("needs a ") !== -1) return true;
+  if(c.indexOf("listings only") !== -1) return true;
+  if(c.indexOf("off the list") !== -1) return true;
+  if(c.indexOf("clearance watch") === 0) return true;
+  if(c.indexOf("price locked") !== -1) return true;
+  if(c.indexOf("price lock") !== -1) return true;
+  if(c.indexOf("price assumed from") !== -1) return true;
+  if(c.indexOf("lock assumption") !== -1) return true;
+  if(c === "retailer read only") return true;
+  return false;
+}
+function cleanPublicNote(note){
+  var raw = String(note == null ? "" : note).trim();
+  if(!raw) return "";
+  var hadPeriod = raw.endsWith(".");
+  var kept = raw.split(/;\s+|\.\s+/)
+    .map(function(part){ return part.trim().replace(/\.+$/, ""); })
+    .filter(function(part){ return !!part && !isInternalNoteClause(part); });
+  if(kept.length === 0) return "";
+  var joined = kept.join(raw.indexOf(";") !== -1 ? "; " : ". ");
+  return hadPeriod && !joined.endsWith(".") ? joined + "." : joined;
+}
+
+/* A structured note carries its facts in labelled segments (Included,
+   Not included, Not stated). splitNoteSegments cuts such a note into
+   its segments so the product page can print each one on its own line,
+   exactly as the working app does. A label only starts a segment at
+   the head of the note or right after a sentence break, so the same
+   words inside a sentence never split it. A note without that
+   structure returns null and prints as one plain paragraph, and no
+   wording inside a note is changed either way. */
+var NOTE_SEGMENTS = ["Included:", "Not included:", "Not stated:"];
+function splitNoteSegments(text){
+  if(!NOTE_SEGMENTS.some(function(n){ return text.indexOf(n) === 0; })) return null;
+  var positions = [];
+  NOTE_SEGMENTS.forEach(function(n){
+    var l = text.indexOf(n);
+    while(l !== -1){
+      if(l === 0 || text.slice(l - 2, l) === ". " || text.slice(l - 2, l) === "; ") positions.push(l);
+      l = text.indexOf(n, l + 1);
+    }
+  });
+  positions.sort(function(a, b){ return a - b; });
+  if(positions.length === 0 || positions[0] !== 0) return null;
+  var out = [];
+  for(var i = 0; i < positions.length; i++){
+    var start = positions[i], next = positions[i + 1];
+    if(next === undefined) out.push(text.slice(start).trim());
+    else if(text.slice(next - 2, next) === ". ") out.push(text.slice(start, next - 1).trim());
+    else out.push(text.slice(start, next - 2).trim());
+  }
+  return out;
+}
+function fmtRange(start, end){
+  if(!isRealDate(start) || !isRealDate(end)) return fmtDate(end);
+  if(start === end) return fmtDate(end);
+  var sp = start.split("-"), ep = end.split("-");
+  if(sp[0] === ep[0]) return MONTHS[Number(sp[1]) - 1] + " " + Number(sp[2]) + " to " + fmtDate(end);
+  return fmtDate(start) + " to " + fmtDate(end);
+}
+function money(n){
+  return new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(n);
+}
+/* Whole dollars for the worked out SAVES figures (the Scorecard, the
+   cards on the Drops page, the Shop cards, and the saves line on
+   product pages): a saving is a worked out figure, not
+   a store price, so it prints rounded to the nearest dollar. Store
+   prices everywhere keep their exact cents through money() above. */
+function moneyWhole(n){
+  return new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD",minimumFractionDigits:0,maximumFractionDigits:0}).format(Math.round(n));
+}
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+function catId(c){ return "cat-" + c.replace(/[^a-z0-9]+/gi,"-"); }
+function cents(n){ return Math.round(n * 100); }
+
+/* Audience tag, taken only from what the retailer listing states: the
+   product name (brand and model) and the recorded page addresses (the
+   read page addresses and the photo address). Women where it states
+   women's, Lady or Ladies, the Callaway Reva package sets included;
+   Junior where it states junior; Men where it states men's; no tag
+   where it states neither. The women's wording is stripped before the
+   men's test so a women's listing never reads as men's. */
+function audienceOf(p){
+  var parts = [p.brand + " " + p.model];
+  (p.reads || []).forEach(function(r){ if(r.productUrl) parts.push(r.productUrl); });
+  if(p.photo && p.photo.imageUrl) parts.push(p.photo.imageUrl);
+  var t = parts.join(" ").toLowerCase();
+  if(/women|lady|ladies/.test(t) || t.indexOf("reva") !== -1) return "Women";
+  if(t.indexOf("junior") !== -1) return "Junior";
+  if(/men'?s/.test(t.replace(/women'?s?/g, ""))) return "Men";
+  return null;
+}
+
+/* A store read counts as recorded out of stock only where the record
+   says so: the product details carry a stock note read at that store
+   on that read date. Any other read is treated as in stock. */
+function readIsOutOfStock(details, retailer, readDate){
+  return !!(details && details.stockNote &&
+    details.sourceRetailer === retailer && details.sourceDate === readDate);
+}
+
+/* Enrichment mirrors the record rules: the current price at each store
+   is its latest priced read; the headline is the lowest of those. The
+   lowest mark is stock honest: it goes to the lowest priced current
+   read that is not recorded out of stock, and only when every current
+   read is recorded out of stock does the lowest read keep the mark.
+   A store stated was price is flagged when no other store matches it
+   with its current price or its own stated was price; the product
+   table prints it as stated, with the flag noted, and it earns no
+   saving there. A drop is a fall in the record at the same store, as
+   set out below. All figures are store listed prices. */
+/* Anchor grade for Used and Recycled balls: the product notes carry
+   a grade price list recorded from the retailer own page. Two list
+   shapes are recorded. The one dozen lines read "Grade prices: Mint
+   44.99 in stock; Grade A 31.49 was 34.99; ..." with semicolon
+   entries and an explicit "in stock" on the grades that carry it.
+   The GolfBalls.ca pack lines read "grade prices Mint 115.92, Grade
+   A 99.92, Grade B 75.56 was 83.96" inside the Included segment:
+   comma entries, no colon, and a grade is out of stock only when
+   its entry says so ("Mint out of stock"), so an entry with a price
+   and no stock wording is an in stock entry. One dozen line (the
+   Hit Away bags) prices a single option instead of naming its grade
+   in the priced entry: "Grade prices: Single option 47.99 in stock;
+   Grade D as tagged on the page". Its recorded anchor grade is the
+   tagged grade, resolved only when the single option entry is in
+   stock at the anchor price and the same list names the tagged
+   grade. The anchor grade is the grade in the list whose listed
+   price equals the product recorded anchor price, compared to the
+   cent, the grade name kept exactly as the retailer words it. A
+   list entry whose price is a was figure never counts: the first
+   price in an entry is its listed price. When no entry matches
+   cleanly, the product carries no grade; a grade is never guessed.
+   New ball (Dozen) products never carry one. */
+function deriveAnchorGrade(product){
+  if(product.category !== "Balls") return null;
+  if(product.subcategory !== "Used and Recycled") return null;
+  if(product.priceCad == null) return null;
+  var notes = product.notes == null ? "" : String(product.notes);
+  var anchorCents = Math.round(product.priceCad * 100);
+  var marker = "Grade prices:";
+  var start = notes.indexOf(marker);
+  if(start !== -1){
+    var entries = notes.slice(start + marker.length).split(";");
+    var singleOptionMatched = false;
+    var taggedGrade = null;
+    for(var i = 0; i < entries.length; i++){
+      var entry = (entries[i].split(/\.\s/)[0] || "").trim().replace(/\.$/, "");
+      var taggedMatch = entry.match(/^(Grade\s+[A-Za-z0-9]+)\s+as tagged/i);
+      if(taggedMatch){
+        taggedGrade = taggedMatch[1].replace(/\s+/g, " ");
+        continue;
+      }
+      var gradeMatch = entry.match(/^(Mint|Grade\s+[A-Za-z0-9]+)\b/);
+      if(!gradeMatch){
+        if(/^Single option\b/i.test(entry)){
+          var restS = entry.replace(/^Single option\b/i, "");
+          if(!/out of stock/i.test(restS) && /\bin stock\b/i.test(restS)){
+            var priceMatchS = restS.match(/(\d+)\.(\d{2})/);
+            if(priceMatchS && Number(priceMatchS[1]) * 100 + Number(priceMatchS[2]) === anchorCents){
+              singleOptionMatched = true;
+            }
+          }
+        }
+        continue;
+      }
+      var grade = gradeMatch[1].replace(/\s+/g, " ");
+      var rest = entry.slice(gradeMatch[0].length);
+      if(/out of stock/i.test(rest)) continue;
+      if(!/\bin stock\b/i.test(rest)) continue;
+      var priceMatch = rest.match(/(\d+)\.(\d{2})/);
+      if(!priceMatch) continue;
+      var priceCents = Number(priceMatch[1]) * 100 + Number(priceMatch[2]);
+      if(priceCents === anchorCents) return grade;
+    }
+    if(singleOptionMatched && taggedGrade) return taggedGrade;
+    return null;
+  }
+  var commaStart = notes.toLowerCase().indexOf("grade prices");
+  if(commaStart === -1) return null;
+  var after = notes.slice(commaStart + "grade prices".length);
+  if(after.trimStart().startsWith(":")) return null;
+  var segment = (after.split(";")[0] || "").trim();
+  var packEntries = segment.split(",");
+  for(var j = 0; j < packEntries.length; j++){
+    var packEntry = packEntries[j].trim().replace(/\.$/, "");
+    var packMatch = packEntry.match(/^(Mint|Grade\s+[A-Za-z0-9]+)\b/);
+    if(!packMatch) continue;
+    var packGrade = packMatch[1].replace(/\s+/g, " ");
+    var packRest = packEntry.slice(packMatch[0].length);
+    if(/out of stock/i.test(packRest)) continue;
+    var packPrice = packRest.match(/(\d+)\.(\d{2})/);
+    if(!packPrice) continue;
+    var packCents = Number(packPrice[1]) * 100 + Number(packPrice[2]);
+    if(packCents === anchorCents) return packGrade;
+  }
+  return null;
+}
+/* Flagged figures (corrected Dec 2, 2026). A product flags at one
+   retailer only, end to end: that retailer's latest recorded price
+   must sit below that same retailer's previous recorded low (the
+   lowest price recorded there before the current price level began)
+   by the site drop floor, at least $2 or at least 1 percent of that
+   previous low. The flagged from figure is that previous recorded
+   low, the to figure is the retailer's latest price, the date is
+   that latest read's date, and the saving is the Drops saving at
+   that retailer: its recorded high there (its own recorded prices,
+   plus its stated was price where another store's record corroborates
+   it) minus the latest price. A fall of 40 percent or more from the
+   previous low resting on reads from a single date does not flag
+   until a later date reads the same price. Where more than one
+   retailer qualifies, the largest fall flags, one card per product;
+   a retailer recorded out of stock is passed over while any
+   in-stock retailer qualifies. */
+function computeFlag(p, latestByRetailer, wasMatched, oosByRetailer){
+  function better(a, b){
+    if(!a) return b;
+    if(!b) return a;
+    if(cents(b.fallCad) !== cents(a.fallCad)) return cents(b.fallCad) > cents(a.fallCad) ? b : a;
+    if(cents(b.savingCad) !== cents(a.savingCad)) return cents(b.savingCad) > cents(a.savingCad) ? b : a;
+    if(b.readDate !== a.readDate) return b.readDate > a.readDate ? b : a;
+    return b.retailer < a.retailer ? b : a;
+  }
+  var best = null, bestInStock = null;
+  for(var retailer in latestByRetailer){
+    var latest = latestByRetailer[retailer];
+    var rows = [];
+    p.reads.forEach(function(r, idx){
+      if(r.retailer === retailer && r.priceCad != null) rows.push({ r:r, idx:idx });
+    });
+    rows.sort(function(a, b){
+      if(a.r.readDate !== b.r.readDate) return a.r.readDate < b.r.readDate ? -1 : 1;
+      return a.idx - b.idx;
+    });
+    var curC = cents(latest.priceCad);
+    var runStart = rows.length;
+    while(runStart > 0 && cents(rows[runStart - 1].r.priceCad) === curC) runStart--;
+    if(runStart === 0) continue;
+    var prevLowC = null, i;
+    for(i = 0; i < runStart; i++){
+      var pc = cents(rows[i].r.priceCad);
+      if(prevLowC == null || pc < prevLowC) prevLowC = pc;
+    }
+    if(curC >= prevLowC) continue;
+    var fallC = prevLowC - curC;
+    if(fallC < 200 && fallC * 100 < prevLowC) continue;
+    var highC = null;
+    rows.forEach(function(row){
+      var cand = cents(row.r.priceCad);
+      if(row.r.wasPriceCad != null && wasMatched(retailer, row.r.wasPriceCad)){
+        cand = Math.max(cand, cents(row.r.wasPriceCad));
+      }
+      if(highC == null || cand > highC) highC = cand;
+    });
+    var datesAtCur = {};
+    rows.forEach(function(row){
+      if(cents(row.r.priceCad) === curC) datesAtCur[row.r.readDate] = true;
+    });
+    if(fallC * 100 >= 40 * prevLowC && Object.keys(datesAtCur).length <= 1) continue;
+    var cand2 = {
+      retailer: retailer,
+      fromCad: prevLowC / 100,
+      toCad: curC / 100,
+      readDate: latest.readDate,
+      savingCad: (highC - curC) / 100,
+      fallCad: fallC / 100
+    };
+    best = better(best, cand2);
+    if(!oosByRetailer[retailer]) bestInStock = better(bestInStock, cand2);
+  }
+  return bestInStock || best;
+}
+function enrich(p){
+  var details = DETAILS_BY_SKU[p.skuId] || null;
+  var priced = p.reads.filter(function(r){ return r.priceCad != null; });
+  var latestByRetailer = {};
+  priced.forEach(function(r){
+    var cur = latestByRetailer[r.retailer];
+    /* Same date tie-break: a later read in the record on the same
+       date supersedes an earlier one (a corrected midday read is
+       the current price, not the morning read it corrected), so
+       the comparison is >=, never strict >. */
+    if(!cur || r.readDate >= cur.readDate) latestByRetailer[r.retailer] = r;
+  });
+  var oosByRetailer = {};
+  for(var oname in latestByRetailer){
+    oosByRetailer[oname] = readIsOutOfStock(details, oname, latestByRetailer[oname].readDate);
+  }
+  var lowest = null, lowestAny = null, name;
+  for(name in latestByRetailer){
+    var lr = latestByRetailer[name];
+    if(lowestAny == null || cents(lr.priceCad) < cents(lowestAny.priceCad) ||
+       (cents(lr.priceCad) === cents(lowestAny.priceCad) && lr.readDate > lowestAny.readDate)) lowestAny = lr;
+    if(!oosByRetailer[name] && (lowest == null || cents(lr.priceCad) < cents(lowest.priceCad) ||
+       (cents(lr.priceCad) === cents(lowest.priceCad) && lr.readDate > lowest.readDate))) lowest = lr;
+  }
+  if(lowest == null) lowest = lowestAny;
+  var lowestIsOos = lowest ? !!oosByRetailer[lowest.retailer] : false;
+  var cheaperOos = null;
+  if(lowest && !lowestIsOos){
+    for(name in latestByRetailer){
+      var cand = latestByRetailer[name];
+      if(oosByRetailer[name] && cand.priceCad < lowest.priceCad &&
+        (cheaperOos == null || cand.priceCad < cheaperOos.priceCad)) cheaperOos = cand;
+    }
+  }
+  var current = lowest ? lowest.priceCad : null;
+  /* Store count for a product: the number of distinct retailers
+     holding at least one recorded read for it in the record, priced
+     or not. That is the only count a product ever shows; no other
+     store is counted. */
+  var readRetailers = {};
+  p.reads.forEach(function(r){ readRetailers[r.retailer] = true; });
+  var storeCount = Object.keys(readRetailers).length;
+  var highestPrice = null;
+  for(name in latestByRetailer){
+    var hp = latestByRetailer[name].priceCad;
+    if(hp != null && (highestPrice == null || hp > highestPrice)) highestPrice = hp;
+  }
+  function wasMatched(retailer, was){
+    for(var other in latestByRetailer){
+      if(other === retailer) continue;
+      var ol = latestByRetailer[other];
+      if(ol.priceCad != null && cents(ol.priceCad) === cents(was)) return true;
+      if(ol.wasPriceCad != null && cents(ol.wasPriceCad) === cents(was)) return true;
+    }
+    return false;
+  }
+  var unsupported = [];
+  for(name in latestByRetailer){
+    var l2 = latestByRetailer[name];
+    if(l2.wasPriceCad != null && !wasMatched(name, l2.wasPriceCad)) unsupported.push(name);
+  }
+  /* The high is only ever from the same store as the lowest price:
+     that store's stated was price (when another store matches it)
+     or its own earlier recorded price there. Never another store's
+     claimed original. A drop stands when the saving against that
+     high is at least $2 or at least 1 percent of the high. */
+  var high = null;
+  if(lowest){
+    p.reads.forEach(function(r){
+      if(r.retailer !== lowest.retailer) return;
+      var candidate = r.priceCad == null ? 0 : r.priceCad;
+      if(r.wasPriceCad != null && wasMatched(r.retailer, r.wasPriceCad)){
+        candidate = Math.max(candidate, r.wasPriceCad);
+      }
+      if(candidate > 0 && (high == null || candidate > high)) high = candidate;
+    });
+  }
+  var isDrop = false, saving = 0;
+  if(current != null && high != null && high > current){
+    var savingNow = Math.round((high - current) * 100) / 100;
+    if(savingNow >= 2 || savingNow >= 0.01 * high){
+      isDrop = true;
+      saving = savingNow;
+    }
+  }
+  /* Single read big drop guard (Troy, approved Nov 24, 2026): a drop
+     of 40 percent or more resting on a single read does not count as
+     a drop until a second check reads the same price; then it counts,
+     dated from the first read. The current price at the lowest
+     retailer is confirmed only when the record holds reads at that
+     same price on two or more distinct dates at that retailer. An
+     unconfirmed big drop keeps its recorded price, its check date,
+     the full price history, and stock exactly as recorded; only the
+     drop claim (the flag and the saving) waits. The percent is
+     compared in exact cents against the same high the drop itself
+     rests on: the Ecco Core shoes at ECCO Canada sat at a $200.00
+     recorded price and were read at $119.99 once (about 40 percent),
+     so they carry no drop flag and no saving until a second read at
+     $119.99 lands in the record. */
+  if(isDrop && lowest && current != null && high != null){
+    var datesAtCurrentPrice = {};
+    p.reads.forEach(function(r){
+      if(r.retailer === lowest.retailer && r.priceCad != null &&
+        cents(r.priceCad) === cents(current)){
+        datesAtCurrentPrice[r.readDate] = true;
+      }
+    });
+    var isBigDrop = (cents(high) - cents(current)) * 100 >= 40 * cents(high);
+    if(isBigDrop && Object.keys(datesAtCurrentPrice).length <= 1){
+      isDrop = false;
+      saving = 0;
+    }
+  }
+  var flag = computeFlag(p, latestByRetailer, wasMatched, oosByRetailer);
+  return {
+    skuId:p.skuId, category:p.category, subcategory:p.subcategory, brand:p.brand,
+    model:p.model, generation:p.generation, audience:audienceOf(p), anchorRetailer:p.anchorRetailer,
+    priceCad:p.priceCad, wasPriceCad:p.wasPriceCad,
+    readDate:(/^\d{4}-\d{2}-\d{2}$/.test(p.readDate || "") ? p.readDate : ""),
+    notes:cleanPublicNote(p.notes),
+    anchorGrade:deriveAnchorGrade(p),
+    reads:p.reads, photo:p.photo || null, details:details,
+    lowestPriceCad:current,
+    lowestRetailer:lowest ? lowest.retailer : null,
+    lowestReadDate:lowest ? lowest.readDate : null,
+    lowestOutOfStock:lowestIsOos,
+    cheaperOosRetailer:cheaperOos ? cheaperOos.retailer : null,
+    cheaperOosPriceCad:cheaperOos ? cheaperOos.priceCad : null,
+    storeCount:storeCount,
+    highestPriceCad:highestPrice,
+    highPriceCad:high,
+    isDrop:isDrop, savingCad:saving,
+    flagRetailer:flag ? flag.retailer : null,
+    flagFromCad:flag ? flag.fromCad : null,
+    flagToCad:flag ? flag.toCad : null,
+    flagReadDate:flag ? flag.readDate : null,
+    flagSavingCad:flag ? flag.savingCad : 0,
+    unsupportedWasRetailers:unsupported
+  };
+}
+
+/* A product's display title is its brand plus its model, except when
+   the model already begins with the brand name: then the model stands
+   as the whole title, so a title never doubles the brand
+   ("TaylorMade Mix Recycled", never "TaylorMade TaylorMade Mix
+   Recycled"). Every place a title is composed from brand plus model
+   goes through this helper. */
+function productTitle(brand, model){
+  var b = (brand || "").trim();
+  var m = (model || "").trim();
+  if(b !== "" && (m.toLowerCase() === b.toLowerCase() ||
+    m.toLowerCase().indexOf(b.toLowerCase() + " ") === 0)){
+    return m;
+  }
+  return b + " " + m;
+}
+/* The model as printed where the brand already stands on its own line
+   beside it (the card colour panel): a leading brand word comes off,
+   so the panel never doubles the brand either. */
+function modelWithoutBrand(brand, model){
+  var b = (brand || "").trim();
+  var m = (model || "").trim();
+  if(b !== "" && m.toLowerCase().indexOf(b.toLowerCase() + " ") === 0){
+    return m.slice(b.length).trim();
+  }
+  return m;
+}
+/* Balls subcategory reconcile, run on the embedded record before
+   anything renders: the record holds exactly two Balls subcategory
+   values, Dozen and Used and Recycled. The GolfBalls.ca pack products
+   once carried that retailer's own shelf labels as subcategories
+   (Golf Balls, Mixed, Practice, Tour Performance, Value), which
+   surfaced as stray Balls subcategory chips in Shop. Any Balls
+   subcategory outside the record's two values is reconciled here to
+   the record value for the product (GolfBalls.ca anchored products
+   are the Used and Recycled record; every other Balls product is the
+   Dozen record), so a data refresh cannot reintroduce the strays.
+   Only the subcategory field is touched; no price, date, or photo
+   field changes. */
+var BALLS_SUBCATEGORIES = ["Dozen", "Used and Recycled"];
+DATA.products.forEach(function(p){
+  if(p.category !== "Balls") return;
+  if(BALLS_SUBCATEGORIES.indexOf(p.subcategory) !== -1) return;
+  p.subcategory = p.anchorRetailer === "GolfBalls.ca" ? "Used and Recycled" : "Dozen";
+});
+
+var IS_SPLIT = !!(window.__HIST_SPLIT && window.__HIST_SPLIT.products);
+var DETAIL_LOAD_STATE = {};
+var DETAIL_LOADING_LINE = "Loading the full record for this product.";
+var DETAIL_FAILED_LINE = "The full record for this product could not be loaded, so the price history is not shown. The price and details above are from the latest recorded check.";
+function detailRecordComplete(p){
+  if(!IS_SPLIT) return true;
+  return DETAIL_LOAD_STATE[p.skuId] === "loaded";
+}
+function ensureDetailLoad(p){
+  if(detailRecordComplete(p)) return "complete";
+  var state = DETAIL_LOAD_STATE[p.skuId];
+  if(state === "loading") return "loading";
+  if(state === "failed") return "failed";
+  DETAIL_LOAD_STATE[p.skuId] = "loading";
+  fetch(BASE_PATH + "assets/detail/" + p.skuId + ".json").then(function(res){
+    if(!res.ok) throw new Error("detail load failed");
+    return res.json();
+  }).then(function(data){
+    p.reads = (data && data.reads) || [];
+    DETAIL_LOAD_STATE[p.skuId] = "loaded";
+    var cur = currentRoute();
+    if(cur.name === "product" && cur.sku === p.skuId) route();
+  }).catch(function(){
+    DETAIL_LOAD_STATE[p.skuId] = "failed";
+    var cur = currentRoute();
+    if(cur.name === "product" && cur.sku === p.skuId) route();
+  });
+  return "loading";
+}
+var PRODUCTS = IS_SPLIT
+  ? window.__HIST_SPLIT.products.map(function(p){
+      p.details = DETAILS_BY_SKU[p.skuId] || null;
+      return p;
+    })
+  : DATA.products.map(enrich);
+PRODUCTS.sort(function(a,b){
+  if(a.lowestPriceCad == null && b.lowestPriceCad == null) return a.model.localeCompare(b.model);
+  if(a.lowestPriceCad == null) return 1;
+  if(b.lowestPriceCad == null) return -1;
+  return a.lowestPriceCad - b.lowestPriceCad;
+});
+/* Drops listing rules (Dec 4, 2026). A drop lists here only while
+   the read behind its flagged price is fresh: the latest read at the
+   store the product flags at must be dated Nov 30, 2026 or later,
+   within four days of the Dec 4, 2026 record. A later read at
+   another store at a higher price does not refresh it. A product
+   whose recorded photo address is confirmed dead does not list
+   either: the list below is exactly the addresses the Nov 30, 2026
+   photo health check confirmed dead (404 and 410 responses only);
+   addresses that refused the check are not on it. Both rules touch
+   this listing only: each product record, its Shop card and its
+   product page stay exactly as recorded, and every drop count on
+   the site reads this same list, so the counts agree with the page. */
+var DROPS_DEAD_PHOTO_SKUS = {
+    "adidas-adizero-zg-spikeless-shoes":1,
+    "asics-gel-course-glide-womens-shoes":1,
+    "cal-warbird-mens-set":1,
+    "clev-hb-soft-milled-1-allin-putter":1,
+    "clev-hb-soft-milled-1-putter":1,
+    "clev-hb-soft-milled-105c-allin-putter":1,
+    "clev-hb-soft-milled-105c-putter":1,
+    "clev-hb-soft-milled-4-putter":1,
+    "ct-mtrx-junior-set-5-8":1,
+    "ct-mtrx-womens-complete-set":1,
+    "ecco-biom-g5-shoes":1,
+    "ecco-biom-h6-boa-shoes":1,
+    "ecco-biom-h6-shoes":1,
+    "ecco-core-boa-womens-shoes":1,
+    "ecco-core-shoes":1,
+    "ecco-lt1-boa-womens-shoes":1,
+    "ecco-lt1-shoes":1,
+    "ecco-s-casual-mens-shoes":1,
+    "fj-junior-fit-glove":1,
+    "fj-junior-fuel-shoes":1,
+    "golfballs-200-hit-away":1,
+    "golfballs-600-hit-away":1,
+    "golfballs-assorted-orange-mix-recycled":1,
+    "golfballs-bridgestone-e12-matte-mix-50-pack":1,
+    "golfballs-bridgestone-e9-long-drive-color-mix-recycled":1,
+    "golfballs-bridgestone-e9-long-drive-recycled":1,
+    "golfballs-bridgestone-tour-b-mix-recycled":1,
+    "golfballs-bridgestone-tour-b-x-yellow-recycled":1,
+    "golfballs-bridgestone-tour-b-xs-yellow-recycled":1,
+    "golfballs-cal-chrome-soft-2024-360tt-recycled":1,
+    "golfballs-cal-chrome-soft-2024-360tt-yellow-recycled":1,
+    "golfballs-cal-chrome-soft-2024-recycled":1,
+    "golfballs-cal-chrome-soft-2024-tt-50-pack":1,
+    "golfballs-cal-chrome-soft-mix-tt360-recycled":1,
+    "golfballs-cal-chrome-soft-mix-tt360-yellow-recycled":1,
+    "golfballs-cal-chrome-soft-mix-yellow-recycled":1,
+    "golfballs-cal-chrome-tour-360-yellow-stripe-recycled":1,
+    "golfballs-cal-chrome-tour-360tt-recycled":1,
+    "golfballs-cal-chrome-tour-recycled":1,
+    "golfballs-cal-chrome-tour-td-recycled":1,
+    "golfballs-cal-chrome-tour-td-tt-recycled":1,
+    "golfballs-cal-chrome-tour-triple-track-recycled":1,
+    "golfballs-cal-chrome-tour-truvis-mix-recycled":1,
+    "golfballs-cal-chrome-tour-tt-50-pack":1,
+    "golfballs-cal-chrome-tour-tt-yellow-recycled":1,
+    "golfballs-cal-chrome-tour-x-360-yellow-stripe-recycled":1,
+    "golfballs-cal-chrome-tour-x-360tt-recycled":1,
+    "golfballs-cal-chrome-tour-x-recycled":1,
+    "golfballs-cal-chrome-tour-x-truvis-mix-recycled":1,
+    "golfballs-cal-chrome-tour-yellow-recycled":1,
+    "golfballs-cal-erc-soft-360-fade-recycled":1,
+    "golfballs-cal-erc-soft-reva-tt-recycled":1,
+    "golfballs-cal-erc-soft-truvis-blue-recycled":1,
+    "golfballs-cal-erc-soft-truvis-yellow-recycled":1,
+    "golfballs-cal-erc-soft-tt-mix-recycled":1,
+    "golfballs-cal-reva-pink-recycled":1,
+    "golfballs-cal-supersoft-100-pack":1,
+    "golfballs-cal-supersoft-50-pack":1,
+    "golfballs-cal-supersoft-distressed-mix-recycled":1,
+    "golfballs-cal-supersoft-magna-max-mix-recycled":1,
+    "golfballs-cal-supersoft-splatter-100-pack":1,
+    "golfballs-cal-warbird-100-pack":1,
+    "golfballs-cal-warbird-recycled":1,
+    "golfballs-kirkland-performance-plus-100-pack":1,
+    "golfballs-kirkland-performance-plus-50-pack":1,
+    "golfballs-kirkland-performance-plus-yellow-50-pack":1,
+    "golfballs-maxfli-all-over-mix-recycled":1,
+    "golfballs-maxfli-graffiti-mix-recycled":1,
+    "golfballs-maxfli-tour-recycled":1,
+    "golfballs-maxfli-tour-s-recycled":1,
+    "golfballs-maxfli-tour-x-yellow-recycled":1,
+    "golfballs-maxfli-tour-yellow-recycled":1,
+    "golfballs-mg-senior-yellow-recycled":1,
+    "golfballs-mizuno-mix-recycled":1,
+    "golfballs-mizuno-pro-mix-recycled":1,
+    "golfballs-nike-mix-100-pack":1,
+    "golfballs-noodle-mix-100-pack":1,
+    "golfballs-pinnacle-mix-100-pack":1,
+    "golfballs-pinnacle-mix-recycled":1,
+    "golfballs-pxg-xtreme-mix-recycled":1,
+    "golfballs-pxg-xtreme-yellow-recycled":1,
+    "golfballs-srixon-mix-recycled":1,
+    "golfballs-srixon-q-star-tour-divide-green-white-recycled":1,
+    "golfballs-srixon-q-star-tour-yellow-recycled":1,
+    "golfballs-srixon-q-star-ultispeed-recycled":1,
+    "golfballs-srixon-q-star-ultispeed-yellow-recycled":1,
+    "golfballs-srixon-q-star-yellow-recycled":1,
+    "golfballs-srixon-soft-feel-brite-matte-mix-recycled":1,
+    "golfballs-srixon-yellow-mix-recycled":1,
+    "golfballs-srixon-z-star-diamond-yellow-recycled":1,
+    "golfballs-srixon-z-star-divide-recycled":1,
+    "golfballs-srixon-z-star-xv-yellow-recycled":1,
+    "golfballs-srixon-z-star-yellow-recycled":1,
+    "golfballs-tit-mix-50-pack":1,
+    "golfballs-tit-mix-recycled":1,
+    "golfballs-tit-pro-v1-2024-recycled":1,
+    "golfballs-tit-pro-v1-2024-yellow-50-pack":1,
+    "golfballs-tit-pro-v1-mixed-yellow-100-pack":1,
+    "golfballs-tit-pro-v1x-left-dash-100-pack":1,
+    "golfballs-tit-pro-v1x-left-dash-rct-recycled":1,
+    "golfballs-tit-pro-v1x-mixed-300-grade-b":1,
+    "golfballs-tit-pro-v1x-mixed-yellow-50-pack":1,
+    "golfballs-tit-tour-soft-green-recycled":1,
+    "golfballs-tit-tour-speed-yellow-recycled":1,
+    "golfballs-tit-trufeel-yellow-100-pack":1,
+    "golfballs-tit-velocity-green-recycled":1,
+    "golfballs-tit-yellow-mix-recycled":1,
+    "golfballs-tm-speedsoft-ink-mix-50-pack":1,
+    "golfballs-tm-tour-response-stripe-lime-50-pack":1,
+    "golfballs-tm-tour-response-stripe-mix-recycled":1,
+    "golfballs-tm-tp5-100-pack":1,
+    "golfballs-tm-tp5-50-pack":1,
+    "golfballs-tm-tp5-stripe-recycled":1,
+    "golfballs-tm-tp5x-100-pack":1,
+    "golfballs-tm-tp5x-50-pack":1,
+    "golfballs-tm-tp5x-heritage-recycled":1,
+    "golfballs-tm-tp5x-pix-usa-recycled":1,
+    "golfballs-tm-tp5x-stripe-recycled":1,
+    "golfballs-vice-color-pro-mix-50-pack":1,
+    "golfballs-vice-drive-color-mix-recycled":1,
+    "golfballs-vice-drive-recycled":1,
+    "golfballs-vice-mix-recycled":1,
+    "golfballs-vice-pro-50-pack":1,
+    "golfballs-vice-pro-air-green-recycled":1,
+    "golfballs-vice-pro-air-recycled":1,
+    "golfballs-vice-pro-model-mix-recycled":1,
+    "golfballs-vice-pro-plus-50-pack":1,
+    "golfballs-vice-pro-zero-recycled":1,
+    "golfballs-vice-tour-recycled":1,
+    "golfballs-vice-value-mix-recycled":1,
+    "golfballs-wilson-mix-recycled":1,
+    "golfballs-wilson-staff-model-mix-recycled":1,
+    "golfballs-wilson-staff-model-yellow-mix-recycled":1,
+    "golfballs-wilson-triad-yellow-recycled":1,
+    "inesis-tour-900-womens-glove":1,
+    "ping-sport-tech-glove":1,
+    "srixon-all-weather-glove":1,
+    "srixon-cabretta-leather-glove":1,
+    "srixon-rain-gloves":1,
+    "tm-noodle-easy-distance-balls":1,
+    "ua-phantom-spikeless-shoes":1,
+    "wilson-womens-x31-set":1,
+    "xxio-lady-classic-cart-bag":1,
+    "xxio-lady-stand-bag":1,
+    "xxio-mens-lightweight-caddy-bag":1
+  };
+var DROPS_FRESH_FROM = "2026-11-30";
+var DROPS = PRODUCTS.filter(function(p){
+  if(!p.flagRetailer) return false;
+  if(DROPS_DEAD_PHOTO_SKUS[p.skuId]) return false;
+  if(!isRealDate(p.flagReadDate) || p.flagReadDate < DROPS_FRESH_FROM) return false;
+  return true;
+});
+DROPS.sort(function(a,b){ return b.flagSavingCad - a.flagSavingCad; });
+var RETAILERS = DATA.retailers.slice().sort(function(a,b){ return a.sortOrder - b.sortOrder; });
+var BY_SKU = {};
+PRODUCTS.forEach(function(p){ BY_SKU[p.skuId] = p; });
+var RETAILER_BY_NAME = {};
+RETAILERS.forEach(function(r){ RETAILER_BY_NAME[r.name] = r; });
+
+/* Retailer terms as recorded in the Nov 30, 2026 terms pass, keyed by
+   retailer id. Only the fields a retailer's own pages state are held;
+   a field the pass recorded as not stated is absent, so it renders
+   nothing. Golf Avenue and Bulzai Golf hold nothing at all: their
+   reads were blocked in the pass. */
+var RETAILER_TERMS = {"golf-avenue":{"guarantee":"A 6-Month Warranty is offered (named in the site's Support links; clubs are inspected and certified by Golf Avenue's team before resale). The warranty page itself could not be read in this pass.","tradeIn":"Sell or trade-in program: get a free instant quote for your clubs online; traded clubs are received, inspected and certified, cleaned and refurbished, then resold."},"golf-town":{"returns":"Returns and exchanges within 30 days of original purchase with original receipt; items unopened, unused and unworn in original packaging with tags. Online purchases may be returned at any store or shipped back to a Returns Processing Centre; shipping will not be provided and the original shipping charge will not be refunded. Custom orders, pre-owned clubs and personalized items are not eligible for exchange or return; products priced ending in .87 and .92 are final sale.","guarantee":"Warranty returns: an original receipt is required to initiate a warranty claim; warranties are valid only from the original date of purchase and do not restart when a replacement item is received; further conditions per the manufacturer's warranty, and some warranties are at the discretion of the vendor.","priceMatch":"One-time price adjustment if a lower price on an identical product is found up to 30 days after purchase, at Golf Town or an Authorized Canadian retailer with physical store locations; applies to online and in-store purchases. Excludes limited-time promotions (Black Friday, Cyber Monday, Boxing Day, grand opening), flash, liquidation and clearance sales, auction sites, e-commerce only retailers, marketplaces, membership pricing and advertising errors.","tradeIn":"Club trade-in in store: any golf club, any make, model or condition, assessed in store with value given on the spot; trade-in credit must be used the same day toward an in-stock or special order purchase; gift cards excluded; iron sets must be complete with a minimum of 6 consecutive clubs.","fitting":"Custom club fitting in store and at StudioX fitting centres (8 locations); 230 Certified Master Club Fitters. Fees: irons $59.99, driver $59.99, fairways and hybrids $39.99, wedges $39.99, putter $39.99, full bag $99.99; fitting fees waived with a club purchase over $549.00, extended 30 days after the fitting."},"sport-chek":{"returns":"Unused/unworn items in original packaging with all paperwork, parts and accessories returned within 30 days of purchase receive a refund to the original method of payment; shipping charges are not included in the return amount. Returns between 31 and 60 days receive a merchandise credit card; returns over 60 days are not eligible for a refund. Photo ID and the order e-Receipt are required.","priceMatch":"Retail stores only; the policy is not applicable to SportChek.ca online ordering. Before purchase, or within 15 days of purchase, Sport Chek will match a lower advertised price from a competitor or its own store; the price must be in Canadian currency, sold by an authorized retailer located in Canada (Internet offers do not apply), and the item must be the same brand, model, size and colour and available for immediate purchase. Excludes demo products, rebates, coupons, combined offers, limited time offers, flash sales, special pricing events (VIP, Friends & Family, Black Friday, Cyber Monday, Boxing Day), closeout and liquidation items."},"sporting-life":{"returns":"Returns with a valid receipt within 30 days at any retail location, refunded to the original form of payment; items must be unworn, unused and unwashed with original tags and packaging intact. Online purchases may also be returned by mail within 30 days of the shipping date; customers are responsible for return shipping costs and the shipping fee is non-refundable; no restocking fee. Gift cards and undergarments are final sale; clearance items ending in .94 are final sale.","guarantee":"Defective merchandise under the manufacturer's warranty may be returned or exchanged within 30 days of purchase for a full refund at any store location with proof of purchase; after the 30-day window, customers deal with the manufacturer. Refunds for damaged items cannot be processed by mail.","priceMatch":"One-time price adjustment on request: for online purchases, contact Customer Care within 14 days of placing the order, item still in stock in the same colour and size; in-store adjustments are completed at a retail store. Price match against another authorized Canadian retailer requires a physical store location in the ship-to province (not e-commerce only), a verifiable price in Canadian currency, the same model, colour and size, new, and available for immediate purchase from both retailers; membership retailers (i.e. Costco, MEC) do not qualify. Excludes advertising errors, demo products, coupons and limited-time savings events (flash sales, Black Friday, Cyber Monday, Boxing Day, grand openings, closeouts)."},"canadian-tire":{"returns":"Unopened items in original packaging returned with a receipt within 90 days of purchase receive a refund to the original method of payment or an exchange, at any Canadian Tire store; items opened, damaged or not in resalable condition may not be eligible. Shorter windows: e-scooters and electronics 30 days; auto electronics 14 days; dehumidifiers and portable air conditioners 30 days. Clearance, final sale and AS-IS merchandise is non-refundable and non-exchangeable. For online orders, delivery fees are refunded only if the item received is damaged, defective or incorrect.","guarantee":"A defective item is subject to the manufacturer's warranty and will be repaired or replaced.","priceMatch":"No price match commitment is stated on canadiantire.ca. Its pricing policy states Canadian Tire attempts to match online prices to those in store, that dealers are under no obligation to make promotional products available or to match online prices until the sale begins in their region, and that Canadian Tire Associate Dealers may sell for less."},"costco":{"returns":"Under Costco's Product and Membership Guarantee, merchandise returns are refunded at the purchase price under the satisfaction guarantee, with exceptions: electronics (televisions, major appliances, projectors, computers, cameras, drones, camcorders, digital music players, tablets, smart watches, cellular phones) are accepted within 90 days from the date of purchase; custom products manufactured to a member's personal specifications cannot be returned or refunded except for warranty repair/replacement; gift cards, ticket items, e-certificates, gold and silver bars and bullion are non-refundable; cigarettes and alcohol are not accepted where prohibited by law. No general return deadline is stated for other merchandise.","guarantee":"Product and Membership Guarantee: on membership, Costco will cancel and refund the membership fee at any time if the member is dissatisfied; on merchandise, Costco guarantees satisfaction on every product it sells and will refund the purchase price, subject to the exceptions listed in the guarantee. Some products are also covered by Costco Technical & Warranty Service."},"decathlon":{"returns":"Members: 365 days from the date of purchase to return in store or by mail, with the purchase registered to the membership account at the time of the transaction. Non-members: 30 days, in store, with the original receipt. Items must be in like-new condition with original tags. Online purchases may be returned free at any Decathlon store in Canada or by mail; mail return fees are deducted from the refund: $8 plus taxes per order for standard items, $18 plus taxes for oversized items (over 30 kg or any dimension over 100 cm). Original shipping and delivery fees are non-refundable. Personalized products, opened or expired consumables and bear spray cannot be returned.","guarantee":"If a product is defective but no longer meets the return conditions due to wear and tear, the customer may be eligible for a claim under Decathlon's Warranty Policy.","priceMatch":"One-time price adjustment if an item is marked down within 14 days of the original purchase date, with the lower price still in effect at the time of the request and proof of purchase provided; the difference is credited to the original payment method. In-store purchases are adjusted in store; online purchases are adjusted by the customer service team only. Decathlon Pro purchases are excluded. No competitor price match is stated."},"globalgolf-ca":{"returns":"90-Day Return items are refunded via a GlobalGolf eGiftCard; other refunds are applied to the original form of payment (credited to an eGiftCard first where the order was paid partly by eGiftCard). Certified PreOwned clubs carry a 30-day 'Change Your Mind' return policy, and a 30-day Playability Guarantee applies on certain clubs: play the club for up to 30 days and return it in the same condition for a full refund.","guarantee":"Certified PreOwned clubs include a 12-month warranty (12-month limited warranty against manufacturing defects in materials and workmanship; GlobalGolf will repair the club, issue a credit for the full amount, or replace it), backed by a 6-point inspection, plus a 100 percent shipping damage guarantee.","tradeIn":"UTrade-In program: instant trade-in value online for clubs and tech items listed in the Golf PriceBook (values from The Golf Blue Book, in Canadian dollars); take credit toward a purchase, a gift certificate for later, or the cash option by cheque within 7-12 business days. Clubs must be in playable condition and free of defects or damage; iron sets must be consecutive (five to eight sequential irons, minimum 6 iron through PW). A shipping label is provided for most Canadian trades: pre-paid FedEx label on trade-ins valued at $149.00 or more; under $149.00 a $9.99 CAD shipping fee is deducted."},"canadian-pro-shop-online":{"returns":"Returns and exchanges within 90 days of the purchase date, on products unused and in the original packaging, for a full refund issued when the product is received (credit posts in 3 to 5 business days). Custom orders are final sale and cannot be exchanged or refunded; if a custom order has a defect, the team will work with the customer on a replacement. Demo and trade-in clubs are sold as-is and cannot be returned for a refund; a return for store credit may be accepted and must be started within 5 business days. Return shipping is paid by the customer unless Free Returns + Package Protection (Redo) was added at checkout, in which case the return label is free; original shipping charges are non-refundable. No restocking fee on most orders; custom orders that have moved into production carry a product-specific fee averaging 15% of the order value.","guarantee":"Every product sold carries a manufacturer's warranty, which Canadian Pro Shop Online honours: contact them with a defective product and they will take care of the warranty claim.","priceMatch":"Price match guarantee: will match or beat a competitor's advertised price on an identical item offered, with shipping rates taken into consideration; after an order is placed, the match is given as a gift card and is available until the item ships. Excludes clearance or end-of-season sales, competitor promo codes, custom products, demo or used products and discontinued lines; price matching on special events (grand openings, Black Friday, Boxing Day) is not guaranteed. 30-day price protection: if an item bought drops in price on their website within 30 days of the order, the difference is refunded as a gift card; excludes discontinued lines, demo clubs, limited-time promotions and promo codes."},"just-golf-stuff":{"returns":"Return within 30 days of the shipping date for a full refund; the cost to return products is the responsibility of the customer; the product must be unused and include all original packaging, and a used, damaged or defaced product is no longer suitable for a refund. All custom orders are final sale, with no refunds or exchanges (stated on the store's product pages).","guarantee":"Unless otherwise noted, products are covered by the manufacturer's warranty only; any grievance with the performance or quality of a product should be addressed with the manufacturer directly.","tradeIn":"JGS trade-in program: choose clubs in the trade-in tool, print the shipping label and drop the clubs at a carrier depot; the trade-in value is paid as a JGS gift certificate emailed once the trade-in is complete, processed within 5 business days of receipt. A $9.99 shipping fee is deducted from the trade-in amount for trade-ins under $150; trade-ins of $150 or more get a free shipping label. Clubs with severe damage, bent shafts, dents, rust, excessive wear, missing weights, cracked heads or ripped grips, and counterfeit clubs, are rejected. Under the trade-in terms, a customer unsatisfied with an updated valuation may request the return of their clubs within 7 business days."},"niagara-golf-warehouse":{"returns":"Product pages state a 30 Days Return Guarantee. Demo and used clubs cannot be returned for a refund; a qualifying demo or used club can be returned within 7 business days of delivery for store credit (stated in the store's own demo and used clubs guide). No dedicated returns policy page was found on the site in this pass, and return shipping cost is not stated on the pages read.","tradeIn":"Trade-in program: get an instant online quote for your clubs, ship them free with a prepaid label emailed to you, and receive store credit that can be spent right away across the store. On arrival the clubs are inspected; if the grading does not match, a revised value is offered and the customer can accept it, dispute the grade, or have the clubs returned. Junior sets bought at the store also earn 50% of the original price back as credit toward the next size up under the Junior Half-Back Program.","fitting":"TrackMan custom club fitting offered: $49.99 CAD per club section (driver, fairway wood, irons and hybrids, wedges, or putter; 45 to 60 minutes each) and $89.99 CAD for a full bag session of about 2 hours; the fitting quote is held for 14 days. The session fee buys the session and the data; outdoor fitting fees are not rebated with a purchase."},"golf-vault":{"fitting":"Custom golf club fittings are offered in the store's indoor fitting studio using TrackMan 4 with Titleist RCT premium golf balls; any product purchased following a fitting session is eligible for a discount. No fitting fee is stated on the page."},"par-tee-golf":{"returns":"All returns must be made within 7 days from the purchasing date, and all exchanges within 14 days from the purchasing date. Returns require the original invoice, original packaging, price tags and included items; products must be brand new with tags and not used or worn, and apparel refunds and exchanges are not accepted if the attached plastic tag is tampered with or altered. Returns and exchanges are subject to a restocking fee of 5% of the purchase price; payment is refunded to the original method of payment and a government-issued photo ID may be requested. Discounted product is not eligible for any refund unless it has quality defects. Sale and customized product orders are not eligible for cancellation. Return shipping cost is not stated."},"cobra-puma-ca":{"returns":"Returns must be requested within 30 days of receipt, and once a return request has been submitted, all returns must be received by COBRA PUMA Golf within 60 days of the original purchase to receive a refund. All products must be returned in new and unused condition: used product will not be accepted and will be returned to sender; golf clubs must be un-hit and custom-built golf clubs cannot be returned; apparel and accessories must be unworn with tags still on, and footwear returned in its original box. COBRA PUMA Golf emails a prepaid FedEx return label; shipping costs are not refunded. Allow a minimum of 15 days for the return to be received and processed; the refund is issued to the original payment method within 30 days of receipt. No exchanges are performed; returns are processed as a refund and a replacement order is placed separately. NOTE: the retailer's FAQ page states a different window (returns received within 120 days of the original purchase); the two pages disagree and both are recorded in the run log.","guarantee":"Limited One-Year Warranty on golf clubs: COBRA PUMA Golf warrants its products for one year from the date of purchase, and no more than two years from the manufacturer's release date of the product, against defects in materials or workmanship; warranty claims are only valid on products purchased new and unused from an authorized COBRA PUMA Golf retailer or distributor, and normal wear and tear and third-party alterations are not covered. Apparel, footwear and accessories carry a 1-year warranty with a purchase receipt; footwear carries a 1 or 2 year waterproof warranty depending on the style.","priceMatch":"No competitor price match is stated. Price protection on its own prices: if the price of an item bought on cobragolf.ca or ca.pumagolf.com is lowered within 7 days of purchase, COBRA PUMA Golf will honour the new price and refund the difference."},"taylormade-ca":{"returns":"Return an item within 30 days of receipt if not satisfied. All returned items must be in new and unused condition; returns are not accepted for custom-built golf clubs, final sale items, online exclusives, personalized golf balls, trade-in orders, or personalized accessories. Footwear and apparel returns are accepted unwashed, unworn and undamaged. Returns are inspected before credit is issued and must include the original packing slip; a refund can be expected within 30 days of the return being received, in the original form of payment. Shipping costs for returned orders are not refunded or credited. (Read from TaylorMade's published Purchase Terms and Conditions; the Canadian storefront's own terms page could not be opened separately in this pass.)","guarantee":"TaylorMade warrants to the original consumer that its golf clubs will be free from defects in materials and workmanship during normal and customary use for two (2) years from the original date of purchase, with proof of purchase. If a damaged or defective item is received from TaylorMade, it will be replaced at no additional cost.","tradeIn":"TaylorMade's published trade-in program terms state the Trade-In Program is not offered outside of the United States: trade-ins may only be made when purchasing on taylormadegolf.com and may only be sent from an address in the United States. No Canadian trade-in is offered in the terms read."},"mizuno-ca":{"returns":"A return merchandise authorization (RMA) is required for all returns, requested through the Mizuno Returns Portal. Returns may generally be initiated within 30 days of the product shipment date, and once initiated the item must be received within 2 weeks or the return is cancelled. Items must be new and unused, with the original packaging and tags. If Mizuno's shipping method is used, Mizuno provides a prepaid return label and deducts the $10 return label fee from the refund; shipping costs are non-refundable and restocking fees may apply. Refunds go to the original payment method and typically take up to 7 business days after the returned goods are received. Mizuno custom orders, including custom golf clubs, are not eligible for return or exchange; gift cards and special or limited release items are also non-returnable.","guarantee":"Certain Mizuno products identified by Mizuno Canada carry a limited warranty to the original purchaser: the product will be free from defects in workmanship and materials, under normal use, for the applicable warranty period beginning on the date of purchase; products not identified as carrying a limited warranty are sold as is. Mizuno's sole obligation is to replace the product with the same or a comparable product. Warranty service is obtained through the retailer or Mizuno Customer Support with dated proof of original purchase from Mizuno or an authorized retailer; repaired or replacement products are shipped to the customer at Mizuno's expense, with warranty work performed at Mizuno's Customer Support in Mississauga, Ontario."},"dunlop-sports-ca":{"returns":"New, unopened items can be returned within 30 days of delivery for a full refund of the returned items; shipping and handling fees will not be refunded. Returns are started in the returns portal with the order number and email; once the request is reviewed and approved, a prepaid return label is emailed, and items are returned in their original product packaging. If the return is the result of Dunlop's error, Dunlop Sports will compensate the return shipping. Custom-built and customized clubs are final sale and cannot be returned. Refunds are applied to the purchasing credit card within 5 to 10 business days of the return being accepted.","guarantee":"Cleveland Golf Canada Corp warrants its golf products to be free from defects in materials and workmanship for one year from the date of first retail sale if purchased from Cleveland Golf Canada Corp or a Cleveland Golf Canada Corp Authorized Reseller. The warranty does not apply to wear or damage from abnormal use, misuse, abuse, neglect or accident, or to products repaired or modified other than by Cleveland Golf Canada Corp; a club that has undergone normal modification such as re-shafting or re-gripping may be covered. At Cleveland Golf Canada Corp's option, defective products covered by the warranty will be repaired or replaced at no charge, returned through the authorized dealer from which they were purchased."},"titleist-ca":{"returns":"Return requests must be submitted within 30 days of the original purchase date. Golf balls are returned through the self-service returns portal; only special edition or stock golf balls are eligible, and personalized or customized golf balls are not eligible for return. For golf clubs, contact Customer Service within 30 days of receipt of the package; Titleist will not accept returns of custom spec clubs or stamped wedges. Golf gear and apparel are returned through the returns portal within 30 days, in new, unused and unaltered condition with all original labels and tags attached. All sales of personalized or custom products are final. Exchanges are not offered. Returned items are inspected; allow a minimum of 10 days for receipt and processing, and if approved, a refund within 60 days of Titleist's receipt of the returned products. Shipping and handling charges are not refundable.","guarantee":"Limited One-Year Warranty: Acushnet Company warrants its Titleist products for a period of one year from the date of purchase against defects in materials or workmanship; if a product fails for either reason, Acushnet will, at its option, repair it or replace it with an equivalent product at no charge. To claim, return the product to the place of purchase or any Titleist dealer with the original receipt and a written explanation of the defect, with a Return Authorization set up through a local golf shop; all parts of the product must be returned in original factory condition, and altering the club in any way voids the warranty. Tour-issued products are not covered under any warranty."},"greentee-golf-shop":{"returns":"Product pages state 14-day returns and a 100% Authentic Guarantee. No fuller returns policy page was read in this pass, and return shipping cost is not stated on the pages read."},"golf-stuff":{"tradeIn":"Trade-in guide: trade-ins usually earn a 25% bonus over Global Golf Guide valuations, assuming the clubs are evaluated in average or better condition. If you are not within driving distance of the store, email a list of what you would like to trade and Golf Stuff will email a prepaid shipping label; for trade-ins valued at less than $100, $10 is deducted to partially cover the cost of shipping. Only golf clubs and tech items listed in the Global Golf Guide or PGA Value Guide are accepted, all values in Canadian dollars; clubs must be in playable condition and free of defects or damage, and iron sets must be consecutively numbered. Once the clubs are received and inspected and approved, an e-gift card for the valued amount is emailed."},"capital-golf-exchange":{"tradeIn":"Trade-ins run through Capital Golf Exchange's own trade-in platform, SellMyClubs.com: enter your clubs, receive an offer, and choose cash or store credit toward your next club, shipping the clubs in or scheduling a local drop-off. Under the Risk-Free $20 Clubs program, a club bought from that program can be returned at any time for a $20 store credit toward a higher-value club, with no expiration on upgrades; the credit applies only to clubs originally purchased from the $20 Club program, and clubs must be returned within 30 days if exchanging for another $20 club."},"golfballs-ca":{"returns":"If you are not happy, return your order within 21 days for a full refund. Call or email first for a return authorization number. Balls must be unused and in their original packaging, and return shipping is paid by the customer. Defective or damaged items can be returned within 21 days of delivery for a full refund or replacement, and prepaid return labels are provided for defective items; shipping charges are refunded only when the return is due to GolfBalls.ca's error or a defective product. Returns for condition dissatisfaction on graded used balls are evaluated case by case."},"axglo":{"returns":"All electric golf push cart purchases are final sale and cannot be returned (stated on Axglo's electric golf push carts page). No return terms for manual push carts were stated on the pages read.","guarantee":"Axglo's electric push cart has a comprehensive 2-year warranty from the date of purchase covering manufacturing defects; it does not cover accidental damage or damage from abuse or misuse. Axglo lithium batteries are covered by a 2-year warranty. Warranty registration is available through the online warranty registration form after purchase."},"ernies-sports-experts":{"returns":"Product pages state hassle-free returns within 30 days of purchase. Per the store's FAQ: once the product is back in store the return is processed within 1 business day; if shipping a return back, in most cases a flat fee of $15 will be deducted from the return to cover the shipping costs of the return (oversized items determined case by case). Some items like underwear, socks, swimsuits and mouthguards are not returnable, and some items are final sale and not available for exchange. Online purchases can be returned in store.","priceMatch":"Product pages carry a Price Guarantee banner: \"The best price on the market, promised.\" No price match terms are stated on the pages read."},"skytrak-ca":{"guarantee":"Consumer Limited Warranty (authorized U.S. and Canada units): SkyTrak warrants the hardware will be free from defects in workmanship and materials, under normal consumer (non-commercial) use, for the lesser of six (6) months from the original purchase date or a total of 50,000 shots taken on the product. At registration, within thirty (30) days of original purchase, an extended warranty upgrade may optionally be purchased. At SkyTrak's sole discretion the remedy is repair or replacement with a comparable product or part, or a refund of the purchase price if neither is reasonably available. To obtain warranty service, contact the SkyTrak customer service center for a return authorization code and return the unit shipping prepaid, with proof of the date of original purchase and the return authorization code; shipments without the code will be refused and returned at the customer's expense. Opening the SkyTrak case voids the warranty."},"under-armour-ca":{"returns":"Returns and exchanges for items purchased from UnderArmour.ca, the UA app, or UA Brand House and Factory House stores are free within 60 days with proof of purchase. Items must be in their original condition: gear cannot be worn, used, washed, altered, or opened, must be returned with all original tags, and footwear must include the original shoe box in its original condition. A free shipping return label is printed at underarmour.ca/returnlabel and Canada returns ship via Purolator; online orders can also be returned or exchanged at any Brand House or Factory House location. Refunds are issued to the original method of payment; shipping is non-refundable. Returns take 10 to 14 business days to process. After 60 days, or without Under Armour proof of purchase, requests are reviewed case by case; without the original proof of purchase, an accepted return is valued at the last known selling price and refunded as an electronic UA Gift Card."},"ecco-ca":{"returns":"Online orders may be returned to ECCO Shoes Canada Inc. for a refund of the purchase price within 30 days, provided the item is unworn and all original packaging is intact; shipping and handling charges are not refundable. Items may be returned to any ECCO retail store in Canada for a refund if accompanied by a copy of the original invoice. ca.ecco.com can only accept returns of purchases made through its website; purchases made through a participating ECCO retailer or an ECCO retail store are returned to their original place of purchase.","guarantee":"ECCO's One-Year Limited Warranty applies solely to ECCO products purchased at ca.ecco.com or from authorized ECCO retailers, and is void if purchased from an unauthorized dealer. It covers stitching, all hardware (eyelets, hooks, buckles and ornaments), quality of leather (inconsistencies resulting in premature wear patterns), attachment of soles to the upper and of components of soles to one another, and durability of the outsole under normal wearing conditions. It does not cover material failure from excessive wear, unreasonable use, caustic chemicals, extreme heat or alterations, or leather not properly treated. ECCO evaluates the shoe (allow up to 2 weeks); if deemed defective, photos proving the shoes have been destroyed are required and a credit coupon is issued. ECCO does not offer repairs or refurbishment, and all ECCO warranty decisions are final."}};
+var TERM_FIELD_ORDER = [
+  ["returns", "Returns:"],
+  ["guarantee", "Guarantee:"],
+  ["priceMatch", "Price match:"],
+  ["tradeIn", "Trade in:"],
+  ["fitting", "Fitting:"]
+];
+var TERM_CARD_KEYS = ["returns", "guarantee", "priceMatch", "tradeIn", "fitting"];
+var TERM_FEATURED_KEYS = ["returns", "priceMatch"];
+function termsBlockHTML(terms, keys){
+  if(!terms) return "";
+  var lines = "";
+  TERM_FIELD_ORDER.forEach(function(f){
+    if(keys.indexOf(f[0]) === -1 || !terms[f[0]]) return;
+    lines += '<p class="term-line"><strong>' + f[1] + '</strong> ' + esc(terms[f[0]]) + '</p>';
+  });
+  if(!lines) return "";
+  return '<div class="terms">' + lines + '<p class="term-checked">Terms checked Nov 30, 2026.</p></div>';
+}
+function retailerTermsHTML(r){
+  return termsBlockHTML(RETAILER_TERMS[r.retailerId], TERM_CARD_KEYS);
+}
+/* The headline block's terms: the featured store's price match line
+   when it carries one, and the Terms checked line. The short returns
+   line renders in every store row of the price table, under its
+   shipping line (see shortReturnsHTML below). */
+function featuredTermsHTML(retailerName){
+  var r = RETAILER_BY_NAME[retailerName];
+  if(!r) return "";
+  var terms = RETAILER_TERMS[r.retailerId];
+  if(!terms || (!terms.returns && !terms.priceMatch)) return "";
+  var lines = "";
+  if(terms.priceMatch){
+    lines += '<p class="term-line"><strong>Price match:</strong> ' + esc(terms.priceMatch) + '</p>';
+  }
+  return '<div class="terms">' + lines + '<p class="term-checked">Terms checked Nov 30, 2026.</p></div>';
+}
+/* Short returns lines for the price table, keyed by retailer id and
+   derived from the recorded terms. Every store row renders its own
+   line under its shipping line and under its pickup line when it has
+   one. A retailer with no entry here renders the fallback line. The
+   full recorded returns texts stay in RETAILER_TERMS and power the
+   Retailers page. */
+var RETAILER_RETURNS_SHORT = {
+  "golf-town": "Returns: 30 days. Return shipping paid by the customer.",
+  "sporting-life": "Returns: 30 days. Return shipping paid by the customer.",
+  "canadian-pro-shop-online": "Returns: 90 days. Return shipping paid by the customer.",
+  "just-golf-stuff": "Returns: 30 days. Return shipping paid by the customer.",
+  "golfballs-ca": "Returns: 21 days. Return shipping paid by the customer.",
+  "cobra-puma-ca": "Returns: 30 days. Return shipping paid by the store.",
+  "dunlop-sports-ca": "Returns: 30 days. Return shipping paid by the store.",
+  "under-armour-ca": "Returns: 60 days. Return shipping paid by the store.",
+  "sport-chek": "Returns: 30 days.",
+  "canadian-tire": "Returns: 90 days.",
+  "decathlon": "Returns: 365 days for members, 30 days for non members.",
+  "taylormade-ca": "Returns: 30 days.",
+  "titleist-ca": "Returns: 30 days.",
+  "mizuno-ca": "Returns: 30 days.",
+  "ernies-sports-experts": "Returns: 30 days.",
+  "ecco-ca": "Returns: 30 days.",
+  "niagara-golf-warehouse": "Returns: 30 days.",
+  "par-tee-golf": "Returns: 7 days.",
+  "greentee-golf-shop": "Returns: 14 days.",
+  "costco": "Returns: no time limit stated.",
+  "axglo": "Returns: electric push carts are final sale."
+};
+function shortReturnsHTML(retailerName){
+  var r = RETAILER_BY_NAME[retailerName];
+  var line = "Returns: not stated.";
+  if(r && RETAILER_RETURNS_SHORT[r.retailerId]) line = RETAILER_RETURNS_SHORT[r.retailerId];
+  return '<span class="snote">' + esc(line) + '</span>';
+}
+
+/* Structured data for search engines, built from the same catalogue
+   record the visible pages render so the two never disagree. One
+   ItemList of every product; each product carries an Offer only when
+   it holds a recorded price, at its lowest recorded price and the
+   store that holds that read. */
+(function(){
+  var script = document.createElement("script");
+  script.id = "catalogue-json-ld";
+  script.type = "application/ld+json";
+  script.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: PRODUCTS.map(function(p, i){
+      var item = {
+        "@type": "Product",
+        name: productTitle(p.brand, p.model),
+        brand: { "@type": "Brand", name: p.brand }
+      };
+      if(p.lowestPriceCad != null && p.lowestRetailer != null){
+        item.offers = {
+          "@type": "Offer",
+          price: p.lowestPriceCad,
+          priceCurrency: "CAD",
+          seller: { "@type": "Organization", name: p.lowestRetailer }
+        };
+      }
+      return { "@type": "ListItem", position: i + 1, item: item };
+    })
+  });
+  document.head.appendChild(script);
+})();
+var LATEST_DATE = PRODUCTS.reduce(function(acc,p){
+  /* Only real calendar dates count as read dates. */
+  var best = acc;
+  if(isRealDate(p.readDate) && p.readDate > best) best = p.readDate;
+  p.reads.forEach(function(r){
+    if(isRealDate(r.readDate) && r.readDate > best) best = r.readDate;
+  });
+  return best;
+}, "");
+
+function panelDescriptor(p){
+  var parts = [p.category];
+  var singular = p.category.split(" ").map(function(w){ return w.replace(/s$/i, ""); }).join(" ");
+  if(p.subcategory && p.subcategory.toLowerCase() !== p.category.toLowerCase() &&
+    p.subcategory.toLowerCase() !== singular.toLowerCase()){
+    parts.push(p.subcategory);
+  }
+  if(p.generation) parts.push(p.generation);
+  return parts.map(function(x){ return esc(x); }).join(" · ");
+}
+function panelHTML(p){
+  return '<div class="panel">' +
+    '<span class="pbrand">' + esc(p.brand) + '</span>' +
+    '<span class="pmodel">' + esc(modelWithoutBrand(p.brand, p.model)) + '</span>' +
+    '<span class="psub">' + panelDescriptor(p) + '</span>' +
+    '</div>';
+}
+function tileHTML(p, roundSaves, useFlag){
+  var h = '<article class="tile" data-tile-sku="' + esc(p.skuId) + '">';
+  if(useFlag ? !!p.flagRetailer : p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
+  h += '<a class="panel-link" href="' + pathFor("product", p.skuId) + '" aria-label="View ' +
+    esc(productTitle(p.brand, p.model)) + '">';
+  if(p.photo){
+    h += '<span class="tile-photo"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
+      esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>';
+  }
+  h += panelHTML(p) + '</a>';
+  h += '<div class="body">';
+  if(useFlag && p.flagRetailer){
+    var showGradeF = p.anchorGrade != null && p.priceCad != null && cents(p.flagToCad) === cents(p.priceCad);
+    h += '<p class="price">';
+    if(showGradeF) h += '<span class="grade">' + esc(p.anchorGrade) + ' \u00b7</span>';
+    h += money(p.flagToCad);
+    var perBallFlag = perBallText(p, p.flagToCad);
+    if(perBallFlag){
+      h += '<span class="per-ball">' + perBallFlag + '</span>';
+    }
+    h += '</p>';
+    h += '<p class="pricenote">' + esc(p.flagRetailer) + ' · Read ' + fmtDate(p.flagReadDate) + '</p>';
+    h += '<p class="saves">Saves ' + (roundSaves ? moneyWhole(p.flagSavingCad) : money(p.flagSavingCad)) + '</p>';
+  } else if(p.lowestPriceCad != null){
+    var hasRange = p.storeCount >= 2 && p.highestPriceCad != null && p.highestPriceCad > p.lowestPriceCad;
+    var showGrade = p.anchorGrade != null && p.priceCad != null && cents(p.lowestPriceCad) === cents(p.priceCad);
+    h += '<p class="price">';
+    if(showGrade) h += '<span class="grade">' + esc(p.anchorGrade) + ' \u00b7</span>';
+    h += money(p.lowestPriceCad);
+    var perBallCard = perBallText(p, p.lowestPriceCad);
+    if(perBallCard){
+      h += '<span class="per-ball">' + perBallCard + '</span>';
+    }
+    h += '</p>';
+    h += '<p class="pricenote">' + esc(p.lowestRetailer) + ' · Read ' + fmtDate(p.lowestReadDate || p.readDate) + '</p>';
+    if(p.storeCount >= 2 && !hasRange){
+      h += '<p class="storecount">Read at ' + p.storeCount + ' stores</p>';
+    }
+    if(p.isDrop) h += '<p class="saves">Saves ' + (roundSaves ? moneyWhole(p.savingCad) : money(p.savingCad)) + '</p>';
+  } else {
+    h += '<p class="unpriced">Price not yet recorded</p>';
+  }
+  h += '<a class="see" href="' + pathFor("product", p.skuId) + '">SEE THE RECORD</a>';
+  h += '</div></article>';
+  return h;
+}
+function sectionHead(title, sub){
+  return '<div class="section-head"><h2>' + esc(title) + '</h2>' +
+    (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
+}
+
+/* Scorecard: one ruled grid. For every product with priced reads at two
+   or more retailers, take the latest read per retailer; spread is
+   highest minus lowest at store listed prices. Biggest first; top
+   three spreads of at least $10, fewer if fewer clear it, the single
+   biggest if none do. Columns are the union of retailers holding a
+   read in the shown rows, with SAVES last and blank cells where a
+   store has no read for that product. */
+function scorecardEntries(){
+  /* Held off the Scorecard until the cross store match is proven by the record. */
+  var SCORECARD_HOLD = ["srixon-zxi7-irons", "xxio-14-ladies-premium-set", "xxio-prime-royal-edition-irons"];
+  var entries = [];
+  PRODUCTS.forEach(function(p){
+    if(SCORECARD_HOLD.indexOf(p.skuId) !== -1) return;
+    var byRetailer = {};
+    p.reads.forEach(function(r){
+      if(r.priceCad == null) return;
+      var cur = byRetailer[r.retailer];
+      if(!cur || r.readDate >= cur.readDate) byRetailer[r.retailer] = r;
+    });
+    var names = Object.keys(byRetailer);
+    if(names.length < 2) return;
+    var prices = names.map(function(n){ return byRetailer[n].priceCad; });
+    var lowest = Math.min.apply(null, prices);
+    var highest = Math.max.apply(null, prices);
+    entries.push({
+      product:p, byRetailer:byRetailer, lowest:lowest, highest:highest,
+      spread:Math.round((highest - lowest) * 100) / 100
+    });
+  });
+  entries.sort(function(a,b){
+    if(b.spread !== a.spread) return b.spread - a.spread;
+    return a.product.model.localeCompare(b.product.model);
+  });
+  var qualifying = entries.filter(function(e){ return e.spread >= 10; });
+  return qualifying.length ? qualifying.slice(0,3) : entries.slice(0,1);
+}
+function scorecardHTML(){
+  var rows = scorecardEntries();
+  if(!rows.length) return "";
+  var present = {};
+  rows.forEach(function(e){
+    Object.keys(e.byRetailer).forEach(function(n){ present[n] = true; });
+  });
+  var cols = SCORECARD_ORDER.filter(function(n){ return present[n]; });
+  Object.keys(present).filter(function(n){ return SCORECARD_ORDER.indexOf(n) === -1; })
+    .sort().forEach(function(n){ cols.push(n); });
+  var grid = 'style="grid-template-columns:minmax(0,1.6fr) repeat(' + cols.length + ',minmax(0,1fr)) minmax(0,0.9fr)"';
+  var mobileGrid = 'style="grid-template-columns:repeat(' + (cols.length + 1) + ',minmax(0,1fr))"';
+  var h = '<div class="ruled scorecard">';
+  h += '<div class="r-head" ' + grid + ' aria-hidden="true"><span>PRODUCT</span>' +
+    cols.map(function(c){ return '<span class="r">' + esc(c.toUpperCase()) + '</span>'; }).join("") +
+    '<span class="r sc-saves-head">SAVES</span></div>';
+  rows.forEach(function(e, idx){
+    var p = e.product;
+    h += '<a class="r-row' + (idx > 0 ? ' bt' : '') + '" ' + grid + ' href="' + pathFor("product", p.skuId) + '" aria-label="View ' + esc(productTitle(p.brand, p.model)) + '">';
+    if(p.photo){
+      h += '<div class="r-first has-photo"><span class="sc-thumb"><img src="' + esc(p.photo.imageUrl) + '" alt="" loading="lazy"></span>' +
+        '<span class="r-text"><span class="pname">' + esc(productTitle(p.brand, p.model)) + '</span>' +
+        '<span class="psub">' + esc(p.subcategory) + ' · ' + esc(p.generation) + '</span></span></div>';
+    } else {
+      h += '<div class="r-first"><span class="pname">' + esc(productTitle(p.brand, p.model)) + '</span>' +
+        '<span class="psub">' + esc(p.subcategory) + ' · ' + esc(p.generation) + '</span></div>';
+    }
+    h += '<div class="r-cells" ' + mobileGrid + '>';
+    cols.forEach(function(c){
+      var read = e.byRetailer[c];
+      if(!read || read.priceCad == null){
+        h += '<div class="r-cell" aria-hidden="true"></div>';
+        return;
+      }
+      h += '<div class="r-cell"><span class="rlabel">' + esc(c.toUpperCase()) + '</span>';
+      if(c === p.lowestRetailer){
+        h += '<span class="cell-low">' + money(read.priceCad) + '</span>';
+      } else {
+        h += '<span class="cell-price">' + money(read.priceCad) + '</span>';
+      }
+      h += '</div>';
+    });
+    h += '<div class="r-cell right sc-saves"><span class="rlabel">SAVES</span>' +
+      '<span class="cell-saves">' + moneyWhole(e.spread) + '</span></div>';
+    h += '</div></a>';
+  });
+  h += '</div>';
+  return h;
+}
+
+/* Home */
+var flaggedState = { category:"All", sort:"saving" };
+/* Drop sort chips shared by Flagged today on Home and the Drops page:
+   Biggest saving, Lowest price and Highest price. Biggest saving is
+   the default on both lists. The chosen sort orders the cards inside
+   whichever category chip view is open on Home, and the All view top
+   three follows the same chosen order. On the Drops page the same
+   three chips order the full drop list. Products with no recorded
+   price stay last under every sort. */
+var DROP_SORT_CHIPS = [
+  { key:"saving", label:"Biggest saving" },
+  { key:"lowest", label:"Lowest price" },
+  { key:"highest", label:"Highest price" }
+];
+function dropSortChipsHTML(current, attr){
+  return DROP_SORT_CHIPS.map(function(chip){
+    var active = current === chip.key;
+    return '<button type="button" ' + attr + '="' + chip.key + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(chip.label) + '</button>';
+  }).join("");
+}
+function sortDropList(list, sortKey){
+  var copy = list.slice();
+  function priceOf(p){ return p.lowestPriceCad == null ? Infinity : p.lowestPriceCad; }
+  copy.sort(function(a,b){
+    var aMissing = a.lowestPriceCad == null;
+    var bMissing = b.lowestPriceCad == null;
+    if(aMissing !== bMissing) return aMissing ? 1 : -1;
+    if(aMissing && bMissing) return b.savingCad - a.savingCad;
+    if(sortKey === "highest"){
+      var hd = priceOf(b) - priceOf(a);
+      return hd !== 0 ? hd : b.savingCad - a.savingCad;
+    }
+    if(sortKey === "lowest"){
+      var ld = priceOf(a) - priceOf(b);
+      return ld !== 0 ? ld : b.savingCad - a.savingCad;
+    }
+    if(b.savingCad !== a.savingCad) return b.savingCad - a.savingCad;
+    return priceOf(a) - priceOf(b);
+  });
+  return copy;
+}
+function sortFlagList(list, sortKey){
+  var copy = list.slice();
+  function priceOf(p){ return p.flagToCad == null ? Infinity : p.flagToCad; }
+  copy.sort(function(a,b){
+    var aMissing = a.flagToCad == null;
+    var bMissing = b.flagToCad == null;
+    if(aMissing !== bMissing) return aMissing ? 1 : -1;
+    if(aMissing && bMissing) return b.flagSavingCad - a.flagSavingCad;
+    if(sortKey === "highest"){
+      var hd = priceOf(b) - priceOf(a);
+      return hd !== 0 ? hd : b.flagSavingCad - a.flagSavingCad;
+    }
+    if(sortKey === "lowest"){
+      var ld = priceOf(a) - priceOf(b);
+      return ld !== 0 ? ld : b.flagSavingCad - a.flagSavingCad;
+    }
+    if(b.flagSavingCad !== a.flagSavingCad) return b.flagSavingCad - a.flagSavingCad;
+    return priceOf(a) - priceOf(b);
+  });
+  return copy;
+}
+function flaggedSortChipsHTML(){
+  return dropSortChipsHTML(flaggedState.sort, "data-flagged-sort");
+}
+function flaggedChipsHTML(){
+  var counts = {};
+  DROPS.forEach(function(p){ counts[p.category] = (counts[p.category] || 0) + 1; });
+  function chip(name, count){
+    var active = flaggedState.category === name;
+    return '<button type="button" data-flagged-category="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(name) + ' <span class="cnt">· ' + count + '</span></button>';
+  }
+  var h = chip("All", DROPS.length);
+  CATEGORY_ORDER.forEach(function(c){
+    if(counts[c]) h += chip(c, counts[c]);
+  });
+  return h;
+}
+function flaggedListHTML(){
+  var base = flaggedState.category === "All"
+    ? DROPS.slice()
+    : DROPS.filter(function(p){ return p.category === flaggedState.category; });
+  var list = sortFlagList(base, flaggedState.sort);
+  if(flaggedState.category === "All") list = list.slice(0,6);
+  return '<div class="tile-grid">' + list.map(function(p){ return tileHTML(p, true, true); }).join("") + '</div>';
+}
+function bindFlaggedCategoryChips(){
+  var chips = document.querySelectorAll("[data-flagged-category]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      flaggedState.category = btn.getAttribute("data-flagged-category");
+      var chipWrap = document.getElementById("flagged-chips");
+      if(chipWrap){ chipWrap.innerHTML = flaggedChipsHTML(); }
+      var el = document.getElementById("flagged-results");
+      if(el){ el.innerHTML = flaggedListHTML(); }
+      bindFlaggedCategoryChips();
+    });
+  });
+}
+function bindFlaggedSortChips(){
+  var chips = document.querySelectorAll("[data-flagged-sort]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      flaggedState.sort = btn.getAttribute("data-flagged-sort");
+      var chipWrap = document.getElementById("flagged-sort-chips");
+      if(chipWrap){ chipWrap.innerHTML = flaggedSortChipsHTML(); }
+      var el = document.getElementById("flagged-results");
+      if(el){ el.innerHTML = flaggedListHTML(); }
+      bindFlaggedSortChips();
+    });
+  });
+}
+function bindHome(){
+  bindFlaggedCategoryChips();
+  bindFlaggedSortChips();
+}
+function homeHTML(){
+  var h = '';
+  h += '<div class="hero">' +
+    '<img src="' + HERO_DATA_URI + '" alt="A Canadian golf green at dawn, mist over the fairway, a red flag on the green">' +
+    '<div class="shade"></div>' +
+    '<div class="inner">' +
+    '<h2>Never overpay for your golf gear.</h2>' +
+    '<div class="cta"><a class="btn-red" href="' + pathFor("shop") + '">SHOP THE CATALOGUE</a></div>' +
+    '</div></div>';
+  h += '<div class="wrap">';
+  var trackedStorefronts = RETAILERS.filter(function(r){ return r.status.indexOf("Tracked") === 0; }).length;
+  var multiStore = PRODUCTS.filter(function(p){ return p.storeCount >= 2; }).length;
+  h += '<p class="coverage-line" style="color:var(--text);font-size:15px">For golfers who want the real price before they buy. We read Canadian golf stores daily, date every price, and we never sell the ranking.</p>';
+  h += '<p class="coverage-line" style="padding-top:8px">' + PRODUCTS.length + ' products tracked at ' + trackedStorefronts +
+    ' tracked storefronts. ' + multiStore + ' product' + (multiStore === 1 ? ' is' : 's are') +
+    ' read at more than one store.</p>';
+  h += '<section class="block" aria-label="The Scorecard" style="padding-top:48px">' +
+    '<div class="sc-card">' +
+    '<div class="sc-card-head"><h2 class="sc-title">The Scorecard</h2>' +
+    '<p class="sc-sub">Store listed prices, read ' + fmtDate(LATEST_DATE) + '.</p>' +
+    '<p class="sc-rule">The Scorecard lists the biggest price gaps between stores first.</p></div>' +
+    scorecardHTML() +
+    '</div></section>';
+  h += '<section class="block" aria-label="Price drops">' +
+    sectionHead("Flagged drops", "Flagged on reads from the last four days. Every card shows its read date.");
+  if(DROPS.length === 0){
+    h += '<p class="empty-note">No drops in the record yet. The first reads were taken on ' + fmtDate(LATEST_DATE) + '.</p>';
+  } else {
+    h += '<div id="flagged-results">' + flaggedListHTML() + '</div>';
+    if(DROPS.length > 3){
+      h += '<p style="margin-top:24px"><a class="back-link" href="' + pathFor("drops") + '">SEE ALL ' + DROPS.length + ' DROPS</a></p>';
+    }
+  }
+  h += '</section>';
+  h += '<section class="block" aria-label="Local rules">' +
+    sectionHead("Local rules", "Posted in the clubhouse, binding on the house.") +
+    '<div class="rules">' +
+    '<div class="rule"><h3>Prices as listed</h3><p>Prices are before tax, exactly as each store lists them. Tax is added at checkout and differs by province.</p></div>' +
+    '<div class="rule"><h3>From the store itself</h3><p>Prices are read from the retailer own store and dated. Marketplace listings never enter the record.</p></div>' +
+    '<div class="rule"><h3>Commission blind</h3><p>Stores are ordered by price, never by what a store pays us. The flag stands behind every number equally.</p></div>' +
+    '</div></section>';
+  h += '<div class="friday-band"><h2>The Friday Price Report</h2>' +
+    '<p>An email on Fridays when the record holds real drops. What actually got cheaper at Canadian stores that week, from the record, biggest saving first.</p>' +
+    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"band" }) + '</div>';
+  h += '</div>';
+  return h;
+}
+
+/* Shop */
+var shopState = {
+  category:"All", generation:"All", audience:"All",
+  catSort:null, hideUnpriced:false, filtersOpen:false, activeCategory:null,
+  search:"", techSub:"All", ballsSub:"All", brandSearch:"", retailer:null,
+  buildHand:"All", buildLoft:"All", buildFlex:"All",
+  ironHand:"All", ironFlex:"All", ironShaft:"All", ironMakeup:"All", page:1
+};
+/* The category the shop results were last painted for. The in category
+   brand search lives only in a single category view, so a change of
+   category clears it. */
+var lastShopCategory = "All";
+/* Driver build filters: the recorded build options (hand, loft and
+   flex) for the 104 Drivers in builds.csv, re imported on Dec 1, 2026
+   with the cleaned vocabularies: the flex values are the ten recorded
+   values (Regular, Stiff, X-Stiff, Ladies, Senior, Light, Lite, R2,
+   Soft Regular, SR) and the lofts stand in one decimal form. A row
+   whose record carries no options for a field holds an empty list
+   for it: the nine Drivers with no recorded flex options (among them
+   ping-prodi-g-driver and xxio-13-driver, whose anchors proved no
+   flex option is offered) match no Flex value, and a Driver with no
+   recorded options for a field never appears while that field's
+   filter is on. There is no shaft filter: shafts are recorded on
+   only part of the Drivers set. */
+var DRIVER_BUILD_INDEX = {"tm-qi4d-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff","Senior","Ladies"]},"tm-qi4d-max-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff"]},"tm-qi4d-ls-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["X-Stiff","Regular","Stiff"]},"cal-quantum-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff"]},"cal-quantum-td-driver":{"hands":["Left","Right"],"lofts":["8.0","9.0","10.5"],"flexes":["X-Stiff","Stiff"]},"cal-quantum-max-fast-driver":{"hands":["Right"],"lofts":["10.5","12.0"],"flexes":["Lite"]},"ping-g440-k-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff"]},"ping-g440-max-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["X-Stiff","Regular","Stiff"]},"tit-gts3-driver":{"hands":["Left","Right"],"lofts":["8.0","9.0","10.0"],"flexes":["X-Stiff","Stiff"]},"tit-gts2-driver":{"hands":["Left","Right"],"lofts":["8.0","9.0","10.0","11.0"],"flexes":["Lite","Regular","Stiff"]},"cobra-optm-x-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["X-Stiff","Lite","Regular","Stiff"]},"miz-jpx-one-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["X-Stiff","Regular","Stiff"]},"srixon-zxi-driver":{"hands":["Right"],"lofts":["9.0"],"flexes":["Stiff"]},"srixon-zxi-rkt-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"tm-qi35-driver":{"hands":["Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff"]},"tm-qi35-max-driver":{"hands":["Left","Right"],"lofts":["12.0"],"flexes":["Lite"]},"tm-qi10-driver":{"hands":["Left","Right"],"lofts":[],"flexes":[]},"cal-elyte-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff"]},"cal-paradym-ai-smoke-max-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"ping-g430-max-10k-driver":{"hands":["Left","Right"],"lofts":[],"flexes":[]},"ping-g430-max-driver":{"hands":["Left","Right"],"lofts":[],"flexes":[]},"tit-gt2-driver":{"hands":["Left","Right"],"lofts":["9.0","10.0","11.0"],"flexes":["Lite","Regular","Stiff"]},"tm-qi4d-max-lite-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Ladies","Senior","Regular"]},"cal-quantum-max-d-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff"]},"cobra-optm-ls-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Lite","Regular","Stiff","X-Stiff"]},"cobra-optm-max-k-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff","X-Stiff"]},"cobra-darkspeed-x-driver":{"hands":["Left","Right"],"lofts":["10.5"],"flexes":["Regular","Stiff"]},"pxg-lightning-max-10k-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Ladies","Senior","Regular","Stiff","X-Stiff"]},"ping-g-le4-driver":{"hands":["Left","Right"],"lofts":["11.5"],"flexes":["Ladies"]},"tit-gts4-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.0"],"flexes":["Ladies","Lite","Regular","Stiff","X-Stiff"]},"ping-g440-k-hl-driver":{"hands":["Left","Right"],"lofts":["10.5","12.0"],"flexes":["Lite"]},"srixon-zxi-rkt-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff","Senior"]},"srixon-zxi-rkt-ls-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"tit-gts300-mini-driver":{"hands":["Right","Left"],"lofts":["13.0"],"flexes":["Regular","Stiff","X-Stiff"]},"cal-quantum-td-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Stiff","X-Stiff"]},"cobra-king-tec-mini-driver":{"hands":["Right"],"lofts":["13.5"],"flexes":["Regular","Stiff","Lite","X-Stiff"]},"cobra-optm-max-d-driver":{"hands":["Left","Right"],"lofts":["10.5","12.0"],"flexes":["Lite","Regular"]},"pxg-lightning-tour-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Stiff"]},"pxg-lightning-tour-mid-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"cobra-ds-adapt-max-k-driver":{"hands":["Left","Right"],"lofts":["10.5"],"flexes":["Regular"]},"cobra-ds-adapt-x-driver":{"hands":["Left","Right"],"lofts":["10.5"],"flexes":["Regular","Stiff"]},"tm-sim2-max-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff"]},"tm-qi35-ls-driver":{"hands":["Left","Right"],"lofts":["8.0","9.0","10.5"],"flexes":["X-Stiff","Regular","Stiff"]},"tm-qi35-designer-gold-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"ping-prodi-g-driver":{"hands":["Right","Left"],"lofts":["15.0"],"flexes":[]},"tit-gt3-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.0"],"flexes":["Regular","Stiff","X-Stiff"]},"ping-g440-sft-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Soft Regular","Regular","Stiff","X-Stiff"]},"ping-g440-lst-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"tm-r7-quad-mini-driver":{"hands":["Right","Left"],"lofts":["11.5","13.5"],"flexes":["Regular","Stiff","X-Stiff"]},"tit-tsr1-driver":{"hands":["Right","Left"],"lofts":["10.0"],"flexes":["Senior","Regular"]},"cobra-ds-adapt-ls-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Stiff"]},"ping-g440-max-hl-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Soft Regular"]},"srixon-zxi-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Senior","Regular","Stiff"]},"wilson-dynapwr-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff"]},"cal-elyte-td-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"tit-gt1-driver":{"hands":["Right","Left"],"lofts":["9.0","10.0","12.0"],"flexes":["Regular"]},"wilson-dynapwr-max-plus-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Senior","Regular","Stiff"]},"wilson-dynapwr-ls-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"flexes":["Stiff","X-Stiff"]},"tit-gt1-womens-driver":{"hands":["Right","Left"],"lofts":["10.0","12.0"],"flexes":["Ladies"]},"xxio-14-driver":{"hands":["Right","Left"],"lofts":["10.5"],"flexes":["Regular"]},"ping-g440-sft-hl-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Soft Regular"]},"cal-reva-rise-driver":{"hands":["Right","Left"],"lofts":["10.5","12.5"],"flexes":["Ladies"]},"cal-quantum-max-fast-womens-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Ladies"]},"miz-st-g-440-driver":{"hands":["Right","Left"],"lofts":["9.5","10.5"],"flexes":["Stiff","X-Stiff"]},"miz-st-x-230-driver":{"hands":["Right","Left"],"lofts":["9.5","10.5","12.0"],"flexes":["Lite","Regular","Stiff","X-Stiff"]},"cal-quantum-mini-driver":{"hands":["Right","Left"],"lofts":["11.5","13.5"],"flexes":["Regular","Stiff","X-Stiff"]},"wilson-dynapwr-carbon-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"xxio-13-driver":{"hands":["Right","Left"],"lofts":["9.5","10.5","11.5"],"flexes":[]},"wilson-d7-xs-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular"]},"cal-quantum-max-d-womens-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Ladies"]},"tm-qi4d-max-womens-driver":{"hands":["Right"],"lofts":["12.0"],"flexes":["Ladies"]},"miz-jpx-one-select-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Stiff","X-Stiff"]},"xxio-prime-12-driver":{"hands":["Right"],"lofts":["11.5"],"flexes":["Regular"]},"miz-st-max-driver":{"hands":["Right"],"lofts":["9.5","10.5"],"flexes":["Regular","Stiff"]},"rife-rx7-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Senior"]},"tm-qi35-max-lite-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular","Senior"]},"tm-qi4d-max-lite-womens-driver":{"hands":["Right"],"lofts":["10.5","12.0"],"flexes":["Ladies"]},"tm-qi4d-shadowfall-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Stiff","Regular"]},"cal-elyte-x-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Stiff","Regular"]},"cal-elyte-max-fast-driver":{"hands":["Right"],"lofts":["12.0"],"flexes":["Regular"]},"honma-beres-black-driver":{"hands":["Right"],"lofts":["9.5","10.5"],"flexes":["Regular","Stiff"]},"honma-tw777-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Stiff","Regular"]},"honma-beres-5-star-ladies-driver":{"hands":["Right"],"lofts":["11.5"],"flexes":["Ladies"]},"honma-beres-aizu-5-star-mens-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular"]},"honma-beres-10-3-star-ladies-driver":{"hands":["Right"],"lofts":["11.5"],"flexes":["Ladies"]},"honma-beres-10-3-star-mens-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular"]},"clev-hibore-xl-lite-driver":{"hands":[],"lofts":[],"flexes":[]},"tour-edge-hot-launch-max-d-driver":{"hands":[],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff","Senior"]},"cobra-air-x-offset-driver":{"hands":[],"lofts":[],"flexes":[]},"inesis-100-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular"]},"inesis-max-500-driver":{"hands":["Right","Left"],"lofts":["12.0"],"flexes":["Regular","Stiff"]},"inesis-tour-900-driver":{"hands":["Right","Left"],"lofts":["10.5"],"flexes":["Regular","Stiff"]},"inesis-100-driver-lh":{"hands":["Left"],"lofts":["14.0"],"flexes":[]},"srixon-zxi-ls-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"clev-hibore-xl-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"xxio-13-ladies-driver":{"hands":["Right"],"lofts":["10.5","11.5","12.5","13.5"],"flexes":["Ladies"]},"xxio-14-ladies-driver":{"hands":["Right"],"lofts":["10.5","11.5","12.5","13.5"],"flexes":["Ladies"]},"xxio-prime-driver":{"hands":["Right"],"lofts":["10.5","11.5"],"flexes":["Regular"]},"xxio-prime-royal-edition-driver":{"hands":["Right"],"lofts":["9.5","10.5"],"flexes":["Regular"]},"srixon-zxi-rkt-max-womens-driver":{"hands":["Right"],"lofts":["12.0"],"flexes":["Ladies"]},"tit-gt280-mini-driver":{"hands":["Right","Left"],"lofts":["13.0"],"flexes":["Regular","Stiff","X-Stiff"]},"cobra-ds-adapt-max-d-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Senior","Regular","Stiff"]},"cobra-aerojet-50th-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]}};
+var PRODUCT_BUILD = {"cal-apex-ai200-copper-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Dynamic Gold MID 100"]},"cal-apex-ai200-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold MID 100"]},"cal-apex-ai300-copper-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Dynamic Gold MID 90"]},"cal-apex-ai300-irons":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-AW"],"shafts":[]},"cal-apex-cb-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["Nippon NS Pro Modus Tour 115"]},"cal-apex-mb-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold 120 Tour Issue"]},"cal-apex-pro-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["TRUE TEMPER DYNAMIC GOLD MID 115 STEEL"]},"cal-apex-ti-fusion-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold MID 115 Gunmetal"]},"cal-elyte-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["DENCHAR50"]},"cal-elyte-hl-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["KBS MAX 80"]},"cal-elyte-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Vector 80","True Temper Vector 90"]},"cal-elyte-max-fast-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["12.0"],"makeups":[],"shafts":["Vista Pro"]},"cal-elyte-td-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"cal-elyte-x-driver":{"flexes":["Stiff","Regular"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Vista Pro"]},"cal-elyte-x-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Vector 80","True Temper Vector 90"]},"cal-mavrik-max-22-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["6-PW,AW"],"shafts":["Project X Catalyst Graphite"]},"cal-paradym-ai-smoke-max-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["TENSEI CR BLU 50"]},"cal-paradym-star-irons":{"flexes":["Regular","Senior"],"hands":["Right"],"lofts":[],"makeups":["6-PW,AW"],"shafts":["UST MAMIYA ATTAS SPEED SERIES 50"]},"cal-quantum-max-d-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Project X Denali Frost Silver 50 graphite"]},"cal-quantum-max-d-womens-driver":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":[]},"cal-quantum-max-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Project X Denali Frost Silver 50 graphite"]},"cal-quantum-max-fast-driver":{"flexes":["Lite"],"hands":["Right"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["VANQ 40"]},"cal-quantum-max-fast-irons":{"flexes":["Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["6-PW,AW,GW"],"shafts":["Mitsubishi Vanquish 40"]},"cal-quantum-max-fast-womens-driver":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":[]},"cal-quantum-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["KBS MAX 90 (QTM)"]},"cal-quantum-max-os-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Elevate 85 (PTIP)"]},"cal-quantum-mini-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["11.5","13.5"],"makeups":[],"shafts":[]},"cal-quantum-td-driver":{"flexes":["X-Stiff","Stiff"],"hands":["Left","Right"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":["DENALI FROST 50","VENTUS BLACK 6","VENTUS BLACK 7"]},"cal-quantum-td-max-driver":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Fujikura Ventus Black/Charcoal 60 graphite"]},"cal-reva-rise-driver":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":["10.5","12.5"],"makeups":[],"shafts":[]},"cal-x-forged-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold MID 115"]},"cal-x-forged-max-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW"],"shafts":["True Temper Dynamic Gold MID 100"]},"clev-halo-xl-full-face-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"clev-hibore-xl-driver":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"clev-hibore-xl-lite-driver":{"flexes":[],"hands":[],"lofts":[],"makeups":[],"shafts":["ALDILA ASCENT PL 40"]},"clev-launcher-max-irons":{"flexes":["Senior"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"clev-launcher-uhx-irons":{"flexes":["Regular","Stiff"],"hands":["Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"clev-launcher-xl-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"clev-zipcore-xl-irons":{"flexes":["Regular","Stiff","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["UST Mamiya Helium Nanocore 60","Helium Nanocore IP 60"]},"cobra-3dp-mb-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","4-PW,GW","5-PW","5-PW,GW","6-PW","6-PW,GW"],"shafts":[]},"cobra-3dp-tour-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","4-PW,GW","5-PW","5-PW,GW","6-PW","6-PW,GW"],"shafts":[]},"cobra-3dp-x-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","4-PW,GW","5-PW","5-PW,GW","6-PW","6-PW,GW"],"shafts":[]},"cobra-aerojet-50th-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["UST Mamiya LIN-Q M40X 6F4","UST Mamiya LIN-Q M40X 6F3 Blue"]},"cobra-air-x-2-combo-irons":{"flexes":["Senior"],"hands":["Right"],"lofts":[],"makeups":["5H,6H,7-PW,GW"],"shafts":["Cobra Ultralite 45g"]},"cobra-air-x-2-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-air-x-2-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["6-PW,SW"],"shafts":["Ultralite 45 Ladies"]},"cobra-air-x-combo-irons":{"flexes":["Regular","Stiff","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["4H,5H,6-PW"],"shafts":["COBRA ULTRALITE"]},"cobra-air-x-combo-set":{"flexes":["Regular","Stiff","Lite"],"hands":["Right","Left"],"lofts":[],"makeups":["4H,5H,6-PW","5H,6H,7-GW"],"shafts":[]},"cobra-air-x-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["Cobra Ultralite"]},"cobra-air-x-offset-driver":{"flexes":[],"hands":[],"lofts":[],"makeups":[],"shafts":[]},"cobra-baffler-combo-irons":{"flexes":["Regular","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["4H,5H,6-PW"],"shafts":["Cobra 2025 Ultralite 50g"]},"cobra-darkspeed-x-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["10.5"],"makeups":[],"shafts":["LINQ BLU"]},"cobra-ds-adapt-combo-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5H,6-PW,GW"],"shafts":[]},"cobra-ds-adapt-irons":{"flexes":["Regular","Stiff"],"hands":["Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-ds-adapt-ls-driver":{"flexes":["Stiff"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"cobra-ds-adapt-max-d-driver":{"flexes":["Senior","Regular","Stiff"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["Project X Denali Red 50","Project X Denali Blue 60","Project X Denali Black 60","UST LINQ Red 5F2","MCA Vanquish 40","MCA Bassara E42 x5ct Lite","Fujikura Pro Black 60g"]},"cobra-ds-adapt-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-ds-adapt-max-k-driver":{"flexes":["Regular"],"hands":["Left","Right"],"lofts":["10.5"],"makeups":[],"shafts":["DENBLU","DENRED"]},"cobra-ds-adapt-max-ladies-irons":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,SW"],"shafts":[]},"cobra-ds-adapt-x-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["10.5"],"makeups":[],"shafts":["DENBLU"]},"cobra-f-max-airspeed-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-king-cb-mb-irons":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS $-Taper 120","Project X 6.5"]},"cobra-king-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-king-max-combo-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5H,6-GW"],"shafts":["KBS PGI 75"]},"cobra-king-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-king-tec-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["4-PW"],"shafts":[]},"cobra-king-tec-mini-driver":{"flexes":["Regular","Stiff","Lite","X-Stiff"],"hands":["Right"],"lofts":["13.5"],"makeups":[],"shafts":["MCA Kai'li Dark Waves Blue 60"]},"cobra-king-tec-x-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-king-tour-black-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS $-Taper 120"]},"cobra-king-tour-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["4-PW"],"shafts":[]},"cobra-ltdx-combo-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5H,6-PW,GW"],"shafts":["KBS PGI 75"]},"cobra-ltdx-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-optm-ls-driver":{"flexes":["Lite","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"cobra-optm-max-d-driver":{"flexes":["Lite","Regular"],"hands":["Left","Right"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["Kaili Red","Vanquish"]},"cobra-optm-max-k-driver":{"flexes":["Lite","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"cobra-optm-x-driver":{"flexes":["X-Stiff","Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Denali Frost Black","Denali Frost Blue","Kaili Blue","Kaili Red","Kaili White"]},"cobra-radspeed-s-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["5-GW"],"shafts":[]},"epon-personal-premium-45th-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"honma-beres-09-3-star-ladies-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":["6-11,SW"],"shafts":[]},"honma-beres-09-4-star-ladies-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":["6-11,SW"],"shafts":[]},"honma-beres-09-4-star-mens-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-11,AS"],"shafts":[]},"honma-beres-10-3-star-ladies-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["11.5"],"makeups":[],"shafts":[]},"honma-beres-10-3-star-ladies-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":["7-10,SW"],"shafts":[]},"honma-beres-10-3-star-mens-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":[]},"honma-beres-10-3-star-mens-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-11,AS"],"shafts":[]},"honma-beres-5-star-ladies-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["11.5"],"makeups":[],"shafts":[]},"honma-beres-aizu-5-star-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["6-11,SW"],"shafts":[]},"honma-beres-aizu-5-star-mens-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":[]},"honma-beres-black-driver":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":["9.5","10.5"],"makeups":[],"shafts":[]},"honma-tw777-driver":{"flexes":["Stiff","Regular"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"honma-tw777-pcb-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["6-10"],"shafts":[]},"inesis-100-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":["graphite (carbon) shaft"]},"inesis-100-driver-lh":{"flexes":[],"hands":["Left"],"lofts":["14.0"],"makeups":[],"shafts":["carbon fiber shaft"]},"inesis-500-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"inesis-max-500-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["12.0"],"makeups":[],"shafts":["graphite shaft"]},"inesis-tour-900-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["10.5"],"makeups":[],"shafts":["graphite shaft"]},"miz-jpx-one-driver":{"flexes":["X-Stiff","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Tensei Black","Tensei Blue"]},"miz-jpx-one-select-driver":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"miz-jpx925-forged-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS C-Taper Lite"]},"miz-jpx925-hm-black-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-jpx925-hm-hl-combo-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-jpx925-hm-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"miz-jpx925-hm-pro-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["Mitsubishi MMT 85"]},"miz-mx-speed-metal-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["KBS MAX 80g"]},"miz-pro-241-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["4-PW"],"shafts":[]},"miz-pro-26-fli-hi":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-m13-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-m15-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-s1-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-s3-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-s4-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-st-g-440-driver":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.5","10.5"],"makeups":[],"shafts":[]},"miz-st-max-driver":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":["9.5","10.5"],"makeups":[],"shafts":[]},"miz-st-x-230-driver":{"flexes":["Lite","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.5","10.5","12.0"],"makeups":[],"shafts":[]},"ping-blueprint-s-irons":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-PW"],"shafts":[]},"ping-blueprint-t-irons":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"ping-g-le4-combo-irons":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":[],"makeups":["5H,6H,7-9,PW,SW"],"shafts":["PING ALTA LE LADIES"]},"ping-g-le4-driver":{"flexes":["Ladies"],"hands":["Left","Right"],"lofts":["11.5"],"makeups":[],"shafts":["ALTA LE D LITE"]},"ping-g430-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,45"],"shafts":["PING ALTA CB Black (-0.5\" SHORT)"]},"ping-g430-max-10k-driver":{"flexes":[],"hands":["Left","Right"],"lofts":[],"makeups":[],"shafts":[]},"ping-g430-max-driver":{"flexes":[],"hands":["Left","Right"],"lofts":[],"makeups":[],"shafts":[]},"ping-g440-irons":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,UW"],"shafts":["AWT 3.0"]},"ping-g440-k-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["ALTA CB BLUE"]},"ping-g440-k-hl-driver":{"flexes":["Lite"],"hands":["Left","Right"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["ALTA QUICK 35 D"]},"ping-g440-lst-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"ping-g440-max-driver":{"flexes":["X-Stiff","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["CB 50 BLU","DEN RED 60","T2.0 CRM 65"]},"ping-g440-max-hl-driver":{"flexes":["Soft Regular"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"ping-g440-sft-driver":{"flexes":["Soft Regular","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"ping-g440-sft-hl-driver":{"flexes":["Soft Regular"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"ping-g730-irons":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,UW","6-PW,UW,50"],"shafts":[]},"ping-g740-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,UW"],"shafts":["PING AWT 3.0"]},"ping-g740-midnight-black-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,50"],"shafts":["PING AWT 3.0"]},"ping-i230-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"ping-i240-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":["Nippon NS PRO Modus3 Tour 115"]},"ping-i540-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,UW"],"shafts":["True Temper Dynamic Gold MID 100","True Temper Dynamic Gold MID S300"]},"ping-prodi-g-driver":{"flexes":[],"hands":["Right","Left"],"lofts":["15.0"],"makeups":[],"shafts":[]},"ping-prodi-g-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":[],"shafts":[]},"pxg-0311-p-gen6-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["Dynamic Gold MID 115"]},"pxg-gen8-0311xp-chrome-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-GW"],"shafts":["Dynamic Gold 95"]},"pxg-lightning-max-10k-driver":{"flexes":["Ladies","Senior","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Project X Cypher 2.0 40","Project X Denali Frost Blue"]},"pxg-lightning-tour-driver":{"flexes":["Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Denali Frost Blue 50"]},"pxg-lightning-tour-mid-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Denali Frost Blue 50"]},"rife-rx7-driver":{"flexes":["Senior"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["graphite shaft"]},"srixon-zxi-driver":{"flexes":["Stiff"],"hands":["Right"],"lofts":["9.0"],"makeups":[],"shafts":["Fujikura Ventus TR Blue 6 Graphite"]},"srixon-zxi-ls-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":[]},"srixon-zxi-max-driver":{"flexes":["Senior","Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"srixon-zxi-rkt-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Kaili Dark Waves Blue"]},"srixon-zxi-rkt-ls-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":[]},"srixon-zxi-rkt-max-driver":{"flexes":["Regular","Stiff","Senior"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Mitsubishi Kai'li Dark Waves Red CB 50"]},"srixon-zxi-rkt-max-womens-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["12.0"],"makeups":[],"shafts":[]},"srixon-zxi4-graphite-irons":{"flexes":["Regular","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-PW"],"shafts":[]},"srixon-zxi4-steel-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-PW","5-AW"],"shafts":[]},"srixon-zxi5-irons":{"flexes":["Regular","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"srixon-zxi5-plus-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-AW"],"shafts":[]},"srixon-zxi5-steel-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"srixon-zxi7-black-chrome-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"srixon-zxi7-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold Mid 115"]},"srixon-zxir-hl-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW","5-PW,AW","6-PW","6-PW,AW"],"shafts":[]},"srixon-zxir-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"tit-gt1-driver":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":["9.0","10.0","12.0"],"makeups":[],"shafts":[]},"tit-gt1-womens-driver":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":["10.0","12.0"],"makeups":[],"shafts":[]},"tit-gt2-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.0","11.0"],"makeups":[],"shafts":["Denali Red","Tensei Blue"]},"tit-gt280-mini-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["13.0"],"makeups":[],"shafts":["Mitsubishi Tensei 1K Blue 65g","Mitsubishi Tensei 1K Black 75g"]},"tit-gt3-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.0"],"makeups":[],"shafts":[]},"tit-gts2-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["8.0","9.0","10.0","11.0"],"makeups":[],"shafts":["Tensei 1K Blue 55","Tensei 1K Red 55","Tensei 1K White 65","Titan 60"]},"tit-gts3-driver":{"flexes":["X-Stiff","Stiff"],"hands":["Left","Right"],"lofts":["8.0","9.0","10.0"],"makeups":[],"shafts":["Tensei 1K Blue 55","Tensei 1K White 65","Titan 60"]},"tit-gts300-mini-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["13.0"],"makeups":[],"shafts":["Mitsubishi Tensei 1K Blue RIP 65","Tensei 1K White RIP 75"]},"tit-gts4-driver":{"flexes":["Ladies","Lite","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.0"],"makeups":[],"shafts":["Mitsubishi Tensei 1K White, Blue and Red RIP"]},"tit-t100-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-P"],"shafts":["AMT White G2"]},"tit-t150-black-vapor-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper AMT Silver Onyx"]},"tit-t150-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper AMT Tour Silver S300"]},"tit-t150-oil-can-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper AMT Silver Onyx Gen 2"]},"tit-t200-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["Mitsubishi Tensei AV Red AM2"]},"tit-t250-black-vapor-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-P"],"shafts":["True Temper AMT Black Onyx"]},"tit-t250-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper AMT Black S300"]},"tit-t250-launch-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["NS Pro 750GH","NIP Modus 3 Tour 105"]},"tit-t350-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["True Temper AMT Red R300","True Temper AMT Red S300"]},"tit-t350-oil-can-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["True Temper AMT Red Onyx Gen 2"]},"tit-t400-irons":{"flexes":["Regular","Stiff","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["6-PW,W,W2"],"shafts":[]},"tit-tsr1-driver":{"flexes":["Senior","Regular"],"hands":["Right","Left"],"lofts":["10.0"],"makeups":[],"shafts":[]},"tm-p770-irons":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"tm-p790-2023-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS Tour Steel 120","MITSUBISHI MMT 65"]},"tm-p790-2025-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS Tour Lite"]},"tm-p790-shadowfall-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"tm-p7cb-irons":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-AW"],"shafts":[]},"tm-p7mb-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["3-PW","4-PW","5-PW","6-PW"],"shafts":[]},"tm-p7mc-2023-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["3-PW"],"shafts":["KBS Tour Steel 120"]},"tm-qi-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"tm-qi-max-combo-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["6-PW,AW,4H,5H"],"shafts":[]},"tm-qi-max-hl-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"tm-qi-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["KBS Max 85 MT"]},"tm-qi10-driver":{"flexes":[],"hands":["Left","Right"],"lofts":[],"makeups":[],"shafts":[]},"tm-qi35-designer-gold-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Diamana 60"]},"tm-qi35-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Fujikura Ventus Blue"]},"tm-qi35-ls-driver":{"flexes":["X-Stiff","Regular","Stiff"],"hands":["Left","Right"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":["KAILI BLU","KAILI WHT"]},"tm-qi35-max-driver":{"flexes":["Lite"],"hands":["Left","Right"],"lofts":["12.0"],"makeups":[],"shafts":["AIRSPEED"]},"tm-qi35-max-lite-driver":{"flexes":["Regular","Senior"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":["Mitsubishi Vanquish 4","Fujikura Air Speeder 50","UST Mamiya 5"]},"tm-qi4d-driver":{"flexes":["Regular","Stiff","X-Stiff","Senior","Ladies"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":["Mitsubishi REAX"]},"tm-qi4d-ls-driver":{"flexes":["X-Stiff","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["LR60","MR60"]},"tm-qi4d-max-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["HR50","MR50"]},"tm-qi4d-max-lite-driver":{"flexes":["Ladies","Senior","Regular"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["Mitsubishi REAX 40 Mid Rotation Blue"]},"tm-qi4d-max-lite-womens-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["Mitsubishi Reax 40 Blue Ladies"]},"tm-qi4d-max-womens-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["12.0"],"makeups":[],"shafts":[]},"tm-qi4d-shadowfall-driver":{"flexes":["Stiff","Regular"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Mitsubishi Reax 50"]},"tm-r7-quad-mini-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["11.5","13.5"],"makeups":[],"shafts":[]},"tm-rors-proto-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-P"],"shafts":["Project X T","Modus Tour"]},"tm-sim2-max-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Ventus Blue 5"]},"tm-sim2-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"tour-edge-hot-launch-c522-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,SW"],"shafts":[]},"tour-edge-hot-launch-max-d-driver":{"flexes":["Regular","Stiff","Senior"],"hands":[],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"us-kids-rs2-yard-club":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":[],"shafts":[]},"wilson-d7-xs-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":[]},"wilson-d7-xs-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["UST Mamiya Helium"]},"wilson-dynapower-forged-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["KBS Tour Lite"]},"wilson-dynapwr-carbon-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"wilson-dynapwr-graphite-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"wilson-dynapwr-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["KBS Max Ultralite"]},"wilson-dynapwr-ls-driver":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":[]},"wilson-dynapwr-max-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"wilson-dynapwr-max-irons":{"flexes":["Regular","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"wilson-dynapwr-max-plus-driver":{"flexes":["Senior","Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"wilson-dynapwr-max-steel-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["KBS Max 80"]},"wilson-staff-model-cb-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"wilson-staff-model-xb-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["NIPPON MODUS TOUR 110"]},"xxio-13-driver":{"flexes":[],"hands":["Right","Left"],"lofts":["9.5","10.5","11.5"],"makeups":[],"shafts":[]},"xxio-13-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["6-PW"],"shafts":[]},"xxio-13-ladies-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["10.5","11.5","12.5","13.5"],"makeups":[],"shafts":[]},"xxio-14-combo-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5H,6H,7-PW,AW"],"shafts":["HYB (XXIO MP-1400 40g) / IR (XXIO MP-1400 48g)"]},"xxio-14-driver":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":["10.5"],"makeups":[],"shafts":[]},"xxio-14-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,SW","6-PW"],"shafts":[]},"xxio-14-irons-6pw":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["6-PW"],"shafts":["XXIO MP-1400 48g"]},"xxio-14-ladies-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["10.5","11.5","12.5","13.5"],"makeups":[],"shafts":[]},"xxio-14-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["7-PW,SW"],"shafts":[]},"xxio-prime-12-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["11.5"],"makeups":[],"shafts":[]},"xxio-prime-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5","11.5"],"makeups":[],"shafts":[]},"xxio-prime-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["7-PW"],"shafts":[]},"xxio-prime-royal-edition-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["9.5","10.5"],"makeups":[],"shafts":[]},"xxio-prime-royal-edition-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,AW,SW","7-PW,AW,SW"],"shafts":[]},"xxio-prime-royal-edition-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["7-PW,SW","5-PW,SW"],"shafts":[]}};
+var NOTE_BUILD_SKUS = ["cal-elyte-hl-irons","cal-elyte-x-irons","miz-jpx925-forged-irons","tm-sim2-max-irons","clev-zipcore-xl-irons","srixon-zxi7-irons"];
+function driversInView(){
+  return shopState.category === "Drivers";
+}
+function driverBuildActive(){
+  return shopState.buildHand !== "All" || shopState.buildLoft !== "All" || shopState.buildFlex !== "All";
+}
+function driverMatchesBuild(p){
+  var rec = DRIVER_BUILD_INDEX[p.skuId];
+  if(!rec) return false;
+  if(shopState.buildHand !== "All" && rec.hands.indexOf(shopState.buildHand) === -1) return false;
+  if(shopState.buildLoft !== "All" && rec.lofts.indexOf(shopState.buildLoft) === -1) return false;
+  if(shopState.buildFlex !== "All" && rec.flexes.indexOf(shopState.buildFlex) === -1) return false;
+  return true;
+}
+/* Build filter values and counts narrow inside the shopper's current
+   selection: the count on a chip in one row is the number of covered
+   Drivers whose recorded options include the value and that also
+   match the selections standing in the other two rows. A value with
+   no offering under the current selections carries no count, so its
+   chip is not rendered; the ALL chips keep their plain behaviour.
+   Hand reads Right then Left, Loft reads in numeric order, and Flex
+   reads most covered first. */
+function driverBuildOptions(){
+  function matchesOthers(rec, skip){
+    if(skip !== "hand" && shopState.buildHand !== "All" && rec.hands.indexOf(shopState.buildHand) === -1) return false;
+    if(skip !== "loft" && shopState.buildLoft !== "All" && rec.lofts.indexOf(shopState.buildLoft) === -1) return false;
+    if(skip !== "flex" && shopState.buildFlex !== "All" && rec.flexes.indexOf(shopState.buildFlex) === -1) return false;
+    return true;
+  }
+  function countsFor(field, skip){
+    var counts = {};
+    Object.keys(DRIVER_BUILD_INDEX).forEach(function(sku){
+      var rec = DRIVER_BUILD_INDEX[sku];
+      if(!matchesOthers(rec, skip)) return;
+      rec[field].forEach(function(v){ counts[v] = (counts[v] || 0) + 1; });
+    });
+    return counts;
+  }
+  var handCounts = countsFor("hands", "hand");
+  var loftCounts = countsFor("lofts", "loft");
+  var flexCounts = countsFor("flexes", "flex");
+  var hands = ["Right", "Left"].filter(function(n){ return handCounts[n] > 0; })
+    .map(function(n){ return { name:n, count:handCounts[n] }; });
+  var lofts = Object.keys(loftCounts).sort(function(a, b){
+    var na = parseFloat(a), nb = parseFloat(b);
+    if(na !== nb) return na - nb;
+    if(a.length !== b.length) return a.length - b.length;
+    return a < b ? -1 : a > b ? 1 : 0;
+  }).map(function(n){ return { name:n, count:loftCounts[n] }; });
+  var flexes = Object.keys(flexCounts).map(function(n){ return { name:n, count:flexCounts[n] }; })
+    .sort(function(a, b){
+      if(a.count !== b.count) return b.count - a.count;
+      return a.name.localeCompare(b.name);
+    });
+  return { hands:hands, lofts:lofts, flexes:flexes };
+}
+function buildChipsHTML(group){
+  var opts = driverBuildOptions();
+  var list = group === "hand" ? opts.hands : group === "loft" ? opts.lofts : opts.flexes;
+  var current = group === "hand" ? shopState.buildHand : group === "loft" ? shopState.buildLoft : shopState.buildFlex;
+  var attr = "data-build-" + group;
+  function chip(name, count){
+    var active = current === name;
+    return '<button type="button" ' + attr + '="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(name) + (count == null ? '' : ' <span class="cnt">\u00B7 ' + count + '</span>') + '</button>';
+  }
+  var h = chip("All", null);
+  list.forEach(function(o){ h += chip(o.name, o.count); });
+  return h;
+}
+function buildFiltersHTML(){
+  return '<div class="chips build-chips" role="group" aria-label="Filter Drivers by hand"><span class="build-label">Hand</span>' + buildChipsHTML("hand") + '</div>' +
+    '<div class="chips build-chips" role="group" aria-label="Filter Drivers by loft"><span class="build-label">Loft</span>' + buildChipsHTML("loft") + '</div>' +
+    '<div class="chips build-chips" role="group" aria-label="Filter Drivers by flex"><span class="build-label">Flex</span>' + buildChipsHTML("flex") + '</div>';
+}
+/* Iron Sets build filters: the recorded build options (hand, flex,
+   shaft and set makeup) for the Iron Sets in builds.csv, held in
+   PRODUCT_BUILD alongside the Drivers. The rows follow the Drivers
+   pattern exactly: counts narrow inside the shopper's current
+   selection across the other rows, a value with no offering under
+   the current selections is not rendered, and the All chip stands
+   first in each row. Hand reads Right then Left, and Flex, Shaft
+   and Set makeup each read most covered first. A product with no
+   build record, or an empty list for a group, matches no value in
+   that group while that group's filter is on. */
+function ironsInView(){
+  return shopState.category === "Iron Sets";
+}
+function ironBuildActive(){
+  return shopState.ironHand !== "All" || shopState.ironFlex !== "All" || shopState.ironShaft !== "All" || shopState.ironMakeup !== "All";
+}
+function ironMatchesBuild(p){
+  var rec = PRODUCT_BUILD[p.skuId];
+  if(!rec) return false;
+  if(shopState.ironHand !== "All" && (!rec.hands || rec.hands.indexOf(shopState.ironHand) === -1)) return false;
+  if(shopState.ironFlex !== "All" && (!rec.flexes || rec.flexes.indexOf(shopState.ironFlex) === -1)) return false;
+  if(shopState.ironShaft !== "All" && (!rec.shafts || rec.shafts.indexOf(shopState.ironShaft) === -1)) return false;
+  if(shopState.ironMakeup !== "All" && (!rec.makeups || rec.makeups.indexOf(shopState.ironMakeup) === -1)) return false;
+  return true;
+}
+function ironBuildOptions(){
+  function matchesOthers(rec, skip){
+    if(skip !== "hand" && shopState.ironHand !== "All" && (!rec.hands || rec.hands.indexOf(shopState.ironHand) === -1)) return false;
+    if(skip !== "flex" && shopState.ironFlex !== "All" && (!rec.flexes || rec.flexes.indexOf(shopState.ironFlex) === -1)) return false;
+    if(skip !== "shaft" && shopState.ironShaft !== "All" && (!rec.shafts || rec.shafts.indexOf(shopState.ironShaft) === -1)) return false;
+    if(skip !== "makeup" && shopState.ironMakeup !== "All" && (!rec.makeups || rec.makeups.indexOf(shopState.ironMakeup) === -1)) return false;
+    return true;
+  }
+  function countsFor(field, skip){
+    var counts = {};
+    Object.keys(PRODUCT_BUILD).forEach(function(sku){
+      var prod = BY_SKU[sku];
+      if(!prod || prod.category !== "Iron Sets") return;
+      var rec = PRODUCT_BUILD[sku];
+      if(!matchesOthers(rec, skip)) return;
+      (rec[field] || []).forEach(function(v){ counts[v] = (counts[v] || 0) + 1; });
+    });
+    return counts;
+  }
+  var handCounts = countsFor("hands", "hand");
+  var flexCounts = countsFor("flexes", "flex");
+  var shaftCounts = countsFor("shafts", "shaft");
+  var makeupCounts = countsFor("makeups", "makeup");
+  function byCoverage(counts){
+    return Object.keys(counts).map(function(n){ return { name:n, count:counts[n] }; })
+      .sort(function(a, b){
+        if(a.count !== b.count) return b.count - a.count;
+        return a.name.localeCompare(b.name);
+      });
+  }
+  var hands = ["Right", "Left"].filter(function(n){ return handCounts[n] > 0; })
+    .map(function(n){ return { name:n, count:handCounts[n] }; });
+  return { hands:hands, flexes:byCoverage(flexCounts), shafts:byCoverage(shaftCounts), makeups:byCoverage(makeupCounts) };
+}
+function ironBuildChipsHTML(group){
+  var opts = ironBuildOptions();
+  var list = group === "hand" ? opts.hands : group === "flex" ? opts.flexes : group === "shaft" ? opts.shafts : opts.makeups;
+  var current = group === "hand" ? shopState.ironHand : group === "flex" ? shopState.ironFlex : group === "shaft" ? shopState.ironShaft : shopState.ironMakeup;
+  var attr = "data-iron-" + group;
+  function chip(name, count){
+    var active = current === name;
+    return '<button type="button" ' + attr + '="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(name) + (count == null ? '' : ' <span class="cnt">\u00B7 ' + count + '</span>') + '</button>';
+  }
+  var h = chip("All", null);
+  list.forEach(function(o){ h += chip(o.name, o.count); });
+  return h;
+}
+function ironBuildFiltersHTML(){
+  return '<div class="chips build-chips" role="group" aria-label="Filter Iron Sets by hand"><span class="build-label">Hand</span>' + ironBuildChipsHTML("hand") + '</div>' +
+    '<div class="chips build-chips" role="group" aria-label="Filter Iron Sets by flex"><span class="build-label">Flex</span>' + ironBuildChipsHTML("flex") + '</div>' +
+    '<div class="chips build-chips" role="group" aria-label="Filter Iron Sets by shaft"><span class="build-label">Shaft</span>' + ironBuildChipsHTML("shaft") + '</div>' +
+    '<div class="chips build-chips" role="group" aria-label="Filter Iron Sets by set makeup"><span class="build-label">Set makeup</span>' + ironBuildChipsHTML("makeup") + '</div>';
+}
+
+var SORT_CHIPS = [
+  { key:"lowest", label:"Lowest price" },
+  { key:"highest", label:"Highest price" },
+  { key:"saving", label:"Biggest saving" },
+  { key:"name", label:"Name A to Z" },
+  { key:"brand", label:"Brand A to Z" }
+];
+/* When a retailer filter is set (entered from a Retailers card), every
+   Shop count, chip and result works on that retailer set alone: the
+   products holding a read at that retailer, the same set the Retailers
+   card counts. Leaving Shop clears the filter in the router. */
+function productAtRetailer(p, name){
+  return p.reads.some(function(r){ return r.retailer === name; });
+}
+function shopBaseProducts(){
+  if(!shopState.retailer) return PRODUCTS;
+  return PRODUCTS.filter(function(p){ return productAtRetailer(p, shopState.retailer); });
+}
+function retailerBandCountText(showing, total){
+  return showing + " of " + total + " product" + (total === 1 ? "" : "s") + " showing";
+}
+function shopCounts(){
+  var map = {};
+  shopAudienceScoped().forEach(function(p){ map[p.category] = (map[p.category] || 0) + 1; });
+  return map;
+}
+/* Category and subcategory counts shown while an audience filter is
+   on describe that audience only: a category count is the number of
+   products in that category with that recorded audience, computed
+   from the record, never the full category total, and each
+   subcategory count is scoped the same way. With no audience filter
+   the counts are the full counts as before. */
+function shopAudienceScoped(){
+  var base = shopBaseProducts();
+  if(shopState.audience === "All") return base;
+  return base.filter(function(p){ return p.audience === shopState.audience; });
+}
+/* Audience counts over the same base set the category counts use, so
+   the chip row and the catalogue always agree. The Junior chip renders
+   only while junior tagged products are in the set. */
+function audienceBaseProducts(){
+  var base = shopBaseProducts();
+  if(shopState.category !== "All"){
+    return base.filter(function(p){ return p.category === shopState.category; });
+  }
+  return base;
+}
+function audienceCounts(){
+  var map = { Men:0, Women:0, Junior:0 };
+  audienceBaseProducts().forEach(function(p){ if(p.audience) map[p.audience] += 1; });
+  return map;
+}
+/* Club categories carry no audience row: most clubs are sold under a
+   plain model name with no audience tag, so the chips would mislead.
+   The row stays exactly as it was on Shoes, Gloves and every other
+   category, including the All view. */
+var CLUB_CATEGORIES_WITHOUT_AUDIENCE = ["Drivers","Fairways and Hybrids","Iron Sets","Wedges","Putters","Package Sets"];
+function audienceChipsHidden(){
+  /* Balls carries no audience row either: the record holds no
+     audience field for Balls, so Men and Women chips there would
+     promise a split the record cannot back. Shoes and Gloves keep
+     their audience rows. */
+  return CLUB_CATEGORIES_WITHOUT_AUDIENCE.indexOf(shopState.category) !== -1 ||
+    shopState.category === "Balls";
+}
+function audienceChipsHTML(){
+  var counts = audienceCounts();
+  function chip(name, count){
+    var active = shopState.audience === name;
+    return '<button type="button" data-audience="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(name) + ' <span class="cnt">· ' + count + '</span></button>';
+  }
+  var h = chip("All", audienceBaseProducts().length);
+  h += chip("Men", counts.Men);
+  h += chip("Women", counts.Women);
+  if(counts.Junior > 0) h += chip("Junior", counts.Junior);
+  return h;
+}
+/* Tech subcategories come from the subcategory values recorded on Tech
+   products, each with its count, sorted by name. */
+function techSubcategories(){
+  var map = {}, list = [];
+  shopAudienceScoped().forEach(function(p){
+    if(p.category !== "Tech") return;
+    map[p.subcategory] = (map[p.subcategory] || 0) + 1;
+  });
+  Object.keys(map).sort(function(a,b){ return a.localeCompare(b); }).forEach(function(name){
+    list.push({ name:name, count:map[name] });
+  });
+  return list;
+}
+/* Tech is in view in the single category view, and in the all view while
+   the reader is passing the Tech section. Anywhere else the subcategory
+   selection clears. */
+function techInView(){
+  return shopState.category === "Tech" ||
+    (shopState.category === "All" && shopState.activeCategory === "Tech");
+}
+function techChipsHTML(){
+  var subs = techSubcategories();
+  function chip(name, label, count){
+    var active = shopState.techSub === name;
+    return '<button type="button" data-tech-sub="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(label) + (count == null ? '' : ' <span class="cnt">· ' + count + '</span>') + '</button>';
+  }
+  var h = chip("All", "All subcategories", null);
+  subs.forEach(function(s){ h += chip(s.name, s.name, s.count); });
+  return h;
+}
+/* Balls subcategories come from the subcategory values recorded on
+   Balls products, each with its count, sorted by name. */
+function ballsSubcategories(){
+  var map = {}, list = [];
+  shopAudienceScoped().forEach(function(p){
+    if(p.category !== "Balls") return;
+    map[p.subcategory] = (map[p.subcategory] || 0) + 1;
+  });
+  Object.keys(map).sort(function(a,b){ return a.localeCompare(b); }).forEach(function(name){
+    list.push({ name:name, count:map[name] });
+  });
+  return list;
+}
+/* The Balls subcategory chips live only in the single Balls category
+   view. Anywhere else the subcategory selection clears. */
+function ballsInView(){
+  return shopState.category === "Balls";
+}
+function ballsChipsHTML(){
+  var subs = ballsSubcategories();
+  function chip(name, label, count){
+    var active = shopState.ballsSub === name;
+    return '<button type="button" data-balls-sub="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(label) + (count == null ? '' : ' <span class="cnt">· ' + count + '</span>') + '</button>';
+  }
+  var h = chip("All", "All subcategories", null);
+  subs.forEach(function(s){ h += chip(s.name, s.name, s.count); });
+  return h;
+}
+/* The search status line counts matches in the scope the search
+   actually ran in: the selected category, or the whole filtered set
+   when no category is selected. */
+function shopSearchMatchCount(){
+  if(shopState.category === "All") return shopFiltered().length;
+  return shopFiltered().filter(function(p){ return p.category === shopState.category; }).length;
+}
+function shopFiltered(){
+  var query = shopState.search.trim().toLowerCase();
+  return shopBaseProducts().filter(function(p){
+    if(query){
+      var haystack = productTitle(p.brand, p.model).toLowerCase();
+      if(haystack.indexOf(query) === -1) return false;
+    }
+    if(shopState.generation !== "All" && p.generation !== shopState.generation) return false;
+    if(shopState.audience !== "All" && p.audience !== shopState.audience) return false;
+    if(shopState.hideUnpriced && p.lowestPriceCad == null) return false;
+    if(shopState.techSub !== "All" && p.category === "Tech" && p.subcategory !== shopState.techSub) return false;
+    if(shopState.ballsSub !== "All" && p.category === "Balls" && p.subcategory !== shopState.ballsSub) return false;
+    if(shopState.category === "Drivers" && driverBuildActive() && p.category === "Drivers" && !driverMatchesBuild(p)) return false;
+    if(shopState.category === "Iron Sets" && ironBuildActive() && p.category === "Iron Sets" && !ironMatchesBuild(p)) return false;
+    return true;
+  });
+}
+/* Sort chips shown above the product lists in both the all categories
+   view and a single category view: the choice lives in shopState.catSort,
+   so it is remembered as the reader moves between categories during the
+   same visit and applies to each one opened. No sort is chosen at first
+   (catSort null): the all categories view then shows its category bands
+   with each band in the default lowest first order, and a single category
+   view likewise. Picking a sort in the all categories view drops the
+   bands and sorts the whole filtered catalogue as one flat list; tapping
+   the active chip again clears the sort and the bands return. Products
+   with no recorded saving sort after those with one under Biggest
+   saving; products with no price yet stay last under every sort. */
+function sortByChip(list){
+  var copy = list.slice();
+  function priceOf(p){ return p.lowestPriceCad == null ? Infinity : p.lowestPriceCad; }
+  function fullName(p){ return productTitle(p.brand, p.model); }
+  copy.sort(function(a,b){
+    var aMissing = a.lowestPriceCad == null;
+    var bMissing = b.lowestPriceCad == null;
+    if(aMissing !== bMissing) return aMissing ? 1 : -1;
+    if(aMissing && bMissing){
+      if(shopState.catSort === "name") return fullName(a).localeCompare(fullName(b));
+      if(shopState.catSort === "brand"){
+        var bc = a.brand.localeCompare(b.brand);
+        return bc !== 0 ? bc : a.model.localeCompare(b.model);
+      }
+      return 0;
+    }
+    switch(shopState.catSort){
+      case "highest":
+        return priceOf(b) - priceOf(a);
+      case "saving": {
+        var aSave = a.savingCad > 0, bSave = b.savingCad > 0;
+        if(aSave !== bSave) return aSave ? -1 : 1;
+        if(aSave && a.savingCad !== b.savingCad) return b.savingCad - a.savingCad;
+        return priceOf(a) - priceOf(b);
+      }
+      case "name": {
+        var nc = fullName(a).localeCompare(fullName(b));
+        return nc !== 0 ? nc : priceOf(a) - priceOf(b);
+      }
+      case "brand": {
+        var brc = a.brand.localeCompare(b.brand);
+        return brc !== 0 ? brc : priceOf(a) - priceOf(b);
+      }
+      default:
+        return priceOf(a) - priceOf(b);
+    }
+  });
+  return copy;
+}
+function sortChipsHTML(){
+  return SORT_CHIPS.map(function(chip){
+    var active = shopState.catSort === chip.key;
+    return '<button type="button" data-sort-chip="' + chip.key + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(chip.label) + '</button>';
+  }).join("");
+}
+function filterChipsHTML(){
+  var h = ["Current", "Prior"].map(function(g){
+    var active = shopState.generation === g;
+    return '<button type="button" data-generation-chip="' + esc(g) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(g) + '</button>';
+  }).join("");
+  h += '<button type="button" data-hide-unpriced="1"' +
+    (shopState.hideUnpriced ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>Hide price not yet recorded</button>';
+  return h;
+}
+/* Shop paging: the full catalogue is searched, filtered and sorted
+   first, exactly as before, and only the resulting list is paged, 24
+   products to a page. The order paged is the order the Shop rendered
+   before paging: in the all categories view with no sort chosen, each
+   category in catalogue order with its products in the default order;
+   with a sort chosen, the whole filtered set sorted as one flat list;
+   in a single category view, that category's filtered set, with the
+   in category brand search applied on top. */
+var SHOP_PAGE_SIZE = 24;
+function shopOrderedList(){
+  var filtered = shopFiltered();
+  if(shopState.category !== "All"){
+    return sortByChip(filtered.filter(function(p){ return p.category === shopState.category; }));
+  }
+  if(shopState.catSort != null) return sortByChip(filtered);
+  var ordered = [];
+  CATEGORY_ORDER.forEach(function(c){
+    sortByChip(filtered.filter(function(p){ return p.category === c; }))
+      .forEach(function(p){ ordered.push(p); });
+  });
+  return ordered;
+}
+function shopPageCount(total){
+  return Math.max(1, Math.ceil(total / SHOP_PAGE_SIZE));
+}
+function shopPaginationHTML(total){
+  var totalPages = shopPageCount(total);
+  var page = shopState.page;
+  var start = total === 0 ? 0 : (page - 1) * SHOP_PAGE_SIZE + 1;
+  var end = Math.min(total, page * SHOP_PAGE_SIZE);
+  var nums = [];
+  for(var n = 1; n <= totalPages; n++){
+    if(n === 1 || n === totalPages || (n >= page - 2 && n <= page + 2)) nums.push(n);
+  }
+  var btns = '<button type="button" data-shop-page="prev"' +
+    (page <= 1 ? ' disabled' : '') + '>Previous</button>';
+  var lastNum = 0;
+  nums.forEach(function(n){
+    if(lastNum && n > lastNum + 1) btns += '<span class="shop-page-gap" aria-hidden="true">\u2026</span>';
+    btns += '<button type="button" data-shop-page="' + n + '"' +
+      (n === page ? ' class="active" aria-current="page"' : '') + '>' + n + '</button>';
+    lastNum = n;
+  });
+  btns += '<button type="button" data-shop-page="next"' +
+    (page >= totalPages ? ' disabled' : '') + '>Next</button>';
+  return '<div class="shop-pagination">' +
+    '<p class="shop-page-info" role="status">Showing ' + start + ' to ' + end + ' of ' + total + '</p>' +
+    '<p class="shop-page-info">Page ' + page + ' of ' + totalPages + '</p>' +
+    '<div class="shop-page-btns" role="group" aria-label="Shop pages">' + btns + '</div></div>';
+}
+function shopResultsHTML(){
+  var counts = shopCounts();
+  var singleView = shopState.category !== "All";
+  var fullList = shopOrderedList();
+  var brandQuery = shopState.brandSearch.trim().toLowerCase();
+  /* The in category brand search narrows the single category list
+     before paging, the same set it narrowed before paging existed. */
+  var displayList = (singleView && brandQuery !== "")
+    ? fullList.filter(function(p){ return p.brand.toLowerCase().indexOf(brandQuery) !== -1; })
+    : fullList;
+  var total = displayList.length;
+  if(singleView && brandQuery !== "" && total === 0){
+    var bc = shopState.category;
+    return '<section class="cat-section" id="' + catId(bc) + '" aria-label="' + esc(bc) + '">' +
+      '<div class="cat-head"><h3>' + esc(bc) + '</h3>' +
+      '<span class="count">0 of ' + (counts[bc] || 0) + '</span></div>' +
+      '<div class="brand-search"><label for="brand-search-' + bc.replace(/[^a-z0-9]+/gi,"-") + '">SEARCH BRANDS IN ' + esc(bc.toUpperCase()) + '</label>' +
+      '<input type="search" id="brand-search-' + bc.replace(/[^a-z0-9]+/gi,"-") + '" data-brand-search="' + esc(bc) + '"' +
+      ' placeholder="Search brands in ' + esc(bc) + '" value="' + esc(shopState.brandSearch) + '" autocomplete="off"></div>' +
+      '<p class="empty-note" style="margin-top:20px" role="status">No brands in ' + esc(bc) + ' match your search.</p></section>';
+  }
+  if(!total) return '<p class="empty-note">No products match those filters in the record.</p>';
+  var totalPages = shopPageCount(total);
+  if(shopState.page > totalPages) shopState.page = totalPages;
+  if(shopState.page < 1) shopState.page = 1;
+  var startIdx = (shopState.page - 1) * SHOP_PAGE_SIZE;
+  var pageList = displayList.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
+  var pagination = shopPaginationHTML(total);
+  /* All categories view with a sort chosen: the category bands drop
+     away and the whole filtered catalogue renders as one flat grid
+     sorted across every category, so Highest price puts the dearest
+     product on the site at the top. Clearing the sort (catSort null)
+     brings the bands back. */
+  if(shopState.category === "All" && shopState.catSort != null){
+    return '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div>' + pagination;
+  }
+  /* When a single category is selected, the search searches within
+     that category only, so only its section can render. */
+  if(singleView){
+    var c = shopState.category;
+    var h = '<section class="cat-section" id="' + catId(c) + '" aria-label="' + esc(c) + '">';
+    h += '<div class="cat-head"><h3>' + esc(c) + '</h3>' +
+      '<span class="count">' + total + ' of ' + (counts[c] || 0) + '</span></div>';
+    h += '<div class="brand-search"><label for="brand-search-' + c.replace(/[^a-z0-9]+/gi,"-") + '">SEARCH BRANDS IN ' + esc(c.toUpperCase()) + '</label>' +
+      '<input type="search" id="brand-search-' + c.replace(/[^a-z0-9]+/gi,"-") + '" data-brand-search="' + esc(c) + '"' +
+      ' placeholder="Search brands in ' + esc(c) + '" value="' + esc(shopState.brandSearch) + '" autocomplete="off"></div>';
+    h += '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
+    return h + pagination;
+  }
+  /* All categories view, no sort: the page's products render under
+     their category bands, each band keeping its true filtered count. */
+  return CATEGORY_ORDER.map(function(c){
+    var inPage = pageList.filter(function(p){ return p.category === c; });
+    if(!inPage.length) return "";
+    var catTotal = fullList.filter(function(p){ return p.category === c; }).length;
+    var h = '<section class="cat-section" id="' + catId(c) + '" aria-label="' + esc(c) + '">';
+    h += '<button type="button" class="cat-band" data-open-category="' + esc(c) + '" aria-label="Shop ' + esc(c) + ' on its own">' +
+      '<span class="bname">' + esc(c) + '</span>' +
+      '<span class="bcount">' + catTotal + ' of ' + (counts[c] || 0) + '</span></button>';
+    h += '<div class="tile-grid">' + inPage.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
+    return h;
+  }).join("") + pagination;
+}
+var SORT_SUBLINE = {
+  lowest:"lowest price first", highest:"highest price first", saving:"biggest saving first",
+  name:"name A to Z", brand:"brand A to Z"
+};
+function sortSublineText(){
+  var key = shopState.catSort == null ? "lowest" : shopState.catSort;
+  return "Sorted by " + (SORT_SUBLINE[key] || "lowest price first") + ".";
+}
+function shopHTML(){
+  if(audienceChipsHidden() && shopState.audience !== "All") shopState.audience = "All";
+  var counts = shopCounts();
+  var singleView = shopState.category !== "All" && shopState.search.trim() === "";
+  var allActive = shopState.category === "All" && shopState.activeCategory === null && shopState.search.trim() === "";
+  var chips = '<button type="button" data-jump="All"' +
+    (allActive ? ' class="active" aria-current="true"' : '') + '>All' +
+    ' <span class="cnt">· ' + shopAudienceScoped().length + '</span></button>';
+  chips += CATEGORY_ORDER.map(function(c){
+    var active = singleView ? shopState.category === c : shopState.activeCategory === c;
+    return '<button type="button" data-jump="' + esc(c) + '"' +
+      (active ? ' class="active" aria-current="true"' : '') + '>' + esc(c) +
+      ' <span class="cnt">· ' + (counts[c] || 0) + '</span></button>';
+  }).join("");
+  var query = shopState.search.trim().toLowerCase();
+  var matchCount = query === "" ? 0 : shopSearchMatchCount();
+  var searchScope = shopState.category !== "All" ? ' in ' + esc(shopState.category) + '.'
+    : shopState.retailer ? ' at ' + esc(shopState.retailer) + '.' : ' across the whole catalogue.';
+  var retBand = '';
+  if(shopState.retailer){
+    retBand = '<div class="retailer-band" id="retailer-band"><span class="rb-name">' + esc(shopState.retailer) + '</span>' +
+      '<span class="rb-count" id="retailer-band-count">' + retailerBandCountText(shopFiltered().length, shopBaseProducts().length) + '</span>' +
+      '<button type="button" class="rb-clear" id="clear-retailer-filter">Clear filter</button></div>';
+  }
+  /* The catalogue wide search belongs to the All view only. In a
+     single category view the search box is hidden entirely; the in
+     category brand search above the single category grid is the
+     search that view carries. */
+  return '<div class="wrap"><div class="page">' +
+    sectionHead("Shop the catalogue", shopBaseProducts().length + " products in the record.") +
+    retBand +
+    '<div class="shop-search" id="shop-search-wrap"' + (shopState.category !== "All" ? ' hidden' : '') + '><label for="shop-search" id="shop-search-label">' +
+    (shopState.category !== "All" ? 'SEARCH IN ' + esc(shopState.category.toUpperCase()) : 'SEARCH BY BRAND OR MODEL') + '</label>' +
+    '<input type="search" id="shop-search" placeholder="' +
+    (shopState.category !== "All" ? 'Search in ' + esc(shopState.category) : 'Search the catalogue') +
+    '" value="' + esc(shopState.search) + '" autocomplete="off">' +
+    (query === "" ? '' : '<p class="match-note" role="status">' + matchCount + ' product' + (matchCount === 1 ? ' matches' : 's match') + ' your search' + searchScope + '</p>') +
+    '</div>' +
+    '<div class="shop-sticky" id="shop-sticky">' +
+    '<div class="chips" role="group" aria-label="Choose a category">' + chips + '</div>' +
+    '<div class="chips tech-chips" id="tech-chips" role="group" aria-label="Filter Tech by subcategory"' + (techInView() ? '' : ' hidden') + '>' + techChipsHTML() + '</div>' +
+    '<div class="chips tech-chips" id="balls-chips" role="group" aria-label="Filter Balls by subcategory"' + (ballsInView() ? '' : ' hidden') + '>' + ballsChipsHTML() + '</div>' +
+    '</div>' +
+    '<div class="build-filters" id="driver-build-filters"' + (driversInView() ? '' : ' hidden') + '>' + buildFiltersHTML() + '</div>' +
+    '<div class="build-filters" id="iron-build-filters"' + (ironsInView() ? '' : ' hidden') + '>' + ironBuildFiltersHTML() + '</div>' +
+    '<div class="chips audience-chips" id="shop-audience-chips" role="group" aria-label="Filter by audience"' + (audienceChipsHidden() ? ' hidden' : '') + '>' + audienceChipsHTML() + '</div>' +
+    '<div class="chips sort-chips" id="shop-sort-chips" role="group" aria-label="Sort products by">' + sortChipsHTML() + '</div>' +
+    '<p class="sort-subline" id="shop-sort-subline">' + sortSublineText() + '</p>' +
+    '<div class="chips filter-toggle"><button type="button" id="shop-filters-toggle" data-filters-toggle="1"' +
+    ((shopState.generation !== "All" || shopState.hideUnpriced) ? ' class="active"' : '') +
+    ' aria-expanded="' + (shopState.filtersOpen ? "true" : "false") + '" aria-controls="shop-filter-chips">Filters</button></div>' +
+    '<div class="chips filter-chips" id="shop-filter-chips" role="group" aria-label="Filter by generation and recorded price"' +
+    (shopState.filtersOpen ? '' : ' hidden') + '>' + filterChipsHTML() + '</div>' +
+    '<div id="shop-results">' + shopResultsHTML() + '</div>' +
+    '</div></div>';
+}
+var shopObserver = null;
+function paintJumpChips(){
+  var singleView = shopState.category !== "All" && shopState.search.trim() === "";
+  var chips = document.querySelectorAll("[data-jump]");
+  Array.prototype.forEach.call(chips, function(btn){
+    var c = btn.getAttribute("data-jump");
+    var active = c === "All"
+      ? (shopState.category === "All" && shopState.activeCategory === null && shopState.search.trim() === "")
+      : (singleView ? shopState.category === c : shopState.activeCategory === c);
+    if(active){ btn.classList.add("active"); btn.setAttribute("aria-current","true"); }
+    else { btn.classList.remove("active"); btn.removeAttribute("aria-current"); }
+  });
+  keepActiveChipVisible();
+}
+/* While the category bar is pinned it is one sideways scrolling row;
+   the active chip is scrolled back into view whenever the highlight
+   moves, so the reader always sees where they are in the catalogue. */
+function keepActiveChipVisible(){
+  var sticky = document.getElementById("shop-sticky");
+  if(!sticky || !sticky.classList.contains("pinned")) return;
+  var activeBtn = sticky.querySelector("[data-jump].active");
+  if(!activeBtn) return;
+  var cr = sticky.getBoundingClientRect();
+  var br = activeBtn.getBoundingClientRect();
+  if(br.left < cr.left + 8) sticky.scrollLeft -= (cr.left + 8 - br.left);
+  else if(br.right > cr.right - 8) sticky.scrollLeft += (br.right - (cr.right - 8));
+}
+/* The sticky category bar keeps its wrapped layout at rest. Once it
+   pins under the slim header (its top reaches the sticky offset) it
+   collapses to the single row the pinned styles describe. */
+function syncShopStickyPinned(){
+  var sticky = document.getElementById("shop-sticky");
+  if(!sticky) return;
+  var pinned = sticky.getBoundingClientRect().top <= 55;
+  if(pinned === sticky.classList.contains("pinned")) return;
+  if(pinned){ sticky.classList.add("pinned"); keepActiveChipVisible(); }
+  else sticky.classList.remove("pinned");
+}
+document.addEventListener("scroll", syncShopStickyPinned, { capture:true, passive:true });
+window.addEventListener("scroll", syncShopStickyPinned, { passive:true });
+window.addEventListener("resize", syncShopStickyPinned);
+function bindShop(){
+  function paintShopChrome(){
+    /* The catalogue wide search shows in the All view only; a single
+       category view hides the box entirely. */
+    var searchWrap = document.getElementById("shop-search-wrap");
+    if(searchWrap){
+      if(shopState.category !== "All") searchWrap.setAttribute("hidden", "");
+      else searchWrap.removeAttribute("hidden");
+    }
+    var sub = document.getElementById("shop-sort-subline");
+    if(sub) sub.textContent = sortSublineText();
+    var label = document.getElementById("shop-search-label");
+    if(label) label.textContent = shopState.category !== "All"
+      ? "SEARCH IN " + shopState.category.toUpperCase() : "SEARCH BY BRAND OR MODEL";
+    var input = document.getElementById("shop-search");
+    if(input) input.placeholder = shopState.category !== "All"
+      ? "Search in " + shopState.category : "Search the catalogue";
+  }
+  function refresh(){
+    paintShopChrome();
+    /* Leaving the category clears the in category brand search, so it
+       never leaks into another category or the all categories view. */
+    if(shopState.category !== lastShopCategory){
+      shopState.brandSearch = "";
+      lastShopCategory = shopState.category;
+    }
+    paintJumpChips();
+    paintAudienceChips();
+    paintBuildFilters();
+    paintIronBuildFilters();
+    paintSortChips();
+    paintFilterChips();
+    paintFiltersChrome();
+    var bandCount = document.getElementById("retailer-band-count");
+    if(bandCount && shopState.retailer){
+      bandCount.textContent = retailerBandCountText(shopFiltered().length, shopBaseProducts().length);
+    }
+    var el = document.getElementById("shop-results");
+    if(el) el.innerHTML = shopResultsHTML();
+    bindResultButtons();
+    paintTechChips();
+    paintBallsChips();
+    observeSections();
+  }
+  function bindBrandSearch(){
+    var inputs = document.querySelectorAll("[data-brand-search]");
+    Array.prototype.forEach.call(inputs, function(input){
+      input.addEventListener("input", function(){
+        shopState.page = 1;
+        shopState.brandSearch = input.value;
+        var pos = null;
+        try{ pos = input.selectionStart; }catch(e){}
+        refresh();
+        /* The results repaint replaces the box, so put the reader back
+           in the fresh one at the same caret spot and keep typing. */
+        var next = document.querySelector("[data-brand-search]");
+        if(next){
+          next.focus();
+          if(pos != null){ try{ next.setSelectionRange(pos, pos); }catch(e){} }
+        }
+      });
+    });
+  }
+  function bindResultButtons(){
+    bindBrandSearch();
+    var pageBtns = document.querySelectorAll("[data-shop-page]");
+    Array.prototype.forEach.call(pageBtns, function(btn){
+      btn.addEventListener("click", function(){
+        var v = btn.getAttribute("data-shop-page");
+        var totalPages = shopPageCount(shopOrderedList().length);
+        if(v === "prev") shopState.page = Math.max(1, shopState.page - 1);
+        else if(v === "next") shopState.page = Math.min(totalPages, shopState.page + 1);
+        else shopState.page = parseInt(v, 10) || 1;
+        refresh();
+        resetScrollToTop();
+      });
+    });
+    var bands = document.querySelectorAll("[data-open-category]");
+    Array.prototype.forEach.call(bands, function(btn){
+      btn.addEventListener("click", function(){
+        shopState.page = 1;
+        shopState.search = "";
+        var input = document.getElementById("shop-search");
+        if(input) input.value = "";
+        var note = document.querySelector(".shop-search .match-note");
+        if(note && note.parentNode) note.parentNode.removeChild(note);
+        shopState.category = btn.getAttribute("data-open-category");
+        refresh();
+        resetScrollToTop();
+      });
+    });
+  }
+  function bindSortChips(){
+    var chips = document.querySelectorAll("[data-sort-chip]");
+    Array.prototype.forEach.call(chips, function(btn){
+      btn.addEventListener("click", function(){
+        var key = btn.getAttribute("data-sort-chip");
+        /* Tapping the active sort chip again clears the sort; in the
+           all categories view that brings the category bands back. */
+        shopState.catSort = (shopState.catSort === key) ? null : key;
+        shopState.page = 1;
+        refresh();
+      });
+    });
+  }
+  function paintTechChips(){
+    var wrap = document.getElementById("tech-chips");
+    if(!wrap) return;
+    if(!techInView()){
+      if(shopState.techSub !== "All") shopState.techSub = "All";
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    wrap.innerHTML = techChipsHTML();
+    bindTechChips();
+  }
+  function bindTechChips(){
+    var chips = document.querySelectorAll("[data-tech-sub]");
+    Array.prototype.forEach.call(chips, function(btn){
+      btn.addEventListener("click", function(){
+        var name = btn.getAttribute("data-tech-sub");
+        shopState.techSub = (shopState.techSub === name) ? "All" : name;
+        shopState.page = 1;
+        paintTechChips();
+        refresh();
+      });
+    });
+  }
+  function paintBallsChips(){
+    var wrap = document.getElementById("balls-chips");
+    if(!wrap) return;
+    if(!ballsInView()){
+      if(shopState.ballsSub !== "All") shopState.ballsSub = "All";
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    wrap.innerHTML = ballsChipsHTML();
+    bindBallsChips();
+  }
+  function bindBallsChips(){
+    var chips = document.querySelectorAll("[data-balls-sub]");
+    Array.prototype.forEach.call(chips, function(btn){
+      btn.addEventListener("click", function(){
+        var name = btn.getAttribute("data-balls-sub");
+        shopState.ballsSub = (shopState.ballsSub === name) ? "All" : name;
+        shopState.page = 1;
+        paintBallsChips();
+        refresh();
+      });
+    });
+  }
+  /* The build filter rows live only in the single Drivers category
+     view. Anywhere else the selections clear, so a build filter never
+     keeps filtering in silence behind another category. */
+  function paintBuildFilters(){
+    var wrap = document.getElementById("driver-build-filters");
+    if(!wrap) return;
+    if(!driversInView()){
+      if(driverBuildActive()){
+        shopState.buildHand = "All";
+        shopState.buildLoft = "All";
+        shopState.buildFlex = "All";
+      }
+      wrap.setAttribute("hidden", "");
+      return;
+    }
+    wrap.removeAttribute("hidden");
+    wrap.innerHTML = buildFiltersHTML();
+    bindBuildChips();
+  }
+  function bindBuildChips(){
+    var groups = [["data-build-hand", "buildHand"], ["data-build-loft", "buildLoft"], ["data-build-flex", "buildFlex"]];
+    groups.forEach(function(pair){
+      var chips = document.querySelectorAll("[" + pair[0] + "]");
+      Array.prototype.forEach.call(chips, function(btn){
+        btn.addEventListener("click", function(){
+          var name = btn.getAttribute(pair[0]);
+          shopState[pair[1]] = (shopState[pair[1]] === name) ? "All" : name;
+          shopState.page = 1;
+          refresh();
+        });
+      });
+    });
+  }
+  /* The iron build filter rows live only in the single Iron Sets
+     category view. Anywhere else the selections clear, so an iron
+     build filter never keeps filtering in silence behind another
+     category. */
+  function paintIronBuildFilters(){
+    var wrap = document.getElementById("iron-build-filters");
+    if(!wrap) return;
+    if(!ironsInView()){
+      if(ironBuildActive()){
+        shopState.ironHand = "All";
+        shopState.ironFlex = "All";
+        shopState.ironShaft = "All";
+        shopState.ironMakeup = "All";
+      }
+      wrap.setAttribute("hidden", "");
+      return;
+    }
+    wrap.removeAttribute("hidden");
+    wrap.innerHTML = ironBuildFiltersHTML();
+    bindIronBuildChips();
+  }
+  function bindIronBuildChips(){
+    var groups = [["data-iron-hand", "ironHand"], ["data-iron-flex", "ironFlex"], ["data-iron-shaft", "ironShaft"], ["data-iron-makeup", "ironMakeup"]];
+    groups.forEach(function(pair){
+      var chips = document.querySelectorAll("[" + pair[0] + "]");
+      Array.prototype.forEach.call(chips, function(btn){
+        btn.addEventListener("click", function(){
+          var name = btn.getAttribute(pair[0]);
+          shopState[pair[1]] = (shopState[pair[1]] === name) ? "All" : name;
+          shopState.page = 1;
+          refresh();
+        });
+      });
+    });
+  }
+  function paintAudienceChips(){
+    var wrap = document.getElementById("shop-audience-chips");
+    if(!wrap) return;
+    if(audienceChipsHidden()){
+      /* A hidden audience filter must not keep filtering the club
+         category in silence, so entering a club category clears it. */
+      if(shopState.audience !== "All") shopState.audience = "All";
+      wrap.setAttribute("hidden", "");
+      return;
+    }
+    wrap.removeAttribute("hidden");
+    wrap.innerHTML = audienceChipsHTML();
+    bindAudienceChips();
+  }
+  function bindAudienceChips(){
+    var chips = document.querySelectorAll("[data-audience]");
+    Array.prototype.forEach.call(chips, function(btn){
+      btn.addEventListener("click", function(){
+        shopState.audience = btn.getAttribute("data-audience");
+        shopState.page = 1;
+        refresh();
+      });
+    });
+  }
+  function paintSortChips(){
+    var wrap = document.getElementById("shop-sort-chips");
+    if(!wrap) return;
+    wrap.innerHTML = sortChipsHTML();
+    bindSortChips();
+  }
+  function paintFilterChips(){
+    var wrap = document.getElementById("shop-filter-chips");
+    if(!wrap) return;
+    wrap.innerHTML = filterChipsHTML();
+    bindFilterChips();
+  }
+  /* The Filters chip carries the active style whenever a generation
+     other than All is selected or the hide price toggle is on, so a
+     filter never hides silently behind the collapsed row. */
+  function paintFiltersChrome(){
+    var toggle = document.getElementById("shop-filters-toggle");
+    var wrap = document.getElementById("shop-filter-chips");
+    var active = shopState.generation !== "All" || shopState.hideUnpriced;
+    if(toggle){
+      if(active) toggle.classList.add("active"); else toggle.classList.remove("active");
+      toggle.setAttribute("aria-expanded", shopState.filtersOpen ? "true" : "false");
+    }
+    if(wrap){
+      if(shopState.filtersOpen) wrap.removeAttribute("hidden");
+      else wrap.setAttribute("hidden", "");
+    }
+  }
+  function bindFiltersToggle(){
+    var toggle = document.getElementById("shop-filters-toggle");
+    if(!toggle) return;
+    toggle.addEventListener("click", function(){
+      shopState.filtersOpen = !shopState.filtersOpen;
+      paintFiltersChrome();
+    });
+  }
+  function bindFilterChips(){
+    var gens = document.querySelectorAll("[data-generation-chip]");
+    Array.prototype.forEach.call(gens, function(btn){
+      btn.addEventListener("click", function(){
+        var g = btn.getAttribute("data-generation-chip");
+        shopState.generation = (shopState.generation === g) ? "All" : g;
+        shopState.page = 1;
+        refresh();
+      });
+    });
+    var hide = document.querySelector("[data-hide-unpriced]");
+    if(hide) hide.addEventListener("click", function(){
+      shopState.hideUnpriced = !shopState.hideUnpriced;
+      shopState.page = 1;
+      refresh();
+    });
+  }
+  /* Scroll spy for the all categories view only: the active category
+     is the last section whose top has passed a line just under the
+     sticky chip bar, and none (the All chip lit) above the first
+     section. Scanning every section on each observer pass keeps the
+     winner deterministic when two sections touch the line at once;
+     the old per entry pass let whichever entry was processed last
+     win, which could leave a neighbouring category highlighted. */
+  function syncActiveCategory(sections){
+    if(shopState.category !== "All") return;
+    var line = 200, found = null;
+    sections.forEach(function(s){
+      if(s.getBoundingClientRect().top <= line) found = s;
+    });
+    var cat = null;
+    if(found) CATEGORY_ORDER.forEach(function(c){ if(catId(c) === found.id) cat = c; });
+    if(cat === shopState.activeCategory){ paintTechChips(); paintBallsChips(); return; }
+    shopState.activeCategory = cat;
+    paintJumpChips();
+    if(!techInView() && shopState.techSub !== "All"){
+      shopState.techSub = "All";
+      var el = document.getElementById("shop-results");
+      if(el){ el.innerHTML = shopResultsHTML(); bindResultButtons(); observeSections(); return; }
+    }
+    paintTechChips();
+    paintBallsChips();
+  }
+  function observeSections(){
+    if(shopObserver){ shopObserver.disconnect(); shopObserver = null; }
+    if(!("IntersectionObserver" in window)) return;
+    var sections = [];
+    CATEGORY_ORDER.forEach(function(c){
+      var el = document.getElementById(catId(c));
+      if(el) sections.push(el);
+    });
+    if(!sections.length) return;
+    shopObserver = new IntersectionObserver(function(){
+      syncActiveCategory(sections);
+    }, { rootMargin:"-120px 0px -60% 0px", threshold:0 });
+    sections.forEach(function(s){ shopObserver.observe(s); });
+  }
+  var chips = document.querySelectorAll("[data-jump]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      var c = btn.getAttribute("data-jump");
+      /* A chip selects its category on its own, the same single
+         category view the category band opens, so the chip highlight,
+         the results and the subcategory row always agree. (The chips
+         used to smooth scroll to the section inside the all view and
+         let a scroll spy set the highlight; two sections touching
+         the spy line at once could leave the previous category lit,
+         and with it the wrong subcategory row showing.) The All chip
+         returns to the full catalogue. Selecting clears any catalogue
+         search, like the band does. */
+      shopState.page = 1;
+      shopState.search = "";
+      var input = document.getElementById("shop-search");
+      if(input) input.value = "";
+      var note = document.querySelector(".shop-search .match-note");
+      if(note && note.parentNode) note.parentNode.removeChild(note);
+      if(c === "All"){
+        shopState.category = "All";
+        shopState.activeCategory = null;
+      } else {
+        shopState.category = c;
+        shopState.activeCategory = c;
+      }
+      refresh();
+      resetScrollToTop();
+    });
+  });
+  var searchInput = document.getElementById("shop-search");
+  if(searchInput) searchInput.addEventListener("input", function(){
+    shopState.page = 1;
+    shopState.search = searchInput.value;
+    var query = shopState.search.trim().toLowerCase();
+    /* A catalogue wide search leaves the single category view, so the
+       in category brand search clears with it. */
+    if(query !== "") shopState.brandSearch = "";
+    var note = document.querySelector(".shop-search .match-note");
+    if(query === ""){
+      if(note && note.parentNode) note.parentNode.removeChild(note);
+    } else {
+      var n = shopSearchMatchCount();
+      var msg = n + " product" + (n === 1 ? " matches" : "s match") + " your search" +
+        (shopState.category !== "All" ? " in " + shopState.category + "."
+          : shopState.retailer ? " at " + shopState.retailer + "." : " across the whole catalogue.");
+      if(!note){
+        note = document.createElement("p");
+        note.className = "match-note";
+        note.setAttribute("role","status");
+        searchInput.parentNode.appendChild(note);
+      }
+      note.textContent = msg;
+    }
+    refresh();
+  });
+  bindAudienceChips();
+  bindSortChips();
+  bindFilterChips();
+  bindFiltersToggle();
+  paintFiltersChrome();
+  bindResultButtons();
+  paintTechChips();
+  paintBallsChips();
+  paintBuildFilters();
+  paintIronBuildFilters();
+  observeSections();
+  var clearBtn = document.getElementById("clear-retailer-filter");
+  if(clearBtn) clearBtn.addEventListener("click", function(){
+    shopState.retailer = null;
+    shopState.page = 1;
+    shopState.category = "All";
+    shopState.activeCategory = null;
+    shopState.brandSearch = "";
+    var app = document.getElementById("app");
+    app.innerHTML = shopHTML();
+    bindShop();
+    resetScrollToTop();
+  });
+}
+
+/* Delivered price, product pages only. The table is transcribed from
+   the delivery terms already in the record: each retailer's stated
+   shipping line gives a flat home delivery fee, a free shipping
+   threshold, or both. Retailers whose stated terms give neither a fee
+   nor a threshold (Not stated, calculated at checkout, store based,
+   fees at checkout only, not applicable) have no entry and never show
+   a delivered line. Costco states shipping included in the price, so
+   its delivered figure is the shelf price itself, free. A product
+   page's own recorded delivery terms take the place of the retailer
+   entry for that retailer where they state a standard fee: the
+   standard fee and the free threshold are read from those terms.
+   (The Golf Town glove terms state a same day fee only, not a
+   standard fee, so they change nothing.) The figure is the price
+   plus the fee with a flat fee; the price alone at or over a free
+   threshold, and the price plus the fee under it when a fee under
+   the threshold is stated; and a figure only at or over the
+   threshold when no under threshold fee is stated. */
+var SHIPPING_TABLE = {
+  "Golf Town": { freeOver:99 },
+  "Sporting Life": { freeOver:99 },
+  "Walmart Canada": { freeOver:35 },
+  "Decathlon": { freeOver:70 },
+  "Golf Avenue": { freeOver:199 },
+  "GlobalGolf Canada": { freeOver:149 },
+  "Canadian Pro Shop Online": { freeOver:99 },
+  "Just Golf Stuff": { fee:14.99, freeOver:100 },
+  "Niagara Golf Warehouse": { freeOver:99.99 },
+  "Golf Vault": { freeOver:99 },
+  "Golf Clearance Warehouse": { freeOver:99 },
+  "Callaway Canada": { freeOver:100 },
+  "Cobra and Puma Golf Canada": { fee:10, freeOver:75 },
+  "Mizuno Canada": { freeOver:75 },
+  "Dunlop Sports Canada": { freeOver:100 },
+  "PXG Canada": { fee:45, freeOver:600 },
+  "Coastal Golf Canada": { fee:11.99, freeOver:150 },
+  "Golf Traders": { freeOver:199 },
+  "Capital Golf Exchange": { freeOver:150 },
+  "GolfBalls.ca": { freeOver:99.99 },
+  "Clicgear Canada": { freeOver:200 },
+  "Ernie's Sports Experts": { freeOver:99 },
+  "Bulzai Golf": { freeOver:199.99 },
+  "Liquidagolf": { fee:20 },
+  "Costco": { included:true }
+};
+/* Pickup terms as stated in the record, per retailer. Only the
+   retailers whose record states pickup terms appear here; every other
+   retailer renders no Pickup line on the product page. */
+var PICKUP_TERMS = {
+  "Capital Golf Exchange": "Pickup by appointment in Barrhaven, ready in as soon as 2 hours",
+  "Ernie's Sports Experts": "Pickup in Grande Prairie and Fort St. John, usually ready in 1 hour",
+  "Bulzai Golf": "Free in store pickup in Repentigny, QC",
+  "Liquidagolf": "Free in store pickup",
+  "Sporting Life": "In store pickup at select locations, ready in 4 hours",
+  "Decathlon": "Free store pickup"
+};
+function shippingEntryFor(p, retailer){
+  if(p && p.details && p.details.sourceRetailer === retailer && p.details.deliveryTerms){
+    var terms = p.details.deliveryTerms;
+    var feeMatch = /standard shipping:?\s*\$([0-9]+(?:\.[0-9]{2})?)/i.exec(terms);
+    if(feeMatch){
+      var overMatch = /free[^.]*?over\s*\$([0-9]+(?:\.[0-9]{2})?)/i.exec(terms);
+      return { fee:parseFloat(feeMatch[1]), freeOver:overMatch ? parseFloat(overMatch[1]) : null };
+    }
+  }
+  return SHIPPING_TABLE[retailer] || null;
+}
+function deliveredFor(p, retailer, price){
+  if(price == null || !retailer) return null;
+  var entry = shippingEntryFor(p, retailer);
+  if(!entry) return null;
+  if(entry.included) return { amount:price, free:true };
+  if(entry.freeOver != null && price >= entry.freeOver) return { amount:price, free:true };
+  if(entry.fee != null) return { amount:Math.round((price + entry.fee) * 100) / 100, free:false };
+  return null;
+}
+function deliveredText(d){
+  return 'Delivered ' + money(d.amount);
+}
+
+/* Per ball price, Balls products only. The pack count comes only from
+   what the product's own record states: the product name (brand and
+   model), the recorded features, the public notes and the subcategory.
+   An explicit stated count wins: a stated number of dozen counts that
+   many dozen, and a stated number with pack, pk, count or balls counts
+   that many balls, so the Kirkland Signature Performance Plus V3.0
+   24 Pack reads as 24. A bare dozen with no number stated counts 12,
+   which is how every Balls record in the catalogue states its count.
+   Digits that belong to a model name or a price in the notes (Pro V1,
+   TP5, e6, a $140 promo) state no count and are never read as one.
+   The figure is the read price divided by the count, rounded to the
+   nearest cent. A Balls product with no stated count, and every other
+   category, shows no figure. */
+function packCountOf(p){
+  if(!p || p.category !== "Balls") return null;
+  var texts = [p.brand + " " + p.model];
+  if(p.details){
+    (p.details.included || []).forEach(function(item){ texts.push(item); });
+    if(p.details.notIncluded) texts.push(p.details.notIncluded);
+    if(p.details.notStated) texts.push(p.details.notStated);
+  }
+  if(p.notes) texts.push(p.notes);
+  if(p.subcategory) texts.push(p.subcategory);
+  var i, m;
+  for(i = 0; i < texts.length; i++){
+    var t = String(texts[i]);
+    m = /(\d+)\s*-?\s*dozen\b/i.exec(t);
+    if(m) return parseInt(m[1], 10) * 12;
+    m = /\b(\d+)\s*-?\s*(?:pack|pk|count|balls?)\b/i.exec(t);
+    if(m) return parseInt(m[1], 10);
+  }
+  for(i = 0; i < texts.length; i++){
+    if(/\bdozen\b/i.test(String(texts[i]))) return 12;
+  }
+  return null;
+}
+function perBallText(p, price){
+  if(price == null) return null;
+  var count = packCountOf(p);
+  if(!count) return null;
+  return money(Math.round((price / count) * 100) / 100) + " per ball";
+}
+
+/* Product page */
+/* Price history display, computed from this product's own reads in
+   the record, per store: a saving is never computed across stores,
+   and no stock element appears anywhere in the display, because the
+   record holds no per check stock state to show. Reads keep their
+   record order within a date, so the last appended read on a date is
+   that store's latest read for that date, the same pick the store
+   table above makes. */
+var HISTORY_COLORS = ["#0B382B","#C8102E","#B07E2E","#2E5E7E","#5B7A29","#8C4A2F","#3E7C7B","#6E5A7E","#4A4A44","#A03D63","#7A6A2F","#1F7A8C"];
+function dayNum(iso){
+  var p = String(iso || "").split("-");
+  return Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
+}
+function historyChartSVG(byStore, storeOrder, lowest, priced){
+  var minIso = priced[0].readDate, maxIso = priced[0].readDate;
+  var minP = priced[0].priceCad, maxP = priced[0].priceCad;
+  priced.forEach(function(r){
+    if(r.readDate < minIso) minIso = r.readDate;
+    if(r.readDate > maxIso) maxIso = r.readDate;
+    if(r.priceCad < minP) minP = r.priceCad;
+    if(r.priceCad > maxP) maxP = r.priceCad;
+  });
+  if(priced.length === 1){
+    var r0 = priced[0];
+    var c0 = HISTORY_COLORS[storeOrder.indexOf(r0.retailer) % HISTORY_COLORS.length];
+    return '<svg class="ph-chart" viewBox="0 0 680 108" role="img" aria-label="' +
+      esc("One recorded price: " + money(r0.priceCad) + " at " + r0.retailer + ", read " + fmtDate(r0.readDate) + ".") + '">' +
+      '<circle cx="46" cy="54" r="10" fill="none" stroke="#C8102E" stroke-width="2"></circle>' +
+      '<circle cx="46" cy="54" r="4.5" fill="' + c0 + '"></circle>' +
+      '<text x="70" y="59" class="ph-chart-big">' +
+      esc(money(r0.priceCad) + " at " + r0.retailer + ", read " + fmtDate(r0.readDate)) + '</text></svg>';
+  }
+  var W = 680, H = 264, L = 66, R = 14, T = 16, B = 30;
+  var iw = W - L - R, ih = H - T - B;
+  var minD = dayNum(minIso), maxD = dayNum(maxIso), spanD = maxD - minD;
+  var padP = (maxP - minP) * 0.08;
+  if(padP <= 0) padP = Math.max(1, maxP * 0.02);
+  var loP = minP - padP, hiP = maxP + padP;
+  function X(d){ return spanD === 0 ? L + iw / 2 : L + (d - minD) / spanD * iw; }
+  function Y(v){ return T + (hiP - v) / (hiP - loP) * ih; }
+  function pt(x, y){ return x.toFixed(1) + "," + y.toFixed(1); }
+  var s = '<svg class="ph-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+    esc("Step chart of recorded prices by store, " + fmtDate(minIso) + " to " + fmtDate(maxIso) +
+      ". Lowest price we have ever recorded " + money(lowest.priceCad) + " at " + lowest.retailer +
+      ", read " + fmtDate(lowest.readDate) + ".") + '">';
+  var ticks = [minP];
+  if(maxP > minP){ ticks.push((minP + maxP) / 2); ticks.push(maxP); }
+  ticks.forEach(function(v){
+    var y = Y(v);
+    s += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) +
+      '" stroke="#E3DCC8" stroke-width="1"></line>' +
+      '<text x="' + (L - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + esc(money(v)) + '</text>';
+  });
+  s += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '" stroke="#E3DCC8" stroke-width="1"></line>' +
+    '<text x="' + L + '" y="' + (H - 8) + '">' + esc(fmtDay(minIso)) + '</text>' +
+    '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(fmtDay(maxIso)) + '</text>';
+  storeOrder.forEach(function(name, i){
+    var reads = byStore[name];
+    if(!reads.length) return;
+    var color = HISTORY_COLORS[i % HISTORY_COLORS.length];
+    if(reads.length > 1 && spanD > 0){
+      var dAttr = "M " + pt(X(dayNum(reads[0].readDate)), Y(reads[0].priceCad));
+      for(var j = 1; j < reads.length; j++){
+        dAttr += " L " + pt(X(dayNum(reads[j].readDate)), Y(reads[j - 1].priceCad)) +
+          " L " + pt(X(dayNum(reads[j].readDate)), Y(reads[j].priceCad));
+      }
+      s += '<path d="' + dAttr + '" fill="none" stroke="' + color + '" stroke-width="2"></path>';
+    }
+    reads.forEach(function(r){
+      s += '<circle cx="' + X(dayNum(r.readDate)).toFixed(1) + '" cy="' + Y(r.priceCad).toFixed(1) +
+        '" r="2.6" fill="' + color + '"></circle>';
+    });
+  });
+  s += '<circle cx="' + X(dayNum(lowest.readDate)).toFixed(1) + '" cy="' + Y(lowest.priceCad).toFixed(1) +
+    '" r="6.5" fill="none" stroke="#C8102E" stroke-width="2"></circle>';
+  return s + "</svg>";
+}
+function priceHistoryHTML(p, storeRows){
+  var priced = [];
+  p.reads.forEach(function(r, idx){
+    if(r.priceCad == null) return;
+    priced.push({ retailer:r.retailer, priceCad:r.priceCad, readDate:r.readDate, idx:idx });
+  });
+  if(!priced.length) return "";
+  /* Store order follows the store table above (current price first);
+     a store missing from that table keeps its record order after. */
+  var storeOrder = [];
+  storeRows.forEach(function(row){ if(storeOrder.indexOf(row.retailer) === -1) storeOrder.push(row.retailer); });
+  priced.forEach(function(r){ if(storeOrder.indexOf(r.retailer) === -1) storeOrder.push(r.retailer); });
+  var byStore = {};
+  storeOrder.forEach(function(name){ byStore[name] = []; });
+  priced.forEach(function(r){ byStore[r.retailer].push(r); });
+  storeOrder.forEach(function(name){
+    byStore[name].sort(function(a, b){
+      var byDate = a.readDate.localeCompare(b.readDate);
+      return byDate !== 0 ? byDate : a.idx - b.idx;
+    });
+  });
+  /* The lowest recorded price across the product's reads, with its
+     store and its date; a tie goes to the earliest read in the record. */
+  var lowest = priced[0];
+  priced.forEach(function(r){ if(cents(r.priceCad) < cents(lowest.priceCad)) lowest = r; });
+  var h = '<h3 class="history-head">Summary</h3><ul class="ph-list">';
+  h += '<li><span class="ph-k">Lowest price we have ever recorded</span><span class="ph-v">' +
+    money(lowest.priceCad) + " at " + esc(lowest.retailer) + ", read " + fmtDate(lowest.readDate) + ".</span></li>";
+  h += "</ul>";
+  h += '<h3 class="history-head">Recorded prices</h3>' +
+    '<ul class="ph-legend">' + storeOrder.map(function(name, i){
+      var reads = byStore[name];
+      return '<li><span class="ph-swatch" style="background:' + HISTORY_COLORS[i % HISTORY_COLORS.length] + '"></span>' +
+        esc(name) + " · " + money(reads[reads.length - 1].priceCad) + "</li>";
+    }).join("") + "</ul>";
+  h += historyChartSVG(byStore, storeOrder, lowest, priced);
+  /* The change log: only the checks where a store's price moved from
+     that store's previous read, latest first. */
+  var changes = [];
+  storeOrder.forEach(function(name){
+    var reads = byStore[name];
+    for(var i = 1; i < reads.length; i++){
+      if(cents(reads[i].priceCad) !== cents(reads[i - 1].priceCad)){
+        changes.push({ retailer:name, readDate:reads[i].readDate, idx:reads[i].idx,
+          from:reads[i - 1].priceCad, to:reads[i].priceCad });
+      }
+    }
+  });
+  changes.sort(function(a, b){
+    var byDate = b.readDate.localeCompare(a.readDate);
+    return byDate !== 0 ? byDate : b.idx - a.idx;
+  });
+  h += '<h3 class="history-head">Price changes</h3>';
+  if(changes.length){
+    h += '<ul class="ph-list">' + changes.map(function(c){
+      return '<li><span class="ph-k">' + esc(c.retailer) + " · " + fmtDate(c.readDate) + '</span>' +
+        '<span class="ph-v">Price ' + (cents(c.to) < cents(c.from) ? "fell" : "rose") +
+        " from " + money(c.from) + " to " + money(c.to) + ".</span></li>";
+    }).join("") + "</ul>";
+  } else {
+    h += '<p class="ph-none">No price change has been recorded for this product.</p>';
+  }
+  /* Every read in the record, latest first, behind the expand control. */
+  var checks = p.reads.map(function(r, idx){
+    return { retailer:r.retailer, priceCad:r.priceCad, readDate:r.readDate, idx:idx };
+  }).sort(function(a, b){
+    var byDate = b.readDate.localeCompare(a.readDate);
+    return byDate !== 0 ? byDate : b.idx - a.idx;
+  });
+  h += '<button type="button" class="ph-toggle" data-checks-toggle aria-expanded="false">See all checks</button>' +
+    '<div class="ph-checks" data-checks-panel hidden><ul class="ph-list">' +
+    checks.map(function(r){
+      return '<li><span class="ph-k">' + fmtDate(r.readDate) + " · " + esc(r.retailer) + '</span>' +
+        '<span class="ph-v">' + (r.priceCad != null ? money(r.priceCad) : "Price not yet recorded") + "</span></li>";
+    }).join("") + "</ul></div>";
+  return h;
+}
+
+function buildLineHTML(p){
+  var rec = PRODUCT_BUILD[p.skuId];
+  if(rec){
+    var segs = [];
+    if(rec.hands && rec.hands.length) segs.push("Hand: " + rec.hands.map(function(v){ return esc(v); }).join(", "));
+    if(rec.lofts && rec.lofts.length) segs.push("Loft: " + rec.lofts.map(function(v){ return esc(v); }).join(", "));
+    if(rec.flexes && rec.flexes.length) segs.push("Flex: " + rec.flexes.map(function(v){ return esc(v); }).join(", "));
+    if(rec.shafts && rec.shafts.length) segs.push("Shaft: " + rec.shafts.map(function(v){ return esc(v); }).join(", "));
+    if(rec.makeups && rec.makeups.length) segs.push("Set: " + rec.makeups.map(function(v){ return esc(v); }).join(", "));
+    if(!segs.length) return "";
+    return '<p class="build-line">' + "Build: " + segs.join(" · ") + '</p>';
+  }
+  if(NOTE_BUILD_SKUS.indexOf(p.skuId) !== -1){
+    var note = p.notes == null ? "" : String(p.notes);
+    if(note.indexOf("Included: ") === 0) note = note.slice("Included: ".length);
+    if(!note) return "";
+    return '<p class="build-line">' + esc("Build: " + note) + '</p>';
+  }
+  return "";
+}
+function productHTML(skuId){
+  var p = BY_SKU[skuId];
+  if(!p){
+    return '<div class="wrap"><div class="page"><p style="font-family:var(--sans);font-size:14px">That product is not in the record.</p>' +
+      '<a class="back-link" href="' + pathFor("shop") + '">BACK TO SHOP</a></div></div>';
+  }
+  var splitPending = false;
+  var detailStatus = "complete";
+  if(IS_SPLIT && !detailRecordComplete(p)){
+    detailStatus = ensureDetailLoad(p);
+    splitPending = detailStatus !== "complete";
+  }
+  var h = '<div class="wrap"><div class="page" style="padding-top:32px">' +
+    '<a class="back-link" href="' + pathFor("shop") + '">BACK TO SHOP</a>';
+  h += '<div style="position:relative;margin-top:8px">';
+  if(p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
+  if(p.photo){
+    h += '<div class="product-photo"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
+      esc(productTitle(p.brand, p.model)) + '"><p class="cap">Photo: ' + esc(p.photo.retailer) +
+      ', read ' + fmtDate(p.photo.photoDate) + '.</p></div>';
+  }
+  h += '</div>';
+  h += '<h2 class="product-title">' + esc(productTitle(p.brand, p.model)) + '</h2>' +
+    '<p class="product-meta">' + esc(p.brand) + ' · ' + esc(p.category) + (p.category === "Balls" ? ' · ' + esc(p.subcategory) : '') + '</p>';
+
+  /* One row per store: that store's current (most recent) priced read.
+     Each row has one saving basis, shown in its WAS cell: the current
+     read's stated was price when it carries one, otherwise the highest
+     price this product was earlier recorded at, at that same store.
+     SAVES is that basis minus the current price, and blank when there
+     is no basis above the current price. Never another store's figure. */
+  var readsByStore = {}, storeOrder = [];
+  p.reads.forEach(function(r){
+    if(!readsByStore[r.retailer]){ readsByStore[r.retailer] = []; storeOrder.push(r.retailer); }
+    readsByStore[r.retailer].push(r);
+  });
+  var storeRows = [];
+  storeOrder.forEach(function(retailer){
+    var storeReads = readsByStore[retailer];
+    /* Newest first; on the same date the last read in the record
+       stands first, matching the enrich pick, so a corrected
+       same day read is this store's current read here too. */
+    var newestFirst = storeReads.slice().sort(function(a,b){
+      var byDate = b.readDate.localeCompare(a.readDate);
+      return byDate !== 0 ? byDate : storeReads.indexOf(b) - storeReads.indexOf(a);
+    });
+    var current = null;
+    newestFirst.forEach(function(r){ if(current == null && r.priceCad != null) current = r; });
+    if(!current || current.priceCad == null) return;
+    var basis = current.wasPriceCad;
+    if(basis == null){
+      storeReads.forEach(function(r){
+        if(r === current || r.priceCad == null) return;
+        if(basis == null || r.priceCad > basis) basis = r.priceCad;
+      });
+    }
+    /* Unsupported original price rule: when the basis is this store's
+       stated was price and no other store matches that was price, the
+       was still prints and the row carries the unmatched note below
+       (when it is the only was on the page). The row's saves figure
+       still shows against that stated was: every row shows its saves
+       figure, and it stays blank only when the row price equals its
+       was price (no basis above the current price). */
+    var unsupportedWas = current.wasPriceCad != null &&
+      p.unsupportedWasRetailers.indexOf(retailer) !== -1;
+    var savingCad = (basis != null && basis > current.priceCad)
+      ? Math.round((basis - current.priceCad) * 100) / 100 : 0;
+    /* Single read big drop guard (Troy, approved Nov 24, 2026): a
+       saving of 40 percent or more against this store's basis does
+       not show while this store's current price has been read on
+       only one date in the record; a second read at the same price
+       confirms it, and the saving then shows as before. The price,
+       its was figure, and its read date still print exactly as
+       recorded; only the saving waits, matching the drop flag for
+       the same product. */
+    if(savingCad > 0 && basis != null && current.priceCad != null){
+      var currentCents = Math.round(current.priceCad * 100);
+      var basisCents = Math.round(basis * 100);
+      var datesAtPrice = {};
+      storeReads.forEach(function(r){
+        if(r.priceCad != null && Math.round(r.priceCad * 100) === currentCents){
+          datesAtPrice[r.readDate] = true;
+        }
+      });
+      if((basisCents - currentCents) * 100 >= 40 * basisCents &&
+        Object.keys(datesAtPrice).length <= 1){
+        savingCad = 0;
+      }
+    }
+    var productUrl = current.productUrl || "";
+    if(!productUrl){
+      newestFirst.forEach(function(r){ if(!productUrl && r.productUrl) productUrl = r.productUrl; });
+    }
+    storeRows.push({
+      retailer:retailer, current:current, wasPriceCad:basis, savingCad:savingCad,
+      unsupportedWas:unsupportedWas, productUrl:productUrl, saleEndDate:current.saleEndDate || ""
+    });
+  });
+  storeRows.sort(function(a,b){ return a.current.priceCad - b.current.priceCad; });
+  var hasAnySaving = storeRows.some(function(r){ return r.savingCad > 0; });
+  /* The unmatched original price note only means anything when reads
+     exist at two or more stores and just one store shows an original
+     price. On a one store record there is no other store to compare
+     against, so the note never renders. */
+  var storesShowingWas = storeRows.filter(function(r){ return r.current.wasPriceCad != null; }).length;
+  var showUnmatchedWasNote = storeOrder.length >= 2 && storesShowingWas === 1;
+  /* Featured store for the panel: the marked lowest read (lowest shelf
+     price), except when two or more stores tie at that lowest shelf
+     price. On a tie the panel features the tied store with the lowest
+     delivered total, the panel label names the delivered basis, and
+     the panel figure is that store's delivered total. When no tied
+     store carries a computable delivered figure, the marked lowest
+     read keeps the panel as before. */
+  var markedLowestRow = null;
+  storeRows.forEach(function(r){
+    if(markedLowestRow == null && r.retailer === p.lowestRetailer) markedLowestRow = r;
+  });
+  if(markedLowestRow == null && storeRows.length) markedLowestRow = storeRows[0];
+  var featuredRow = markedLowestRow;
+  var featuredDeliveredCad = null;
+  var panelIsDelivered = false;
+  if(p.lowestPriceCad != null){
+    var lowestCents = cents(p.lowestPriceCad);
+    var tiedRows = storeRows.filter(function(r){
+      return r.current.priceCad != null && cents(r.current.priceCad) === lowestCents;
+    });
+    if(tiedRows.length >= 2){
+      var bestRow = null, bestDelivered = null;
+      tiedRows.forEach(function(r){
+        var d = deliveredFor(p, r.retailer, r.current.priceCad);
+        if(!d) return;
+        if(bestDelivered == null || cents(d.amount) < cents(bestDelivered) ||
+           (cents(d.amount) === cents(bestDelivered) && r.current.readDate > bestRow.current.readDate)){
+          bestDelivered = d.amount;
+          bestRow = r;
+        }
+      });
+      if(bestRow && bestDelivered != null){
+        featuredRow = bestRow;
+        featuredDeliveredCad = bestDelivered;
+        panelIsDelivered = true;
+      }
+    }
+  }
+  if(splitPending){
+    featuredRow = null;
+    featuredDeliveredCad = null;
+    panelIsDelivered = false;
+  }
+  var featuredDelivered = featuredRow
+    ? deliveredFor(p, featuredRow.retailer, featuredRow.current.priceCad)
+    : null;
+  var lowestPerBall = perBallText(p, p.lowestPriceCad);
+
+  h += '<div class="price-box">';
+  if(p.lowestPriceCad != null){
+    h += '<p class="kicker">' + (panelIsDelivered ? 'LOWEST DELIVERED PRICE WE HAVE READ' : 'LOWEST PRICE WE HAVE READ') + '</p>' +
+      '<p class="big">' + money(panelIsDelivered && featuredDeliveredCad != null ? featuredDeliveredCad : p.lowestPriceCad) + '</p>';
+    if(lowestPerBall){
+      h += '<p class="per-ball-line">' + lowestPerBall + '</p>';
+    }
+    h += '<p class="detail">At ' + esc(featuredRow ? featuredRow.retailer : p.lowestRetailer) + ', read ' +
+      fmtDate(featuredRow ? featuredRow.current.readDate : (p.lowestReadDate || p.readDate)) + '.</p>';
+    if(!panelIsDelivered && featuredDelivered){
+      h += '<p class="delivered-line">' + deliveredText(featuredDelivered) + '</p>';
+    }
+    if(featuredRow){
+      h += featuredTermsHTML(featuredRow.retailer);
+    }
+    if(p.cheaperOosRetailer){
+      h += '<p class="offer-line">Cheaper at ' + esc(p.cheaperOosRetailer) + ', ' +
+        money(p.cheaperOosPriceCad) + ', recorded out of stock.</p>';
+    }
+    if(featuredRow && featuredRow.productUrl){
+      h += '<div class="buy-wrap"><a class="buy-btn" href="' + esc(featuredRow.productUrl) + '" target="_blank" rel="noreferrer">Buy at ' + esc(featuredRow.retailer) + '</a></div>';
+    }
+    if(p.isDrop && p.highPriceCad != null){
+      h += '<p class="saves">Saves ' + moneyWhole(p.savingCad) + ' against the recorded high of ' +
+        money(p.highPriceCad) + ' at ' + esc(p.lowestRetailer) + '.</p>';
+    }
+    if(p.details && p.details.offer){
+      h += '<p class="offer-line">Offer as stated: ' + esc(p.details.offer) + '</p>';
+    }
+    /* The stock note stands in this block only when the marked lowest
+       read is itself the recorded out of stock read (every read out of
+       stock, so the lowest keeps the mark). When the mark sits on an
+       in stock read, the out of stock read carries its own note in
+       the store list below, and the cheaper line above states it
+       here. */
+    if(p.details && p.details.stockNote && p.lowestRetailer != null &&
+      p.lowestOutOfStock && p.details.sourceRetailer === p.lowestRetailer){
+      h += '<p class="offer-line">' + esc(p.details.stockNote) + '</p>';
+    }
+  } else {
+    h += '<p class="unpriced-big">Price not yet recorded</p>' +
+      '<p class="detail">No clean price read exists for this model yet. It stays on the list with no price rather than a guessed one.</p>';
+  }
+  var watchName = productTitle(p.brand, p.model);
+  var watchSubject = "Product watch: " + watchName + " (" + p.skuId + ")";
+  h += buildLineHTML(p);
+  h += '<div class="watch-box">' +
+    '<p class="watch-line">Get an email when this product records a new low.</p>' +
+    signupFormHtml({ subject:watchSubject, success:"Your watch on " + watchName + " will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"Watch this product", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":watchName, "SKU":p.skuId } }) +
+    '<p class="watch-privacy">Your address is used only for these alerts.</p>' +
+    '</div>';
+  h += '</div>';
+  /* Sale end line: from the structured sale end date of the latest
+     read at the store holding the current lowest price (the featured
+     store), shown only while that date is today (December 6, 2026)
+     or later. No date on that read, or a date already past, and no
+     line renders. */
+  if(featuredRow && featuredRow.saleEndDate && isRealDate(featuredRow.saleEndDate) &&
+    featuredRow.saleEndDate >= "2026-12-06"){
+    h += '<p class="sale-end-line">Sale ends ' + fmtFullDate(featuredRow.saleEndDate) + '.</p>';
+  }
+
+  h += '<section class="block" aria-label="Price history">' +
+    sectionHead("Price history");
+  if(splitPending){
+    h += '<p class="empty-note">' + esc(detailStatus === "failed" ? DETAIL_FAILED_LINE : DETAIL_LOADING_LINE) + '</p>';
+  } else {
+  if(storeRows.length){
+    var grid = 'style="grid-template-columns:' + (hasAnySaving
+      ? "minmax(0,1.9fr) repeat(3,minmax(0,1fr)) minmax(0,1.1fr) minmax(0,0.8fr)"
+      : "minmax(0,1.9fr) repeat(2,minmax(0,1fr)) minmax(0,1.1fr) minmax(0,0.8fr)") + '"';
+    var mobileGrid = 'style="grid-template-columns:repeat(' + (hasAnySaving ? 4 : 3) + ',minmax(0,1fr))"';
+    h += '<div class="ruled" style="margin-top:16px">';
+    h += '<div class="r-head" ' + grid + ' aria-hidden="true"><span>STORE</span>' +
+      '<span class="r">PRICE</span><span class="r">WAS</span>' +
+      (hasAnySaving ? '<span class="r">SAVES</span>' : '') +
+      '<span class="r">READ</span><span class="r">BUY</span></div>';
+    storeRows.forEach(function(row, idx){
+      var m = RETAILER_BY_NAME[row.retailer];
+      var price = row.current.priceCad;
+      /* The ring and the LOWEST tag sit on the featured store's row:
+         the store the panel above names (the marked lowest read, or,
+         on a lowest price tie, the tied store with the lowest
+         delivered total). */
+      var isLowest = featuredRow != null && row.retailer === featuredRow.retailer;
+      h += '<div class="r-row' + (idx > 0 ? ' bt' : '') + '" ' + grid + '>' +
+        '<div class="r-first"><span class="sname">' + esc(row.retailer.toUpperCase()) + '</span>';
+      if(m){
+        h += '<span class="snote">Shipping: ' + esc(rowShippingLine(m.freeShipping || "Not stated", PICKUP_TERMS[row.retailer] != null)) + '</span>';
+        if(PICKUP_TERMS[row.retailer]){
+          h += '<span class="snote">Pickup: ' + esc(PICKUP_TERMS[row.retailer]) + '</span>';
+        }
+      }
+      h += shortReturnsHTML(row.retailer);
+      if(row.saleEndDate){
+        h += '<span class="snote">Sale ends ' + esc(fmtDay(row.saleEndDate)) + '</span>';
+      }
+      h += '</div>';
+      h += '<div class="r-cells" ' + mobileGrid + '>';
+      h += '<div class="r-cell"><span class="rlabel">PRICE</span>';
+      if(isLowest) h += '<span class="cell-low">' + money(price) + '</span><span class="lowest-tag">LOWEST</span>';
+      else h += '<span class="cell-price">' + money(price) + '</span>';
+      h += '</div>';
+      h += '<div class="r-cell"><span class="rlabel">WAS</span>';
+      if(row.wasPriceCad != null && cents(row.wasPriceCad) > cents(price)) h += '<span class="cell-price">' + money(row.wasPriceCad) + '</span>';
+      h += '</div>';
+      if(hasAnySaving){
+        h += '<div class="r-cell"><span class="rlabel">SAVES</span>';
+        if(row.savingCad > 0) h += '<span class="cell-saves">' + moneyWhole(row.savingCad) + '</span>';
+        h += '</div>';
+      }
+      h += '<div class="r-cell"><span class="rlabel">READ</span>' +
+        '<span class="cell-read">' + fmtDate(row.current.readDate) + '</span>';
+      if(readIsOutOfStock(p.details, row.retailer, row.current.readDate)){
+        h += '<span class="oos-line">Out of stock</span>';
+      }
+      h += '</div>';
+      h += '<div class="r-cell buy-cell">';
+      if(row.productUrl){
+        h += '<a class="buy-pill" href="' + esc(row.productUrl) + '" target="_blank" rel="noreferrer">Buy</a>';
+      }
+      h += '</div>';
+      h += '</div>';
+      var rowPerBall = perBallText(p, price);
+      if(rowPerBall){
+        h += '<span class="per-ball-line">' + rowPerBall + '</span>';
+      }
+      var rowDelivered = deliveredFor(p, row.retailer, price);
+      if(rowDelivered){
+        h += '<span class="delivered-line">' + deliveredText(rowDelivered) + '</span>';
+      }
+      /* Every store row carries its compact Buy pill at the row's
+         end, in the cells above; no full width Buy banner renders
+         under a row. */
+      if(row.unsupportedWas && showUnmatchedWasNote){
+        h += '<span class="r-note">Original price not matched at any other store.</span>';
+      }
+      h += '</div>';
+    });
+    h += '</div>';
+  } else {
+    h += '<p class="empty-note" style="margin-top:16px">No price reads recorded yet for this model.</p>';
+  }
+  h += '<p class="lowest-note">Lowest is the lowest delivered price we have read. If stores tie, the most recent read is marked.</p>';
+  h += priceHistoryHTML(p, storeRows);
+  }
+  h += '</section>';
+  h += '<p class="verify-line">' + VERIFY_LINE + '</p>';
+
+  /* Notes as rendered: when a comparison row on this page already
+     shows a sale end, a leading "Sale ends <date>." sentence in the
+     note states the same fact twice, so it drops at render and the
+     rest of the note stands exactly as recorded. When the note is
+     only that sentence, no Notes section renders. */
+  var anyRowSaleEnd = storeRows.some(function(r){ return r.saleEndDate !== ""; });
+  var displayNote = p.notes || "";
+  if(anyRowSaleEnd){
+    displayNote = displayNote.replace(/^Sale ends [^.]*\.\s*/i, "").trim();
+  }
+  /* When the Features cards below render for this product, they carry
+     the same build facts the note states, so the Notes section drops
+     and the facts print once, in the cards. A product with no Features
+     keeps its Notes section as recorded. */
+  var hasFeatures = !!(p.details && (p.details.included.length > 0 || p.details.notIncluded !== "" || p.details.notStated !== ""));
+  if(displayNote && !hasFeatures){
+    var noteSegments = splitNoteSegments(displayNote);
+    h += '<section class="block" aria-label="Notes">' +
+      sectionHead("Notes") +
+      (noteSegments
+        ? noteSegments.map(function(seg){ return '<p class="notes-text">' + esc(seg) + '</p>'; }).join("")
+        : '<p class="notes-text">' + esc(displayNote) + '</p>') +
+      '</section>';
+  }
+
+  if(hasFeatures){
+    var dsrc = esc(p.details.sourceRetailer) + ', read ' + fmtDate(p.details.sourceDate) + '.';
+    h += '<section class="block" aria-label="Features">' +
+      sectionHead("Features", "As stated on the retailer page.") +
+      '<div class="read-cards">' +
+      '<div class="read-card"><p class="rname">INCLUDED</p><ul class="feat-list">' +
+      p.details.included.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
+      '</ul></div>' +
+      '<div class="read-card"><p class="rname">NOT INCLUDED</p>' +
+      '<p class="feat-text">' + esc(p.details.notIncluded) + '</p></div>' +
+      '<div class="read-card"><p class="rname">NOT STATED</p>' +
+      '<p class="feat-text">' + esc(p.details.notStated) + '</p></div>' +
+      '</div><p class="feat-src">' + dsrc + '</p></section>';
+  }
+
+  /* A delivery card prints only when the retailer's stated terms say
+     something beyond the shipping line already shown in its store
+     block above. Retailer notes are boilerplate and never print here,
+     shipping wording is cleaned the same way as the store block, and
+     when no card survives the section does not print at all. */
+  function termsBeyondShipping(terms, freeShipping){
+    function norm(s){
+      return String(s == null ? "" : s).toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+    var t = norm(cleanShippingLine(terms));
+    if(!t) return false;
+    var s = norm(cleanShippingLine(freeShipping || ""));
+    if(!s) return true;
+    if(t === s) return false;
+    return t.replace(s, "").replace(/\s+/g, " ").trim().length >= 8;
+  }
+  var seenDel = {}, deliveryCards = [];
+  p.reads.forEach(function(r){
+    if(seenDel[r.retailer]) return;
+    seenDel[r.retailer] = true;
+    var m2 = RETAILER_BY_NAME[r.retailer];
+    var terms = (p.details && p.details.sourceRetailer === r.retailer) ? (p.details.deliveryTerms || "") : "";
+    if(!termsBeyondShipping(terms, m2 ? m2.freeShipping : "")) return;
+    deliveryCards.push({ retailer:r.retailer, terms:cleanShippingLine(terms) });
+  });
+  if(deliveryCards.length){
+    h += '<section class="block" aria-label="Delivery terms">' +
+      sectionHead("Delivery terms as stated") +
+      '<div class="read-cards">' +
+      deliveryCards.map(function(d){
+        return '<div class="read-card"><p class="rname">' + esc(d.retailer.toUpperCase()) + '</p>' +
+          '<p class="rship">' + esc(d.terms) + '</p></div>';
+      }).join("") +
+      '</div></section>';
+  }
+
+  h += '</div></div>';
+  return h;
+}
+
+/* Just Landed: the current release lines, flagged in the record's
+   new-releases.csv and baked in here at build time the same way
+   builds.csv is baked in for the build filters, in that file's own
+   order. A flagged product shows only while it holds a current price
+   in the record. The order is by line, in the order the lines first
+   appear in new-releases.csv, keeping file order within each line.
+   Cards are the Shop cards, with two lines these cards alone carry:
+   the spread of current prices across stores when two or more stores
+   currently price the product, and a Tracked since line carrying the
+   product's earliest read date in the record (our first read of the
+   product, never a retail launch claim). Paging reuses the Shop
+   pager at 24 products per page. */
+var NEW_RELEASES = [{"skuId":"tm-qi4d-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-ls-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-rescue","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-womens-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-tour-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-rescue","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-womens-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-shadowfall-driver","line":"TaylorMade Qi4D"},{"skuId":"cal-quantum-max-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-max-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-womens-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-spinner-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-spinner-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-titanium-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-hybrid","line":"Callaway Quantum"},{"skuId":"tit-gts3-driver","line":"Titleist GTS"},{"skuId":"tit-gts2-driver","line":"Titleist GTS"},{"skuId":"tit-gts2-fairway","line":"Titleist GTS"},{"skuId":"tit-gts3-fairway","line":"Titleist GTS"},{"skuId":"tit-gts4-driver","line":"Titleist GTS"},{"skuId":"tit-gts300-mini-driver","line":"Titleist GTS"},{"skuId":"ping-g440-k-driver","line":"PING G440"},{"skuId":"ping-g440-max-driver","line":"PING G440"},{"skuId":"ping-g440-max-fairway","line":"PING G440"},{"skuId":"ping-g440-hybrid","line":"PING G440"},{"skuId":"ping-g440-irons","line":"PING G440"},{"skuId":"ping-g440-k-hl-driver","line":"PING G440"},{"skuId":"ping-g440-hl-hybrid","line":"PING G440"},{"skuId":"ping-g440-sft-driver","line":"PING G440"},{"skuId":"ping-g440-lst-driver","line":"PING G440"},{"skuId":"ping-g440-max-hl-driver","line":"PING G440"},{"skuId":"ping-g440-sft-hl-driver","line":"PING G440"},{"skuId":"ping-g440-sft-fairway","line":"PING G440"},{"skuId":"ping-g440-lst-fairway","line":"PING G440"},{"skuId":"srixon-zxi-rkt-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-max-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-ls-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-max-womens-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-fairway","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-hybrid","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-ladies-hybrid","line":"Srixon ZXi RKT"},{"skuId":"cobra-optm-x-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-x-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-hybrid","line":"Cobra OPTM"},{"skuId":"cobra-optm-ls-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-k-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-d-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-ls-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-x-arnold-palmer-driver","line":"Cobra OPTM"},{"skuId":"tit-vokey-sm11-wedge","line":"Titleist SM11"},{"skuId":"sc-phantom-5-putter","line":"Scotty Cameron Phantom"},{"skuId":"sc-phantom-7-putter","line":"Scotty Cameron Phantom"},{"skuId":"cal-quantum-max-irons","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-irons","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-irons","line":"Callaway Quantum"},{"skuId":"ping-hoofer-max-bag","line":"PING Hoofer MAX"},{"skuId":"ody-trtl-db-putter","line":"Odyssey TRTL"},{"skuId":"ody-s2s-trtl-max-putter","line":"Odyssey TRTL"},{"skuId":"ody-trtl-ch-putter","line":"Odyssey TRTL"},{"skuId":"ody-trtl-s-putter","line":"Odyssey TRTL"}];
+/* Coming soon: confirmed lines not yet priced in Canada, read from
+   coming-soon.csv at build time and embedded here the same way
+   new-releases.csv is embedded above as NEW_RELEASES. */
+var COMING_SOON = [{"name":"PING G450 drivers (MAX, LST, SFT, MiniMax)","brand":"PING","category":"Drivers","status":"On the conforming list","expected_window":"Expected January 2027","basis":"PING has announced no date or price. January is the pattern from the G440 launch and the PGA Show.","source":"USGA conforming list, Nov 2, 2026"},{"name":"Callaway Quantum 2 drivers","brand":"Callaway","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"Callaway has announced no date or price.","source":"USGA conforming list, reported Dec 2, 2026"},{"name":"Cobra SVT drivers","brand":"Cobra","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"Cobra has announced no date or price.","source":"USGA conforming list, reported Dec 2026"},{"name":"PXG Raptor drivers","brand":"PXG","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"PXG has announced no date or price.","source":"USGA conforming list, reported Dec 2026"},{"name":"Titleist Pro V1 and Pro V1x 2027","brand":"Titleist","category":"Balls","status":"In tour testing","expected_window":"No date announced","basis":"Spotted in tour testing only. Titleist has announced no release date.","source":"Tour testing reports, Dec 2026"},{"name":"TaylorMade P7TW irons","brand":"TaylorMade","category":"Iron Sets","status":"Announced, limited","expected_window":"Limited availability","basis":"Announced Nov 30, 2026 as a limited custom order release. Canadian store listings not yet seen.","source":"TaylorMade announcement, Nov 30, 2026"},{"name":"Scotty Cameron H26 Limited Newport 2","brand":"Scotty Cameron","category":"Putters","status":"Announced, limited","expected_window":"Limited availability","basis":"Announced Dec 8, 2026 as a limited release for select Titleist golf shops. Canadian store listings not yet seen.","source":"Scotty Cameron announcement, Dec 8, 2026"},{"name":"Scotty Cameron next generation blade and mid mallet putters","brand":"Scotty Cameron","category":"Putters","status":"Tour launched, expected","expected_window":"Expected January 2027","basis":"Brought to the PGA Tour at the RSM Classic on Nov 17, 2026, in Newport and Newport 2 shapes. No consumer announcement yet, and no Canadian store listings seen.","source":"Titleist tour launch reported by GOLF.com and MyGolfSpy, Nov 17, 2026"},{"name":"Titleist GTS1, GTS2 and GTS3 hybrids","brand":"Titleist","category":"Hybrids","status":"On the conforming list, expected","expected_window":"Expected 2027","basis":"On the USGA conforming list Nov 16, 2026. Titleist has announced no date or price. Hybrids only; the GTS drivers are a separate line.","source":"USGA conforming list, Nov 16, 2026"}];
+var jlState = { page:1 };
+function jlProducts(){
+  var lineOrder = [];
+  NEW_RELEASES.forEach(function(r){
+    if(lineOrder.indexOf(r.line) === -1) lineOrder.push(r.line);
+  });
+  var picked = [];
+  NEW_RELEASES.forEach(function(r, idx){
+    var p = BY_SKU[r.skuId];
+    if(!p || p.lowestPriceCad == null) return;
+    picked.push({ p:p, lineIdx:lineOrder.indexOf(r.line), idx:idx });
+  });
+  picked.sort(function(a, b){
+    if(a.lineIdx !== b.lineIdx) return a.lineIdx - b.lineIdx;
+    return a.idx - b.idx;
+  });
+  return picked.map(function(x){ return x.p; });
+}
+/* A product's current prices: the latest priced read at each store,
+   the same latest per retailer rule the Shop card's prices rest on. */
+function jlCurrentPrices(p){
+  var latest = {};
+  p.reads.forEach(function(r){
+    if(r.priceCad == null) return;
+    var cur = latest[r.retailer];
+    if(!cur || r.readDate >= cur.readDate) latest[r.retailer] = r;
+  });
+  return Object.keys(latest).map(function(k){ return latest[k]; });
+}
+function jlTileHTML(p){
+  var extra = "";
+  var currents = jlCurrentPrices(p);
+  if(currents.length >= 2){
+    var low = null, high = null;
+    currents.forEach(function(r){
+      if(low == null || r.priceCad < low) low = r.priceCad;
+      if(high == null || r.priceCad > high) high = r.priceCad;
+    });
+    if(low === high){
+      extra += '<p class="spread">Priced at ' + currents.length + ' stores.</p>';
+    } else {
+      extra += '<p class="spread">Priced at ' + currents.length + ' stores, ' +
+        money(low) + ' to ' + money(high) + '.</p>';
+    }
+  }
+  var earliest = null;
+  p.reads.forEach(function(r){
+    if(r.readDate && (earliest == null || r.readDate < earliest)) earliest = r.readDate;
+  });
+  if(earliest) extra += '<p class="tracked">Tracked since ' + fmtDate(earliest) + '</p>';
+  var h = tileHTML(p, true);
+  if(extra) h = h.replace('<a class="see"', extra + '<a class="see"');
+  return h;
+}
+function jlPageCount(total){
+  return Math.max(1, Math.ceil(total / SHOP_PAGE_SIZE));
+}
+function jlPaginationHTML(total){
+  var totalPages = jlPageCount(total);
+  var page = jlState.page;
+  var start = total === 0 ? 0 : (page - 1) * SHOP_PAGE_SIZE + 1;
+  var end = Math.min(total, page * SHOP_PAGE_SIZE);
+  var nums = [];
+  for(var n = 1; n <= totalPages; n++){
+    if(n === 1 || n === totalPages || (n >= page - 2 && n <= page + 2)) nums.push(n);
+  }
+  var btns = '<button type="button" data-jl-page="prev"' +
+    (page <= 1 ? ' disabled' : '') + '>Previous</button>';
+  var lastNum = 0;
+  nums.forEach(function(n){
+    if(lastNum && n > lastNum + 1) btns += '<span class="shop-page-gap" aria-hidden="true">\u2026</span>';
+    btns += '<button type="button" data-jl-page="' + n + '"' +
+      (n === page ? ' class="active" aria-current="page"' : '') + '>' + n + '</button>';
+    lastNum = n;
+  });
+  btns += '<button type="button" data-jl-page="next"' +
+    (page >= totalPages ? ' disabled' : '') + '>Next</button>';
+  return '<div class="shop-pagination">' +
+    '<p class="shop-page-info" role="status">Showing ' + start + ' to ' + end + ' of ' + total + '</p>' +
+    '<p class="shop-page-info">Page ' + page + ' of ' + totalPages + '</p>' +
+    '<div class="shop-page-btns" role="group" aria-label="Just Landed pages">' + btns + '</div></div>';
+}
+function jlResultsHTML(){
+  var list = jlProducts();
+  var total = list.length;
+  if(!total) return '<p class="empty-note">No new releases in the record yet.</p>';
+  var totalPages = jlPageCount(total);
+  if(jlState.page > totalPages) jlState.page = totalPages;
+  if(jlState.page < 1) jlState.page = 1;
+  var startIdx = (jlState.page - 1) * SHOP_PAGE_SIZE;
+  var pageList = list.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
+  return '<div class="tile-grid">' + pageList.map(function(p){ return jlTileHTML(p); }).join("") + '</div>' +
+    jlPaginationHTML(total);
+}
+function justLandedHTML(){
+  return '<div class="wrap"><div class="page">' +
+    sectionHead("Just landed", "The newest gear in Canadian golf stores, priced across every store we read. Prices are read and dated. Watch any product and we email you when its price first drops.") +
+    comingSoonHTML() +
+    '<div id="jl-results">' + jlResultsHTML() + '</div>' +
+    '</div></div>';
+}
+/* Coming soon: one card per COMING_SOON row, in file order, above the
+   Just Landed grid. No prices anywhere in this section. When the
+   coming-soon.csv file holds no data rows, this renders nothing. */
+function comingSoonHTML(){
+  if(!COMING_SOON || !COMING_SOON.length) return "";
+  var cards = COMING_SOON.map(function(r){
+    return '<article class="cs-card">' +
+      '<p class="cs-cat">' + esc(r.brand) + ' · ' + esc(r.category) + '</p>' +
+      '<h3>' + esc(r.name) + '</h3>' +
+      '<p class="cs-status">' + esc(r.status) + '</p>' +
+      '<p class="cs-window">' + esc(r.expected_window) + '</p>' +
+      '<p class="cs-basis">' + esc(r.basis) + '</p>' +
+      signupFormHtml({ subject:"Coming watch: " + r.name, success:"We will email you the day Canadian stores first price " + r.name + ".", buttonLabel:"Watch for launch", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":r.name } }) +
+      '</article>';
+  }).join("");
+  return '<section class="block" aria-label="Coming soon">' +
+    sectionHead("Coming soon", "Confirmed on the way, not yet priced in Canada. Watch one and we email you the day Canadian stores price it, with the price at every store we read.") +
+    '<div class="cs-grid">' + cards + '</div></section>';
+}
+function bindJustLanded(){
+  var btns = document.querySelectorAll("[data-jl-page]");
+  Array.prototype.forEach.call(btns, function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-jl-page");
+      var totalPages = jlPageCount(jlProducts().length);
+      if(v === "prev") jlState.page = Math.max(1, jlState.page - 1);
+      else if(v === "next") jlState.page = Math.min(totalPages, jlState.page + 1);
+      else jlState.page = parseInt(v, 10) || 1;
+      var el = document.getElementById("jl-results");
+      if(el){ el.innerHTML = jlResultsHTML(); }
+      bindJustLanded();
+      resetScrollToTop();
+    });
+  });
+}
+
+/* Drops: the full drop list, sorted as one set first and only then
+   paged, with the Shop pager at 24 products per page, the same
+   paging the Shop and Just Landed views carry. Changing the sort
+   returns to page 1. */
+var dropsState = { sort:"saving", page:1 };
+function dropsSortChipsHTML(){
+  return dropSortChipsHTML(dropsState.sort, "data-drops-sort");
+}
+function dropsPageCount(total){
+  return Math.max(1, Math.ceil(total / SHOP_PAGE_SIZE));
+}
+function dropsPaginationHTML(total){
+  var totalPages = dropsPageCount(total);
+  var page = dropsState.page;
+  var start = total === 0 ? 0 : (page - 1) * SHOP_PAGE_SIZE + 1;
+  var end = Math.min(total, page * SHOP_PAGE_SIZE);
+  var nums = [];
+  for(var n = 1; n <= totalPages; n++){
+    if(n === 1 || n === totalPages || (n >= page - 2 && n <= page + 2)) nums.push(n);
+  }
+  var btns = '<button type="button" data-drops-page="prev"' +
+    (page <= 1 ? ' disabled' : '') + '>Previous</button>';
+  var lastNum = 0;
+  nums.forEach(function(n){
+    if(lastNum && n > lastNum + 1) btns += '<span class="shop-page-gap" aria-hidden="true">\u2026</span>';
+    btns += '<button type="button" data-drops-page="' + n + '"' +
+      (n === page ? ' class="active" aria-current="page"' : '') + '>' + n + '</button>';
+    lastNum = n;
+  });
+  btns += '<button type="button" data-drops-page="next"' +
+    (page >= totalPages ? ' disabled' : '') + '>Next</button>';
+  return '<div class="shop-pagination">' +
+    '<p class="shop-page-info" role="status">Showing ' + start + ' to ' + end + ' of ' + total + '</p>' +
+    '<p class="shop-page-info">Page ' + page + ' of ' + totalPages + '</p>' +
+    '<div class="shop-page-btns" role="group" aria-label="Drops pages">' + btns + '</div></div>';
+}
+function dropsListHTML(){
+  var list = sortFlagList(DROPS, dropsState.sort);
+  var total = list.length;
+  var totalPages = dropsPageCount(total);
+  if(dropsState.page > totalPages) dropsState.page = totalPages;
+  if(dropsState.page < 1) dropsState.page = 1;
+  var startIdx = (dropsState.page - 1) * SHOP_PAGE_SIZE;
+  var pageList = list.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
+  return '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true, true); }).join("") + '</div>' +
+    dropsPaginationHTML(total);
+}
+function bindDrops(){
+  var chips = document.querySelectorAll("[data-drops-sort]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      dropsState.sort = btn.getAttribute("data-drops-sort");
+      dropsState.page = 1;
+      var chipWrap = document.getElementById("drops-sort-chips");
+      if(chipWrap){ chipWrap.innerHTML = dropsSortChipsHTML(); }
+      var el = document.getElementById("drops-results");
+      if(el){ el.innerHTML = dropsListHTML(); }
+      bindDrops();
+    });
+  });
+  var pageBtns = document.querySelectorAll("[data-drops-page]");
+  Array.prototype.forEach.call(pageBtns, function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-drops-page");
+      var totalPages = dropsPageCount(DROPS.length);
+      if(v === "prev") dropsState.page = Math.max(1, dropsState.page - 1);
+      else if(v === "next") dropsState.page = Math.min(totalPages, dropsState.page + 1);
+      else dropsState.page = parseInt(v, 10) || 1;
+      var el = document.getElementById("drops-results");
+      if(el){ el.innerHTML = dropsListHTML(); }
+      bindDrops();
+      resetScrollToTop();
+    });
+  });
+}
+function dropsHTML(){
+  var h = '';
+  h += '<div class="wrap"><div class="page">' +
+    sectionHead("Drops", "A drop counts only when the current read sits at least 1 percent or at least $2 under the list price or the recorded high. Biggest saving first.");
+  if(!DROPS.length){
+    h += '<p class="empty-note">No qualifying drops in the record yet.</p>';
+  } else {
+    h += '<div class="chips sort-chips" id="drops-sort-chips" role="group" aria-label="Sort drops by">' + dropsSortChipsHTML() + '</div>';
+    h += '<div id="drops-results">' + dropsListHTML() + '</div>';
+  }
+  return h + '</div></div>';
+}
+
+/* Golf Show: the Toronto Golf and Travel Show landing page, reached by
+   its own address and kept out of the top navigation. It renders from
+   the same embedded record as the other section pages: the positioning
+   line and the show header, the Friday Price Report signup ahead of
+   the working sections, the Drops set in the Drops view order capped
+   at 12 with the Drops card renderer, the Just Landed set in the Just
+   Landed view order capped at 12 with the Just Landed card renderer,
+   the Coming Soon watch cards exactly as the Just Landed page renders
+   them, and a closing line to the full catalogue. Signup forms post
+   through the shared signup helper, so no binding of its own is needed. */
+function golfShowHTML(){
+  var h = '<div class="wrap"><div class="page">';
+  h += '<p class="coverage-line" style="color:var(--text);font-size:15px;padding-top:0">For golfers who want the real price before they buy. We read Canadian golf stores daily, date every price, and we never sell the ranking.</p>';
+  h += '<div style="margin-top:28px">' + sectionHead("Toronto Golf and Travel Show", "January 29 to 31, 2027") + '</div>';
+  h += '<div class="alert-card" style="margin-top:32px"><h3>The Friday Price Report</h3>' +
+    '<p>Subscribers get the week\u2019s biggest verified drops every Friday, and flag alerts when a product hits a new low.</p>' +
+    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card" }) + '</div>';
+  var dropList = sortFlagList(DROPS, "saving").slice(0, 12);
+  h += '<section class="block" aria-label="Today\u2019s best drops">' +
+    sectionHead("Today\u2019s best drops", "A drop counts when the current read sits at least 1 percent or at least $2 under the list price or the recorded high. Biggest saving at the top.");
+  if(!dropList.length){
+    h += '<p class="empty-note">No qualifying drops in the record yet.</p>';
+  } else {
+    h += '<div class="tile-grid">' + dropList.map(function(p){ return tileHTML(p, true, true); }).join("") + '</div>';
+  }
+  h += '</section>';
+  /* The Just Landed preview caps at 3 cards per release line, so one
+     line cannot fill the preview: walk the new-releases order, skip a
+     product once its line already holds 3 cards, and stop at 12. The
+     full Just Landed page keeps every release in order. */
+  var jlLineBySku = {};
+  NEW_RELEASES.forEach(function(r){ jlLineBySku[r.skuId] = r.line; });
+  var jlLineCounts = {};
+  var jlList = [];
+  jlProducts().forEach(function(p){
+    if(jlList.length >= 12) return;
+    var line = jlLineBySku[p.skuId];
+    if((jlLineCounts[line] || 0) >= 3) return;
+    jlLineCounts[line] = (jlLineCounts[line] || 0) + 1;
+    jlList.push(p);
+  });
+  h += '<section class="block" aria-label="Just landed">' +
+    sectionHead("Just Landed", "New models priced at Canadian stores, read and dated.");
+  if(!jlList.length){
+    h += '<p class="empty-note">No new releases in the record yet.</p>';
+  } else {
+    h += '<div class="tile-grid">' + jlList.map(function(p){ return jlTileHTML(p); }).join("") + '</div>';
+  }
+  h += '</section>';
+  h += comingSoonHTML();
+  h += '<p class="summary-line" style="margin-top:48px">The full catalogue is in the <a href="' + pathFor("shop") + '">Shop</a>.</p>';
+  return h + '</div></div>';
+}
+
+/* Gifts: every product whose lowest recorded price sits under the
+   chosen ceiling, gathered across all categories. The ceiling chips
+   carry the count under each ceiling; Under $50 is the opening view.
+   Inside a ceiling, the category chips show only the categories
+   holding at least one product under it, each with its count, and the
+   five Shop sort chips order the set, lowest price first at first.
+   Changing the ceiling returns the category filter to All. Cards are
+   the standard catalogue cards. */
+var GIFT_CEILINGS = [25, 50, 100];
+var giftsState = { ceiling:50, category:"All", sort:"lowest", page:1 };
+function giftProducts(ceiling){
+  return PRODUCTS.filter(function(p){
+    return p.lowestPriceCad != null && p.lowestPriceCad < ceiling;
+  });
+}
+function giftCeilingChipsHTML(){
+  return GIFT_CEILINGS.map(function(c){
+    var active = giftsState.ceiling === c;
+    return '<button type="button" data-gift-ceiling="' + c + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      'Under $' + c + ' <span class="cnt">· ' + giftProducts(c).length + '</span></button>';
+  }).join("");
+}
+function giftCategoryChipsHTML(){
+  var inCeiling = giftProducts(giftsState.ceiling);
+  var counts = {};
+  inCeiling.forEach(function(p){ counts[p.category] = (counts[p.category] || 0) + 1; });
+  function chip(name, count){
+    var active = giftsState.category === name;
+    return '<button type="button" data-gift-category="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(name) + ' <span class="cnt">· ' + count + '</span></button>';
+  }
+  var h = chip("All", inCeiling.length);
+  CATEGORY_ORDER.forEach(function(c){
+    if(counts[c]) h += chip(c, counts[c]);
+  });
+  return h;
+}
+function giftSortChipsHTML(){
+  return SORT_CHIPS.map(function(chip){
+    var active = giftsState.sort === chip.key;
+    return '<button type="button" data-gift-sort="' + chip.key + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(chip.label) + '</button>';
+  }).join("");
+}
+/* The Shop sort orders, applied to the gift set: Biggest saving puts
+   products with a recorded saving first, biggest first; Name and
+   Brand read A to Z; price ties fall to lowest price first. */
+function sortGiftList(list){
+  var copy = list.slice();
+  function priceOf(p){ return p.lowestPriceCad == null ? Infinity : p.lowestPriceCad; }
+  function fullName(p){ return productTitle(p.brand, p.model); }
+  copy.sort(function(a,b){
+    switch(giftsState.sort){
+      case "highest":
+        return priceOf(b) - priceOf(a);
+      case "saving": {
+        var aSave = a.savingCad > 0, bSave = b.savingCad > 0;
+        if(aSave !== bSave) return aSave ? -1 : 1;
+        if(aSave && a.savingCad !== b.savingCad) return b.savingCad - a.savingCad;
+        return priceOf(a) - priceOf(b);
+      }
+      case "name": {
+        var nc = fullName(a).localeCompare(fullName(b));
+        return nc !== 0 ? nc : priceOf(a) - priceOf(b);
+      }
+      case "brand": {
+        var brc = a.brand.localeCompare(b.brand);
+        return brc !== 0 ? brc : priceOf(a) - priceOf(b);
+      }
+      default:
+        return priceOf(a) - priceOf(b);
+    }
+  });
+  return copy;
+}
+/* The gift set is filtered and sorted as one set first and only
+   then paged, with the Shop pager at 24 products per page, the same
+   paging the Shop and Just Landed views carry. Changing the ceiling,
+   the category or the sort returns to page 1. */
+function giftsPageCount(total){
+  return Math.max(1, Math.ceil(total / SHOP_PAGE_SIZE));
+}
+function giftsPaginationHTML(total){
+  var totalPages = giftsPageCount(total);
+  var page = giftsState.page;
+  var start = total === 0 ? 0 : (page - 1) * SHOP_PAGE_SIZE + 1;
+  var end = Math.min(total, page * SHOP_PAGE_SIZE);
+  var nums = [];
+  for(var n = 1; n <= totalPages; n++){
+    if(n === 1 || n === totalPages || (n >= page - 2 && n <= page + 2)) nums.push(n);
+  }
+  var btns = '<button type="button" data-gifts-page="prev"' +
+    (page <= 1 ? ' disabled' : '') + '>Previous</button>';
+  var lastNum = 0;
+  nums.forEach(function(n){
+    if(lastNum && n > lastNum + 1) btns += '<span class="shop-page-gap" aria-hidden="true">\u2026</span>';
+    btns += '<button type="button" data-gifts-page="' + n + '"' +
+      (n === page ? ' class="active" aria-current="page"' : '') + '>' + n + '</button>';
+    lastNum = n;
+  });
+  btns += '<button type="button" data-gifts-page="next"' +
+    (page >= totalPages ? ' disabled' : '') + '>Next</button>';
+  return '<div class="shop-pagination">' +
+    '<p class="shop-page-info" role="status">Showing ' + start + ' to ' + end + ' of ' + total + '</p>' +
+    '<p class="shop-page-info">Page ' + page + ' of ' + totalPages + '</p>' +
+    '<div class="shop-page-btns" role="group" aria-label="Gifts pages">' + btns + '</div></div>';
+}
+function giftsFilteredList(){
+  var base = giftProducts(giftsState.ceiling);
+  var filtered = giftsState.category === "All"
+    ? base
+    : base.filter(function(p){ return p.category === giftsState.category; });
+  return sortGiftList(filtered);
+}
+function giftsListHTML(){
+  var list = giftsFilteredList();
+  var total = list.length;
+  if(!total) return '<p class="empty-note">No products under that ceiling in the record.</p>';
+  var totalPages = giftsPageCount(total);
+  if(giftsState.page > totalPages) giftsState.page = totalPages;
+  if(giftsState.page < 1) giftsState.page = 1;
+  var startIdx = (giftsState.page - 1) * SHOP_PAGE_SIZE;
+  var pageList = list.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
+  return '<div class="tile-grid">' + pageList.map(tileHTML).join("") + '</div>' +
+    giftsPaginationHTML(total);
+}
+function bindGiftsPager(){
+  var pageBtns = document.querySelectorAll("[data-gifts-page]");
+  Array.prototype.forEach.call(pageBtns, function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-gifts-page");
+      var totalPages = giftsPageCount(giftsFilteredList().length);
+      if(v === "prev") giftsState.page = Math.max(1, giftsState.page - 1);
+      else if(v === "next") giftsState.page = Math.min(totalPages, giftsState.page + 1);
+      else giftsState.page = parseInt(v, 10) || 1;
+      var el = document.getElementById("gifts-results");
+      if(el){ el.innerHTML = giftsListHTML(); }
+      bindGiftsPager();
+      resetScrollToTop();
+    });
+  });
+}
+function bindGiftCeilingChips(){
+  var chips = document.querySelectorAll("[data-gift-ceiling]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      giftsState.ceiling = Number(btn.getAttribute("data-gift-ceiling"));
+      giftsState.category = "All";
+      giftsState.page = 1;
+      var ceilingWrap = document.getElementById("gifts-ceiling-chips");
+      if(ceilingWrap){ ceilingWrap.innerHTML = giftCeilingChipsHTML(); }
+      var categoryWrap = document.getElementById("gifts-category-chips");
+      if(categoryWrap){ categoryWrap.innerHTML = giftCategoryChipsHTML(); }
+      var el = document.getElementById("gifts-results");
+      if(el){ el.innerHTML = giftsListHTML(); }
+      bindGiftCeilingChips();
+      bindGiftCategoryChips();
+      bindGiftsPager();
+    });
+  });
+}
+function bindGiftCategoryChips(){
+  var chips = document.querySelectorAll("[data-gift-category]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      giftsState.category = btn.getAttribute("data-gift-category");
+      giftsState.page = 1;
+      var categoryWrap = document.getElementById("gifts-category-chips");
+      if(categoryWrap){ categoryWrap.innerHTML = giftCategoryChipsHTML(); }
+      var el = document.getElementById("gifts-results");
+      if(el){ el.innerHTML = giftsListHTML(); }
+      bindGiftCategoryChips();
+      bindGiftsPager();
+    });
+  });
+}
+function bindGiftSortChips(){
+  var chips = document.querySelectorAll("[data-gift-sort]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      giftsState.sort = btn.getAttribute("data-gift-sort");
+      giftsState.page = 1;
+      var sortWrap = document.getElementById("gifts-sort-chips");
+      if(sortWrap){ sortWrap.innerHTML = giftSortChipsHTML(); }
+      var el = document.getElementById("gifts-results");
+      if(el){ el.innerHTML = giftsListHTML(); }
+      bindGiftSortChips();
+      bindGiftsPager();
+    });
+  });
+}
+function bindGifts(){
+  bindGiftCeilingChips();
+  bindGiftCategoryChips();
+  bindGiftSortChips();
+  bindGiftsPager();
+}
+function giftsHTML(){
+  var h = '<div class="wrap"><div class="page">' +
+    sectionHead("Gifts", "Golf gear under a set price. Every price read at a Canadian store, with the date on it.");
+  h += '<div class="chips" id="gifts-ceiling-chips" role="group" aria-label="Choose a price ceiling">' + giftCeilingChipsHTML() + '</div>';
+  h += '<div class="chips" id="gifts-category-chips" role="group" aria-label="Filter gifts by category">' + giftCategoryChipsHTML() + '</div>';
+  h += '<div class="chips sort-chips" id="gifts-sort-chips" role="group" aria-label="Sort gifts by">' + giftSortChipsHTML() + '</div>';
+  h += '<div id="gifts-results">' + giftsListHTML() + '</div>';
+  return h + '</div></div>';
+}
+
+/* Prior generation watch: every product whose recorded generation is
+   Prior, gathered across all categories. The category chips show only
+   the categories holding at least one Prior product, each with its
+   count, beside an All chip, and the five Shop sort chips order the
+   set, biggest saving first at first. Cards are the standard
+   catalogue cards. */
+var priorState = { category:"All", sort:"saving", page:1 };
+function priorProducts(){
+  return PRODUCTS.filter(function(p){
+    if(p.generation !== "Prior") return false;
+    /* Prior Gen is for a previous generation model of a line still
+       sold, bought new for less. Condition graded used and recycled
+       ball packs are not generations, so a Balls product is left out
+       when its subcategory is Used and Recycled, or its model name
+       carries Recycled, Refinished, Used, Mix, or Mint. New stock
+       prior generation balls (subcategory Dozen) stay. The product
+       itself stays in the catalogue, Shop, Balls, search, and its
+       product page exactly as recorded; only this view changes. */
+    if(p.category === "Balls"){
+      if(p.subcategory === "Used and Recycled") return false;
+      var m = (p.model || "").toLowerCase();
+      if(m.indexOf("recycled") !== -1 || m.indexOf("refinished") !== -1 ||
+         m.indexOf("used") !== -1 || m.indexOf("mix") !== -1 ||
+         m.indexOf("mint") !== -1) return false;
+    }
+    return true;
+  });
+}
+function priorCategoryChipsHTML(){
+  var all = priorProducts();
+  var counts = {};
+  all.forEach(function(p){ counts[p.category] = (counts[p.category] || 0) + 1; });
+  function chip(name, count){
+    var active = priorState.category === name;
+    return '<button type="button" data-prior-category="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(name) + ' <span class="cnt">· ' + count + '</span></button>';
+  }
+  var h = chip("All", all.length);
+  CATEGORY_ORDER.forEach(function(c){
+    if(counts[c]) h += chip(c, counts[c]);
+  });
+  return h;
+}
+function priorSortChipsHTML(){
+  return SORT_CHIPS.map(function(chip){
+    var active = priorState.sort === chip.key;
+    return '<button type="button" data-prior-sort="' + chip.key + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(chip.label) + '</button>';
+  }).join("");
+}
+/* The Shop sort orders, applied to the prior generation set: Biggest
+   saving puts products with a recorded saving first, biggest first;
+   Name and Brand read A to Z; price ties fall to lowest price first.
+   Products with no price yet stay last under every sort. */
+function sortPriorList(list){
+  var copy = list.slice();
+  function priceOf(p){ return p.lowestPriceCad == null ? Infinity : p.lowestPriceCad; }
+  function fullName(p){ return productTitle(p.brand, p.model); }
+  copy.sort(function(a,b){
+    var aMissing = a.lowestPriceCad == null;
+    var bMissing = b.lowestPriceCad == null;
+    if(aMissing !== bMissing) return aMissing ? 1 : -1;
+    if(aMissing && bMissing){
+      if(priorState.sort === "name") return fullName(a).localeCompare(fullName(b));
+      if(priorState.sort === "brand"){
+        var bc = a.brand.localeCompare(b.brand);
+        return bc !== 0 ? bc : a.model.localeCompare(b.model);
+      }
+      return 0;
+    }
+    switch(priorState.sort){
+      case "highest":
+        return priceOf(b) - priceOf(a);
+      case "saving": {
+        var aSave = a.savingCad > 0, bSave = b.savingCad > 0;
+        if(aSave !== bSave) return aSave ? -1 : 1;
+        if(aSave && a.savingCad !== b.savingCad) return b.savingCad - a.savingCad;
+        return priceOf(a) - priceOf(b);
+      }
+      case "name": {
+        var nc = fullName(a).localeCompare(fullName(b));
+        return nc !== 0 ? nc : priceOf(a) - priceOf(b);
+      }
+      case "brand": {
+        var brc = a.brand.localeCompare(b.brand);
+        return brc !== 0 ? brc : priceOf(a) - priceOf(b);
+      }
+      default:
+        return priceOf(a) - priceOf(b);
+    }
+  });
+  return copy;
+}
+/* The prior generation set is filtered and sorted as one set first
+   and only then paged, with the Shop pager at 24 products per page,
+   the same paging the Shop and Just Landed views carry. Changing the
+   category or the sort returns to page 1. */
+function priorPageCount(total){
+  return Math.max(1, Math.ceil(total / SHOP_PAGE_SIZE));
+}
+function priorPaginationHTML(total){
+  var totalPages = priorPageCount(total);
+  var page = priorState.page;
+  var start = total === 0 ? 0 : (page - 1) * SHOP_PAGE_SIZE + 1;
+  var end = Math.min(total, page * SHOP_PAGE_SIZE);
+  var nums = [];
+  for(var n = 1; n <= totalPages; n++){
+    if(n === 1 || n === totalPages || (n >= page - 2 && n <= page + 2)) nums.push(n);
+  }
+  var btns = '<button type="button" data-prior-page="prev"' +
+    (page <= 1 ? ' disabled' : '') + '>Previous</button>';
+  var lastNum = 0;
+  nums.forEach(function(n){
+    if(lastNum && n > lastNum + 1) btns += '<span class="shop-page-gap" aria-hidden="true">\u2026</span>';
+    btns += '<button type="button" data-prior-page="' + n + '"' +
+      (n === page ? ' class="active" aria-current="page"' : '') + '>' + n + '</button>';
+    lastNum = n;
+  });
+  btns += '<button type="button" data-prior-page="next"' +
+    (page >= totalPages ? ' disabled' : '') + '>Next</button>';
+  return '<div class="shop-pagination">' +
+    '<p class="shop-page-info" role="status">Showing ' + start + ' to ' + end + ' of ' + total + '</p>' +
+    '<p class="shop-page-info">Page ' + page + ' of ' + totalPages + '</p>' +
+    '<div class="shop-page-btns" role="group" aria-label="Prior generation pages">' + btns + '</div></div>';
+}
+function priorFilteredList(){
+  var base = priorProducts();
+  var filtered = priorState.category === "All"
+    ? base
+    : base.filter(function(p){ return p.category === priorState.category; });
+  return sortPriorList(filtered);
+}
+function priorListHTML(){
+  var list = priorFilteredList();
+  var total = list.length;
+  if(!total) return '<p class="empty-note">No prior generation products in the record.</p>';
+  var totalPages = priorPageCount(total);
+  if(priorState.page > totalPages) priorState.page = totalPages;
+  if(priorState.page < 1) priorState.page = 1;
+  var startIdx = (priorState.page - 1) * SHOP_PAGE_SIZE;
+  var pageList = list.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
+  return '<div class="tile-grid">' + pageList.map(tileHTML).join("") + '</div>' +
+    priorPaginationHTML(total);
+}
+function bindPriorPager(){
+  var pageBtns = document.querySelectorAll("[data-prior-page]");
+  Array.prototype.forEach.call(pageBtns, function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-prior-page");
+      var totalPages = priorPageCount(priorFilteredList().length);
+      if(v === "prev") priorState.page = Math.max(1, priorState.page - 1);
+      else if(v === "next") priorState.page = Math.min(totalPages, priorState.page + 1);
+      else priorState.page = parseInt(v, 10) || 1;
+      var el = document.getElementById("prior-results");
+      if(el){ el.innerHTML = priorListHTML(); }
+      bindPriorPager();
+      resetScrollToTop();
+    });
+  });
+}
+function bindPriorCategoryChips(){
+  var chips = document.querySelectorAll("[data-prior-category]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      priorState.category = btn.getAttribute("data-prior-category");
+      priorState.page = 1;
+      var categoryWrap = document.getElementById("prior-category-chips");
+      if(categoryWrap){ categoryWrap.innerHTML = priorCategoryChipsHTML(); }
+      var el = document.getElementById("prior-results");
+      if(el){ el.innerHTML = priorListHTML(); }
+      bindPriorCategoryChips();
+      bindPriorPager();
+    });
+  });
+}
+function bindPriorSortChips(){
+  var chips = document.querySelectorAll("[data-prior-sort]");
+  Array.prototype.forEach.call(chips, function(btn){
+    btn.addEventListener("click", function(){
+      priorState.sort = btn.getAttribute("data-prior-sort");
+      priorState.page = 1;
+      var sortWrap = document.getElementById("prior-sort-chips");
+      if(sortWrap){ sortWrap.innerHTML = priorSortChipsHTML(); }
+      var el = document.getElementById("prior-results");
+      if(el){ el.innerHTML = priorListHTML(); }
+      bindPriorSortChips();
+      bindPriorPager();
+    });
+  });
+}
+function bindPrior(){
+  bindPriorCategoryChips();
+  bindPriorSortChips();
+  bindPriorPager();
+}
+function priorHTML(){
+  var h = '<div class="wrap"><div class="page">' +
+    sectionHead("Prior generation watch", "Prior generation models across most categories, each with its dated reads at Canadian stores.");
+  h += '<div class="chips" id="prior-category-chips" role="group" aria-label="Filter prior generation products by category">' + priorCategoryChipsHTML() + '</div>';
+  h += '<div class="chips sort-chips" id="prior-sort-chips" role="group" aria-label="Sort prior generation products by">' + priorSortChipsHTML() + '</div>';
+  h += '<div id="prior-results">' + priorListHTML() + '</div>';
+  return h + '</div></div>';
+}
+
+/* Retailers */
+function computeRetailerStats(){
+  var skus = {}, cats = {}, last = {}, lowest = {};
+  PRODUCTS.forEach(function(p){
+    if(p.lowestRetailer){
+      lowest[p.lowestRetailer] = (lowest[p.lowestRetailer] || 0) + 1;
+    }
+    p.reads.forEach(function(r){
+      if(!skus[r.retailer]) skus[r.retailer] = {};
+      skus[r.retailer][p.skuId] = true;
+      if(!cats[r.retailer]) cats[r.retailer] = {};
+      cats[r.retailer][p.category] = true;
+      if(!last[r.retailer] || r.readDate > last[r.retailer]) last[r.retailer] = r.readDate;
+    });
+  });
+  var out = {};
+  Object.keys(skus).forEach(function(name){
+    out[name] = {
+      categories:CATEGORY_ORDER.filter(function(c){ return cats[name] && cats[name][c]; }),
+      productCount:Object.keys(skus[name]).length,
+      lastReadDate:last[name] || null,
+      lowestCount:lowest[name] || 0
+    };
+  });
+  Object.keys(lowest).forEach(function(name){
+    if(!out[name]) out[name] = { categories:[], productCount:0, lastReadDate:null, lowestCount:lowest[name] };
+  });
+  return out;
+}
+var retailerStats = computeRetailerStats();
+var retState = { search:"", province:"All" };
+/* Province groups for tracked retailers, from facts stated in the
+   retailer record. A retailer with a stated home province belongs to
+   that province group; Ernie's Sports Experts has stores in two
+   provinces and belongs to both. Every other tracked retailer
+   (national chains, brand direct stores, and online specialists with
+   no single home province in the record) belongs to Canada wide.
+   Counts count a retailer once per group it belongs to. */
+var PROVINCE_FILTERS = ["All", "Canada wide", "Ontario", "Quebec", "British Columbia", "Alberta"];
+var RETAILER_PROVINCE_GROUPS = {
+  "Niagara Golf Warehouse": ["Ontario"],
+  "Golf Stuff": ["Ontario"],
+  "Capital Golf Exchange": ["Ontario"],
+  "Clicgear Canada": ["Ontario"],
+  "Bulzai Golf": ["Quebec"],
+  "Liquidagolf": ["Quebec"],
+  "GreenTee Golf Shop": ["British Columbia"],
+  "Ernie's Sports Experts": ["British Columbia", "Alberta"],
+  "Golf Traders": ["Alberta"]
+};
+function provinceGroupsFor(name){
+  return RETAILER_PROVINCE_GROUPS[name] || ["Canada wide"];
+}
+function provinceCounts(){
+  var counts = {};
+  var trackedAll = RETAILERS.filter(function(r){ return r.status.indexOf("Tracked") === 0; });
+  counts["All"] = trackedAll.length;
+  trackedAll.forEach(function(r){
+    provinceGroupsFor(r.name).forEach(function(group){
+      counts[group] = (counts[group] || 0) + 1;
+    });
+  });
+  return counts;
+}
+function provinceChipsHTML(){
+  var counts = provinceCounts();
+  return PROVINCE_FILTERS.map(function(label){
+    var active = retState.province === label;
+    return '<button type="button" data-ret-province="' + esc(label) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(label) + ' <span class="cnt">· ' + (counts[label] || 0) + '</span></button>';
+  }).join("");
+}
+function retailerCard(r, showStats){
+  var h = '<a class="ret-card" href="' + pathFor("shop") + '" data-retailer-card="' + esc(r.name) + '" aria-label="Shop the products at ' + esc(r.name) + '"><h3>' + esc(r.name) + '</h3><p class="site">' + esc(r.website) + '</p>';
+  if(r.status !== "Not tracked") h += '<p class="ship"><strong>Shipping as stated:</strong> ' + esc(r.freeShipping || "Not stated") + '</p>';
+  if(showStats){
+    var s = retailerStats[r.name];
+    if(s && s.productCount > 0){
+      h += '<p class="stat">' + s.productCount + ' product' + (s.productCount === 1 ? "" : "s") + ' in the record</p>';
+      if(s.lowestCount > 0 && s.lowestCount < s.productCount){
+        h += '<p class="stat">Lowest price on ' + s.lowestCount + ' product' + (s.lowestCount === 1 ? "" : "s") + '</p>';
+      }
+      h += '<p class="stat">Last read ' + fmtDate(s.lastReadDate || "") + '</p>';
+    } else {
+      h += '<p class="stat">No reads recorded yet.</p>';
+    }
+  }
+  if(!showStats && r.notes) h += '<p class="rnotes">' + esc(r.notes) + '</p>';
+  if(r.status.indexOf("Tracked") !== 0) h += '<span class="status">' + esc(r.status.toUpperCase()) + '</span>';
+  if(r.status.indexOf("Tracked") === 0 && retailerStats[r.name] && retailerStats[r.name].productCount > 0) h += '<p class="see-cue">See its products</p>';
+  h += retailerTermsHTML(r);
+  h += '</a>';
+  return h;
+}
+function sortRetailers(list){
+  var copy = list.slice();
+  copy.sort(function(a,b){
+    var sa = retailerStats[a.name], sb = retailerStats[b.name];
+    var dp = ((sb && sb.productCount) || 0) - ((sa && sa.productCount) || 0);
+    if(dp !== 0) return dp;
+    return a.name.localeCompare(b.name);
+  });
+  return copy;
+}
+function retResultsHTML(){
+  var query = retState.search.trim().toLowerCase();
+  var visible = RETAILERS.filter(function(r){
+    if(!query) return true;
+    return r.name.toLowerCase().indexOf(query) !== -1 ||
+      r.website.toLowerCase().indexOf(query) !== -1;
+  });
+  var trackedBase = sortRetailers(visible.filter(function(r){ return r.status.indexOf("Tracked") === 0; }));
+  /* The province filter applies to the Tracked retailers grid only;
+     the Pending recheck and Not tracked sections do not change. */
+  var tracked = retState.province === "All"
+    ? trackedBase
+    : trackedBase.filter(function(r){ return provinceGroupsFor(r.name).indexOf(retState.province) !== -1; });
+  var pending = sortRetailers(visible.filter(function(r){ return r.status.indexOf("Pending") === 0; }));
+  var notTracked = sortRetailers(visible.filter(function(r){ return r.status === "Not tracked"; }));
+  var h = "";
+  if(trackedBase.length){
+    h += '<h3 class="ret-subhead">Tracked retailers <span class="count">' + tracked.length + ' storefronts · ' + PRODUCTS.length + ' products in the record</span></h3>' +
+      '<p class="ret-explain">Lowest price counts the products where a store holds the lowest read among all stores in the record.</p>' +
+      '<div class="chips" id="ret-province-chips" role="group" aria-label="Filter tracked retailers by province">' + provinceChipsHTML() + '</div>';
+    if(tracked.length){
+      h += '<div class="ret-grid">' + tracked.map(function(r){ return retailerCard(r, true); }).join("") + '</div>';
+    } else {
+      h += '<p class="empty-note">No tracked stores in ' + esc(retState.province) + ' match that search.</p>';
+    }
+  }
+  if(pending.length){
+    h += '<h3 class="ret-subhead">Pending recheck</h3>' +
+      '<div class="ret-grid">' + pending.map(function(r){ return retailerCard(r, true); }).join("") + '</div>';
+  }
+  if(notTracked.length){
+    h += '<h3 class="ret-subhead">Not tracked, with the reason</h3>' +
+      '<div class="ret-grid">' + notTracked.map(function(r){ return retailerCard(r, false); }).join("") + '</div>';
+  }
+  if(!visible.length){
+    h += '<p class="empty-note">No stores match that search in the record.</p>';
+  }
+  return h;
+}
+function retailersHTML(){
+  return '<div class="wrap"><div class="page">' +
+    sectionHead("Retailers in the record", "Canadian storefronts only.") +
+    '<div class="ret-controls">' +
+    '<div><label for="retailer-search">SEARCH STORES BY NAME</label>' +
+    '<input type="search" id="retailer-search" placeholder="Search stores" value="' + esc(retState.search) + '" autocomplete="off"></div></div>' +
+    '<div id="ret-results">' + retResultsHTML() + '</div>' +
+    '</div></div>';
+}
+function bindRetailers(){
+  /* The whole card is the one link: it sets the retailer filter, then
+     its /shop address opens Shop on that retailer set alone. */
+  function bindRetCards(scope){
+    var cards = (scope || document).querySelectorAll("[data-retailer-card]");
+    Array.prototype.forEach.call(cards, function(card){
+      card.addEventListener("click", function(){
+        shopState.retailer = card.getAttribute("data-retailer-card");
+        shopState.page = 1;
+        shopState.search = "";
+        shopState.category = "All";
+        shopState.activeCategory = null;
+        shopState.brandSearch = "";
+      });
+    });
+  }
+  function refreshRetResults(){
+    var el = document.getElementById("ret-results");
+    if(el){ el.innerHTML = retResultsHTML(); bindRetCards(el); bindProvinceChips(el); }
+  }
+  function bindProvinceChips(scope){
+    var chips = (scope || document).querySelectorAll("[data-ret-province]");
+    Array.prototype.forEach.call(chips, function(btn){
+      btn.addEventListener("click", function(){
+        retState.province = btn.getAttribute("data-ret-province");
+        refreshRetResults();
+      });
+    });
+  }
+  var input = document.getElementById("retailer-search");
+  if(input) input.addEventListener("input", function(){
+    retState.search = input.value;
+    refreshRetResults();
+  });
+  bindRetCards(document);
+  bindProvinceChips(document);
+}
+
+/* ---- Signup sending: the forms on this page (the Friday Price
+   Report, flag alerts and the product watch) send the signup in the
+   background to the form endpoint, which delivers it as an email to
+   the inbox the daily signup processing reads. The submission carries
+   the signup subject, the visitor email as the reply address and as
+   the Email field, plus any extra fields the form carries. The
+   visitor sends no email and never leaves the page. ---- */
+var SIGNUP_ENDPOINT = "https://formsubmit.co/ajax/hancventures@gmail.com";
+/* ---- Reliable sending to the form endpoint: the endpoint is slow
+   and sometimes drops a submission entirely, so every send through it
+   goes through this helper. A failed or timed out attempt is retried
+   automatically, up to 3 attempts in total, with a short pause between
+   attempts; done(ok) is called with true on the first attempt that
+   succeeds, and with false only after the last attempt fails. ---- */
+var SIGNUP_SEND_MAX_ATTEMPTS = 3;
+var SIGNUP_SEND_PAUSE_MS = 3000;
+var SIGNUP_SEND_TIMEOUT_MS = 120000;
+function postAlertWithRetry(payload, done){
+  var attempts = 0;
+  function attempt(){
+    attempts++;
+    var settled = false;
+    var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function(){
+      if (settled) return;
+      settled = true;
+      if (controller){ try { controller.abort(); } catch(e){} }
+      retryOrFail();
+    }, SIGNUP_SEND_TIMEOUT_MS);
+    function finish(ok){
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (ok){ done(true); } else { retryOrFail(); }
+    }
+    function retryOrFail(){
+      if (attempts < SIGNUP_SEND_MAX_ATTEMPTS){
+        setTimeout(attempt, SIGNUP_SEND_PAUSE_MS);
+      } else {
+        done(false);
+      }
+    }
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    };
+    if (controller) opts.signal = controller.signal;
+    fetch(SIGNUP_ENDPOINT, opts).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        finish(Boolean(res.ok && data && (data.success===true || data.success==="true")));
+      });
+    }).catch(function(){
+      finish(false);
+    });
+  }
+  attempt();
+}
+var signupFormSeq = 0;
+function signupFormHtml(opts){
+  signupFormSeq++;
+  var uid = "signup-email-" + signupFormSeq;
+  var h = '<form class="signup-form signup-form--' + esc(opts.variant || "card") + '" data-signup-form data-subject="' + esc(opts.subject) + '" data-success="' + esc(opts.success) + '" data-fail="' + esc(opts.fail || "standard") + '" novalidate>';
+  if (opts.extra){
+    Object.keys(opts.extra).forEach(function(k){
+      h += '<input type="hidden" data-signup-extra="' + esc(k) + '" value="' + esc(opts.extra[k]) + '">';
+    });
+  }
+  h += '<div class="signup-row">' +
+    '<label class="signup-sr" for="' + uid + '">Email address</label>' +
+    '<input class="signup-email" id="' + uid + '" type="email" name="email" autocomplete="email" placeholder="you@example.ca">' +
+    '<button type="submit" class="' + esc(opts.buttonClass) + '">' + esc(opts.buttonLabel) + '</button>' +
+    '</div>' +
+    '<p class="signup-err" role="alert" hidden></p>' +
+    '<p class="signup-status" role="status" hidden></p>' +
+    '</form>';
+  return h;
+}
+document.addEventListener("submit", function(e){
+  var form = e.target && e.target.closest ? e.target.closest("form[data-signup-form]") : null;
+  if (!form) return;
+  e.preventDefault();
+  var emailEl = form.querySelector('[name="email"]');
+  var errEl = form.querySelector(".signup-err");
+  var statusEl = form.querySelector(".signup-status");
+  var btn = form.querySelector('button[type="submit"]');
+  function fail(msg){ if (errEl){ errEl.textContent = msg; errEl.hidden = false; } }
+  var originalText = btn ? btn.textContent : "";
+  function sendFailed(){
+    if (btn){ btn.disabled = false; btn.textContent = originalText; }
+    if (statusEl){
+      if (form.getAttribute("data-fail") === "watch"){
+        statusEl.innerHTML = 'That signup did not send. Try again, or email <a href="mailto:hancventures@gmail.com">hancventures@gmail.com</a> with the product name, and the watch will be set up the same day.';
+      } else {
+        statusEl.innerHTML = 'That signup did not send. Try again, or email <a href="mailto:hancventures@gmail.com">hancventures@gmail.com</a> and it will be set up the same day.';
+      }
+      statusEl.hidden = false;
+    }
+  }
+  var email = emailEl ? emailEl.value.trim() : "";
+  if (!email || email.indexOf("@")<1 || email.indexOf(".")<0){ fail("Add your email address so the signup has somewhere to go."); return; }
+  if (errEl) errEl.hidden = true;
+  if (statusEl) statusEl.hidden = true;
+  if (btn){ btn.disabled = true; btn.textContent = "Sending…"; }
+  var payload = {
+    "_subject": form.getAttribute("data-subject"),
+    "_replyto": email,
+    "Email": email
+  };
+  Array.prototype.forEach.call(form.querySelectorAll("[data-signup-extra]"), function(inp){
+    payload[inp.getAttribute("data-signup-extra")] = inp.value;
+  });
+  var successText = form.getAttribute("data-success") || "";
+  postAlertWithRetry(payload, function(ok){
+    if (ok){
+      var done = document.createElement("div");
+      done.className = "signup-done";
+      done.setAttribute("role", "status");
+      done.innerHTML = "<b>Signup received.</b> " + esc(successText);
+      form.replaceWith(done);
+    } else {
+      sendFailed();
+    }
+  });
+});
+
+/* Alerts */
+function alertsHTML(){
+  return '<div class="wrap"><div class="page">' +
+    sectionHead("Alerts", "Two lists. Join either, or both, with the email you actually read.") +
+    '<div class="alert-grid">' +
+    '<div class="alert-card"><h3>Flag alerts</h3>' +
+    '<p>An email when a product in the record drops at least 15 percent or at least $50 under its recorded low. Smaller drops are gathered into the Friday Price Report below.</p>' +
+    '<p>Busy weeks can mean several emails.</p>' +
+    signupFormHtml({ subject:"Flag alerts signup", success:"Your flag alerts signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN FLAG ALERTS", buttonClass:"btn-red", variant:"card" }) + '</div>' +
+    '<div class="alert-card"><h3>The Friday Price Report</h3>' +
+    '<p>An email on Fridays when the record holds real drops. What actually got cheaper at Canadian stores that week, from the record, biggest saving first.</p>' +
+    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card" }) + '</div>' +
+    '</div>' +
+    '<p class="alert-note">Add your email address in the card for the list you want and send the signup from this page. It is set up the same day, and no account is needed.</p>' +
+    '<p class="alert-note">Emails come from Canada Golf Price Watch. Your address is used only for the list you joined.</p>' +
+    '<p class="alert-note">To leave either list, email the same address with Remove in the subject.</p>' +
+    '</div></div>';
+}
+
+/* Page chrome: slim header, back to top, scroll reset */
+var scrollerEl = null;
+var toTopVisible = false;
+var chromeRafId = null;
+function pageScrollerElements(){
+  var els = [];
+  function add(el){ if(el && els.indexOf(el) === -1) els.push(el); }
+  add(document.scrollingElement);
+  add(document.documentElement);
+  add(document.body);
+  add(document.getElementById("app"));
+  var main = document.querySelector("main");
+  add(main);
+  return els;
+}
+function isPageScroller(el){
+  if(!el || el === document || el === window) return true;
+  if(el.nodeType !== 1) return false;
+  return pageScrollerElements().indexOf(el) !== -1;
+}
+function pageScrollTop(){
+  var y = window.scrollY || 0;
+  var els = pageScrollerElements();
+  for(var i = 0; i < els.length; i++){
+    if(typeof els[i].scrollTop === "number" && els[i].scrollTop > y) y = els[i].scrollTop;
+  }
+  return y;
+}
+/* Keeps the CSS variable for the hidden strip of the layout viewport
+   current, so the back to top button anchors to the visible screen.
+   Browsers without visualViewport leave the variable unset and the
+   button keeps its base offset. */
+function syncVisualViewportGap(){
+  var vv = window.visualViewport;
+  if(!vv) return;
+  var gap = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+  document.documentElement.style.setProperty("--vvb", gap + "px");
+}
+function updateChrome(y, screen){
+  syncVisualViewportGap();
+  var viewport = screen || window.innerHeight;
+  var slim = document.getElementById("slim-header");
+  if(slim){
+    if(y > 160){ slim.classList.add("show"); slim.setAttribute("aria-hidden","false"); }
+    else { slim.classList.remove("show"); slim.setAttribute("aria-hidden","true"); }
+    var links = slim.querySelectorAll("a");
+    Array.prototype.forEach.call(links, function(a){
+      if(y > 160) a.removeAttribute("tabindex"); else a.setAttribute("tabindex","-1");
+    });
+  }
+  var top = document.getElementById("to-top");
+  if(top){
+    if(!toTopVisible && y > viewport) toTopVisible = true;
+    else if(toTopVisible && y < viewport * 0.6) toTopVisible = false;
+    if(toTopVisible) top.classList.add("show"); else top.classList.remove("show");
+  }
+}
+function scheduleChromeUpdate(){
+  if(chromeRafId !== null) return;
+  if(typeof window.requestAnimationFrame !== "function"){
+    updateChrome(pageScrollTop(), window.innerHeight);
+    return;
+  }
+  chromeRafId = window.requestAnimationFrame(function(){
+    chromeRafId = null;
+    updateChrome(pageScrollTop(), window.innerHeight);
+  });
+}
+document.addEventListener("scroll", function(e){
+  var t = e.target;
+  if(t === document || t === window){ scheduleChromeUpdate(); return; }
+  if(t && t.nodeType === 1){
+    if(!isPageScroller(t)) return;
+    scrollerEl = t;
+    scheduleChromeUpdate();
+    return;
+  }
+  scheduleChromeUpdate();
+}, { capture:true, passive:true });
+window.addEventListener("scroll", function(){
+  scheduleChromeUpdate();
+}, { passive:true });
+window.addEventListener("resize", function(){
+  scheduleChromeUpdate();
+});
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize", syncVisualViewportGap, { passive:true });
+  window.visualViewport.addEventListener("scroll", syncVisualViewportGap, { passive:true });
+}
+window.addEventListener("resize", syncVisualViewportGap, { passive:true });
+window.addEventListener("scroll", syncVisualViewportGap, { passive:true });
+syncVisualViewportGap();
+function onToTopClick(){
+  window.scrollTo({ top:0, behavior:"smooth" });
+  var els = pageScrollerElements();
+  for(var i = 0; i < els.length; i++){
+    if(els[i] && typeof els[i].scrollTo === "function"){
+      try{ els[i].scrollTo({ top:0, behavior:"smooth" }); }catch(e){}
+    }
+  }
+  if(scrollerEl && els.indexOf(scrollerEl) === -1 && typeof scrollerEl.scrollTo === "function"){
+    scrollerEl.scrollTo({ top:0, behavior:"smooth" });
+  }
+}
+/* Back to top renders on every view except home: the render condition
+   is route name !== "home". On home the element is removed from the
+   document; on any other view it is restored with its original markup,
+   style class and click behaviour if it is not already present. */
+function syncToTopButton(routeName){
+  var existing = document.getElementById("to-top");
+  if(routeName === "home"){
+    if(existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    toTopVisible = false;
+    return;
+  }
+  if(existing) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "to-top";
+  btn.id = "to-top";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" stroke="#FAF7EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.addEventListener("click", onToTopClick);
+  document.body.appendChild(btn);
+  syncVisualViewportGap();
+}
+var initialToTop = document.getElementById("to-top");
+if(initialToTop) initialToTop.addEventListener("click", onToTopClick);
+var scrollBehaviorTimer = null;
+function resetScrollToTop(){
+  /* The stylesheet sets scroll-behavior:smooth for in page jumps, and
+     a scrollTo with behavior "auto" inherits it: a route change from
+     deep in a list then animated slowly toward the top, and a touch
+     or a late loading photo stopped it partway, so the new page
+     appeared to open midway down. Route resets are instant: smooth
+     is suspended for the reset and restored once it has landed. */
+  var rootEl = document.documentElement;
+  rootEl.style.scrollBehavior = "auto";
+  if(scrollBehaviorTimer){ window.clearTimeout(scrollBehaviorTimer); scrollBehaviorTimer = null; }
+  window.scrollTo(0, 0);
+  if(document.scrollingElement){
+    document.scrollingElement.scrollTop = 0;
+    document.scrollingElement.scrollLeft = 0;
+  }
+  document.documentElement.scrollTop = 0;
+  document.documentElement.scrollLeft = 0;
+  if(document.body){ document.body.scrollTop = 0; document.body.scrollLeft = 0; }
+  document.querySelectorAll("*").forEach(function(el){
+    if(el.scrollTop > 0) el.scrollTop = 0;
+    if(el.scrollLeft > 0) el.scrollLeft = 0;
+  });
+  scrollerEl = null;
+  updateChrome(0, window.innerHeight);
+  scrollBehaviorTimer = window.setTimeout(function(){
+    rootEl.style.scrollBehavior = "";
+    scrollBehaviorTimer = null;
+  }, 600);
+}
+
+/* Router: clean addresses. The address bar carries /, /shop, /drops,
+   /just-landed, /gifts, /prior, /retailers, /alerts and /product/<sku>. On the live domain those are
+   the whole path; anywhere the page is served from a sub path, the same
+   routes hang off that base, so a cold load renders the page named by
+   the path alone in both places. Every navigation goes through
+   navigateTo and pathFor, and route() renders whatever the current
+   address names, so Back and Forward restore the view. An old hash
+   address (/#/shop, /#/product/<sku> and friends) still lands on the
+   right page: currentRoute reads it once and rewrites the address to
+   the clean form. */
+var BASE_PATH = computeBasePath();
+function computeBasePath(){
+  var segs = (window.location.pathname || "/").split("/").filter(function(s){ return s !== ""; });
+  if(segs.length && segs[segs.length - 1] === "index.html") segs.pop();
+  if((window.location.hash || "").indexOf("#/") === 0){
+    /* A legacy address carries its route in the hash, so the whole
+       path in front of it is the base. */
+    return "/" + (segs.length ? segs.join("/") + "/" : "");
+  }
+  var last = segs[segs.length - 1] || "", second = segs[segs.length - 2] || "";
+  if(second === "product" && last) segs = segs.slice(0, -2);
+  else if(last === "shop" || last === "drops" || last === "just-landed" || last === "gifts" || last === "prior" || last === "retailers" || last === "alerts" || last === "golf-show") segs = segs.slice(0, -1);
+  return "/" + (segs.length ? segs.join("/") + "/" : "");
+}
+function decodeSeg(s){
+  try{ return decodeURIComponent(s); }catch(e){ return s; }
+}
+function pathFor(name, sku){
+  if(name === "product") return BASE_PATH + "product/" + encodeURIComponent(sku || "");
+  if(!name || name === "home") return BASE_PATH;
+  return BASE_PATH + name;
+}
+function normalizeRoute(name, sku){
+  if(name === "product") return { name:"product", sku:sku || "" };
+  if(name === "shop" || name === "drops" || name === "just-landed" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts" || name === "golf-show") return { name:name, sku:"" };
+  return { name:"home", sku:"" };
+}
+function routeFromSegments(segs){
+  if(!segs.length) return normalizeRoute("home", "");
+  if(segs[0] === "product") return normalizeRoute("product", decodeSeg(segs[1] || ""));
+  return normalizeRoute(decodeSeg(segs[0]), "");
+}
+function currentRoute(){
+  var hash = window.location.hash || "";
+  if(hash.indexOf("#/") === 0){
+    var legacy = routeFromSegments(hash.replace(/^#\/?/, "").split("/").filter(function(s){ return s !== ""; }));
+    try{ window.history.replaceState(null, "", pathFor(legacy.name, legacy.sku)); }catch(e){}
+    return legacy;
+  }
+  var rest = window.location.pathname || "/";
+  if(BASE_PATH !== "/" && rest.indexOf(BASE_PATH) === 0) rest = "/" + rest.slice(BASE_PATH.length);
+  else if(BASE_PATH !== "/" && rest === BASE_PATH.replace(/\/$/, "")) rest = "/";
+  return routeFromSegments(rest.split("/").filter(function(s){ return s !== ""; }));
+}
+function navigateTo(name, sku){
+  var target = normalizeRoute(name, sku);
+  var url = pathFor(target.name, target.sku);
+  if((window.location.pathname || "/") === url && (window.location.hash || "").indexOf("#/") !== 0) return;
+  try{ window.history.pushState(null, "", url); }catch(e){}
+  route();
+}
+function routeFromHref(href){
+  if(!href) return null;
+  if(href.indexOf("#/") === 0){
+    return routeFromSegments(href.replace(/^#\/?/, "").split("/").filter(function(s){ return s !== ""; }));
+  }
+  if(href.charAt(0) !== "/") return null;
+  var rest = href;
+  if(BASE_PATH !== "/" && rest.indexOf(BASE_PATH) === 0) rest = "/" + rest.slice(BASE_PATH.length);
+  var segs = rest.split("/").filter(function(s){ return s !== ""; });
+  if(!segs.length) return normalizeRoute("home", "");
+  if(segs[0] === "product") return normalizeRoute("product", decodeSeg(segs[1] || ""));
+  if(segs[0] === "shop" || segs[0] === "drops" || segs[0] === "just-landed" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "golf-show" || segs[0] === "home") return normalizeRoute(segs[0], "");
+  return null;
+}
+/* One delegated handler sends every internal link through navigateTo,
+   so no link performs a bare page load. The retailer cards keep their
+   own click listener, which runs first as the click bubbles and sets
+   the filter navigateTo then renders. Modified clicks and non primary
+   buttons keep the browser own behaviour. */
+document.addEventListener("click", function(e){
+  if(e.button != null && e.button !== 0) return;
+  if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var node = e.target, a = null;
+  while(node && node !== document){
+    if(node.tagName === "A"){ a = node; break; }
+    node = node.parentNode;
+  }
+  if(!a) return;
+  var target = routeFromHref(a.getAttribute("href"));
+  if(!target) return;
+  e.preventDefault();
+  navigateTo(target.name, target.sku);
+});
+/* The whole product card is the tap target: a click on a tile that did
+   not land on one of its own links opens the product page, the same
+   place SEE THE RECORD leads. Link clicks keep the delegated handling
+   above, so they navigate once; modified clicks keep the browser own
+   behaviour. */
+document.addEventListener("click", function(e){
+  if(e.button != null && e.button !== 0) return;
+  if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var node = e.target, tile = null;
+  while(node && node !== document){
+    if(node.tagName === "A" || node.tagName === "BUTTON") return;
+    if(node.getAttribute && node.getAttribute("data-tile-sku")){ tile = node; break; }
+    node = node.parentNode;
+  }
+  if(!tile) return;
+  navigateTo("product", tile.getAttribute("data-tile-sku"));
+});
+/* The See all checks control on a product page opens that product's
+   full dated check list in place. One delegated handler covers every
+   product page, since the product route binds no handlers of its own. */
+document.addEventListener("click", function(e){
+  var node = e.target, btn = null;
+  while(node && node !== document){
+    if(node.getAttribute && node.getAttribute("data-checks-toggle") != null){ btn = node; break; }
+    node = node.parentNode;
+  }
+  if(!btn) return;
+  var panel = btn.nextElementSibling;
+  if(!panel || panel.getAttribute("data-checks-panel") == null) return;
+  var open = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", open ? "false" : "true");
+  btn.textContent = open ? "See all checks" : "Hide all checks";
+  if(open) panel.setAttribute("hidden", "");
+  else panel.removeAttribute("hidden");
+});
+/* The masthead and slim header links are written with the clean paths
+   of the live domain; under a sub path base they gain the base, so the
+   address a reader sees or copies matches the one navigateTo uses. */
+function fixStaticLinks(){
+  if(BASE_PATH === "/") return;
+  var links = document.querySelectorAll('a[href^="/"]');
+  Array.prototype.forEach.call(links, function(a){
+    var href = a.getAttribute("href");
+    if(href.indexOf(BASE_PATH) === 0) return;
+    a.setAttribute("href", BASE_PATH.replace(/\/$/, "") + href);
+  });
+}
+fixStaticLinks();
+function route(){
+  var current = currentRoute();
+  var name = current.name;
+  var app = document.getElementById("app");
+  var navName = name;
+  if(name !== "shop"){ shopState.retailer = null; }
+  if(shopObserver){ shopObserver.disconnect(); shopObserver = null; }
+  resetScrollToTop();
+  if(name === "" || name === "home"){ app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
+  else if(name === "shop"){ app.innerHTML = shopHTML(); bindShop(); }
+  else if(name === "drops"){ app.innerHTML = dropsHTML(); bindDrops(); }
+  else if(name === "just-landed"){ app.innerHTML = justLandedHTML(); bindJustLanded(); }
+  else if(name === "gifts"){ app.innerHTML = giftsHTML(); bindGifts(); }
+  else if(name === "prior"){ app.innerHTML = priorHTML(); bindPrior(); }
+  else if(name === "retailers"){ app.innerHTML = retailersHTML(); bindRetailers(); }
+  else if(name === "alerts"){ app.innerHTML = alertsHTML(); }
+  else if(name === "golf-show"){ app.innerHTML = golfShowHTML(); }
+  else if(name === "product"){ app.innerHTML = productHTML(current.sku || ""); navName = "shop"; }
+  else { app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
+  syncToTopButton(navName);
+  var links = document.querySelectorAll("#main-nav a, #slim-nav a");
+  Array.prototype.forEach.call(links, function(a){
+    if(a.getAttribute("data-nav") === navName) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  resetScrollToTop();
+  requestAnimationFrame(function(){ resetScrollToTop(); });
+  window.setTimeout(function(){ resetScrollToTop(); }, 50);
+  if(name === "product"){
+    window.setTimeout(function(){ resetScrollToTop(); }, 200);
+    window.setTimeout(function(){ resetScrollToTop(); }, 450);
+  }
+}
+window.addEventListener("popstate", route);
+window.addEventListener("hashchange", route);
+route();
