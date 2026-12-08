@@ -2974,6 +2974,41 @@ function jlProducts(){
   });
   return picked.map(function(x){ return x.p; });
 }
+/* The Just Landed page deals its products round robin across the
+   release lines, so each page spans every line before any one line
+   piles up: group the jlProducts() list by line (lines in the order
+   they first appear in NEW_RELEASES, products in jlProducts() order
+   inside their line), then take the first product of each line in
+   line order, then the second of each, and so on, skipping a line
+   once it runs out, until every product is dealt. Membership and
+   total are unchanged; only the order differs. jlProducts() itself
+   keeps its grouped order, which the golf show preview relies on. */
+function jlInterleaved(){
+  var lineBySku = {};
+  var lineOrder = [];
+  NEW_RELEASES.forEach(function(r){
+    lineBySku[r.skuId] = r.line;
+    if(lineOrder.indexOf(r.line) === -1) lineOrder.push(r.line);
+  });
+  var byLine = {};
+  lineOrder.forEach(function(line){ byLine[line] = []; });
+  jlProducts().forEach(function(p){
+    var line = lineBySku[p.skuId];
+    if(line != null) byLine[line].push(p);
+  });
+  var out = [];
+  var dealt = true;
+  for(var round = 0; dealt; round++){
+    dealt = false;
+    lineOrder.forEach(function(line){
+      if(round < byLine[line].length){
+        out.push(byLine[line][round]);
+        dealt = true;
+      }
+    });
+  }
+  return out;
+}
 /* A product's current prices: the latest priced read at each store,
    the same latest per retailer rule the Shop card's prices rest on. */
 function jlCurrentPrices(p){
@@ -3039,7 +3074,7 @@ function jlPaginationHTML(total){
     '<div class="shop-page-btns" role="group" aria-label="Just Landed pages">' + btns + '</div></div>';
 }
 function jlResultsHTML(){
-  var list = jlProducts();
+  var list = jlInterleaved();
   var total = list.length;
   if(!total) return '<p class="empty-note">No new releases in the record yet.</p>';
   var totalPages = jlPageCount(total);
