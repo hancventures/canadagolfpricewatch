@@ -1159,6 +1159,7 @@ function homeHTML(){
   var h = '';
   h += '<div class="hero">' +
     '<img src="' + HERO_DATA_URI + '" alt="A Canadian golf green at dawn, mist over the fairway, a red flag on the green">' +
+    '<div class="cool" aria-hidden="true"></div>' +
     '<div class="shade"></div>' +
     '<div class="inner">' +
     '<h2>Never overpay for your golf gear.</h2>' +

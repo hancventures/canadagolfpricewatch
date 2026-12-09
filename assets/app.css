@@ -84,6 +84,7 @@
   /* Hero */
   .hero{position:relative;overflow:hidden;text-align:center;color:#F6F2E2}
   .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .cool{position:absolute;inset:0;background:linear-gradient(180deg, rgba(13,34,54,.6), rgba(9,26,40,.42));opacity:0;pointer-events:none}
   .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,30,22,.62) 0%,rgba(7,30,22,.28) 45%,rgba(7,30,22,.66) 100%)}
   .hero .inner{position:relative;max-width:768px;margin:0 auto;padding:64px 24px}
   @media(min-width:768px){.hero .inner{padding:96px 24px}}
@@ -98,11 +99,14 @@
   .btn-red:hover{background:#A50D26}
   .hero .cta{margin-top:32px}
   @media (prefers-reduced-motion: no-preference){
-    @keyframes hero-enter{
-      from{opacity:0;transform:translateY(6px)}
-      to{opacity:1;transform:none}
-    }
-    .hero h2,.hero .cta{animation:hero-enter .55s ease-out 1 both}
+    @keyframes dawn{0%{filter:brightness(0.140) saturate(0.350) contrast(1.050)}10%{filter:brightness(0.373) saturate(0.495) contrast(1.036)}20%{filter:brightness(0.560) saturate(0.635) contrast(1.026)}30%{filter:brightness(0.705) saturate(0.751) contrast(1.017)}40%{filter:brightness(0.814) saturate(0.841) contrast(1.011)}50%{filter:brightness(0.892) saturate(0.907) contrast(1.006)}60%{filter:brightness(0.945) saturate(0.952) contrast(1.003)}70%{filter:brightness(0.977) saturate(0.980) contrast(1.001)}80%{filter:brightness(0.993) saturate(0.994) contrast(1.000)}90%{filter:brightness(0.999) saturate(0.999) contrast(1.000)}100%{filter:brightness(1.000) saturate(1.000) contrast(1.000)}}
+    @keyframes coollift{from{opacity:1}to{opacity:0}}
+    @keyframes focusin{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+    @keyframes pop{from{transform:scale(.94)}to{transform:scale(1)}}
+    .hero img{animation:dawn 3.2s linear both;will-change:filter}
+    .hero .cool{animation:coollift 3.2s cubic-bezier(.33,.4,.35,1) both}
+    .hero h2{animation:focusin 1.15s cubic-bezier(.25,.7,.3,1) 2.05s both}
+    .hero .cta{animation:pop .55s cubic-bezier(.3,.8,.35,1) 3s both}
   }
 
   /* Ruled grids: Scorecard and product record table */
