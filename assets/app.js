@@ -1171,7 +1171,7 @@ function homeHTML(){
   h += '<p class="coverage-line" style="padding-top:8px">' + PRODUCTS.length + ' products tracked at ' + trackedStorefronts +
     ' tracked storefronts. ' + multiStore + ' product' + (multiStore === 1 ? ' is' : 's are') +
     ' read at more than one store.</p>';
-  h += '<section class="block" aria-label="The Scorecard" style="padding-top:48px">' +
+  h += '<section class="block" aria-label="The Scorecard">' +
     '<div class="sc-card">' +
     '<div class="sc-card-head"><h2 class="sc-title">The Scorecard</h2>' +
     '<p class="sc-sub">Store listed prices, read ' + fmtDate(LATEST_DATE) + '.</p>' +
@@ -1322,12 +1322,53 @@ function ironsInView(){
 function ironBuildActive(){
   return shopState.ironHand !== "All" || shopState.ironFlex !== "All" || shopState.ironShaft !== "All" || shopState.ironMakeup !== "All";
 }
+/* Shaft chips merge at render by a normalized shaft key, so one
+   shaft shows once however the record spells it: case folded and
+   whitespace collapsed, a standalone year token (2023 to 2026)
+   removed, a leading maker prefix dropped (True Temper, Mitsubishi,
+   Nippon, Ping, Fujikura, MCA, Cobra, UST Mamiya), a trailing
+   material word dropped (steel, graphite), and a trailing weight
+   written NN g read as NN (80g becomes 80). The chip label is the
+   cleanest recorded variant of the key: a spelling that already
+   stands clean (no prefix, year or unit to strip) wins, and a mixed
+   case spelling wins over an all caps or all lower one. The state
+   holds the key, and a product matches when any of its recorded
+   shafts normalizes to that key. */
+var SHAFT_MAKERS = ["True Temper", "Mitsubishi", "Nippon", "Ping", "Fujikura", "MCA", "Cobra", "UST Mamiya"];
+function shaftDisplayForm(raw){
+  var s = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+  s = s.replace(/\b(2023|2024|2025|2026)\b/g, "").replace(/\s+/g, " ").trim();
+  var lower = s.toLowerCase();
+  for(var i = 0; i < SHAFT_MAKERS.length; i++){
+    var mk = SHAFT_MAKERS[i].toLowerCase();
+    if(lower.indexOf(mk + " ") === 0){ s = s.slice(mk.length + 1); break; }
+  }
+  s = s.replace(/\s+(steel|graphite)$/i, "");
+  s = s.replace(/(\d+)\s*g$/i, "$1");
+  return s.replace(/\s+/g, " ").trim();
+}
+function shaftKeyOf(raw){
+  return shaftDisplayForm(raw).toLowerCase();
+}
+function shaftMatches(shafts, key){
+  return (shafts || []).some(function(v){ return shaftKeyOf(v) === key; });
+}
+function shaftLabelFor(variants){
+  var best = null, bestScore = null;
+  variants.forEach(function(v){
+    var clean = shaftDisplayForm(v);
+    var plain = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+    var score = (clean === plain ? 0 : 2) + ((/[a-z]/.test(clean) && /[A-Z]/.test(clean)) ? 0 : 1);
+    if(bestScore === null || score < bestScore){ bestScore = score; best = clean; }
+  });
+  return best;
+}
 function ironMatchesBuild(p){
   var rec = PRODUCT_BUILD[p.skuId];
   if(!rec) return false;
   if(shopState.ironHand !== "All" && (!rec.hands || rec.hands.indexOf(shopState.ironHand) === -1)) return false;
   if(shopState.ironFlex !== "All" && (!rec.flexes || rec.flexes.indexOf(shopState.ironFlex) === -1)) return false;
-  if(shopState.ironShaft !== "All" && (!rec.shafts || rec.shafts.indexOf(shopState.ironShaft) === -1)) return false;
+  if(shopState.ironShaft !== "All" && !shaftMatches(rec.shafts, shopState.ironShaft)) return false;
   if(shopState.ironMakeup !== "All" && (!rec.makeups || rec.makeups.indexOf(shopState.ironMakeup) === -1)) return false;
   return true;
 }
@@ -1335,7 +1376,7 @@ function ironBuildOptions(){
   function matchesOthers(rec, skip){
     if(skip !== "hand" && shopState.ironHand !== "All" && (!rec.hands || rec.hands.indexOf(shopState.ironHand) === -1)) return false;
     if(skip !== "flex" && shopState.ironFlex !== "All" && (!rec.flexes || rec.flexes.indexOf(shopState.ironFlex) === -1)) return false;
-    if(skip !== "shaft" && shopState.ironShaft !== "All" && (!rec.shafts || rec.shafts.indexOf(shopState.ironShaft) === -1)) return false;
+    if(skip !== "shaft" && shopState.ironShaft !== "All" && !shaftMatches(rec.shafts, shopState.ironShaft)) return false;
     if(skip !== "makeup" && shopState.ironMakeup !== "All" && (!rec.makeups || rec.makeups.indexOf(shopState.ironMakeup) === -1)) return false;
     return true;
   }
@@ -1352,8 +1393,31 @@ function ironBuildOptions(){
   }
   var handCounts = countsFor("hands", "hand");
   var flexCounts = countsFor("flexes", "flex");
-  var shaftCounts = countsFor("shafts", "shaft");
   var makeupCounts = countsFor("makeups", "makeup");
+  /* Shaft counts merge by normalized key: a product offering several
+     spellings of one shaft counts once under that key. */
+  var shaftMerged = {};
+  Object.keys(PRODUCT_BUILD).forEach(function(sku){
+    var prod = BY_SKU[sku];
+    if(!prod || prod.category !== "Iron Sets") return;
+    var rec = PRODUCT_BUILD[sku];
+    if(!matchesOthers(rec, "shaft")) return;
+    var seen = {};
+    (rec.shafts || []).forEach(function(v){
+      var k = shaftKeyOf(v);
+      if(seen[k]) return;
+      seen[k] = true;
+      if(!shaftMerged[k]) shaftMerged[k] = { count:0, variants:[] };
+      shaftMerged[k].count += 1;
+      if(shaftMerged[k].variants.indexOf(v) === -1) shaftMerged[k].variants.push(v);
+    });
+  });
+  var shaftList = Object.keys(shaftMerged).map(function(k){
+    return { name:k, label:shaftLabelFor(shaftMerged[k].variants), count:shaftMerged[k].count };
+  }).sort(function(a, b){
+    if(a.count !== b.count) return b.count - a.count;
+    return a.label.localeCompare(b.label);
+  });
   function byCoverage(counts){
     return Object.keys(counts).map(function(n){ return { name:n, count:counts[n] }; })
       .sort(function(a, b){
@@ -1363,21 +1427,21 @@ function ironBuildOptions(){
   }
   var hands = ["Right", "Left"].filter(function(n){ return handCounts[n] > 0; })
     .map(function(n){ return { name:n, count:handCounts[n] }; });
-  return { hands:hands, flexes:byCoverage(flexCounts), shafts:byCoverage(shaftCounts), makeups:byCoverage(makeupCounts) };
+  return { hands:hands, flexes:byCoverage(flexCounts), shafts:shaftList, makeups:byCoverage(makeupCounts) };
 }
 function ironBuildChipsHTML(group){
   var opts = ironBuildOptions();
   var list = group === "hand" ? opts.hands : group === "flex" ? opts.flexes : group === "shaft" ? opts.shafts : opts.makeups;
   var current = group === "hand" ? shopState.ironHand : group === "flex" ? shopState.ironFlex : group === "shaft" ? shopState.ironShaft : shopState.ironMakeup;
   var attr = "data-iron-" + group;
-  function chip(name, count){
+  function chip(name, count, label){
     var active = current === name;
     return '<button type="button" ' + attr + '="' + esc(name) + '"' +
       (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
-      esc(name) + (count == null ? '' : ' <span class="cnt">\u00B7 ' + count + '</span>') + '</button>';
+      esc(label || name) + (count == null ? '' : ' <span class="cnt">\u00B7 ' + count + '</span>') + '</button>';
   }
   var h = chip("All", null);
-  list.forEach(function(o){ h += chip(o.name, o.count); });
+  list.forEach(function(o){ h += chip(o.name, o.count, o.label); });
   return h;
 }
 function ironBuildFiltersHTML(){
@@ -1618,7 +1682,7 @@ function filterChipsHTML(){
       esc(g) + '</button>';
   }).join("");
   h += '<button type="button" data-hide-unpriced="1"' +
-    (shopState.hideUnpriced ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>Hide price not yet recorded</button>';
+    (shopState.hideUnpriced ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>Hide unpriced</button>';
   return h;
 }
 /* Shop paging: the full catalogue is searched, filtered and sorted
@@ -2409,8 +2473,7 @@ function historyChartSVG(byStore, storeOrder, lowest, priced){
       esc("One recorded price: " + money(r0.priceCad) + " at " + r0.retailer + ", read " + fmtDate(r0.readDate) + ".") + '">' +
       '<circle cx="46" cy="54" r="10" fill="none" stroke="#C8102E" stroke-width="2"></circle>' +
       '<circle cx="46" cy="54" r="4.5" fill="' + c0 + '"></circle>' +
-      '<text x="70" y="59" class="ph-chart-big">' +
-      esc(money(r0.priceCad) + " at " + r0.retailer + ", read " + fmtDate(r0.readDate)) + '</text></svg>';
+      '</svg>';
   }
   var W = 680, H = 264, L = 66, R = 14, T = 16, B = 30;
   var iw = W - L - R, ih = H - T - B;
@@ -2828,7 +2891,7 @@ function productHTML(skuId){
       h += '</div>';
       h += '<div class="r-cell buy-cell">';
       if(row.productUrl){
-        h += '<a class="buy-pill" href="' + esc(row.productUrl) + '" target="_blank" rel="noreferrer">Buy</a>';
+        h += '<a class="buy-pill" href="' + esc(row.productUrl) + '" target="_blank" rel="noreferrer">Buy at ' + esc(row.retailer) + '</a>';
       }
       h += '</div>';
       h += '</div>';
@@ -2837,6 +2900,12 @@ function productHTML(skuId){
         h += '<span class="per-ball-line">' + rowPerBall + '</span>';
       }
       var rowDelivered = deliveredFor(p, row.retailer, price);
+      if(rowDelivered && featuredRow && featuredDelivered && row.retailer === featuredRow.retailer &&
+        cents(rowDelivered.amount) === cents(featuredDelivered.amount)){
+        /* The price box above already prints this store's delivered
+           figure; the row keeps its shipping and returns lines only. */
+        rowDelivered = null;
+      }
       if(rowDelivered){
         h += '<span class="delivered-line">' + deliveredText(rowDelivered) + '</span>';
       }
@@ -3042,6 +3111,16 @@ function jlTileHTML(p){
   });
   if(earliest) extra += '<p class="tracked">Tracked since ' + fmtDate(earliest) + '</p>';
   var h = tileHTML(p, true);
+  /* One store count line, not two: when the read store count and the
+     priced store count are the same, the Priced line above states the
+     fact on its own (with the range when a range exists), so the
+     tile's Read line drops. The two lines print together only when
+     the counts actually differ. */
+  if(currents.length >= 2 && p.storeCount === currents.length){
+    h = h.replace('<p class="storecount">Read at ' + p.storeCount + ' stores</p>', '');
+  } else if(currents.length >= 2 && p.storeCount >= 2 && h.indexOf('class="storecount"') === -1){
+    extra = '<p class="storecount">Read at ' + p.storeCount + ' stores</p>' + extra;
+  }
   if(extra) h = h.replace('<a class="see"', extra + '<a class="see"');
   return h;
 }
@@ -3229,7 +3308,7 @@ function dropsHTML(){
 function golfShowHTML(){
   var h = '<div class="wrap"><div class="page">';
   h += '<p class="coverage-line" style="color:var(--text);font-size:15px;padding-top:0">For golfers who want the real price before they buy. We read Canadian golf stores daily, date every price, and we never sell the ranking.</p>';
-  h += '<div style="margin-top:28px">' + sectionHead("Toronto Golf and Travel Show", "January 29 to 31, 2027") + '</div>';
+  h += sectionHead("Toronto Golf and Travel Show", "January 29 to 31, 2027");
   h += '<div class="show-facts">' +
     '<p class="sf-line"><strong>Venue:</strong> The International Centre, Hall 5, 6900 Airport Road, Mississauga</p>' +
     '<p class="sf-line"><strong>Hours:</strong></p>' +
@@ -3241,8 +3320,8 @@ function golfShowHTML(){
     '<p class="sf-line">The show\u2019s 35th year: golf equipment, travel, demos and lessons under one roof.</p>' +
     '<p class="sf-line">Tickets and full show details: <a href="https://www.torontogolfshow.com/">torontogolfshow.com</a></p>' +
     '</div>';
-  h += '<div class="alert-card" style="margin-top:32px"><h3>The Friday Price Report</h3>' +
-    '<p>Subscribers get the week\u2019s biggest verified drops every Friday, and flag alerts when a product hits a new low.</p>' +
+  h += '<div class="alert-card" style="margin-top:24px"><h3>The Friday Price Report</h3>' +
+    '<p>Subscribers get the week\u2019s biggest verified drops every Friday.</p>' +
     signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card" }) + '</div>';
   var dropList = sortFlagList(DROPS, "saving").slice(0, 12);
   h += '<section class="block" aria-label="Today\u2019s best drops">' +
