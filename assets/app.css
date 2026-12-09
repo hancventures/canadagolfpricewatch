@@ -97,6 +97,13 @@
   }
   .btn-red:hover{background:#A50D26}
   .hero .cta{margin-top:32px}
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes hero-enter{
+      from{opacity:0;transform:translateY(6px)}
+      to{opacity:1;transform:none}
+    }
+    .hero h2,.hero .cta{animation:hero-enter .55s ease-out 1 both}
+  }
 
   /* Ruled grids: Scorecard and product record table */
   .ruled{margin-top:24px;width:100%;min-width:0;max-width:100%;overflow:hidden;background:#fff}
