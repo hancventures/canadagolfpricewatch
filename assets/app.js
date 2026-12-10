@@ -747,7 +747,36 @@ var DROPS_DEAD_PHOTO_SKUS = {
     "xxio-lady-stand-bag":1,
     "xxio-mens-lightweight-caddy-bag":1
   };
-var DROPS_FRESH_FROM = "2026-11-30";
+/* Today in America/Toronto (the timezone the record dates are kept
+   in), as YYYY-MM-DD, shifted back by the given number of calendar
+   days. Computed at load so freshness windows roll with the date
+   instead of freezing at a build-time "today". */
+function torontoDateDaysAgo(daysAgo){
+  var y, m, d;
+  try {
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    parts.forEach(function(part){
+      if(part.type === "year") y = Number(part.value);
+      if(part.type === "month") m = Number(part.value);
+      if(part.type === "day") d = Number(part.value);
+    });
+  } catch(e) { /* fall through to the local date below */ }
+  if(!y || !m || !d){
+    var now = new Date();
+    y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate();
+  }
+  var shifted = new Date(Date.UTC(y, m - 1, d - daysAgo));
+  var mm = String(shifted.getUTCMonth() + 1);
+  var dd = String(shifted.getUTCDate());
+  return shifted.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) +
+    "-" + (dd.length < 2 ? "0" + dd : dd);
+}
+var TODAY_TORONTO = torontoDateDaysAgo(0);
+/* Flagged drops freshness window: reads dated within the last four
+   days relative to today, inclusive of the cutoff date itself. */
+var DROPS_FRESH_FROM = torontoDateDaysAgo(4);
 var DROPS = PRODUCTS.filter(function(p){
   if(!p.flagRetailer) return false;
   if(DROPS_DEAD_PHOTO_SKUS[p.skuId]) return false;
@@ -2827,11 +2856,11 @@ function productHTML(skuId){
   h += '</div>';
   /* Sale end line: from the structured sale end date of the latest
      read at the store holding the current lowest price (the featured
-     store), shown only while that date is today (December 6, 2026)
+     store), shown only while that date is today in America/Toronto
      or later. No date on that read, or a date already past, and no
      line renders. */
   if(featuredRow && featuredRow.saleEndDate && isRealDate(featuredRow.saleEndDate) &&
-    featuredRow.saleEndDate >= "2026-12-06"){
+    featuredRow.saleEndDate >= TODAY_TORONTO){
     h += '<p class="sale-end-line">Sale ends ' + fmtFullDate(featuredRow.saleEndDate) + '.</p>';
   }
 
