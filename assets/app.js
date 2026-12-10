@@ -1023,6 +1023,10 @@ function scorecardEntries(){
 var scorecardDrawn = false;
 var scorecardDrawPending = false;
 var scorecardLoadStart = performance.now();
+/* The hero dawn plays once per session, like the pencil circles:
+   the first home render after a full page load plays it, and every
+   in-app return home renders the settled hero at once. */
+var homeHeroPlayed = false;
 function bindScorecardPencil(){
   var card = document.querySelector(".sc-card");
   if(!card) return;
@@ -1231,8 +1235,13 @@ function bindHome(){
   bindScorecardPencil();
 }
 function homeHTML(){
+  var heroClass = homeHeroPlayed ? "hero hero-settled" : "hero";
+  if(!homeHeroPlayed){
+    homeHeroPlayed = true;
+    scorecardLoadStart = performance.now();
+  }
   var h = '';
-  h += '<div class="hero">' +
+  h += '<div class="' + heroClass + '">' +
     '<img src="' + HERO_DATA_URI + '" alt="A Canadian golf green at dawn, mist over the fairway, a red flag on the green">' +
     '<div class="cool" aria-hidden="true"></div>' +
     '<div class="shade"></div>' +
@@ -4772,7 +4781,7 @@ fixStaticLinks();
    pending the description states the summary lowest the price box
    shows, and the settled render replaces it with the answer base. */
 var SITE_ORIGIN = "https://canadagolfpricewatch.ca";
-var HOME_DESCRIPTION = "Canadian golf gear prices read daily at Canadian stores, every price dated and the store named. Drivers, irons, putters, balls, bags, shoes and tech.";
+var HOME_DESCRIPTION = "For golfers who want the real price before they buy. We read Canadian golf stores daily, date every price, and we never sell the ranking.";
 function setHeadMeta(selector, createAttrs, value){
   var el = document.querySelector(selector);
   if(!el){

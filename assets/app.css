@@ -108,6 +108,7 @@
     .hero h2{animation:focusin 1.15s cubic-bezier(.25,.7,.3,1) 2.05s both}
     .hero .cta{animation:pop .55s cubic-bezier(.3,.8,.35,1) 3s both}
   }
+  .hero.hero-settled img,.hero.hero-settled .cool,.hero.hero-settled h2,.hero.hero-settled .cta{animation:none}
 
   /* Ruled grids: Scorecard and product record table */
   .ruled{margin-top:24px;width:100%;min-width:0;max-width:100%;overflow:hidden;background:#fff}
