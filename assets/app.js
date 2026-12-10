@@ -1014,6 +1014,41 @@ function scorecardEntries(){
   var qualifying = entries.filter(function(e){ return e.spread >= 10; });
   return qualifying.length ? qualifying.slice(0,3) : entries.slice(0,1);
 }
+/* Red pencil circle on each Scorecard row's best price, drawn once the
+   first time the Scorecard scrolls into view. If it is already in view
+   on load the draw holds until the hero dawn entrance settles, about
+   3.6s after page load. Once drawn in a session it stays drawn, so a
+   re-render on in-app navigation shows the circles settled. */
+var scorecardDrawn = false;
+var scorecardDrawPending = false;
+var scorecardLoadStart = performance.now();
+function bindScorecardPencil(){
+  var card = document.querySelector(".sc-card");
+  if(!card) return;
+  if(scorecardDrawn){ card.classList.add("drawn"); return; }
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    scorecardDrawn = true;
+    card.classList.add("drawn");
+    return;
+  }
+  function draw(){
+    if(scorecardDrawn || scorecardDrawPending) return;
+    scorecardDrawPending = true;
+    var wait = Math.max(0, 3600 - (performance.now() - scorecardLoadStart));
+    window.setTimeout(function(){
+      scorecardDrawn = true;
+      scorecardDrawPending = false;
+      var current = document.querySelector(".sc-card");
+      if(current) current.classList.add("drawn");
+    }, wait);
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); draw(); } });
+    }, { threshold:0.25 });
+    io.observe(card);
+  } else { draw(); }
+}
 function scorecardHTML(){
   var rows = scorecardEntries();
   if(!rows.length) return "";
@@ -1026,7 +1061,12 @@ function scorecardHTML(){
     .sort().forEach(function(n){ cols.push(n); });
   var grid = 'style="grid-template-columns:minmax(0,1.6fr) repeat(' + cols.length + ',minmax(0,1fr)) minmax(0,0.9fr)"';
   var mobileGrid = 'style="grid-template-columns:repeat(' + (cols.length + 1) + ',minmax(0,1fr))"';
-  var h = '<div class="ruled scorecard">';
+  var h = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+    '<filter id="pencil-rough" x="-5%" y="-5%" width="110%" height="110%">' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>' +
+    '</filter></defs></svg>';
+  h += '<div class="ruled scorecard">';
   h += '<div class="r-head" ' + grid + ' aria-hidden="true"><span>PRODUCT</span>' +
     cols.map(function(c){ return '<span class="r">' + esc(c.toUpperCase()) + '</span>'; }).join("") +
     '<span class="r sc-saves-head">SAVES</span></div>';
@@ -1050,7 +1090,11 @@ function scorecardHTML(){
       }
       h += '<div class="r-cell"><span class="rlabel">' + esc(c.toUpperCase()) + '</span>';
       if(c === p.lowestRetailer){
-        h += '<span class="cell-low">' + money(read.priceCad) + '</span>';
+        h += '<span class="pencil-wrap" style="--pencil-delay:' + (idx * 35 / 100) + 's">' +
+          '<span class="cell-low">' + money(read.priceCad) + '</span>' +
+          '<svg class="pencil" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true">' +
+          '<path pathLength="100" d="M 88 6 C 70 1, 34 1, 16 7 C 4 11, 2 20, 8 28 C 16 38, 44 41, 68 39 C 88 37, 99 30, 97 19 C 96 11, 90 6, 80 4"/>' +
+          '</svg></span>';
       } else {
         h += '<span class="cell-price">' + money(read.priceCad) + '</span>';
       }
@@ -1183,6 +1227,7 @@ function bindFlaggedSortChips(){
 function bindHome(){
   bindFlaggedCategoryChips();
   bindFlaggedSortChips();
+  bindScorecardPencil();
 }
 function homeHTML(){
   var h = '';
@@ -1202,7 +1247,7 @@ function homeHTML(){
     ' tracked storefronts. ' + multiStore + ' product' + (multiStore === 1 ? ' is' : 's are') +
     ' read at more than one store.</p>';
   h += '<section class="block" aria-label="The Scorecard">' +
-    '<div class="sc-card">' +
+    '<div class="sc-card' + (scorecardDrawn ? ' drawn' : '') + '">' +
     '<div class="sc-card-head"><h2 class="sc-title">The Scorecard</h2>' +
     '<p class="sc-sub">Store listed prices, read ' + fmtDate(LATEST_DATE) + '.</p>' +
     '<p class="sc-rule">The Scorecard lists the biggest price gaps between stores first.</p></div>' +

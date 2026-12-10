@@ -205,7 +205,7 @@
       display:block;flex:1 1 auto;min-width:0;text-align:left;
       font-size:11px;font-weight:600;letter-spacing:.08em;line-height:1.35;
     }
-    .scorecard .r-cell .cell-low,.scorecard .r-cell .cell-price,.scorecard .r-cell .cell-saves{flex:0 0 auto}
+    .scorecard .r-cell .cell-low,.scorecard .r-cell .cell-price,.scorecard .r-cell .cell-saves,.scorecard .r-cell .pencil-wrap{flex:0 0 auto}
     .scorecard .r-cell.sc-saves{justify-content:flex-end;gap:8px;padding-top:7px;padding-bottom:6px;border-top:1px solid var(--border);margin-top:4px}
     .scorecard .r-cell.sc-saves .rlabel{flex:0 0 auto;text-align:right;color:var(--red)}
     .scorecard .r-cell.sc-saves .cell-saves{font-weight:700}
@@ -216,6 +216,22 @@
   @media(min-width:768px){.scorecard .sc-thumb{width:56px;height:56px}}
   .scorecard .sc-thumb img{display:block;width:100%;height:100%;object-fit:contain}
   .scorecard .r-text{min-width:0}
+  /* Scorecard red pencil circle: the best price is circled by hand, the
+     way a birdie is circled on a card. The circle is the only mark, so
+     the green best price box comes off inside the Scorecard; the price
+     keeps its padding, bold weight and normal text colour. */
+  .scorecard .cell-low{border:none;background:none;color:var(--text)}
+  .pencil-wrap{position:relative;display:inline-block}
+  .pencil{position:absolute;left:-11px;top:-8px;width:calc(100% + 22px);height:calc(100% + 16px);overflow:visible;pointer-events:none}
+  .pencil path{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;opacity:0;vector-effect:non-scaling-stroke;filter:url(#pencil-rough);stroke-dasharray:100;stroke-dashoffset:100}
+  .drawn .pencil path{stroke-dashoffset:0;opacity:.92}
+  @media(prefers-reduced-motion:no-preference){
+    /* The opacity flip waits the same per row delay as the draw, so a
+       circle stays fully invisible through its stagger wait and only
+       appears at the moment its own stroke begins. */
+    .pencil path{transition:stroke-dashoffset .8s cubic-bezier(.45,.05,.35,1) var(--pencil-delay,0s),opacity 0s linear var(--pencil-delay,0s)}
+  }
+  @media(prefers-reduced-motion:reduce){.pencil path{stroke-dashoffset:0;opacity:.92}}
   a.r-row{display:block;text-decoration:none;cursor:pointer}
   @media(min-width:768px){a.r-row{display:grid}}
   a.r-row:hover{background:#F3EFE0}
