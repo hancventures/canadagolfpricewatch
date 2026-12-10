@@ -885,6 +885,7 @@ function shortReturnsHTML(retailerName){
       var item = {
         "@type": "Product",
         name: productTitle(p.brand, p.model),
+        url: "https://canadagolfpricewatch.ca/product/" + encodeURIComponent(p.skuId),
         brand: { "@type": "Brand", name: p.brand }
       };
       if(p.lowestPriceCad != null && p.lowestRetailer != null){
@@ -1246,7 +1247,7 @@ function homeHTML(){
   h += '<p class="coverage-line" style="padding-top:8px">' + PRODUCTS.length + ' products tracked at ' + trackedStorefronts +
     ' tracked storefronts. ' + multiStore + ' product' + (multiStore === 1 ? ' is' : 's are') +
     ' read at more than one store.</p>';
-  h += '<section class="block" aria-label="The Scorecard">' +
+  h += '<section class="block" id="scorecard" aria-label="The Scorecard">' +
     '<div class="sc-card' + (scorecardDrawn ? ' drawn' : '') + '">' +
     '<div class="sc-card-head"><h2 class="sc-title">The Scorecard</h2>' +
     '<p class="sc-sub">Store listed prices, read ' + fmtDate(LATEST_DATE) + '.</p>' +
@@ -2693,9 +2694,255 @@ function buildLineHTML(p){
   }
   return "";
 }
+/* Internal linking pass (Dec 10, 2026): every product page states its
+   answer sentence under the title, links back to The Scorecard when it
+   is a live Scorecard row, and ends its price record with a Keep
+   comparing block of related products. Picks compute at render time
+   from the PRODUCTS summaries already in memory, so every publish
+   regenerates them from the record with no hand maintenance and no
+   detail file change. Deterministic: same record, same picks, same
+   anchor forms, every render. */
+var LAST_PRODUCT_ANSWER = null;
+function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDeliveredCad, splitPending){
+  /* Plain text, fixed forms. Figures come from the same featured row
+     the price box uses, on the same basis the box headlines, so the
+     sentence and the box never carry two values for the price. While
+     a split detail load is pending the featured row is not settled,
+     so no sentence renders until it is; the settled render that
+     follows the load states it. Unpriced products get no sentence. */
+  if(splitPending || p.lowestPriceCad == null || !featuredRow) return null;
+  var headline = panelIsDelivered && featuredDeliveredCad != null
+    ? featuredDeliveredCad : p.lowestPriceCad;
+  if(!panelIsDelivered && cents(featuredRow.current.priceCad) !== cents(headline)) return null;
+  var featuredDate = fmtDate(featuredRow.current.readDate);
+  if(!featuredDate) return null;
+  var title = productTitle(p.brand, p.model);
+  function byFreshness(a, b){
+    var byDate = (b.current.readDate || "").localeCompare(a.current.readDate || "");
+    return byDate !== 0 ? byDate : a.retailer.localeCompare(b.retailer);
+  }
+  var base = "";
+  if(panelIsDelivered){
+    var equalDelivered = storeRows.filter(function(r){
+      if(r.retailer === featuredRow.retailer) return false;
+      var d = deliveredFor(p, r.retailer, r.current.priceCad);
+      return d != null && cents(d.amount) === cents(headline);
+    }).sort(byFreshness);
+    if(equalDelivered.length){
+      base = "The lowest delivered Canadian price we have read for the " + title +
+        " is " + money(headline) + ", read at " + featuredRow.retailer + " on " +
+        featuredDate + " and at " + equalDelivered[0].retailer + " on " +
+        fmtDate(equalDelivered[0].current.readDate) + ".";
+    } else {
+      base = "The lowest delivered Canadian price we have read for the " + title +
+        " is " + money(headline) + " at " + featuredRow.retailer + ", read " +
+        featuredDate + ".";
+      /* The next store on the same delivered basis: the smallest
+         computable delivered figure above the headline. A store with
+         no computable delivered figure never enters the comparison,
+         and when none qualifies the next store sentence is omitted
+         rather than mixing listed and delivered figures. */
+      var tiedDeliveredUnknown = storeRows.some(function(r){
+        return r.retailer !== featuredRow.retailer &&
+          cents(r.current.priceCad) === cents(p.lowestPriceCad) &&
+          deliveredFor(p, r.retailer, r.current.priceCad) == null;
+      });
+      var nextDelivered = null;
+      if(!tiedDeliveredUnknown) storeRows.forEach(function(r){
+        if(r.retailer === featuredRow.retailer) return;
+        var d = deliveredFor(p, r.retailer, r.current.priceCad);
+        if(!d || cents(d.amount) <= cents(headline)) return;
+        var cand = { retailer:r.retailer, amount:d.amount, readDate:r.current.readDate };
+        if(nextDelivered == null || cents(cand.amount) < cents(nextDelivered.amount) ||
+           (cents(cand.amount) === cents(nextDelivered.amount) &&
+            (cand.readDate > nextDelivered.readDate ||
+             (cand.readDate === nextDelivered.readDate &&
+              cand.retailer.localeCompare(nextDelivered.retailer) < 0)))){
+          nextDelivered = cand;
+        }
+      });
+      if(nextDelivered){
+        base += " The next store we read is " + nextDelivered.retailer + " at " +
+          money(nextDelivered.amount) + ", " +
+          money(Math.round((nextDelivered.amount - headline) * 100) / 100) + " more.";
+      }
+    }
+  } else if(storeRows.length === 1){
+    base = "The only Canadian price we have read for the " + title + " is " +
+      money(headline) + " at " + featuredRow.retailer + ", read " + featuredDate + ".";
+  } else {
+    var tied = storeRows.filter(function(r){
+      return r.retailer !== featuredRow.retailer &&
+        cents(r.current.priceCad) === cents(headline);
+    }).sort(byFreshness);
+    if(tied.length){
+      base = "The lowest Canadian price we have read for the " + title + " is " +
+        money(headline) + ", read at " + featuredRow.retailer + " on " + featuredDate +
+        " and at " + tied[0].retailer + " on " + fmtDate(tied[0].current.readDate) + ".";
+    } else {
+      base = "The lowest Canadian price we have read for the " + title + " is " +
+        money(headline) + " at " + featuredRow.retailer + ", read " + featuredDate + ".";
+      var nextRows = storeRows.filter(function(r){
+        return cents(r.current.priceCad) > cents(headline);
+      }).sort(function(a, b){
+        var byPrice = cents(a.current.priceCad) - cents(b.current.priceCad);
+        return byPrice !== 0 ? byPrice : byFreshness(a, b);
+      });
+      if(nextRows.length){
+        base += " The next store we read is " + nextRows[0].retailer + " at " +
+          money(nextRows[0].current.priceCad) + ", " +
+          money(Math.round((nextRows[0].current.priceCad - headline) * 100) / 100) + " more.";
+      }
+    }
+  }
+  var text = base;
+  if(p.cheaperOosRetailer && p.cheaperOosPriceCad != null){
+    text += " A lower price of " + money(p.cheaperOosPriceCad) + " at " +
+      p.cheaperOosRetailer + " is recorded out of stock.";
+  }
+  var lowestEver = null;
+  p.reads.forEach(function(r){
+    if(r.priceCad == null) return;
+    if(lowestEver == null || cents(r.priceCad) < cents(lowestEver)) lowestEver = r.priceCad;
+  });
+  if(lowestEver != null && cents(lowestEver) === cents(p.lowestPriceCad) &&
+     cents(headline) === cents(p.lowestPriceCad)){
+    text += " That is the lowest price we have ever recorded for it.";
+  }
+  return { text:text, base:base };
+}
+var RELATED_BY_CATEGORY = null;
+function relatedAudience(p){
+  return p.audience !== undefined ? p.audience : audienceOf(p);
+}
+function relatedPicks(p){
+  if(RELATED_BY_CATEGORY == null){
+    RELATED_BY_CATEGORY = {};
+    PRODUCTS.forEach(function(q){
+      if(!RELATED_BY_CATEGORY[q.category]) RELATED_BY_CATEGORY[q.category] = [];
+      RELATED_BY_CATEGORY[q.category].push(q);
+    });
+  }
+  var sourceAudience = relatedAudience(p);
+  function eligible(c){
+    if(c.skuId === p.skuId) return false;
+    if(c.lowestPriceCad == null || !c.lowestRetailer) return false;
+    if(!c.photo || !c.photo.imageUrl) return false;
+    /* Balls never cross the subcategory line: a recycled pack is not
+       a comparison for a new dozen. */
+    if(p.category === "Balls" && c.subcategory !== p.subcategory) return false;
+    var ca = relatedAudience(c);
+    if(sourceAudience && ca && ca !== sourceAudience) return false;
+    return true;
+  }
+  function rank(a, b){
+    var sourcePrice = p.lowestPriceCad;
+    function band(c){
+      if(sourcePrice == null || sourcePrice <= 0) return 0;
+      var ratio = c.lowestPriceCad / sourcePrice;
+      return ratio >= 0.4 && ratio <= 2.5 ? 0 : 1;
+    }
+    function dist(c){
+      if(sourcePrice == null || sourcePrice <= 0 || c.lowestPriceCad <= 0) return 0;
+      return Math.abs(Math.log(c.lowestPriceCad / sourcePrice));
+    }
+    /* The 0.4 to 2.5 price band ranks first; outside it only fills a
+       group that would otherwise run short. Inside the band, nearest
+       price by log ratio, same generation at equal distance, fresher
+       lowest read, then SKU order so the result is stable. */
+    var byBand = band(a) - band(b);
+    if(byBand !== 0) return byBand;
+    var byDist = dist(a) - dist(b);
+    if(Math.abs(byDist) > 1e-12) return byDist;
+    var genA = a.generation === p.generation ? 0 : 1;
+    var genB = b.generation === p.generation ? 0 : 1;
+    if(genA !== genB) return genA - genB;
+    var byFresh = (b.lowestReadDate || "").localeCompare(a.lowestReadDate || "");
+    if(byFresh !== 0) return byFresh;
+    return a.skuId.localeCompare(b.skuId);
+  }
+  var pool = (RELATED_BY_CATEGORY[p.category] || []).filter(eligible);
+  var same = pool.filter(function(c){ return c.brand === p.brand; }).sort(rank).slice(0, 4);
+  var picked = {};
+  same.forEach(function(c){ picked[c.skuId] = true; });
+  /* When the same brand group runs short, the nearby prices group
+     grows to fill the block to eight. */
+  var nearby = pool.filter(function(c){
+    return c.brand !== p.brand && !picked[c.skuId];
+  }).sort(rank).slice(0, 8 - same.length);
+  return { same:same, nearby:nearby };
+}
+function relatedAnchorText(source, target){
+  /* Three fixed forms, rotated by a hash of the source and target
+     SKUs so the same target is not linked with identical anchor text
+     from every page. Price and store are the target own lowest read
+     figures from the record. */
+  var s = source.skuId + "|" + target.skuId, hash = 5381;
+  for(var i = 0; i < s.length; i++){
+    hash = (((hash << 5) + hash) + s.charCodeAt(i)) >>> 0;
+  }
+  var title = productTitle(target.brand, target.model);
+  var price = money(target.lowestPriceCad);
+  var formA = title + ", " + price + " at " + target.lowestRetailer;
+  var form = hash % 3;
+  if(form === 1){
+    var singular = target.category.split(" ").map(function(w){
+      return w.replace(/s$/i, "");
+    }).join(" ");
+    var distinction = "";
+    if(target.subcategory &&
+       target.subcategory.toLowerCase() !== target.category.toLowerCase() &&
+       target.subcategory.toLowerCase() !== singular.toLowerCase()){
+      distinction = target.subcategory;
+    } else if(target.generation){
+      distinction = target.generation;
+    }
+    if(distinction) return title + " (" + distinction + "), " + price;
+    return formA;
+  }
+  if(form === 2){
+    return modelWithoutBrand(target.brand, target.model) + " by " + target.brand +
+      ", lowest read " + price;
+  }
+  return formA;
+}
+function relatedTileHTML(source, target){
+  return '<a class="related-tile" href="' + pathFor("product", target.skuId) +
+    '" data-related-source="' + esc(source.skuId) +
+    '" data-related-target="' + esc(target.skuId) + '">' +
+    '<span class="related-photo"><img src="' + esc(target.photo.imageUrl) +
+    '" alt="" loading="lazy"></span>' +
+    '<span class="related-name">' + esc(relatedAnchorText(source, target)) + '</span></a>';
+}
+function relatedHTML(p){
+  var picks = relatedPicks(p);
+  if(!picks.same.length && !picks.nearby.length) return "";
+  function group(label, list){
+    if(!list.length) return "";
+    return '<h3 class="related-group-head">' + esc(label) + '</h3>' +
+      '<div class="related-grid">' +
+      list.map(function(c){ return relatedTileHTML(p, c); }).join("") + '</div>';
+  }
+  return '<section class="block related-block" aria-label="Keep comparing">' +
+    sectionHead("Keep comparing") +
+    group("More " + p.brand + " " + p.category, picks.same) +
+    group("Nearby prices in " + p.category, picks.nearby) +
+    '</section>';
+}
+function scorecardLineHTML(p){
+  var entry = null;
+  scorecardEntries().forEach(function(e){
+    if(e.product.skuId === p.skuId) entry = e;
+  });
+  if(!entry) return "";
+  return '<p class="scorecard-line">This product is on <a href="' +
+    pathFor("home") + '#scorecard">The Scorecard</a>, where the gap between stores is ' +
+    moneyWhole(entry.spread) + '.</p>';
+}
 function productHTML(skuId){
   var p = BY_SKU[skuId];
   if(!p){
+    LAST_PRODUCT_ANSWER = null;
     return '<div class="wrap"><div class="page"><p style="font-family:var(--sans);font-size:14px">That product is not in the record.</p>' +
       '<a class="back-link" href="' + pathFor("shop") + '">BACK TO SHOP</a></div></div>';
   }
@@ -2846,6 +3093,11 @@ function productHTML(skuId){
     ? deliveredFor(p, featuredRow.retailer, featuredRow.current.priceCad)
     : null;
   var lowestPerBall = perBallText(p, p.lowestPriceCad);
+  var answer = answerSentence(p, storeRows, featuredRow, panelIsDelivered,
+    featuredDeliveredCad, splitPending);
+  LAST_PRODUCT_ANSWER = answer
+    ? { skuId:p.skuId, text:answer.text, base:answer.base } : null;
+  if(answer) h += '<p class="answer-line">' + esc(answer.text) + '</p>';
 
   h += '<div class="price-box">';
   if(p.lowestPriceCad != null){
@@ -3001,6 +3253,8 @@ function productHTML(skuId){
   }
   h += '</section>';
   h += '<p class="verify-line">' + VERIFY_LINE + '</p>';
+  h += scorecardLineHTML(p);
+  h += relatedHTML(p);
 
   /* Notes as rendered: when a comparison row on this page already
      shows a sale end, a leading "Sale ends <date>." sentence in the
@@ -4378,13 +4632,13 @@ function pathFor(name, sku){
   if(!name || name === "home") return BASE_PATH;
   return BASE_PATH + name;
 }
-function normalizeRoute(name, sku){
-  if(name === "product") return { name:"product", sku:sku || "" };
-  if(name === "shop" || name === "drops" || name === "just-landed" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts" || name === "golf-show") return { name:name, sku:"" };
-  return { name:"home", sku:"" };
+function normalizeRoute(name, sku, anchor){
+  if(name === "product") return { name:"product", sku:sku || "", anchor:"" };
+  if(name === "shop" || name === "drops" || name === "just-landed" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts" || name === "golf-show") return { name:name, sku:"", anchor:"" };
+  return { name:"home", sku:"", anchor:anchor || "" };
 }
-function routeFromSegments(segs){
-  if(!segs.length) return normalizeRoute("home", "");
+function routeFromSegments(segs, anchor){
+  if(!segs.length) return normalizeRoute("home", "", anchor);
   if(segs[0] === "product") return normalizeRoute("product", decodeSeg(segs[1] || ""));
   return normalizeRoute(decodeSeg(segs[0]), "");
 }
@@ -4398,12 +4652,13 @@ function currentRoute(){
   var rest = window.location.pathname || "/";
   if(BASE_PATH !== "/" && rest.indexOf(BASE_PATH) === 0) rest = "/" + rest.slice(BASE_PATH.length);
   else if(BASE_PATH !== "/" && rest === BASE_PATH.replace(/\/$/, "")) rest = "/";
-  return routeFromSegments(rest.split("/").filter(function(s){ return s !== ""; }));
+  var anchor = hash === "#scorecard" ? "scorecard" : "";
+  return routeFromSegments(rest.split("/").filter(function(s){ return s !== ""; }), anchor);
 }
-function navigateTo(name, sku){
-  var target = normalizeRoute(name, sku);
-  var url = pathFor(target.name, target.sku);
-  if((window.location.pathname || "/") === url && (window.location.hash || "").indexOf("#/") !== 0) return;
+function navigateTo(name, sku, anchor){
+  var target = normalizeRoute(name, sku, anchor);
+  var url = pathFor(target.name, target.sku) + (target.anchor ? "#" + target.anchor : "");
+  if(((window.location.pathname || "/") + (window.location.hash || "")) === url) return;
   try{ window.history.pushState(null, "", url); }catch(e){}
   route();
 }
@@ -4412,13 +4667,16 @@ function routeFromHref(href){
   if(href.indexOf("#/") === 0){
     return routeFromSegments(href.replace(/^#\/?/, "").split("/").filter(function(s){ return s !== ""; }));
   }
+  if(href === "#scorecard") return normalizeRoute("home", "", "scorecard");
   if(href.charAt(0) !== "/") return null;
-  var rest = href;
+  var hashAt = href.indexOf("#");
+  var anchor = hashAt !== -1 && href.slice(hashAt + 1) === "scorecard" ? "scorecard" : "";
+  var rest = hashAt === -1 ? href : href.slice(0, hashAt);
   if(BASE_PATH !== "/" && rest.indexOf(BASE_PATH) === 0) rest = "/" + rest.slice(BASE_PATH.length);
   var segs = rest.split("/").filter(function(s){ return s !== ""; });
-  if(!segs.length) return normalizeRoute("home", "");
+  if(!segs.length) return normalizeRoute("home", "", anchor);
   if(segs[0] === "product") return normalizeRoute("product", decodeSeg(segs[1] || ""));
-  if(segs[0] === "shop" || segs[0] === "drops" || segs[0] === "just-landed" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "golf-show" || segs[0] === "home") return normalizeRoute(segs[0], "");
+  if(segs[0] === "shop" || segs[0] === "drops" || segs[0] === "just-landed" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "golf-show" || segs[0] === "home") return normalizeRoute(segs[0], "", anchor);
   return null;
 }
 /* One delegated handler sends every internal link through navigateTo,
@@ -4438,7 +4696,7 @@ document.addEventListener("click", function(e){
   var target = routeFromHref(a.getAttribute("href"));
   if(!target) return;
   e.preventDefault();
-  navigateTo(target.name, target.sku);
+  navigateTo(target.name, target.sku, target.anchor);
 });
 /* The whole product card is the tap target: a click on a tile that did
    not land on one of its own links opens the product page, the same
@@ -4475,6 +4733,25 @@ document.addEventListener("click", function(e){
   if(open) panel.setAttribute("hidden", "");
   else panel.removeAttribute("hidden");
 });
+/* Related block clicks carry one GA4 event with the source and target
+   SKUs, so shopper use of the block is measured. Guarded on the gtag
+   wiring the page head already loads; navigation is never touched. */
+document.addEventListener("click", function(e){
+  var node = e.target, a = null;
+  while(node && node !== document){
+    if(node.getAttribute && node.getAttribute("data-related-target") != null){ a = node; break; }
+    node = node.parentNode;
+  }
+  if(!a) return;
+  if(typeof gtag === "function"){
+    try{
+      gtag("event", "related_click", {
+        source_sku:a.getAttribute("data-related-source"),
+        target_sku:a.getAttribute("data-related-target")
+      });
+    }catch(err){}
+  }
+});
 /* The masthead and slim header links are written with the clean paths
    of the live domain; under a sub path base they gain the base, so the
    address a reader sees or copies matches the one navigateTo uses. */
@@ -4488,6 +4765,101 @@ function fixStaticLinks(){
   });
 }
 fixStaticLinks();
+/* Per route title, meta description, and canonical, set by the router
+   from the route and the record, with the og and twitter equivalents
+   alongside. A product page is titled for its own price search and
+   described by its answer sentence; while a split detail load is
+   pending the description states the summary lowest the price box
+   shows, and the settled render replaces it with the answer base. */
+var SITE_ORIGIN = "https://canadagolfpricewatch.ca";
+var HOME_DESCRIPTION = "Canadian golf gear prices read daily at Canadian stores, every price dated and the store named. Drivers, irons, putters, balls, bags, shoes and tech.";
+function setHeadMeta(selector, createAttrs, value){
+  var el = document.querySelector(selector);
+  if(!el){
+    el = document.createElement(createAttrs.tag);
+    for(var k in createAttrs){
+      if(k !== "tag") el.setAttribute(k, createAttrs[k]);
+    }
+    document.head.appendChild(el);
+  }
+  el.setAttribute(createAttrs.tag === "link" ? "href" : "content", value);
+}
+function updateHead(current){
+  var name = current.name;
+  var title, description, canonical;
+  if(name === "product"){
+    var p = BY_SKU[current.sku || ""];
+    canonical = SITE_ORIGIN + "/product/" + encodeURIComponent(current.sku || "");
+    if(p){
+      var productName = productTitle(p.brand, p.model);
+      title = productName + " price in Canada | Canada Golf Price Watch";
+      if(LAST_PRODUCT_ANSWER && LAST_PRODUCT_ANSWER.skuId === p.skuId){
+        description = LAST_PRODUCT_ANSWER.base;
+      } else if(p.lowestPriceCad != null && p.lowestRetailer &&
+                fmtDate(p.lowestReadDate || p.readDate)){
+        description = "The lowest Canadian price we have read for the " + productName +
+          " is " + money(p.lowestPriceCad) + " at " + p.lowestRetailer + ", read " +
+          fmtDate(p.lowestReadDate || p.readDate) + ".";
+      } else if(p.lowestPriceCad != null){
+        description = productName + " price in Canada, read at Canadian stores and dated.";
+      } else {
+        description = "Price not yet recorded for the " + productName +
+          " in our Canadian store reads.";
+      }
+    } else {
+      title = "Canada Golf Price Watch";
+      description = HOME_DESCRIPTION;
+    }
+  } else if(name === "shop"){
+    title = "Shop Golf Prices in Canada | Canada Golf Price Watch";
+    description = PRODUCTS.length + " golf products tracked at Canadian stores, " +
+      "every price dated and the store named. Drivers, irons, putters, balls, bags, shoes and tech.";
+    canonical = SITE_ORIGIN + "/shop";
+  } else if(name === "drops"){
+    title = "Golf Price Drops in Canada | Canada Golf Price Watch";
+    description = DROPS.length
+      ? DROPS.length + " golf price drops in the record, every price read at a Canadian store and dated."
+      : "Golf price drops read at Canadian stores, every price dated and the store named.";
+    canonical = SITE_ORIGIN + "/drops";
+  } else if(name === "just-landed"){
+    title = "Just Landed Golf Gear in Canada | Canada Golf Price Watch";
+    description = "New golf models priced at Canadian stores, read and dated, with the store named on every price.";
+    canonical = SITE_ORIGIN + "/just-landed";
+  } else if(name === "gifts"){
+    title = "Golf Gifts Under $100 in Canada | Canada Golf Price Watch";
+    description = "Golf gear under $25, $50 and $100, every price read at a Canadian store with the date on it.";
+    canonical = SITE_ORIGIN + "/gifts";
+  } else if(name === "prior"){
+    title = "Prior Generation Golf Gear in Canada | Canada Golf Price Watch";
+    description = "Prior generation golf models across most categories, each with its dated reads at Canadian stores.";
+    canonical = SITE_ORIGIN + "/prior";
+  } else if(name === "retailers"){
+    title = "Canadian Golf Retailers We Read | Canada Golf Price Watch";
+    description = "The Canadian golf storefronts in the record, with the shipping and returns terms each one states.";
+    canonical = SITE_ORIGIN + "/retailers";
+  } else if(name === "alerts"){
+    title = "Golf Price Alerts | Canada Golf Price Watch";
+    description = "Flag alerts and the Friday Price Report: Canadian golf price drops by email, from the dated record.";
+    canonical = SITE_ORIGIN + "/alerts";
+  } else if(name === "golf-show"){
+    title = "Toronto Golf and Travel Show | Canada Golf Price Watch";
+    description = "Canada Golf Price Watch at the Toronto Golf and Travel Show, January 29 to 31, 2027, with the record's best drops.";
+    canonical = SITE_ORIGIN + "/golf-show";
+  } else {
+    title = "Canada Golf Price Watch";
+    description = HOME_DESCRIPTION;
+    canonical = SITE_ORIGIN + "/";
+  }
+  document.title = title;
+  setHeadMeta('meta[name="description"]', { tag:"meta", name:"description" }, description);
+  setHeadMeta('link[rel="canonical"]', { tag:"link", rel:"canonical" }, canonical);
+  setHeadMeta('meta[property="og:title"]', { tag:"meta", property:"og:title" }, title);
+  setHeadMeta('meta[property="og:description"]', { tag:"meta", property:"og:description" }, description);
+  setHeadMeta('meta[property="og:url"]', { tag:"meta", property:"og:url" }, canonical);
+  setHeadMeta('meta[name="twitter:title"]', { tag:"meta", name:"twitter:title" }, title);
+  setHeadMeta('meta[name="twitter:description"]', { tag:"meta", name:"twitter:description" }, description);
+  setHeadMeta('meta[name="twitter:url"]', { tag:"meta", name:"twitter:url" }, canonical);
+}
 function route(){
   var current = currentRoute();
   var name = current.name;
@@ -4507,6 +4879,7 @@ function route(){
   else if(name === "golf-show"){ app.innerHTML = golfShowHTML(); }
   else if(name === "product"){ app.innerHTML = productHTML(current.sku || ""); navName = "shop"; }
   else { app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
+  updateHead(current);
   syncToTopButton(navName);
   var links = document.querySelectorAll("#main-nav a, #slim-nav a");
   Array.prototype.forEach.call(links, function(a){
@@ -4519,6 +4892,12 @@ function route(){
   if(name === "product"){
     window.setTimeout(function(){ resetScrollToTop(); }, 200);
     window.setTimeout(function(){ resetScrollToTop(); }, 450);
+  }
+  if(navName === "home" && current.anchor === "scorecard"){
+    window.setTimeout(function(){
+      var el = document.getElementById("scorecard");
+      if(el) el.scrollIntoView();
+    }, 90);
   }
 }
 window.addEventListener("popstate", route);

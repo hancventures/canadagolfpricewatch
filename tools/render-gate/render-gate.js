@@ -74,6 +74,19 @@
         (which sets GATE_BUILDS_CSV) goes 57 to 58, and the
         Codespace run (which skips the builds cross check)
         goes 56 to 57.
+    10. Related links and answer sentence (added Dec 10, 2026
+        with the internal linking pass): sampled product pages
+        render the Keep comparing block with the expected pick
+        count (8, or fewer only when the eligible pool is
+        smaller), every href resolves to a product in the
+        record, no self link, no duplicate target, every anchor
+        carries visible text, the answer paragraph figures match
+        the price box headline, the per route title, meta
+        description and canonical name the product, and a
+        Scorecard product carries the cross link line back to
+        The Scorecard. This check raises the pass count by one
+        in each invocation form: staging proof 58 to 59,
+        Codespace run 57 to 58.
 
    Usage:
      node render-gate.js [candidate]
@@ -531,6 +544,85 @@ async function main() {
       report(problems.length === 0, "stock " + sku,
         problems.length ? problems.join("; ") : "store rows and price box stock claims agree with the record");
     }
+  }
+
+  /* ---- Check 10: related links, answer sentence, route head
+     (Dec 10, 2026 internal linking pass) ---- */
+  {
+    const problems = [];
+    let checkedPages = 0;
+    for (const p of sample) {
+      if (p.lowestPriceCad == null) continue;
+      const sku = p.skuId;
+      w.eval('navigateTo("product", ' + JSON.stringify(sku) + ')');
+      for (let i = 0; i < 40; i++) {
+        await sleep(50);
+        if (!isSplit) break;
+        const st = w.eval('DETAIL_LOAD_STATE[' + JSON.stringify(sku) + ']');
+        if (st === "loaded" || st === "failed") break;
+      }
+      await sleep(30);
+      checkedPages++;
+      const app = doc.querySelector("#app");
+      const appText = app ? app.textContent : "";
+      if (!/Keep comparing/.test(appText)) { problems.push(sku + ": no Keep comparing block"); continue; }
+      const relAnchors = Array.from(app.querySelectorAll('a.related-tile[href*="/product/"]'))
+        .filter(a => {
+          const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
+          return m && decodeURIComponent(m[1]) !== sku;
+        });
+      const targets = relAnchors.map(a => decodeURIComponent(/\/product\/([^/?#]+)/.exec(a.getAttribute("href"))[1]));
+      const unique = Array.from(new Set(targets));
+      const eligible = products.filter(q =>
+        q.skuId !== sku && q.category === p.category &&
+        q.lowestPriceCad != null && q.photo &&
+        (p.category !== "Balls" || q.subcategory === p.subcategory) &&
+        !(p.audience && q.audience && p.audience !== q.audience)).length;
+      const wantCount = Math.min(8, eligible);
+      if (unique.length !== wantCount) {
+        problems.push(sku + ": " + unique.length + " related targets, expected " + wantCount +
+          " (eligible pool " + eligible + ")");
+      }
+      if (targets.length !== unique.length) problems.push(sku + ": duplicate related target");
+      for (const t of unique) if (!bySku[t]) problems.push(sku + ": related href to unknown product " + t);
+      for (const a of relAnchors) {
+        if (!a.textContent.trim()) problems.push(sku + ": related anchor with no visible text");
+      }
+      const big = doc.querySelector(".price-box .big");
+      const answerPara = Array.from(app.querySelectorAll("p"))
+        .find(el => /Canadian price we have read for the/.test(el.textContent));
+      if (!answerPara) problems.push(sku + ": no answer paragraph");
+      else if (big && answerPara.textContent.indexOf(big.textContent.trim()) === -1) {
+        problems.push(sku + ": answer paragraph does not carry the price box headline " +
+          JSON.stringify(big.textContent.trim()));
+      }
+      if (!/price in Canada \| Canada Golf Price Watch$/.test(doc.title || "")) {
+        problems.push(sku + ": route title is " + JSON.stringify(doc.title));
+      }
+      const canon = doc.querySelector('link[rel="canonical"]');
+      const canonHref = canon ? canon.getAttribute("href") || "" : "";
+      if (!canonHref.endsWith("/product/" + sku)) {
+        problems.push(sku + ": canonical is " + JSON.stringify(canonHref));
+      }
+      const metaDesc = doc.querySelector('meta[name="description"]');
+      if (!metaDesc || !(metaDesc.getAttribute("content") || "").trim()) {
+        problems.push(sku + ": meta description empty");
+      }
+    }
+    if (scFirst) {
+      w.eval('navigateTo("product", ' + JSON.stringify(scFirst.skuId) + ')');
+      await sleep(120);
+      const app = doc.querySelector("#app");
+      const scLink = app ? Array.from(app.querySelectorAll("a"))
+        .find(a => a.textContent.trim() === "The Scorecard") : null;
+      if (!scLink) problems.push(scFirst.skuId + ": no Scorecard cross link line");
+      if (app && !/This product is on/.test(app.textContent)) {
+        problems.push(scFirst.skuId + ": Scorecard cross link wording absent");
+      }
+    }
+    report(problems.length === 0, "related links and answer",
+      problems.length ? problems.slice(0, 5).join("; ") + (problems.length > 5 ? "; and " + (problems.length - 5) + " more" : "")
+        : checkedPages + " sampled product pages carry the expected related picks, answer figures match the price box, route head names the product, Scorecard cross link present");
   }
 
   /* ---- Check 7: Shop view, 24 cards, working pager, search ---- */
