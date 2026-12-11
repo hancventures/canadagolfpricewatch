@@ -169,7 +169,9 @@ function cents(n){ return Math.round(n * 100); }
    product name (brand and model) and the recorded page addresses (the
    read page addresses and the photo address). Women where it states
    women's, Lady or Ladies, the Callaway Reva package sets included;
-   Junior where it states junior; Men where it states men's; no tag
+   Junior where it states junior, kids, boy, boys, girl, girls or jr
+   (Bag Boy carts stripped first, never Junior); Men where it states
+   men's; no tag
    where it states neither. The women's wording is stripped before the
    men's test so a women's listing never reads as men's. Where the
    listing states neither, the notes may still tag the product, but
@@ -182,7 +184,7 @@ function audienceOf(p){
   if(p.photo && p.photo.imageUrl) parts.push(p.photo.imageUrl);
   var t = parts.join(" ").toLowerCase();
   if(/women|lady|ladies/.test(t) || t.indexOf("reva") !== -1) return "Women";
-  if(t.indexOf("junior") !== -1) return "Junior";
+  if(/junior|kids|\bboys?\b|\bgirls?\b|\bjr\.?\b/.test(t.replace(/bag[- ]boy/g, ""))) return "Junior";
   if(/men'?s/.test(t.replace(/women'?s?/g, ""))) return "Men";
   var notes = String(p.notes == null ? "" : p.notes).toLowerCase();
   if(/\bwomen's model\b/.test(notes)) return "Women";
@@ -3301,7 +3303,6 @@ function productHTML(skuId){
   h += '</section>';
   h += '<p class="verify-line">' + VERIFY_LINE + '</p>';
   h += scorecardLineHTML(p);
-  h += relatedHTML(p);
 
   /* Notes as rendered: when a comparison row on this page already
      shows a sale end, a leading "Sale ends <date>." sentence in the
@@ -3354,6 +3355,8 @@ function productHTML(skuId){
       '<p class="feat-text">' + esc(p.details.notStated) + '</p></div>' +
       '</div><p class="feat-src">' + dsrc + '</p></section>';
   }
+
+  h += relatedHTML(p);
 
   /* A delivery card prints only when the retailer's stated terms say
      something beyond the shipping line already shown in its store
