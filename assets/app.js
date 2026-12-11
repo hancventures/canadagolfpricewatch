@@ -207,9 +207,10 @@ function readIsOutOfStock(details, retailer, readDate){
    read is recorded out of stock does the lowest read keep the mark.
    A store stated was price is flagged when no other store matches it
    with its current price or its own stated was price; the product
-   table prints it as stated, with the flag noted, and it earns no
-   saving there. A drop is a fall in the record at the same store, as
-   set out below. All figures are store listed prices. */
+   table prints it as stated, with the flag noted. The saving basis
+   is the same on cards and on the product page, as set out below.
+   A drop is a fall in the record at the same store, as set out
+   below. All figures are store listed prices. */
 /* Anchor grade for Used and Recycled balls: the product notes carry
    a grade price list recorded from the retailer own page. Two list
    shapes are recorded. The one dozen lines read "Grade prices: Mint
@@ -304,9 +305,15 @@ function deriveAnchorGrade(product){
    previous low. The flagged from figure is that previous recorded
    low, the to figure is the retailer's latest price, the date is
    that latest read's date, and the saving is the Drops saving at
-   that retailer: its recorded high there (its own recorded prices,
-   plus its stated was price where another store's record corroborates
-   it) minus the latest price. A fall of 40 percent or more from the
+   that retailer on the product page basis for that store: the
+   latest read's stated was price where it sits above the price, else
+   the highest price earlier recorded there, minus the latest
+   price, so the Drops card and that store's card on the product
+   page state the same figure. Which retailer flags is unchanged:
+   the largest fall wins, ties still break on the recorded high
+   saving (its own recorded prices, plus its stated was price
+   where another store's record corroborates it), then date, then
+   name. A fall of 40 percent or more from the
    previous low resting on reads from a single date does not flag
    until a later date reads the same price. Where more than one
    retailer qualifies, the largest fall flags, one card per product;
@@ -317,7 +324,7 @@ function computeFlag(p, latestByRetailer, wasMatched, oosByRetailer){
     if(!a) return b;
     if(!b) return a;
     if(cents(b.fallCad) !== cents(a.fallCad)) return cents(b.fallCad) > cents(a.fallCad) ? b : a;
-    if(cents(b.savingCad) !== cents(a.savingCad)) return cents(b.savingCad) > cents(a.savingCad) ? b : a;
+    if(cents(b.selSavingCad) !== cents(a.selSavingCad)) return cents(b.selSavingCad) > cents(a.selSavingCad) ? b : a;
     if(b.readDate !== a.readDate) return b.readDate > a.readDate ? b : a;
     return b.retailer < a.retailer ? b : a;
   }
@@ -357,12 +364,29 @@ function computeFlag(p, latestByRetailer, wasMatched, oosByRetailer){
       if(cents(row.r.priceCad) === curC) datesAtCur[row.r.readDate] = true;
     });
     if(fallC * 100 >= 40 * prevLowC && Object.keys(datesAtCur).length <= 1) continue;
+    /* The stated saving uses the product page basis for this store,
+       exactly as its store card computes it: the current read's
+       stated was price when it sits above the current price,
+       otherwise the highest price earlier recorded at this store.
+       The recorded high saving above stays only as the selection
+       tie-break. */
+    var basisC = null;
+    if(latest.wasPriceCad != null && cents(latest.wasPriceCad) > curC){
+      basisC = cents(latest.wasPriceCad);
+    } else {
+      rows.forEach(function(row){
+        if(row.r === latest) return;
+        var bc = cents(row.r.priceCad);
+        if(basisC == null || bc > basisC) basisC = bc;
+      });
+    }
     var cand2 = {
       retailer: retailer,
       fromCad: prevLowC / 100,
       toCad: curC / 100,
       readDate: latest.readDate,
-      savingCad: (highC - curC) / 100,
+      savingCad: (basisC != null && basisC > curC) ? (basisC - curC) / 100 : 0,
+      selSavingCad: (highC - curC) / 100,
       fallCad: fallC / 100
     };
     best = better(best, cand2);
@@ -431,21 +455,25 @@ function enrich(p){
     var l2 = latestByRetailer[name];
     if(l2.wasPriceCad != null && !wasMatched(name, l2.wasPriceCad)) unsupported.push(name);
   }
-  /* The high is only ever from the same store as the lowest price:
-     that store's stated was price (when another store matches it)
-     or its own earlier recorded price there. Never another store's
-     claimed original. A drop stands when the saving against that
-     high is at least $2 or at least 1 percent of the high. */
+  /* One savings basis on every surface: the high is the product
+     page basis for the store holding the lowest price, exactly as
+     that store's card and the price box compute it: the current
+     read's stated was price when it sits above the current price,
+     otherwise the highest price earlier recorded at that same
+     store. Never another store's claimed original. A drop stands
+     when the saving against that high is at least $2 or at least
+     1 percent of the high, so a card, the price box and the store
+     card all state the same Saves figure for the same product. */
   var high = null;
   if(lowest){
-    p.reads.forEach(function(r){
-      if(r.retailer !== lowest.retailer) return;
-      var candidate = r.priceCad == null ? 0 : r.priceCad;
-      if(r.wasPriceCad != null && wasMatched(r.retailer, r.wasPriceCad)){
-        candidate = Math.max(candidate, r.wasPriceCad);
-      }
-      if(candidate > 0 && (high == null || candidate > high)) high = candidate;
-    });
+    if(lowest.wasPriceCad != null && cents(lowest.wasPriceCad) > cents(current)){
+      high = lowest.wasPriceCad;
+    } else {
+      p.reads.forEach(function(r){
+        if(r.retailer !== lowest.retailer || r === lowest || r.priceCad == null) return;
+        if(high == null || r.priceCad > high) high = r.priceCad;
+      });
+    }
   }
   var isDrop = false, saving = 0;
   if(current != null && high != null && high > current){
@@ -1013,7 +1041,7 @@ function tileHTML(p, roundSaves, useFlag){
     }
     h += '</p>';
     h += '<p class="pricenote">' + esc(p.flagRetailer) + ' · Read ' + fmtDate(p.flagReadDate) + '</p>';
-    h += '<p class="saves">Saves ' + (roundSaves ? moneyWhole(p.flagSavingCad) : money(p.flagSavingCad)) + '</p>';
+    if(p.flagSavingCad > 0) h += '<p class="saves">Saves ' + (roundSaves ? moneyWhole(p.flagSavingCad) : money(p.flagSavingCad)) + '</p>';
   } else if(p.lowestPriceCad != null){
     var hasRange = p.storeCount >= 2 && p.highestPriceCad != null && p.highestPriceCad > p.lowestPriceCad;
     var showGrade = p.anchorGrade != null && p.priceCad != null && cents(p.lowestPriceCad) === cents(p.priceCad);
@@ -3243,8 +3271,8 @@ function productHTML(skuId){
 
   /* One row per store: that store's current (most recent) priced read.
      Each row has one saving basis, shown in its WAS cell: the current
-     read's stated was price when it carries one, otherwise the highest
-     price this product was earlier recorded at, at that same store.
+     read's stated was price when it sits above the current price,
+     otherwise the highest price earlier recorded at that same store.
      SAVES is that basis minus the current price, and blank when there
      is no basis above the current price. Never another store's figure. */
   var readsByStore = {}, storeOrder = [];
@@ -3265,7 +3293,8 @@ function productHTML(skuId){
     var current = null;
     newestFirst.forEach(function(r){ if(current == null && r.priceCad != null) current = r; });
     if(!current || current.priceCad == null) return;
-    var basis = current.wasPriceCad;
+    var basis = (current.wasPriceCad != null &&
+      cents(current.wasPriceCad) > cents(current.priceCad)) ? current.wasPriceCad : null;
     if(basis == null){
       storeReads.forEach(function(r){
         if(r === current || r.priceCad == null) return;
@@ -3442,11 +3471,16 @@ function productHTML(skuId){
      Prices by store section: what this product is comes before the
      store table and the price history chart. */
   /* Notes as rendered: when a comparison row on this page already
-     shows a sale end, a leading "Sale ends <date>." sentence in the
-     note states the same fact twice, so it drops at render and the
-     rest of the note stands exactly as recorded. When the note is
-     only that sentence, no Notes section renders. */
-  var anyRowSaleEnd = storeRows.some(function(r){ return r.saleEndDate !== ""; });
+     shows a live sale end (today in America/Toronto or later, the
+     same guard as the store card line), a leading "Sale ends
+     <date>." sentence in the note states the same fact twice, so
+     it drops at render and the rest of the note stands exactly as
+     recorded. An expired sale end shows nowhere, so it never
+     triggers the dedupe. When the note is only that sentence, no
+     Notes section renders. */
+  var anyRowSaleEnd = storeRows.some(function(r){
+    return r.saleEndDate && isRealDate(r.saleEndDate) && r.saleEndDate >= TODAY_TORONTO;
+  });
   var displayNote = p.notes || "";
   if(anyRowSaleEnd){
     displayNote = displayNote.replace(/^Sale ends [^.]*\.\s*/i, "").trim();
@@ -3527,7 +3561,7 @@ function productHTML(skuId){
         }
       }
       h += shortReturnsHTML(row.retailer);
-      if(row.saleEndDate){
+      if(row.saleEndDate && isRealDate(row.saleEndDate) && row.saleEndDate >= TODAY_TORONTO){
         h += '<span class="snote">Sale ends ' + esc(fmtDay(row.saleEndDate)) + '</span>';
       }
       h += '</div>';
@@ -4124,7 +4158,7 @@ function giftsListHTML(){
   if(giftsState.page < 1) giftsState.page = 1;
   var startIdx = (giftsState.page - 1) * SHOP_PAGE_SIZE;
   var pageList = list.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
-  return '<div class="tile-grid">' + pageList.map(tileHTML).join("") + '</div>' +
+  return '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div>' +
     giftsPaginationHTML(total);
 }
 function bindGiftsPager(){
@@ -4351,7 +4385,7 @@ function priorListHTML(){
   if(priorState.page < 1) priorState.page = 1;
   var startIdx = (priorState.page - 1) * SHOP_PAGE_SIZE;
   var pageList = list.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
-  return '<div class="tile-grid">' + pageList.map(tileHTML).join("") + '</div>' +
+  return '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div>' +
     priorPaginationHTML(total);
 }
 function bindPriorPager(){
