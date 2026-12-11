@@ -886,9 +886,7 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product){
       }
     } else if(terms.priceMatch){
       lines += '<p class="term-line"><strong>Price match:</strong> ' +
-        'one-time price adjustment within 30 days if Golf Town or an authorized ' +
-        'Canadian retailer with physical stores lists it lower; exclusions apply, ' +
-        'including clearance and limited-time promotions.</p>';
+        '30-day adjustment. Exclusions apply.</p>';
     }
   } else if(terms.priceMatch){
     var short = PRICE_MATCH_SHORT[r.retailerId];
@@ -3072,7 +3070,10 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
 }
 var RELATED_BY_CATEGORY = null;
 function relatedAudience(p){
-  return p.audience !== undefined ? p.audience : audienceOf(p);
+  /* The host product gets the same audience inference as the tiles:
+     an enriched host with no audience tag is inferred from its own
+     listing wording here, never left unmatched by default. */
+  return p.audience || audienceOf(p);
 }
 function relatedPicks(p){
   if(RELATED_BY_CATEGORY == null){
@@ -3092,6 +3093,10 @@ function relatedPicks(p){
     if(p.category === "Balls" && c.subcategory !== p.subcategory) return false;
     var ca = relatedAudience(c);
     if(sourceAudience && ca && ca !== sourceAudience) return false;
+    /* A host whose audience still cannot be inferred is an adult
+       listing by default: Junior and Women tiles never sit beside
+       it in either Keep comparing group. */
+    if(!sourceAudience && (ca === "Junior" || ca === "Women")) return false;
     return true;
   }
   function rank(a, b){
@@ -3377,9 +3382,23 @@ function productHTML(skuId){
     if(featuredRow && featuredRow.productUrl){
       h += '<div class="buy-wrap"><a class="buy-btn" href="' + esc(featuredRow.productUrl) + '" target="_blank" rel="noreferrer">Buy at ' + esc(featuredRow.retailer) + '</a></div>';
     }
-    if(p.isDrop && p.highPriceCad != null){
-      h += '<p class="saves">Saves ' + moneyWhole(p.savingCad) + ' against the recorded high of ' +
-        money(p.highPriceCad) + ' at ' + esc(p.lowestRetailer) + '.</p>';
+    /* One savings basis: this line and the featured store card's
+       SAVES state the same basis and figure. Where the featured
+       store states a was price above its price, both use that was;
+       where no was is stated, both use the featured store's
+       recorded high there. The line keeps its drop gate: it is the
+       drop claim, while the card prints its arithmetic either way. */
+    if(p.isDrop && featuredRow && featuredRow.savingCad > 0){
+      var statedWas = featuredRow.current.wasPriceCad;
+      if(statedWas != null && cents(statedWas) > cents(featuredRow.current.priceCad)){
+        h += '<p class="saves">Saves ' + moneyWhole(featuredRow.savingCad) +
+          ' against the was price of ' + money(statedWas) + ' at ' +
+          esc(featuredRow.retailer) + '.</p>';
+      } else {
+        h += '<p class="saves">Saves ' + moneyWhole(featuredRow.savingCad) +
+          ' against the recorded high of ' + money(featuredRow.wasPriceCad) +
+          ' at ' + esc(featuredRow.retailer) + '.</p>';
+      }
     }
     if(p.details && p.details.offer){
       h += '<p class="offer-line">Offer as stated: ' + esc(p.details.offer) + '</p>';
@@ -3398,6 +3417,16 @@ function productHTML(skuId){
     h += '<p class="unpriced-big">Price not yet recorded</p>' +
       '<p class="detail">No clean price read exists for this model yet. It stays on the list with no price rather than a guessed one.</p>';
   }
+  /* Sale end line, inside the price box with the price: from the
+     structured sale end date of the latest read at the store
+     holding the current lowest price (the featured store), shown
+     only while that date is today in America/Toronto or later. No
+     date on that read, or a date already past, and no line renders.
+     The store card keeps its own sale end line below. */
+  if(featuredRow && featuredRow.saleEndDate && isRealDate(featuredRow.saleEndDate) &&
+    featuredRow.saleEndDate >= TODAY_TORONTO){
+    h += '<p class="sale-end-line">Sale ends ' + fmtFullDate(featuredRow.saleEndDate) + '.</p>';
+  }
   var watchName = productTitle(p.brand, p.model);
   var watchSubject = "Product watch: " + watchName + " (" + p.skuId + ")";
   var buildLine = buildLineHTML(p);
@@ -3408,15 +3437,6 @@ function productHTML(skuId){
     '<p class="watch-privacy">Your address is used only for these alerts.</p>' +
     '</div>';
   h += '</div>';
-  /* Sale end line: from the structured sale end date of the latest
-     read at the store holding the current lowest price (the featured
-     store), shown only while that date is today in America/Toronto
-     or later. No date on that read, or a date already past, and no
-     line renders. */
-  if(featuredRow && featuredRow.saleEndDate && isRealDate(featuredRow.saleEndDate) &&
-    featuredRow.saleEndDate >= TODAY_TORONTO){
-    h += '<p class="sale-end-line">Sale ends ' + fmtFullDate(featuredRow.saleEndDate) + '.</p>';
-  }
 
   /* Notes and Features render with the product facts, above the
      Prices by store section: what this product is comes before the
@@ -3630,10 +3650,10 @@ function productHTML(skuId){
    product, never a retail launch claim). Paging reuses the Shop
    pager at 24 products per page. */
 var NEW_RELEASES = [{"skuId":"tm-qi4d-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-ls-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-rescue","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-womens-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-tour-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-fairway","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-rescue","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-max-lite-womens-driver","line":"TaylorMade Qi4D"},{"skuId":"tm-qi4d-shadowfall-driver","line":"TaylorMade Qi4D"},{"skuId":"cal-quantum-max-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-max-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-womens-driver","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-spinner-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-mini-spinner-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-td-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-titanium-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-d-womens-fairway","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-womens-hybrid","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-womens-hybrid","line":"Callaway Quantum"},{"skuId":"tit-gts3-driver","line":"Titleist GTS"},{"skuId":"tit-gts2-driver","line":"Titleist GTS"},{"skuId":"tit-gts2-fairway","line":"Titleist GTS"},{"skuId":"tit-gts3-fairway","line":"Titleist GTS"},{"skuId":"tit-gts4-driver","line":"Titleist GTS"},{"skuId":"tit-gts300-mini-driver","line":"Titleist GTS"},{"skuId":"ping-g440-k-driver","line":"PING G440"},{"skuId":"ping-g440-max-driver","line":"PING G440"},{"skuId":"ping-g440-max-fairway","line":"PING G440"},{"skuId":"ping-g440-hybrid","line":"PING G440"},{"skuId":"ping-g440-irons","line":"PING G440"},{"skuId":"ping-g440-k-hl-driver","line":"PING G440"},{"skuId":"ping-g440-hl-hybrid","line":"PING G440"},{"skuId":"ping-g440-sft-driver","line":"PING G440"},{"skuId":"ping-g440-lst-driver","line":"PING G440"},{"skuId":"ping-g440-max-hl-driver","line":"PING G440"},{"skuId":"ping-g440-sft-hl-driver","line":"PING G440"},{"skuId":"ping-g440-sft-fairway","line":"PING G440"},{"skuId":"ping-g440-lst-fairway","line":"PING G440"},{"skuId":"srixon-zxi-rkt-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-max-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-ls-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-max-womens-driver","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-fairway","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-hybrid","line":"Srixon ZXi RKT"},{"skuId":"srixon-zxi-rkt-ladies-hybrid","line":"Srixon ZXi RKT"},{"skuId":"cobra-optm-x-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-x-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-hybrid","line":"Cobra OPTM"},{"skuId":"cobra-optm-ls-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-k-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-d-driver","line":"Cobra OPTM"},{"skuId":"cobra-optm-ls-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-max-fairway","line":"Cobra OPTM"},{"skuId":"cobra-optm-x-arnold-palmer-driver","line":"Cobra OPTM"},{"skuId":"tit-vokey-sm11-wedge","line":"Titleist SM11"},{"skuId":"sc-phantom-5-putter","line":"Scotty Cameron Phantom"},{"skuId":"sc-phantom-7-putter","line":"Scotty Cameron Phantom"},{"skuId":"cal-quantum-max-irons","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-os-irons","line":"Callaway Quantum"},{"skuId":"cal-quantum-max-fast-irons","line":"Callaway Quantum"},{"skuId":"ping-hoofer-max-bag","line":"PING Hoofer MAX"},{"skuId":"ody-trtl-db-putter","line":"Odyssey TRTL"},{"skuId":"ody-s2s-trtl-max-putter","line":"Odyssey TRTL"},{"skuId":"ody-trtl-ch-putter","line":"Odyssey TRTL"},{"skuId":"ody-trtl-s-putter","line":"Odyssey TRTL"}];
-/* Coming soon: confirmed lines not yet priced in Canada, read from
+/* Coming soon: lines not yet priced in Canada, read from
    coming-soon.csv at build time and embedded here the same way
    new-releases.csv is embedded above as NEW_RELEASES. */
-var COMING_SOON = [{"name":"PING G450 drivers (MAX, LST, SFT, MiniMax)","brand":"PING","category":"Drivers","status":"On the conforming list","expected_window":"Expected January 2027","basis":"PING has announced no date or price. January is the pattern from the G440 launch and the PGA Show.","source":"USGA conforming list, Nov 2, 2026"},{"name":"Callaway Quantum 2 drivers","brand":"Callaway","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"Callaway has announced no date or price.","source":"USGA conforming list, reported Dec 2, 2026"},{"name":"Cobra SVT drivers","brand":"Cobra","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"Cobra has announced no date or price.","source":"USGA conforming list, reported Dec 2026"},{"name":"PXG Raptor drivers","brand":"PXG","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"PXG has announced no date or price.","source":"USGA conforming list, reported Dec 2026"},{"name":"Titleist Pro V1 and Pro V1x 2027","brand":"Titleist","category":"Balls","status":"In tour testing","expected_window":"No date announced","basis":"Spotted in tour testing only. Titleist has announced no release date.","source":"Tour testing reports, Dec 2026"},{"name":"TaylorMade P7TW irons","brand":"TaylorMade","category":"Iron Sets","status":"Announced, limited","expected_window":"Limited availability","basis":"Announced Nov 30, 2026 as a limited custom order release. Canadian store listings not yet seen.","source":"TaylorMade announcement, Nov 30, 2026"},{"name":"Scotty Cameron H26 Limited Newport 2","brand":"Scotty Cameron","category":"Putters","status":"Announced, limited","expected_window":"Limited availability","basis":"Announced Dec 8, 2026 as a limited release for select Titleist golf shops. Canadian store listings not yet seen.","source":"Scotty Cameron announcement, Dec 8, 2026"},{"name":"Scotty Cameron next generation blade and mid mallet putters","brand":"Scotty Cameron","category":"Putters","status":"Tour launched, expected","expected_window":"Expected January 2027","basis":"Brought to the PGA Tour at the RSM Classic on Nov 17, 2026, in Newport and Newport 2 shapes. No consumer announcement yet, and no Canadian store listings seen.","source":"Titleist tour launch reported by GOLF.com and MyGolfSpy, Nov 17, 2026"},{"name":"Titleist GTS1, GTS2 and GTS3 hybrids","brand":"Titleist","category":"Hybrids","status":"On the conforming list, expected","expected_window":"Expected 2027","basis":"On the USGA conforming list Nov 16, 2026. Titleist has announced no date or price. Hybrids only; the GTS drivers are a separate line.","source":"USGA conforming list, Nov 16, 2026"}];
+var COMING_SOON = [{"name":"PING G450 drivers (MAX, LST, SFT, MiniMax)","brand":"PING","category":"Drivers","status":"On the conforming list","expected_window":"Expected January 2027","basis":"PING has announced no date or price. January is the pattern from the G440 launch and the PGA Show.","source":"USGA conforming list, Nov 2, 2026"},{"name":"Callaway Quantum 2 drivers","brand":"Callaway","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"Callaway has announced no date or price.","source":"USGA conforming list, reported Dec 2, 2026"},{"name":"Cobra SVT drivers","brand":"Cobra","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"Cobra has announced no date or price.","source":"USGA conforming list, reported Dec 2026"},{"name":"PXG Raptor drivers","brand":"PXG","category":"Drivers","status":"On the conforming list","expected_window":"Expected early 2027","basis":"PXG has announced no date or price.","source":"USGA conforming list, reported Dec 2026"},{"name":"Titleist Pro V1 and Pro V1x 2027","brand":"Titleist","category":"Balls","status":"In tour testing","expected_window":"No date announced","basis":"Spotted in tour testing only. Titleist has announced no release date.","source":"Tour testing reports, Dec 2026"},{"name":"TaylorMade P7TW irons","brand":"TaylorMade","category":"Iron Sets","status":"Announced, limited","expected_window":"Limited availability","basis":"Announced Nov 30, 2026 as a limited custom order release. Canadian store listings not yet seen.","source":"TaylorMade announcement, Nov 30, 2026","photoUrl":"https://i1.adis.ws/i/golftown/40110046_0/P7TW-3-PW-Iron-Set-With-Steel-Shaft?$default$&w=637&h=637","photoRetailer":"Golf Town","photoDate":"2026-12-11"},{"name":"Scotty Cameron H26 Limited Newport 2","brand":"Scotty Cameron","category":"Putters","status":"Announced, limited","expected_window":"Limited availability","basis":"Announced Dec 8, 2026 as a limited release for select Titleist golf shops. Canadian store listings not yet seen.","source":"Scotty Cameron announcement, Dec 8, 2026"},{"name":"Scotty Cameron next generation blade and mid mallet putters","brand":"Scotty Cameron","category":"Putters","status":"Tour launched, expected","expected_window":"Expected January 2027","basis":"Brought to the PGA Tour at the RSM Classic on Nov 17, 2026, in Newport and Newport 2 shapes. No consumer announcement yet, and no Canadian store listings seen.","source":"Titleist tour launch reported by GOLF.com and MyGolfSpy, Nov 17, 2026"},{"name":"Titleist GTS1, GTS2 and GTS3 hybrids","brand":"Titleist","category":"Hybrids","status":"On the conforming list, expected","expected_window":"Expected 2027","basis":"On the USGA conforming list Nov 16, 2026. Titleist has announced no date or price. Hybrids only; the GTS drivers are a separate line.","source":"USGA conforming list, Nov 16, 2026"}];
 var jlState = { page:1 };
 function jlProducts(){
   var lineOrder = [];
@@ -3775,18 +3795,27 @@ function jlResultsHTML(){
 }
 function justLandedHTML(){
   return '<div class="wrap"><div class="page">' +
-    sectionHead("Just landed", "The newest gear in Canadian golf stores, priced across every store we read. Prices are read and dated. Watch any product and we email you when its price first drops.") +
-    comingSoonHTML() +
+    sectionHead("Just landed", "The newest gear in Canadian golf stores. Prices are read and dated. Watch any product and we email you when its price first drops.") +
     '<div id="jl-results">' + jlResultsHTML() + '</div>' +
+    comingSoonHTML() +
     '</div></div>';
 }
-/* Coming soon: one card per COMING_SOON row, in file order, above the
-   Just Landed grid. No prices anywhere in this section. When the
-   coming-soon.csv file holds no data rows, this renders nothing. */
+/* Coming soon: one card per COMING_SOON row, in file order, after
+   the Just Landed grid. No prices anywhere in this section. A card
+   carries the official product photo only where one is recorded in
+   the record for that line; where none is recorded the card stands
+   without a photo, never a placeholder. When the coming-soon.csv
+   file holds no data rows, this renders nothing. */
 function comingSoonHTML(){
   if(!COMING_SOON || !COMING_SOON.length) return "";
   var cards = COMING_SOON.map(function(r){
-    return '<article class="cs-card">' +
+    var photo = r.photoUrl
+      ? '<div class="cs-photo"><img src="' + esc(r.photoUrl) + '" alt="' +
+        esc(r.name) + '" loading="lazy"></div>' +
+        '<p class="cs-photo-cap">Photo: ' + esc(r.photoRetailer) + ', read ' +
+        fmtDate(r.photoDate) + '.</p>'
+      : "";
+    return '<article class="cs-card">' + photo +
       '<p class="cs-cat">' + esc(r.brand) + ' · ' + esc(r.category) + '</p>' +
       '<h3>' + esc(r.name) + '</h3>' +
       '<p class="cs-status">' + esc(r.status) + '</p>' +
@@ -3796,7 +3825,7 @@ function comingSoonHTML(){
       '</article>';
   }).join("");
   return '<section class="block" aria-label="Coming soon">' +
-    sectionHead("Coming soon", "Confirmed on the way, not yet priced in Canada. Watch one and we email you the day Canadian stores price it, with the price at every store we read.") +
+    sectionHead("Coming soon", "Not yet priced in Canada. Watch one and we email you the day Canadian stores price it.") +
     '<div class="cs-grid">' + cards + '</div></section>';
 }
 function bindJustLanded(){
