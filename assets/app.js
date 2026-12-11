@@ -9,7 +9,7 @@ var DETAILS_BY_SKU = DETAILS;
 
 var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-var VERIFY_LINE = "Facts read from the retailer own page on the date shown. Prices and specs can change. The retailer page is the final word.";
+var VERIFY_LINE = "Facts read from the retailer's own page on the date shown. Prices and specs can change. The retailer page is the final word.";
 var CATEGORY_ORDER = ["Drivers","Fairways and Hybrids","Iron Sets","Wedges","Putters","Package Sets","Balls","Bags","Shoes","Gloves","Tech","Push Carts"];
 var SCORECARD_ORDER = ["Golf Town","GlobalGolf Canada","Canadian Pro Shop Online","Sporting Life","Niagara Golf Warehouse"];
 
@@ -252,7 +252,7 @@ var SHIPPING_TABLE = {
    A drop is a fall in the record at the same store, as set out
    below. All figures are store listed prices. */
 /* Anchor grade for Used and Recycled balls: the product notes carry
-   a grade price list recorded from the retailer own page. Two list
+   a grade price list recorded from the retailer's own page. Two list
    shapes are recorded. The one dozen lines read "Grade prices: Mint
    44.99 in stock; Grade A 31.49 was 34.99; ..." with semicolon
    entries and an explicit "in stock" on the grades that carry it.
@@ -556,14 +556,19 @@ function enrich(p){
      stands when the saving against that high is at least $2 or at
      least 1 percent of the high. */
   var high = null;
+  var savingBasis = null;
   if(headlinePick){
     if(headlinePick.wasPriceCad != null && cents(headlinePick.wasPriceCad) > cents(headlineListed)){
       high = headlinePick.wasPriceCad;
+      savingBasis = "was";
     } else {
       p.reads.forEach(function(r){
         if(r.retailer !== headlinePick.retailer || r === headlinePick || r.priceCad == null) return;
         if(high == null || r.priceCad > high) high = r.priceCad;
       });
+      if(high != null && headlineListed != null && high > headlineListed){
+        savingBasis = "recorded";
+      }
     }
   }
   var isDrop = false, saving = 0;
@@ -627,7 +632,7 @@ function enrich(p){
     storeCount:storeCount,
     highestPriceCad:highestPrice,
     highPriceCad:high,
-    isDrop:isDrop, savingCad:saving,
+    isDrop:isDrop, savingCad:saving, savingBasis:savingBasis,
     flagRetailer:flag ? flag.retailer : null,
     flagFromCad:flag ? flag.fromCad : null,
     flagToCad:flag ? flag.toCad : null,
@@ -1048,11 +1053,17 @@ var PRICE_MATCH_SHORT = {
   "cobra-puma-ca": "no competitor price match is stated; if its own price drops within 7 days of purchase, the difference is refunded.",
   "ernies-sports-experts": "product pages carry a Price Guarantee banner; no price match terms are stated."
 };
-function featuredTermsHTML(retailerName, featuredPriceCad, product){
+function featuredTermsHTML(retailerName, featuredPriceCad, product, headlineStale){
+  var staleMark = headlineStale
+    ? ' <span class="stale-marker">Stale read</span>' : "";
   var r = RETAILER_BY_NAME[retailerName];
-  if(!r) return "";
+  /* A stale headline with no terms line to carry it stands on its
+     own stale-line, never on a term-checked line naming no store. */
+  if(!r) return headlineStale ? '<div class="terms"><p class="stale-line">Stale read</p></div>' : "";
   var terms = RETAILER_TERMS[r.retailerId];
-  if(!terms || (!terms.returns && !terms.priceMatch)) return "";
+  if(!terms || (!terms.returns && !terms.priceMatch)){
+    return headlineStale ? '<div class="terms"><p class="stale-line">Stale read</p></div>' : "";
+  }
   var lines = "";
   if(r.retailerId === "golf-town"){
     var ending = featuredPriceCad != null ? cents(featuredPriceCad) % 100 : null;
@@ -1085,7 +1096,7 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product){
     lines += '<p class="term-line"><strong>Price match:</strong> ' +
       esc(PRICE_MATCH_SHORT[r.retailerId]) + '</p>';
   }
-  return '<div class="terms">' + lines + '<p class="term-checked">' + esc(retailerName) + ' terms checked ' + esc(terms.checked || "Nov 30, 2026") + '.</p></div>';
+  return '<div class="terms">' + lines + '<p class="term-checked">' + esc(retailerName) + ' terms checked ' + esc(terms.checked || "Nov 30, 2026") + '.' + staleMark + '</p></div>';
 }
 /* Short returns lines for the price table, keyed by retailer id and
    derived from the recorded terms. Every store row renders its own
@@ -1117,11 +1128,67 @@ var RETAILER_RETURNS_SHORT = {
   "costco": "Returns: no time limit stated.",
   "axglo": "Returns: electric push carts are final sale."
 };
-function shortReturnsHTML(retailerName){
+function shortReturnsText(retailerName){
   var r = RETAILER_BY_NAME[retailerName];
   var line = "Returns: not stated.";
   if(r && RETAILER_RETURNS_SHORT[r.retailerId]) line = RETAILER_RETURNS_SHORT[r.retailerId];
-  return '<span class="snote">' + esc(line) + '</span>';
+  /* One short form: the first stated clause only. The full returns
+     detail stands in the shipping and returns terms fold under the
+     store table, named once per store. */
+  var first = line.split(/;\s*/)[0].trim();
+  var sentence = first.split(/\.\s+/)[0].trim();
+  return sentence.replace(/\.+$/, "") + ".";
+}
+function shortReturnsHTML(retailerName){
+  return '<span class="snote">' + esc(shortReturnsText(retailerName)) + '</span>';
+}
+/* One short terms line per store row (Dec 11, 2026): short shipping
+   and short returns combined, for example "Free standard shipping
+   over $99 \u00b7 Returns: 30 days." The pickup line, the full
+   shipping wording and the full returns detail move to one fold
+   under the table, each store named once. */
+function shortShippingText(retailer){
+  var m = RETAILER_BY_NAME[retailer];
+  if(!m) return "";
+  var line = rowShippingLine(m.freeShipping || "Not stated",
+    PICKUP_TERMS[retailer] != null);
+  if(!line) return "";
+  if(line.trim().toLowerCase() === "not stated") return "Shipping not stated";
+  var first = line.split(/;\s*/)[0].trim().replace(/\.+$/, "");
+  return first.charAt(0).toUpperCase() + first.slice(1);
+}
+function rowTermsLineText(retailer){
+  var shipping = shortShippingText(retailer);
+  var returns = shortReturnsText(retailer);
+  return shipping ? shipping + " \u00b7 " + returns : returns;
+}
+function rowTermsLineHTML(retailer){
+  return '<span class="snote terms-line">' + esc(rowTermsLineText(retailer)) + '</span>';
+}
+function fullTermsFoldHTML(storeRows){
+  if(!storeRows.length) return "";
+  var cards = storeRows.map(function(row){
+    var m = RETAILER_BY_NAME[row.retailer];
+    var lines = "";
+    if(m){
+      var shipping = rowShippingLine(m.freeShipping || "Not stated",
+        PICKUP_TERMS[row.retailer] != null);
+      if(shipping){
+        lines += '<p class="rship">Shipping: ' + esc(shipping) + '</p>';
+      }
+    }
+    if(PICKUP_TERMS[row.retailer]){
+      lines += '<p class="rship">Pickup: ' + esc(PICKUP_TERMS[row.retailer]) + '</p>';
+    }
+    var terms = m ? RETAILER_TERMS[m.retailerId] : null;
+    var returns = terms && terms.returns
+      ? terms.returns : shortReturnsText(row.retailer).replace(/^Returns:\s*/, "");
+    lines += '<p class="rship">Returns: ' + esc(returns) + '</p>';
+    return '<div class="read-card"><p class="rname">' +
+      esc(row.retailer.toUpperCase()) + '</p>' + lines + '</div>';
+  }).join("");
+  return foldHTML("See shipping and returns terms",
+    '<div class="read-cards">' + cards + '</div>', "terms-fold");
 }
 
 /* Structured data for search engines, built from the same catalogue
@@ -1204,7 +1271,7 @@ function tileHTML(p, roundSaves, useFlag){
     var hasRange = p.storeCount >= 2 && p.highestPriceCad != null && p.highestPriceCad > p.lowestPriceCad;
     var showGrade = p.anchorGrade != null && p.priceCad != null && cents(p.headlineListedPriceCad) === cents(p.priceCad);
     h += '<p class="price">';
-    if(showGrade) h += '<span class="grade">' + esc(p.anchorGrade) + ' \u00b7</span>';
+    if(showGrade) h += '<span class="grade">' + esc(p.anchorGrade) + '</span> ';
     h += money(p.headlinePriceCad);
     var perBallCard = perBallText(p, p.headlinePriceCad);
     if(perBallCard){
@@ -1215,7 +1282,8 @@ function tileHTML(p, roundSaves, useFlag){
     if(p.storeCount >= 2 && !hasRange){
       h += '<p class="storecount">Read at ' + p.storeCount + ' stores</p>';
     }
-    if(p.isDrop) h += '<p class="saves">Saves ' + (roundSaves ? moneyWhole(p.savingCad) : money(p.savingCad)) + '</p>';
+    if(p.isDrop) h += '<p class="saves">Saves ' + (roundSaves ? moneyWhole(p.savingCad) : money(p.savingCad)) +
+      (p.savingBasis === "recorded" ? ' vs recorded high' : ' vs was price') + '</p>';
   } else {
     h += '<p class="unpriced">Price not yet recorded</p>';
   }
@@ -1235,6 +1303,57 @@ function foldHTML(label, inner, extraClass){
   return '<details class="fold' + (extraClass ? ' ' + extraClass : '') + '">' +
     '<summary>' + esc(label) + '</summary>' +
     '<div class="fold-body">' + inner + '</div></details>';
+}
+
+/* Empty sections never render (Dec 11, 2026): a Features card or a
+   Notes segment carrying only a no content wording (None stated,
+   None noted, none recorded beyond the listing, and their kin)
+   prints nothing in any state, including inside an opened fold.
+   Real Not Stated content never prints as an open card or list: it
+   collapses to one folded line naming the count, with the items
+   behind the tap. The one unknown that changes a decision, a
+   membership or subscription price where a trial or membership is
+   stated as included, stays visible as its own line. */
+function isNoneWording(text){
+  var t = String(text == null ? "" : text).trim().toLowerCase()
+    .replace(/[.\s]+$/, "");
+  return t === "" || t === "none" || t === "none stated" ||
+    t === "none noted" || t === "none recorded" ||
+    t === "none recorded beyond the listing" ||
+    t === "nothing stated" || t === "nothing noted" ||
+    t === "not stated" || t === "not noted" ||
+    t === "not recorded" || t === "no exclusions stated" ||
+    t === "n/a" || t === "na";
+}
+function featureHasContent(text){
+  return !isNoneWording(text);
+}
+function splitNotStatedItems(text, splitCommas){
+  if(!featureHasContent(text)) return [];
+  return String(text).split(splitCommas ? /[;,]/ : /;/)
+    .map(function(item){ return item.trim().replace(/\.+$/, "").trim(); })
+    .filter(function(item){ return featureHasContent(item); });
+}
+function notStatedFoldHTML(items){
+  if(!items.length) return "";
+  var label = items.length === 1
+    ? "1 detail not stated on the retailer page"
+    : items.length + " details not stated on the retailer page";
+  return foldHTML(label,
+    '<ul class="feat-list not-stated-list">' +
+    items.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
+    '</ul>', "not-stated-fold");
+}
+function membershipDecisionLine(includedItems, notStatedItems){
+  var includedText = (includedItems || []).join(" ");
+  if(!/trial|membership|subscription/i.test(includedText)) return "";
+  for(var i = 0; i < notStatedItems.length; i++){
+    var item = notStatedItems[i];
+    if(/(membership|subscription)/i.test(item) && /price/i.test(item)){
+      return item.charAt(0).toUpperCase() + item.slice(1) + " is not stated.";
+    }
+  }
+  return "";
 }
 
 /* Scorecard: one ruled grid. For every product with priced reads at two
@@ -1340,7 +1459,7 @@ function scorecardHTML(){
     var p = e.product;
     h += '<a class="r-row' + (idx > 0 ? ' bt' : '') + '" ' + grid + ' href="' + pathFor("product", p.skuId) + '" aria-label="View ' + esc(productTitle(p.brand, p.model)) + '">';
     if(p.photo){
-      h += '<div class="r-first has-photo"><span class="sc-thumb"><img src="' + esc(p.photo.imageUrl) + '" alt="" loading="lazy"></span>' +
+      h += '<div class="r-first has-photo"><span class="sc-thumb"><img src="' + esc(p.photo.imageUrl) + '" alt="' + esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>' +
         '<span class="r-text"><span class="pname">' + esc(productTitle(p.brand, p.model)) + '</span>' +
         '<span class="psub">' + esc(p.subcategory) + ' · ' + esc(p.generation) + '</span></span></div>';
     } else {
@@ -1370,7 +1489,7 @@ function scorecardHTML(){
       h += '<span class="sc-read-date">read ' + fmtDay(read.readDate) + '</span>';
       h += '</span></div>';
     });
-    h += '<div class="r-cell right sc-saves"><span class="rlabel">Saves vs the highest store we read</span>' +
+    h += '<div class="r-cell right sc-saves"><span class="rlabel">Saves</span>' +
       '<span class="cell-saves">' + moneyWhole(e.spread) + '</span></div>';
     h += '</div></a>';
   });
@@ -1543,7 +1662,7 @@ function homeHTML(){
     sectionHead("Local rules", "Posted in the clubhouse, binding on the house.") +
     '<div class="rules">' +
     '<div class="rule"><h3>Prices as listed</h3><p>Prices are before tax, exactly as each store lists them. Tax is added at checkout and differs by province.</p></div>' +
-    '<div class="rule"><h3>From the store itself</h3><p>Prices are read from the retailer own store and dated. Marketplace listings never enter the record.</p></div>' +
+    '<div class="rule"><h3>From the store itself</h3><p>Prices are read from the retailer\'s own store and dated. Marketplace listings never enter the record.</p></div>' +
     '<div class="rule"><h3>Commission blind</h3><p>Stores are ordered by price, never by what a store pays us. The flag stands behind every number equally.</p></div>' +
     '</div></section>';
   h += '<div class="friday-band"><h2>The Friday Price Report</h2>' +
@@ -2757,13 +2876,13 @@ function deliveredReasonText(p, retailer, price){
   var entry = shippingEntryFor(p, retailer);
   if(entry && entry.freeOver != null && price != null &&
      price < entry.freeOver && entry.fee == null){
-    return 'Delivered: shipping fee not stated';
+    return 'Delivered: fee under the free shipping threshold is not stated';
   }
   var m = RETAILER_BY_NAME[retailer];
   if(m && String(m.freeShipping || "").trim().toLowerCase() === "not stated"){
     return 'Delivered: shipping not stated';
   }
-  return 'Delivered: cannot be worked out from the shipping terms stated';
+  return 'Delivered: shipping terms do not state a fee we can add';
 }
 
 /* Per ball price, Balls products only. The pack count comes only from
@@ -3260,9 +3379,9 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
       var reason = deliveredReasonText(p, cu.retailer, cu.current.priceCad);
       var clause = reason === "Delivered: shipping not stated"
         ? "with shipping not stated, so that delivered price is not proven"
-        : reason === "Delivered: shipping fee not stated"
-        ? "with the shipping fee not stated, so that delivered price is not proven"
-        : "and its delivered price cannot be worked out from the shipping terms stated";
+        : reason === "Delivered: fee under the free shipping threshold is not stated"
+        ? "with the fee under the free shipping threshold not stated, so that delivered price is not proven"
+        : "and its delivered price is not proven because the shipping terms do not state a fee we can add";
       text += " " + cu.retailer + " lists it at " + money(cu.current.priceCad) +
         ", read " + fmtDate(cu.current.readDate) + ", " + clause + ".";
     });
@@ -3271,9 +3390,9 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
       featuredRow.current.priceCad);
     text += " " + (headReason === "Delivered: shipping not stated"
       ? "Shipping is not stated, so the delivered price is not proven."
-      : headReason === "Delivered: shipping fee not stated"
-      ? "The shipping fee is not stated, so the delivered price is not proven."
-      : "The delivered price cannot be worked out from the shipping terms stated.");
+      : headReason === "Delivered: fee under the free shipping threshold is not stated"
+      ? "The fee under the free shipping threshold is not stated, so the delivered price is not proven."
+      : "The delivered price is not proven because the shipping terms do not state a fee we can add.");
   }
   var baseWithReason = text;
   /* The next price on the same basis as the headline. A tie there
@@ -3435,45 +3554,19 @@ function relatedPicks(p){
   return { same:same, nearby:nearby };
 }
 function relatedAnchorText(source, target){
-  /* Three fixed forms, rotated by a hash of the source and target
-     SKUs so the same target is not linked with identical anchor text
-     from every page. Price and store are the target own headline
-     figures from the record. */
-  var s = source.skuId + "|" + target.skuId, hash = 5381;
-  for(var i = 0; i < s.length; i++){
-    hash = (((hash << 5) + hash) + s.charCodeAt(i)) >>> 0;
-  }
-  var title = productTitle(target.brand, target.model);
-  var price = money(target.headlinePriceCad);
-  var formA = title + ", " + price + " at " + target.headlineRetailer;
-  var form = hash % 3;
-  if(form === 1){
-    var singular = target.category.split(" ").map(function(w){
-      return w.replace(/s$/i, "");
-    }).join(" ");
-    var distinction = "";
-    if(target.subcategory &&
-       target.subcategory.toLowerCase() !== target.category.toLowerCase() &&
-       target.subcategory.toLowerCase() !== singular.toLowerCase()){
-      distinction = target.subcategory;
-    } else if(target.generation){
-      distinction = target.generation;
-    }
-    if(distinction) return title + " (" + distinction + "), " + price;
-    return formA;
-  }
-  if(form === 2){
-    return modelWithoutBrand(target.brand, target.model) + " by " + target.brand +
-      ", lowest read " + price;
-  }
-  return formA;
+  /* One fixed form on every related tile (Dec 11, 2026):
+     "Brand Model, $X at Store", always naming the headline store.
+     No subcategory or generation parenthetical tag rides in the
+     tile name. */
+  return productTitle(target.brand, target.model) + ", " +
+    money(target.headlinePriceCad) + " at " + target.headlineRetailer;
 }
 function relatedTileHTML(source, target){
   return '<a class="related-tile" href="' + pathFor("product", target.skuId) +
     '" data-related-source="' + esc(source.skuId) +
     '" data-related-target="' + esc(target.skuId) + '">' +
     '<span class="related-photo"><img src="' + esc(target.photo.imageUrl) +
-    '" alt="" loading="lazy"></span>' +
+    '" alt="' + esc(productTitle(target.brand, target.model)) + '" loading="lazy"></span>' +
     '<span class="related-name">' + esc(relatedAnchorText(source, target)) + '</span></a>';
 }
 function relatedHTML(p){
@@ -3692,8 +3785,18 @@ function productHTML(skuId){
       h += '<p class="delivered-line">' +
         esc(deliveredReasonText(p, boxRetailer, boxListed)) + '</p>';
     }
+    /* Stale headline marker (Dec 11, 2026): a headline read over
+       seven days old carries the plain Stale read marker in the
+       price box, beside the terms line, in the same fixed form the
+       store rows carry. */
+    var headlineReadDate = featuredRow ? featuredRow.current.readDate
+      : p.headlineReadDate;
+    var headlineStale = isRealDate(headlineReadDate) &&
+      dayNum(TODAY_TORONTO) - dayNum(headlineReadDate) > 7;
     if(featuredRow){
-      h += featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p);
+      h += featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p, headlineStale);
+    } else if(headlineStale){
+      h += '<div class="terms"><p class="stale-line">Stale read</p></div>';
     }
     if(p.cheaperOosRetailer){
       h += '<p class="offer-line">Cheaper at ' + esc(p.cheaperOosRetailer) + ', ' +
@@ -3777,54 +3880,95 @@ function productHTML(skuId){
      the same build facts the note states, so the Notes section drops
      and the facts print once, in the cards. A product with no Features
      keeps its Notes section as recorded. */
-  var hasFeatures = !!(p.details && (p.details.included.length > 0 || p.details.notIncluded !== "" || p.details.notStated !== ""));
+  /* Features stand only on real content: a details record carrying
+     only None stated or None noted wording is no Features section,
+     and it never suppresses the Notes section either. */
+  var hasFeatures = !!(p.details && (
+    (p.details.included || []).some(featureHasContent) ||
+    featureHasContent(p.details.notIncluded) ||
+    featureHasContent(p.details.notStated)));
   if(displayNote && !hasFeatures){
     var noteSegments = splitNoteSegments(displayNote);
+    var includedSeg = "";
+    if(noteSegments){
+      noteSegments.forEach(function(seg){
+        if(seg.indexOf("Included:") === 0) includedSeg = seg.slice("Included:".length);
+      });
+    }
     /* When the price box above already prints the Build line, the
        note's Included segment states the same build facts a second
-       time, so it drops; Not included and Not stated segments stand
-       as recorded, and a note that was only an Included segment
+       time, so it drops; a note that was only an Included segment
        leaves no Notes section at all. */
     if(buildLine && noteSegments){
       noteSegments = noteSegments.filter(function(seg){
         return seg.indexOf("Included:") !== 0;
       });
     }
-    if(!noteSegments || noteSegments.length){
+    /* Segments carrying only none wording are removed, so no empty
+       segment prints. A Not stated segment with more than one item
+       collapses to the folded count line, outside the notes fold
+       body; a single item Not stated segment stays as a sentence. */
+    var notesNotStatedItems = [];
+    var notesDecisionLine = "";
+    if(noteSegments){
+      noteSegments = noteSegments.filter(function(seg){
+        var label = seg.indexOf("Included:") === 0 ? "Included:"
+          : seg.indexOf("Not included:") === 0 ? "Not included:"
+          : seg.indexOf("Not stated:") === 0 ? "Not stated:" : null;
+        if(!label) return !isNoneWording(seg);
+        var body = seg.slice(label.length).trim();
+        if(isNoneWording(body)) return false;
+        if(label === "Not stated:"){
+          var items = splitNotStatedItems(body, true);
+          if(items.length > 1){
+            notesNotStatedItems = items;
+            notesDecisionLine = membershipDecisionLine([includedSeg], items);
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+    /* Segment removal decides what remains, and the remainder
+       decides the form: a short remaining body, under about 160
+       characters in total however many segments it holds, stays
+       visible with no fold; a longer body folds behind its summary
+       line, with the note text exactly as recorded inside the
+       fold. When removal leaves nothing real in the body and no
+       decision line stands, no Notes section renders at all, so no
+       fold ever carries a near empty body. The not stated fold
+       stands outside the notes fold body either way. */
+    var remainingNoteText = noteSegments
+      ? noteSegments.join(" ") : displayNote;
+    if((remainingNoteText && !isNoneWording(remainingNoteText)) ||
+      notesDecisionLine){
       var noteBody = noteSegments
         ? noteSegments.map(function(seg){ return '<p class="notes-text">' + esc(seg) + '</p>'; }).join("")
         : '<p class="notes-text">' + esc(displayNote) + '</p>';
-      /* A short note, one segment under about 160 characters, stays
-         visible. A longer note folds behind its summary line, with
-         the note text exactly as recorded inside the fold. */
-      var shortNote = noteSegments
-        ? (noteSegments.length === 1 && noteSegments[0].length < 160)
-        : displayNote.length < 160;
+      var shortNote = remainingNoteText.length < 160;
       h += '<section class="block" aria-label="Notes">' +
         sectionHead("Notes") +
-        (shortNote ? noteBody : foldHTML("See product notes", noteBody)) +
+        (notesDecisionLine
+          ? '<p class="fold-note decision-line">' + esc(notesDecisionLine) + '</p>' : '') +
+        (remainingNoteText
+          ? (shortNote ? noteBody : foldHTML("See product notes", noteBody)) : '') +
+        notStatedFoldHTML(notesNotStatedItems) +
         '</section>';
     }
   }
 
   if(hasFeatures){
-    /* Empty feature sections never render (Dec 11, 2026): a card
-       whose text is empty or carries only a no content wording
-       such as None stated or None noted does not print, and when
-       no card carries real content the Features section itself
-       does not print. Real content stands exactly as recorded,
-       including a Not Stated card that names what is missing. */
-    function featureHasContent(text){
-      var t = String(text == null ? "" : text).trim().toLowerCase()
-        .replace(/[.\s]+$/, "");
-      return t !== "" && t !== "none" && t !== "none stated" &&
-        t !== "none noted" && t !== "none recorded" &&
-        t !== "nothing stated" && t !== "nothing noted" &&
-        t !== "not stated" && t !== "not noted" &&
-        t !== "not recorded" && t !== "no exclusions stated" &&
-        t !== "n/a" && t !== "na";
-    }
+    /* Empty feature sections never render in any state, including
+       inside an opened fold: Not Included with only None stated
+       wording never prints, and real Not Included content keeps its
+       card inside See full specifications. Not Stated real content
+       never prints as an open card: it collapses to the folded
+       count line after the specifications fold, items split on
+       semicolons behind the tap. A membership price unknown beside
+       a stated trial stays visible above the folds. */
     var includedItems = (p.details.included || []).filter(featureHasContent);
+    var notStatedItems = splitNotStatedItems(p.details.notStated, false);
+    var decisionLine = membershipDecisionLine(includedItems, notStatedItems);
     var featureCards = "";
     if(includedItems.length){
       featureCards += '<div class="read-card"><p class="rname">INCLUDED</p><ul class="feat-list">' +
@@ -3835,27 +3979,34 @@ function productHTML(skuId){
       featureCards += '<div class="read-card"><p class="rname">NOT INCLUDED</p>' +
         '<p class="feat-text">' + esc(p.details.notIncluded) + '</p></div>';
     }
-    if(featureHasContent(p.details.notStated)){
-      featureCards += '<div class="read-card"><p class="rname">NOT STATED</p>' +
-        '<p class="feat-text">' + esc(p.details.notStated) + '</p></div>';
-    }
-    if(featureCards){
+    if(featureCards || notStatedItems.length){
       var dsrc = esc(featureSourceLine(p));
       /* The visible line counts the stated facts, the included lines
          plus a stated not included card, and names the source. The
          cards and the full source line sit inside the fold. */
       var factCount = includedItems.length +
         (featureHasContent(p.details.notIncluded) ? 1 : 0);
-      var factLine = factCount + (factCount === 1 ? " stated fact from " : " stated facts from ") +
-        p.details.sourceRetailer +
-        (fmtDate(p.details.sourceDate) ? ", read " + fmtDate(p.details.sourceDate) : "") + ".";
       h += '<section class="block" aria-label="Features">' +
-        sectionHead("Features", "As stated on the retailer page.") +
-        '<p class="fold-note">' + esc(factLine) + '</p>' +
-        foldHTML("See full specifications",
+        sectionHead("Features", "As stated on the retailer page.");
+      if(factCount > 0){
+        var factLine = factCount + (factCount === 1 ? " stated fact from " : " stated facts from ") +
+          p.details.sourceRetailer +
+          (fmtDate(p.details.sourceDate) ? ", read " + fmtDate(p.details.sourceDate) : "") + ".";
+        h += '<p class="fold-note">' + esc(factLine) + '</p>';
+      }
+      if(decisionLine){
+        h += '<p class="fold-note decision-line">' + esc(decisionLine) + '</p>';
+      }
+      if(featureCards){
+        h += foldHTML("See full specifications",
           '<div class="read-cards">' + featureCards +
-          '</div><p class="feat-src">' + dsrc + '</p>') +
-        '</section>';
+          '</div><p class="feat-src">' + dsrc + '</p>');
+      }
+      h += notStatedFoldHTML(notStatedItems);
+      if(!featureCards && notStatedItems.length){
+        h += '<p class="feat-src">' + dsrc + '</p>';
+      }
+      h += '</section>';
     }
   }
 
@@ -3867,50 +4018,100 @@ function productHTML(skuId){
     h += '</section>';
   } else {
   if(storeRows.length){
-    var grid = 'style="grid-template-columns:' + (hasAnySaving
-      ? "minmax(0,1.9fr) repeat(3,minmax(0,1fr)) minmax(0,1.1fr) minmax(0,0.8fr)"
-      : "minmax(0,1.9fr) repeat(2,minmax(0,1fr)) minmax(0,1.1fr) minmax(0,0.8fr)") + '"';
-    var mobileGrid = 'style="grid-template-columns:repeat(' + (hasAnySaving ? 4 : 3) + ',minmax(0,1fr))"';
-    h += '<div class="ruled" style="margin-top:16px">';
-    h += '<div class="r-head" ' + grid + ' aria-hidden="true"><span>STORE</span>' +
-      '<span class="r">PRICE</span><span class="r">WAS</span>' +
-      (hasAnySaving ? '<span class="r">SAVES</span>' : '') +
-      '<span class="r">READ</span><span class="r">BUY</span></div>';
-    storeRows.forEach(function(row, idx){
-      var m = RETAILER_BY_NAME[row.retailer];
+    /* Prices by store order (Dec 11, 2026): proven delivered rows
+       first, ascending by delivered price, then unproven rows
+       ascending by listed price. Ties group together, freshest read
+       first, so the featured row and its LOWEST mark stand where
+       the headline puts them. */
+    function rowDelivered(row){
+      return deliveredFor(p, row.retailer, row.current.priceCad);
+    }
+    var orderedRows = storeRows.slice().sort(function(a, b){
+      var da = rowDelivered(a), db = rowDelivered(b);
+      if(!!da !== !!db) return da ? -1 : 1;
+      var amountA = da ? da.amount : a.current.priceCad;
+      var amountB = db ? db.amount : b.current.priceCad;
+      var byAmount = cents(amountA) - cents(amountB);
+      if(byAmount !== 0) return byAmount;
+      var byDate = (b.current.readDate || "").localeCompare(a.current.readDate || "");
+      return byDate !== 0 ? byDate : a.retailer.localeCompare(b.retailer);
+    });
+    /* Rows tied on the headline basis carry a plain Tied tag beside
+       the price: delivered amount where the headline is proven,
+       listed price where it is not, among the same in stock rows
+       the answer sentence names. */
+    var anyRowInStock2 = orderedRows.some(function(row){
+      return !readIsOutOfStock(p.details, row.retailer, row.current.readDate);
+    });
+    function headlineBasisAmount(row){
+      if(anyRowInStock2 &&
+        readIsOutOfStock(p.details, row.retailer, row.current.readDate)) return null;
+      if(panelIsDelivered){
+        var d = rowDelivered(row);
+        return d ? d.amount : null;
+      }
+      return row.current.priceCad;
+    }
+    var tiedRetailers = {};
+    if(featuredRow && headlineFigure != null){
+      var tiedRows = orderedRows.filter(function(row){
+        var amount = headlineBasisAmount(row);
+        return amount != null && cents(amount) === cents(headlineFigure);
+      });
+      if(tiedRows.length >= 2){
+        tiedRows.forEach(function(row){ tiedRetailers[row.retailer] = true; });
+      }
+    }
+    /* Empty columns never render: when no row has a was price above
+       its price, WAS and SAVES cells and headers do not render;
+       when no row saves, SAVES does not render. */
+    var hasAnyWas = orderedRows.some(function(row){
+      return row.wasPriceCad != null &&
+        cents(row.wasPriceCad) > cents(row.current.priceCad);
+    });
+    var showWas = hasAnyWas;
+    var showSaves = hasAnySaving && hasAnyWas;
+    var middleCols = 1 + (showWas ? 1 : 0) + (showSaves ? 1 : 0);
+    var grid = 'style="grid-template-columns:minmax(0,1.9fr) repeat(' +
+      middleCols + ',minmax(0,1fr)) minmax(0,1.1fr) minmax(0,0.8fr)"';
+    var mobileGrid = 'style="grid-template-columns:repeat(' +
+      (middleCols + 1) + ',minmax(0,1fr))"';
+    function storeRowHTML(row, idx, omitTermsLine, omitDeliveredReason){
       var price = row.current.priceCad;
       /* The ring and the LOWEST tag sit on the featured store's row:
          the headline store the panel above names, the lowest proven
          delivered price, or the lowest listed price where no
          delivered price is proven. */
       var isLowest = featuredRow != null && row.retailer === featuredRow.retailer;
-      h += '<div class="r-row' + (idx > 0 ? ' bt' : '') + '" ' + grid + '>' +
+      var rh = '<div class="r-row' + (idx > 0 ? ' bt' : '') + '" ' + grid + '>' +
         '<div class="r-first"><span class="sname">' + esc(row.retailer.toUpperCase()) + '</span>';
-      if(m){
-        h += '<span class="snote">Shipping: ' + esc(rowShippingLine(m.freeShipping || "Not stated", PICKUP_TERMS[row.retailer] != null)) + '</span>';
-        if(PICKUP_TERMS[row.retailer]){
-          h += '<span class="snote">Pickup: ' + esc(PICKUP_TERMS[row.retailer]) + '</span>';
-        }
-      }
-      h += shortReturnsHTML(row.retailer);
+      /* One short terms line per row; the full terms stand in the
+         fold under the table. The sale ends line stays visible.
+         A visible row omits its line only when that identical line
+         stands once above the table; folded rows always keep their
+         own line. */
+      if(!omitTermsLine) rh += rowTermsLineHTML(row.retailer);
       if(row.saleEndDate && isRealDate(row.saleEndDate) && row.saleEndDate >= TODAY_TORONTO){
-        h += '<span class="snote">Sale ends ' + esc(fmtDay(row.saleEndDate)) + '</span>';
+        rh += '<span class="snote">Sale ends ' + esc(fmtDay(row.saleEndDate)) + '</span>';
       }
-      h += '</div>';
-      h += '<div class="r-cells" ' + mobileGrid + '>';
-      h += '<div class="r-cell"><span class="rlabel">PRICE</span>';
-      if(isLowest) h += '<span class="cell-low">' + money(price) + '</span><span class="lowest-tag">LOWEST</span>';
-      else h += '<span class="cell-price">' + money(price) + '</span>';
-      h += '</div>';
-      h += '<div class="r-cell"><span class="rlabel">WAS</span>';
-      if(row.wasPriceCad != null && cents(row.wasPriceCad) > cents(price)) h += '<span class="cell-price">' + money(row.wasPriceCad) + '</span>';
-      h += '</div>';
-      if(hasAnySaving){
-        h += '<div class="r-cell"><span class="rlabel">SAVES</span>';
-        if(row.savingCad > 0) h += '<span class="cell-saves">' + moneyWhole(row.savingCad) + '</span>';
-        h += '</div>';
+      rh += '</div>';
+      rh += '<div class="r-cells" ' + mobileGrid + '>';
+      rh += '<div class="r-cell"><span class="rlabel">PRICE</span>';
+      if(isLowest) rh += '<span class="cell-low">' + money(price) + '</span><span class="lowest-tag">LOWEST</span>';
+      else rh += '<span class="cell-price">' + money(price) + '</span>';
+      if(tiedRetailers[row.retailer]) rh += '<span class="tied-tag">Tied</span>';
+      rh += '</div>';
+      if(showWas){
+        rh += '<div class="r-cell"><span class="rlabel">WAS</span>';
+        if(row.wasPriceCad != null && cents(row.wasPriceCad) > cents(price)) rh += '<span class="cell-price">' + money(row.wasPriceCad) + '</span>';
+        rh += '</div>';
       }
-      h += '<div class="r-cell"><span class="rlabel">READ</span>' +
+      if(showSaves){
+        rh += '<div class="r-cell"><span class="rlabel">SAVES</span>';
+        if(row.savingCad > 0) rh += '<span class="cell-saves">' + moneyWhole(row.savingCad) + '</span>';
+        rh += '</div>';
+      }
+      rh += '<div class="r-cell"><span class="rlabel">READ</span>' +
         '<span class="cell-read">' + fmtDate(row.current.readDate) + '</span>';
       /* Stale reads marked (Dec 11, 2026): a read date older than
          seven days from today in America/Toronto carries the plain
@@ -3918,48 +4119,126 @@ function productHTML(skuId){
          every store card. */
       if(isRealDate(row.current.readDate) &&
         dayNum(TODAY_TORONTO) - dayNum(row.current.readDate) > 7){
-        h += '<span class="stale-line">Stale read</span>';
+        rh += '<span class="stale-line">Stale read</span>';
       }
       if(readIsOutOfStock(p.details, row.retailer, row.current.readDate)){
-        h += '<span class="oos-line">Out of stock</span>';
+        rh += '<span class="oos-line">Out of stock</span>';
       }
-      h += '</div>';
-      h += '<div class="r-cell buy-cell">';
+      rh += '</div>';
+      rh += '<div class="r-cell buy-cell">';
       if(row.productUrl){
-        h += '<a class="buy-pill" href="' + esc(row.productUrl) + '" target="_blank" rel="noreferrer">Buy at ' + esc(row.retailer) + '</a>';
+        rh += '<a class="buy-pill" href="' + esc(row.productUrl) + '" target="_blank" rel="noreferrer">Buy at ' + esc(row.retailer) + '</a>';
       }
-      h += '</div>';
-      h += '</div>';
+      rh += '</div>';
+      rh += '</div>';
       var rowPerBall = perBallText(p, price);
       if(rowPerBall){
-        h += '<span class="per-ball-line">' + rowPerBall + '</span>';
+        rh += '<span class="per-ball-line">' + rowPerBall + '</span>';
       }
       /* Store card delivered trim (Dec 11, 2026): a delivered figure
          equal to the listed price does not print, because the price
-         cell already states it. A differing delivered figure prints,
-         and a card with no proven delivered figure states the plain
-         reason, so no card leaves the delivered question
-         unanswered. */
-      var rowDelivered = deliveredFor(p, row.retailer, price);
-      if(rowDelivered && cents(rowDelivered.amount) !== cents(price)){
-        h += '<span class="delivered-line">' + deliveredText(rowDelivered) + '</span>';
-      } else if(!rowDelivered){
-        h += '<span class="delivered-line">' +
+         cell already states it. A differing delivered figure prints
+         on its own row always. A card with no proven delivered
+         figure states the plain reason, so no card leaves the
+         delivered question unanswered; a visible row omits its
+         reason only when that identical reason stands once above
+         the table, and folded rows always keep their own. */
+      var delivered = rowDelivered(row);
+      if(delivered && cents(delivered.amount) !== cents(price)){
+        rh += '<span class="delivered-line">' + deliveredText(delivered) + '</span>';
+      } else if(!delivered && !omitDeliveredReason){
+        rh += '<span class="delivered-line">' +
           esc(deliveredReasonText(p, row.retailer, price)) + '</span>';
       }
-      /* Every store row carries its compact Buy pill at the row's
-         end, in the cells above; no full width Buy banner renders
-         under a row. */
       if(row.unsupportedWas && showUnmatchedWasNote){
-        h += '<span class="r-note">Original price not matched at any other store.</span>';
+        rh += '<span class="r-note">Original price not matched at any other store.</span>';
       }
-      h += '</div>';
+      rh += '</div>';
+      return rh;
+    }
+    /* Visible store rows cap at three; the remaining stores sit
+       behind one fold, rows in the page for search. When visible
+       rows carry an identical short shipping and returns line,
+       that line prints once above the table and comes off those
+       rows: as "All stores shown:" when every visible row carries
+       it, named by its stores when only some do. A visible row
+       with a different line keeps its own, and folded rows keep
+       theirs inside the fold. The delivered reason line hoists
+       the same way: an identical reason shared by visible rows
+       prints once above the table under the same naming rule and
+       comes off those rows, a differing reason keeps its own row,
+       folded rows keep theirs inside the fold, and a delivered
+       figure that differs from the listed price stays on its row
+       either way. */
+    var visibleRows = orderedRows.slice(0, 3);
+    var visibleTerms = visibleRows.map(function(row){
+      return rowTermsLineText(row.retailer);
     });
+    var sharedTermsLine = null;
+    visibleTerms.forEach(function(line){
+      if(sharedTermsLine) return;
+      if(visibleTerms.filter(function(other){ return other === line; }).length >= 2){
+        sharedTermsLine = line;
+      }
+    });
+    if(sharedTermsLine){
+      var sharedRows = visibleRows.filter(function(row, idx){
+        return visibleTerms[idx] === sharedTermsLine;
+      });
+      var sharedLabel = sharedRows.length === visibleRows.length
+        ? "All stores shown"
+        : sharedRows.map(function(row){ return row.retailer; }).join(" and ");
+      h += '<p class="all-stores-terms">' + esc(sharedLabel) + ': ' +
+        esc(sharedTermsLine) + '</p>';
+    }
+    var visibleDeliveredReasons = visibleRows.map(function(row){
+      return rowDelivered(row) ? null
+        : deliveredReasonText(p, row.retailer, row.current.priceCad);
+    });
+    var hoistedDeliveredReasons = {};
+    visibleDeliveredReasons.forEach(function(reason){
+      if(!reason || hoistedDeliveredReasons[reason]) return;
+      var reasonRows = visibleRows.filter(function(row, idx){
+        return visibleDeliveredReasons[idx] === reason;
+      });
+      if(reasonRows.length < 2) return;
+      hoistedDeliveredReasons[reason] = true;
+      var reasonLabel = reasonRows.length === visibleRows.length
+        ? "All stores shown"
+        : reasonRows.map(function(row){ return row.retailer; }).join(" and ");
+      h += '<p class="all-stores-terms">' + esc(reasonLabel) + ': ' +
+        esc(reason) + '</p>';
+    });
+    h += '<div class="ruled" style="margin-top:16px">';
+    h += '<div class="r-head" ' + grid + ' aria-hidden="true"><span>STORE</span>' +
+      '<span class="r">PRICE</span>' +
+      (showWas ? '<span class="r">WAS</span>' : '') +
+      (showSaves ? '<span class="r">SAVES</span>' : '') +
+      '<span class="r">READ</span><span class="r">BUY</span></div>';
+    visibleRows.forEach(function(row, idx){
+      h += storeRowHTML(row, idx,
+        !!sharedTermsLine && visibleTerms[idx] === sharedTermsLine,
+        !!visibleDeliveredReasons[idx] &&
+          !!hoistedDeliveredReasons[visibleDeliveredReasons[idx]]);
+    });
+    if(orderedRows.length > 3){
+      var moreCount = orderedRows.length - 3;
+      h += foldHTML(moreCount === 1 ? "See 1 more store"
+          : "See " + moreCount + " more stores",
+        orderedRows.slice(3).map(function(row, idx){
+          return storeRowHTML(row, idx + 3);
+        }).join(""), "more-stores-fold");
+    }
     h += '</div>';
+    h += fullTermsFoldHTML(orderedRows);
   } else {
     h += '<p class="empty-note" style="margin-top:16px">No price reads recorded yet for this model.</p>';
   }
-  h += '<p class="lowest-note">Lowest is the lowest delivered price we have read. If stores tie, the most recent read is marked.</p>';
+  if(storeRows.length){
+    h += '<p class="lowest-note">' + (panelIsDelivered
+      ? 'Lowest is the lowest delivered price we have read. If stores tie, the most recent read is marked.'
+      : 'No store here proves a delivered price, so the lowest listed price is marked.') + '</p>';
+  }
   h += '</section>';
   var priceHistory = priceHistoryHTML(p, storeRows);
   if(priceHistory){
@@ -4372,7 +4651,7 @@ function golfShowHTML(){
   }
   h += '</section>';
   h += comingSoonHTML();
-  h += '<p class="summary-line" style="margin-top:48px">The full catalogue is in the <a href="' + pathFor("shop") + '">Shop</a>.</p>';
+  h += '<p class="summary-line" style="margin-top:48px">The full catalogue is in the <a href="' + pathFor("shop") + '">Shop.</a></p>';
   return h + '</div></div>';
 }
 
@@ -5131,7 +5410,7 @@ function alertsHTML(){
     '</div>' +
     '<p class="alert-note">Add your email address in the card for the list you want and send the signup from this page. It is set up the same day, and no account is needed.</p>' +
     '<p class="alert-note">Emails come from Canada Golf Price Watch. Your address is used only for the list you joined.</p>' +
-    '<p class="alert-note">To leave either list, email the same address with Remove in the subject.</p>' +
+    '<p class="alert-note">To leave either list, email <a href="mailto:hancventures@gmail.com">hancventures@gmail.com</a> with Remove in the subject.</p>' +
     '</div></div>';
 }
 

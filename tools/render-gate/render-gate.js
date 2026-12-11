@@ -302,11 +302,11 @@ async function main() {
      and the loaded stylesheet must have parsed. ---- */
   {
     const problems = [];
-    if (!html.includes('<link rel="stylesheet" href="/assets/app.css">')) {
-      problems.push("no root absolute stylesheet reference to /assets/app.css");
+    if (!/<link rel="stylesheet" href="\/assets\/app\.css\?v=[0-9a-f]{10}">/.test(html)) {
+      problems.push("no root absolute versioned stylesheet reference to /assets/app.css?v=<hash>");
     }
-    if (!html.includes('<script src="/assets/app.js"></script>')) {
-      problems.push("no root absolute script reference to /assets/app.js");
+    if (!/<script src="\/assets\/app\.js\?v=[0-9a-f]{10}"><\/script>/.test(html)) {
+      problems.push("no root absolute versioned script reference to /assets/app.js?v=<hash>");
     }
     if (html.includes('href="assets/') || html.includes('src="assets/')) {
       problems.push("a relative asset reference survives in the candidate");
@@ -324,7 +324,7 @@ async function main() {
     let sheetRules = null;
     try {
       for (const sh of Array.from(doc.styleSheets)) {
-        if (sh.href && sh.href.endsWith("/assets/app.css")) { sheetRules = sh.cssRules.length; break; }
+        if (sh.href && /\/assets\/app\.css(\?|$)/.test(sh.href)) { sheetRules = sh.cssRules.length; break; }
       }
     } catch (e) { sheetRules = null; }
     if (sheetRules === null) problems.push("no loaded stylesheet carries the /assets/app.css address");

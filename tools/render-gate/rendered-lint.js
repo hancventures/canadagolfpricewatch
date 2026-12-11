@@ -72,7 +72,17 @@ const CHECKED_CLASSES = [
      becomes a standing check the same day. */
   "related tile cap exceeded","folded section missing",
   "fold content missing from dom","fold summary missing",
-  "signup form unfolded","photo price first screen"
+  "signup form unfolded","photo price first screen",
+  /* Not Stated display pass (Dec 11, 2026). */
+  "visible empty section","not stated open list",
+  "not stated count line missing","asset cache version missing",
+  /* Prices by store redesign + shopper effort (Dec 11, 2026). */
+  "store rows visible cap","buy button clipped","horizontal overflow",
+  "store terms repeated","repeated text share",
+  /* Judgement audit measurable classes (Dec 11, 2026). */
+  "tile saves basis missing","lowest note false","empty was column",
+  "related tile store unnamed","thumbnail alt missing",
+  "retailer own grammar","stale headline unmarked"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -195,6 +205,10 @@ async function main() {
   if (/affiliate links/i.test(html) && !trackedLink)
     fault("disclosure claim without tracked link", "site footer",
       "footer claims affiliate links, no tracked link in candidate");
+  if (!/href="\/assets\/app\.css\?v=[0-9a-f]{10}"/.test(html) ||
+      !/src="\/assets\/app\.js\?v=[0-9a-f]{10}"/.test(html))
+    fault("asset cache version missing", "site",
+      "app.js or app.css reference carries no content hash version");
   if (/never sell the ranking/i.test(html) === false)
     fault("positioning line missing", "site", "never sell the ranking absent");
   /* Photo and price share the first phone screen (Dec 11, 2026):
@@ -213,6 +227,24 @@ async function main() {
         ", no phone height at or under 180px");
   }
 
+  /* Buy button never clipped, no horizontal overflow (Dec 11,
+     2026): measurable CSS form. The buy pill wraps inside its
+     cell, the buy cell spans the phone row, and the ruled table
+     clips overflow with min-width 0 rows. */
+  {
+    const cssPath = path.join(baseDir, "assets", "app.css");
+    const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, "utf8") : "";
+    if (!/\.buy-pill\{[^}]*max-width:\s*100%/.test(css) ||
+        !/\.buy-pill\{[^}]*white-space:\s*normal/.test(css) ||
+        !/\.r-cell\.buy-cell\{[^}]*grid-column:\s*1\/-1/.test(css))
+      fault("buy button clipped", "site css",
+        "buy pill must wrap at max-width 100% in a full width phone cell");
+    if (!/\.ruled\{[^}]*overflow:\s*hidden/.test(css) ||
+        !/\.r-row\{[^}]*min-width:\s*0/.test(css) ||
+        /width:\s*1[0-9]{2}vw/.test(css))
+      fault("horizontal overflow", "site css",
+        "ruled table must clip overflow, rows min-width 0, no over 100vw widths");
+  }
   const titleSeen = {};
   products.forEach(p => {
     const t = (p.category + "|" + (p.subcategory||"") + "|" + p.brand + " " + p.model).toLowerCase();
@@ -343,6 +375,8 @@ async function main() {
       fault("tile price vs page price", page,
         "tile figures " + figs.join(",") + " headline " + p.headlinePriceCad);
     const savesM = /Saves \$([\d,]+)/.exec(t);
+    if (savesM && !/Saves \$[\d,]+ (vs|against) /.test(t))
+      fault("tile saves basis missing", page, t.slice(0, 90));
     if (savesM && p.savingCad != null &&
         Number(savesM[1].replace(/,/g, "")) !== Math.round(p.savingCad))
       fault("tile saves vs page saves", page,
@@ -414,7 +448,7 @@ async function main() {
         const sec = root.querySelector(
           'section[aria-label="' + label + '"]');
         if (!sec) return;
-        const fold = sec.querySelector("details.fold");
+        const fold = sec.querySelector("details.fold:not(.not-stated-fold)");
         if (required && (!fold || fold.hasAttribute("open"))) {
           fault("folded section missing", sku, label);
           return;
@@ -432,7 +466,15 @@ async function main() {
       foldCheck("Price history", true);
       foldCheck("Delivery terms", true);
       const notesSec = root.querySelector('section[aria-label="Notes"]');
-      if (notesSec && textOf(notesSec).length > 220)
+      /* Visible notes length excludes the not stated fold, whose
+         summary and list are folded detail, not open copy. */
+      let notesVisible = 0;
+      if (notesSec) {
+        const c = notesSec.cloneNode(true);
+        c.querySelectorAll(".not-stated-fold").forEach(e => e.remove());
+        notesVisible = textOf(c).length;
+      }
+      if (notesSec && notesVisible > 220)
         foldCheck("Notes", true);
       /* signup form folded on the product page */
       root.querySelectorAll("form[data-signup-form]").forEach(f => {
@@ -559,7 +601,32 @@ async function main() {
     }
 
     /* per row checks */
-    let prevPrice = -Infinity;
+    let prevKey = null;
+    /* Visible store rows cap (Dec 11, 2026): top rows visible,
+       remaining stores behind a count fold. */
+    {
+      const visRows = rowInfo.filter(r => {
+        const f = r.row.closest("details.fold");
+        return !f || f.hasAttribute("open");
+      });
+      if (visRows.length > 3)
+        fault("store rows visible cap", sku, visRows.length + " visible of " + rowInfo.length);
+      if (rowInfo.length > 3) {
+        const summaries = Array.from(root.querySelectorAll("details.fold > summary"))
+          .map(x => norm(x.textContent));
+        if (!summaries.some(t => new RegExp("^See " + (rowInfo.length - 3) + " more stores?").test(t)))
+          fault("store rows visible cap", sku,
+            "no count fold for " + (rowInfo.length - 3) + " remaining stores");
+      }
+      /* One short terms line per visible row; detail folded. */
+      visRows.forEach(r => {
+        const notes = Array.from(r.row.querySelectorAll(".snote"))
+          .filter(sn => { const f = sn.closest("details.fold"); return !f || f.hasAttribute("open"); })
+          .filter(sn => !/^Sale ends/.test(norm(sn.textContent)));
+        if (notes.length > 1)
+          fault("store terms repeated", sku, r.name + " " + notes.length + " visible terms lines");
+      });
+    }
     rowInfo.forEach(r => {
       const rec = Object.keys(current).find(n =>
         n.toLowerCase() === r.name.toLowerCase());
@@ -567,9 +634,16 @@ async function main() {
       const cur = current[rec];
       if (r.price != null && cents(r.price) !== cents(cur.priceCad))
         fault("store row price vs record", sku, rec + " row " + r.price + " record " + cur.priceCad);
-      if (r.price != null && r.price < prevPrice - 0.001)
-        fault("store rows out of price order", sku, rec);
-      if (r.price != null) prevPrice = r.price;
+      /* Order: proven delivered ascending first, then unproven
+         listed ascending (Dec 11, 2026). */
+      if (r.price != null) {
+        const key = delivered[rec] != null
+          ? [0, cents(delivered[rec])] : [1, cents(r.price)];
+        if (prevKey && (key[0] < prevKey[0] ||
+            (key[0] === prevKey[0] && key[1] < prevKey[1])))
+          fault("store rows out of price order", sku, rec);
+        prevKey = key;
+      }
       /* was at or below price */
       const wasCell = r.cells.find(c => /^WAS/.test(c));
       const wasFig = wasCell ? figures(wasCell)[0] : null;
@@ -676,13 +750,51 @@ async function main() {
         fault("orphaned saves line", sku, norm(el.textContent).slice(0, 80));
     });
 
-    /* empty feature sections + source disagreement */
+    /* Empty sections never render in any state (Dec 11, 2026):
+       an empty or none wording card faults inside a fold too, and
+       a visible one faults again as visible empty section. Notes
+       segments carrying only none wording fault the same way. */
+    const noneWording = t => /^(none|none stated|none noted|none recorded|nothing stated|nothing noted|not stated|not noted|not recorded|no exclusions stated|n\/a|na)\.?$/i.test(norm(t));
     root.querySelectorAll(".read-card").forEach(card => {
       const name = textOf(card.querySelector(".rname"));
       const body = textOf(card).replace(name, "").trim();
-      if (!body || /^None stated$/i.test(body) || /^None noted$/i.test(body))
+      if (!body || noneWording(body)) {
         fault("empty feature section", sku, name + ": " + body);
+        const fold = card.closest("details.fold");
+        if (!fold || fold.hasAttribute("open"))
+          fault("visible empty section", sku, name + ": " + body);
+      }
+      if (/^NOT STATED$/i.test(name))
+        fault("not stated open list", sku, body.slice(0, 90));
     });
+    root.querySelectorAll(".notes-text").forEach(n => {
+      const m = /^(Not included|Not stated):\s*(.+)$/i.exec(norm(n.textContent));
+      if (m && noneWording(m[2])) {
+        fault("empty feature section", sku, norm(n.textContent).slice(0, 90));
+        const fold = n.closest("details.fold");
+        if (!fold || fold.hasAttribute("open"))
+          fault("visible empty section", sku, norm(n.textContent).slice(0, 90));
+      }
+      if (m && /^Not stated$/i.test(m[1]) &&
+          m[2].split(/[;,]/).filter(x => x.trim()).length > 1) {
+        const fold = n.closest("details.fold");
+        if (!fold || fold.hasAttribute("open"))
+          fault("not stated open list", sku, norm(n.textContent).slice(0, 90));
+      }
+    });
+    /* Not Stated display (Dec 11, 2026): real not stated details
+       collapse to one folded line naming the count, list behind
+       the tap. The fold summary carries the count. */
+    if (p.details && p.details.notStated && !noneWording(p.details.notStated)) {
+      const items = p.details.notStated.split(";").map(x => x.trim()).filter(Boolean);
+      const summaries = Array.from(root.querySelectorAll("details.fold > summary"))
+        .map(x => norm(x.textContent));
+      const countLine = summaries.find(t =>
+        new RegExp("^" + items.length + " details? not stated").test(t));
+      if (!countLine)
+        fault("not stated count line missing", sku,
+          items.length + " items, summaries: " + summaries.join(" | ").slice(0, 120));
+    }
     const featSrc = textOf(root.querySelector(".feat-src"));
     if (p.details && featSrc) {
       const lines = (p.details.included || []).join(" ") + " " +
@@ -703,6 +815,42 @@ async function main() {
         fault("process wording in notes", sku, norm(n.textContent).slice(0, 90));
     });
 
+    /* Shopper effort: repeated visible terms text share. The
+       same shipping or returns line printed row after row is
+       effort with no information. Cap 5 percent of visible text. */
+    {
+      const clone = root.cloneNode(true);
+      clone.querySelectorAll("details.fold:not([open]) .fold-body").forEach(e => e.remove());
+      const visLen = norm(clone.textContent).length || 1;
+      const lines = Array.from(root.querySelectorAll(".snote,.delivered-line"))
+        .filter(e => { const f = e.closest("details.fold"); return !f || f.hasAttribute("open"); })
+        .map(e => norm(e.textContent)).filter(Boolean);
+      const seen = {}; let dupChars = 0;
+      lines.forEach(l => { if (seen[l]) dupChars += l.length; else seen[l] = 1; });
+      if (dupChars / visLen > 0.05)
+        fault("repeated text share", sku,
+          Math.round(dupChars / visLen * 1000) / 10 + "% repeated terms text");
+    }
+    if (/retailer own (page|store)/.test(norm(root.textContent)))
+      fault("retailer own grammar", sku, "retailer own without possessive");
+    /* Lowest note truth + empty WAS column + stale headline */
+    {
+      const note = textOf(root.querySelector(".lowest-note"));
+      if (note && !proven.length &&
+          /Lowest is the lowest delivered/.test(note))
+        fault("lowest note false", sku, note.slice(0, 90));
+      const wasCells = Array.from(root.querySelectorAll(".r-cell"))
+        .filter(c => /^WAS/.test(textOf(c)));
+      if (wasCells.length && wasCells.every(c => !figures(c.textContent).length))
+        fault("empty was column", sku, wasCells.length + " blank WAS cells");
+      if (p.headlineRetailer && current[p.headlineRetailer] &&
+          todayN - dayNum(current[p.headlineRetailer].readDate) > 7) {
+        const boxEl = root.querySelector(".price-box");
+        if (!boxEl || !/Stale read/.test(boxEl.textContent))
+          fault("stale headline unmarked", sku,
+            p.headlineRetailer + " read " + current[p.headlineRetailer].readDate);
+      }
+    }
     if (!root.querySelector(".verify-line"))
       fault("verify line missing", sku, "");
 
@@ -748,6 +896,11 @@ async function main() {
       if (audienceMap[sku] && audienceMap[tSku] &&
           audienceMap[sku] !== audienceMap[tSku])
         fault("cross audience tile", sku, tSku + " " + t.audience + " vs " + p.audience);
+      if (t.headlineRetailer && !a.textContent.includes(t.headlineRetailer))
+        fault("related tile store unnamed", sku, tSku);
+      const relImg = a.querySelector("img");
+      if (relImg && !norm(relImg.getAttribute("alt")))
+        fault("thumbnail alt missing", sku, tSku);
       if (t.category !== p.category)
         fault("cross category tile", sku, tSku + " " + t.category);
       const figs = figures(a.textContent);
