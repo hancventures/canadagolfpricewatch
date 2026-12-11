@@ -67,7 +67,12 @@ const CHECKED_CLASSES = [
   "sitemap count disagree","sitemap future lastmod","section render error",
   "product render error","tile render error","positioning line missing",
   "dead product link on section","scorecard spread arithmetic",
-  "retailer count disagree","coming soon before landed"
+  "retailer count disagree","coming soon before landed",
+  /* Shorter pages pass (Dec 11, 2026): every fault class fixed
+     becomes a standing check the same day. */
+  "related tile cap exceeded","folded section missing",
+  "fold content missing from dom","fold summary missing",
+  "signup form unfolded","photo price first screen"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -192,6 +197,21 @@ async function main() {
       "footer claims affiliate links, no tracked link in candidate");
   if (/never sell the ranking/i.test(html) === false)
     fault("positioning line missing", "site", "never sell the ranking absent");
+  /* Photo and price share the first phone screen (Dec 11, 2026):
+     measurable form is the phone product photo height in the
+     candidate CSS. A base or phone media height over 180px pushes
+     the price box out of common phone viewports. */
+  {
+    const cssPath = path.join(baseDir, "assets", "app.css");
+    const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, "utf8") : "";
+    const heights = [...css.matchAll(/\.product-photo\s+img\s*\{[^}]*?height\s*:\s*(\d+)px/g)]
+      .map(m => Number(m[1]));
+    const phoneHeights = heights.filter(h => h <= 180);
+    if (!heights.length || !phoneHeights.length)
+      fault("photo price first screen", "site css",
+        "product photo heights " + (heights.join(",") || "none") +
+        ", no phone height at or under 180px");
+  }
 
   const titleSeen = {};
   products.forEach(p => {
@@ -297,6 +317,16 @@ async function main() {
       if (cards && cards < n)
         fault("retailer count disagree", name, cards + " cards vs " + n + " tracked");
     }
+    /* signup forms folded behind one visible line (Dec 11, 2026) */
+    root.querySelectorAll("form[data-signup-form]").forEach(f => {
+      const fold = f.closest("details.fold");
+      if (!fold || fold.hasAttribute("open"))
+        fault("signup form unfolded", name,
+          f.getAttribute("data-subject") || "signup form");
+      else if (!fold.querySelector("summary") ||
+          !norm(fold.querySelector("summary").textContent))
+        fault("fold summary missing", name, "signup fold");
+    });
     /* empty sections */
     root.querySelectorAll("section, .block").forEach(s => {
       const t = textOf(s);
@@ -373,6 +403,47 @@ async function main() {
         fault("photo crop parameters", sku, u.slice(0, 110));
       if (!root.querySelector(".product-photo .cap"))
         fault("photo caption missing", sku, "");
+    }
+
+    /* Folded long sections (Dec 11, 2026): Features, Price history
+       detail, Delivery terms, and long Notes sit behind a closed
+       fold with a visible summary, content still in the DOM so
+       search sees the words. Short Notes may stay visible. */
+    {
+      const foldCheck = (label, required) => {
+        const sec = root.querySelector(
+          'section[aria-label="' + label + '"]');
+        if (!sec) return;
+        const fold = sec.querySelector("details.fold");
+        if (required && (!fold || fold.hasAttribute("open"))) {
+          fault("folded section missing", sku, label);
+          return;
+        }
+        if (fold) {
+          const sum = fold.querySelector("summary");
+          if (!sum || !norm(sum.textContent))
+            fault("fold summary missing", sku, label);
+          const body = textOf(fold).replace(norm(sum ? sum.textContent : ""), "").trim();
+          if (body.length < 20)
+            fault("fold content missing from dom", sku, label);
+        }
+      };
+      foldCheck("Features", true);
+      foldCheck("Price history", true);
+      foldCheck("Delivery terms", true);
+      const notesSec = root.querySelector('section[aria-label="Notes"]');
+      if (notesSec && textOf(notesSec).length > 220)
+        foldCheck("Notes", true);
+      /* signup form folded on the product page */
+      root.querySelectorAll("form[data-signup-form]").forEach(f => {
+        const fold = f.closest("details.fold");
+        if (!fold || fold.hasAttribute("open"))
+          fault("signup form unfolded", sku,
+            f.getAttribute("data-subject") || "watch form");
+        else if (!fold.querySelector("summary") ||
+            !norm(fold.querySelector("summary").textContent))
+          fault("fold summary missing", sku, "watch signup fold");
+      });
     }
 
     /* answer vs box */
@@ -729,8 +800,11 @@ async function main() {
       });
     });
     const poolSize = products.filter(eligibleFor).length;
-    if (poolSize >= 8 && rel.length < 8)
+    if (poolSize >= 4 && rel.length < 4)
       fault("related short block", sku, rel.length + " tiles, pool " + poolSize);
+    /* Keep comparing cap 4 (Dec 11, 2026 shorter pages pass). */
+    if (rel.length > 4)
+      fault("related tile cap exceeded", sku, rel.length + " tiles");
   }
 
   const classes = Object.keys(faults).sort();

@@ -1227,6 +1227,15 @@ function sectionHead(title, sub){
   return '<div class="section-head"><h2>' + esc(title) + '</h2>' +
     (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
 }
+/* Shorter pages pass (Dec 11, 2026): long sections and signup forms
+   fold behind one visible summary line. Native details and summary,
+   closed by default, so the folded words stay in the page for search
+   and open on a tap with no script. */
+function foldHTML(label, inner, extraClass){
+  return '<details class="fold' + (extraClass ? ' ' + extraClass : '') + '">' +
+    '<summary>' + esc(label) + '</summary>' +
+    '<div class="fold-body">' + inner + '</div></details>';
+}
 
 /* Scorecard: one ruled grid. For every product with priced reads at two
    or more retailers, take the latest read per retailer; spread is
@@ -1539,7 +1548,7 @@ function homeHTML(){
     '</div></section>';
   h += '<div class="friday-band"><h2>The Friday Price Report</h2>' +
     '<p>An email on Fridays when the record holds real drops. What actually got cheaper at Canadian stores that week, from the record, biggest saving first.</p>' +
-    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"band" }) + '</div>';
+    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"band", foldLabel:"Join the Friday Price Report by email" }) + '</div>';
   h += '</div>';
   return h;
 }
@@ -3024,13 +3033,13 @@ function priceHistoryHTML(p, storeRows){
   h += '<li><span class="ph-k">Lowest price we have ever recorded:</span><span class="ph-v">' +
     esc(lowestEverText(lowest, byStore[lowest.retailer])) + "</span></li>";
   h += "</ul>";
-  h += '<h3 class="history-head">Recorded prices</h3>' +
+  var detail = '<h3 class="history-head">Recorded prices</h3>' +
     '<ul class="ph-legend">' + storeOrder.map(function(name, i){
       var reads = byStore[name];
       return '<li>' + historyLegendSwatch(i, HISTORY_COLORS[i % HISTORY_COLORS.length]) +
         esc(name) + " · " + money(reads[reads.length - 1].priceCad) + "</li>";
     }).join("") + "</ul>";
-  h += historyChartSVG(byStore, storeOrder, lowest, priced);
+  detail += historyChartSVG(byStore, storeOrder, lowest, priced);
   /* The change log: only the checks where a store's price moved from
      that store's previous read, latest first. */
   var changes = [];
@@ -3047,15 +3056,15 @@ function priceHistoryHTML(p, storeRows){
     var byDate = b.readDate.localeCompare(a.readDate);
     return byDate !== 0 ? byDate : b.idx - a.idx;
   });
-  h += '<h3 class="history-head">Price changes</h3>';
+  detail += '<h3 class="history-head">Price changes</h3>';
   if(changes.length){
-    h += '<ul class="ph-list">' + changes.map(function(c){
+    detail += '<ul class="ph-list">' + changes.map(function(c){
       return '<li><span class="ph-k">' + esc(c.retailer) + " · " + fmtDate(c.readDate) + '</span>' +
         '<span class="ph-v">Price ' + (cents(c.to) < cents(c.from) ? "fell" : "rose") +
         " from " + money(c.from) + " to " + money(c.to) + ".</span></li>";
     }).join("") + "</ul>";
   } else {
-    h += '<p class="ph-none">No price change has been recorded for this product.</p>';
+    detail += '<p class="ph-none">No price change has been recorded for this product.</p>';
   }
   /* Every read in the record, latest first, behind the expand control. */
   var checks = p.reads.map(function(r, idx){
@@ -3064,13 +3073,13 @@ function priceHistoryHTML(p, storeRows){
     var byDate = b.readDate.localeCompare(a.readDate);
     return byDate !== 0 ? byDate : b.idx - a.idx;
   });
-  h += '<button type="button" class="ph-toggle" data-checks-toggle aria-expanded="false">See all checks</button>' +
+  detail += '<button type="button" class="ph-toggle" data-checks-toggle aria-expanded="false">See all checks</button>' +
     '<div class="ph-checks" data-checks-panel hidden><ul class="ph-list">' +
     checks.map(function(r){
       return '<li><span class="ph-k">' + fmtDate(r.readDate) + " · " + esc(r.retailer) + '</span>' +
         '<span class="ph-v">' + (r.priceCad != null ? money(r.priceCad) : "Price not yet recorded") + "</span></li>";
     }).join("") + "</ul></div>";
-  return h;
+  return h + foldHTML("See price history detail", detail);
 }
 
 function buildLineHTML(p){
@@ -3396,15 +3405,14 @@ function relatedPicks(p){
      Inside each type the price rank above decides, and every
      eligibility rule (priced, photo, audience, the Balls
      subcategory line) stands exactly as before. */
-  var same = pool.filter(function(c){ return c.brand === p.brand; }).sort(function(a, b){
+  var sameAll = pool.filter(function(c){ return c.brand === p.brand; }).sort(function(a, b){
     var subA = subTier(a), subB = subTier(b);
     if(subA !== subB) return subA - subB;
     return rank(a, b);
-  }).slice(0, 4);
-  var picked = {};
-  same.forEach(function(c){ picked[c.skuId] = true; });
-  /* When the same brand group runs short, the nearby prices group
-     grows to fill the block to eight. The nearby group prefers the
+  });
+  /* The block holds four tiles, two same brand and two nearby
+     prices. When one group runs short, the other fills the block
+     to four. The nearby group prefers the
      same normalized subcategory within the category, in every
      category, so a launch monitor page leads with launch monitors
      and never puts a rangefinder or a GPS watch ahead of an
@@ -3413,13 +3421,17 @@ function relatedPicks(p){
      price rank above decides, and every eligibility rule (priced,
      photo, audience, the Balls subcategory line) stands exactly as
      before. */
-  var nearby = pool.filter(function(c){
-    return c.brand !== p.brand && !picked[c.skuId];
+  var nearbyAll = pool.filter(function(c){
+    return c.brand !== p.brand;
   }).sort(function(a, b){
     var subA = subTier(a), subB = subTier(b);
     if(subA !== subB) return subA - subB;
     return rank(a, b);
-  }).slice(0, 8 - same.length);
+  });
+  var same = sameAll.slice(0, 2);
+  var nearby = nearbyAll.slice(0, 2);
+  if(same.length < 2) nearby = nearbyAll.slice(0, 4 - same.length);
+  else if(nearby.length < 2) same = sameAll.slice(0, 4 - nearby.length);
   return { same:same, nearby:nearby };
 }
 function relatedAnchorText(source, target){
@@ -3502,9 +3514,9 @@ function productHTML(skuId){
     detailStatus = ensureDetailLoad(p);
     splitPending = detailStatus !== "complete";
   }
-  var h = '<div class="wrap"><div class="page" style="padding-top:32px">' +
+  var h = '<div class="wrap"><div class="page product-page">' +
     '<a class="back-link" href="' + pathFor("shop") + '">BACK TO SHOP</a>';
-  h += '<div style="position:relative;margin-top:8px">';
+  h += '<div class="product-photo-wrap">';
   if(p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
   if(p.photo){
     h += '<div class="product-photo"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
@@ -3739,9 +3751,7 @@ function productHTML(skuId){
   var buildLine = buildLineHTML(p);
   h += buildLine;
   h += '<div class="watch-box">' +
-    '<p class="watch-line">Get an email when this product records a new low.</p>' +
-    signupFormHtml({ subject:watchSubject, success:"Your watch on " + watchName + " will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"Watch this product", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":watchName, "SKU":p.skuId } }) +
-    '<p class="watch-privacy">Your address is used only for these alerts.</p>' +
+    signupFormHtml({ subject:watchSubject, success:"Your watch on " + watchName + " will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"Watch this product", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":watchName, "SKU":p.skuId }, foldLabel:"Get an email when this product records a new low.", foldAfter:'<p class="watch-privacy">Your address is used only for these alerts.</p>' }) +
     '</div>';
   h += '</div>';
 
@@ -3781,11 +3791,18 @@ function productHTML(skuId){
       });
     }
     if(!noteSegments || noteSegments.length){
+      var noteBody = noteSegments
+        ? noteSegments.map(function(seg){ return '<p class="notes-text">' + esc(seg) + '</p>'; }).join("")
+        : '<p class="notes-text">' + esc(displayNote) + '</p>';
+      /* A short note, one segment under about 160 characters, stays
+         visible. A longer note folds behind its summary line, with
+         the note text exactly as recorded inside the fold. */
+      var shortNote = noteSegments
+        ? (noteSegments.length === 1 && noteSegments[0].length < 160)
+        : displayNote.length < 160;
       h += '<section class="block" aria-label="Notes">' +
         sectionHead("Notes") +
-        (noteSegments
-          ? noteSegments.map(function(seg){ return '<p class="notes-text">' + esc(seg) + '</p>'; }).join("")
-          : '<p class="notes-text">' + esc(displayNote) + '</p>') +
+        (shortNote ? noteBody : foldHTML("See product notes", noteBody)) +
         '</section>';
     }
   }
@@ -3824,10 +3841,21 @@ function productHTML(skuId){
     }
     if(featureCards){
       var dsrc = esc(featureSourceLine(p));
+      /* The visible line counts the stated facts, the included lines
+         plus a stated not included card, and names the source. The
+         cards and the full source line sit inside the fold. */
+      var factCount = includedItems.length +
+        (featureHasContent(p.details.notIncluded) ? 1 : 0);
+      var factLine = factCount + (factCount === 1 ? " stated fact from " : " stated facts from ") +
+        p.details.sourceRetailer +
+        (fmtDate(p.details.sourceDate) ? ", read " + fmtDate(p.details.sourceDate) : "") + ".";
       h += '<section class="block" aria-label="Features">' +
         sectionHead("Features", "As stated on the retailer page.") +
-        '<div class="read-cards">' + featureCards +
-        '</div><p class="feat-src">' + dsrc + '</p></section>';
+        '<p class="fold-note">' + esc(factLine) + '</p>' +
+        foldHTML("See full specifications",
+          '<div class="read-cards">' + featureCards +
+          '</div><p class="feat-src">' + dsrc + '</p>') +
+        '</section>';
     }
   }
 
@@ -3973,12 +4001,14 @@ function productHTML(skuId){
   if(deliveryCards.length){
     h += '<section class="block" aria-label="Delivery terms">' +
       sectionHead("Delivery terms as stated") +
-      '<div class="read-cards">' +
-      deliveryCards.map(function(d){
-        return '<div class="read-card"><p class="rname">' + esc(d.retailer.toUpperCase()) + '</p>' +
-          '<p class="rship">' + esc(d.terms) + '</p></div>';
-      }).join("") +
-      '</div></section>';
+      foldHTML("See delivery terms",
+        '<div class="read-cards">' +
+        deliveryCards.map(function(d){
+          return '<div class="read-card"><p class="rname">' + esc(d.retailer.toUpperCase()) + '</p>' +
+            '<p class="rship">' + esc(d.terms) + '</p></div>';
+        }).join("") +
+        '</div>') +
+      '</section>';
   }
 
   h += '</div></div>';
@@ -4169,7 +4199,7 @@ function comingSoonHTML(){
       '<p class="cs-status">' + esc(r.status) + '</p>' +
       '<p class="cs-window">' + esc(r.expected_window) + '</p>' +
       '<p class="cs-basis">' + esc(r.basis) + '</p>' +
-      signupFormHtml({ subject:"Coming watch: " + r.name, success:"We will email you the day Canadian stores first price " + r.name + ".", buttonLabel:"Watch for launch", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":r.name } }) +
+      signupFormHtml({ subject:"Coming watch: " + r.name, success:"We will email you the day Canadian stores first price " + r.name + ".", buttonLabel:"Watch for launch", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":r.name }, foldLabel:"Watch for launch by email" }) +
       '</article>';
   }).join("");
   return '<section class="block" aria-label="Coming soon">' +
@@ -4308,7 +4338,7 @@ function golfShowHTML(){
     '</div>';
   h += '<div class="alert-card" style="margin-top:24px"><h3>The Friday Price Report</h3>' +
     '<p>Subscribers get the week\u2019s biggest verified drops every Friday.</p>' +
-    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card" }) + '</div>';
+    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card", foldLabel:"Join the Friday Price Report by email" }) + '</div>';
   var dropList = sortFlagList(DROPS, "saving").slice(0, 12);
   h += '<section class="block" aria-label="Today\u2019s best drops">' +
     sectionHead("Today\u2019s best drops", "A drop counts when the current read sits at least 1 percent or at least $2 under the list price or the recorded high. Biggest saving at the top.");
@@ -5029,6 +5059,13 @@ function signupFormHtml(opts){
     '<p class="signup-err" role="alert" hidden></p>' +
     '<p class="signup-status" role="status" hidden></p>' +
     '</form>';
+  /* Every signup form folds behind one visible line naming its list.
+     Fields, subjects, wording, and the submit handler are unchanged;
+     foldAfter carries a line that belongs inside the fold with the
+     form, such as the product watch privacy line. */
+  if(opts.foldLabel){
+    return foldHTML(opts.foldLabel, h + (opts.foldAfter || ""), "fold-signup");
+  }
   return h;
 }
 document.addEventListener("submit", function(e){
@@ -5087,10 +5124,10 @@ function alertsHTML(){
     '<div class="alert-card"><h3>Flag alerts</h3>' +
     '<p>An email when a product in the record drops at least 15 percent or at least $50 under its recorded low. Smaller drops are gathered into the Friday Price Report below.</p>' +
     '<p>Busy weeks can mean several emails.</p>' +
-    signupFormHtml({ subject:"Flag alerts signup", success:"Your flag alerts signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN FLAG ALERTS", buttonClass:"btn-red", variant:"card" }) + '</div>' +
+    signupFormHtml({ subject:"Flag alerts signup", success:"Your flag alerts signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN FLAG ALERTS", buttonClass:"btn-red", variant:"card", foldLabel:"Join Flag alerts by email" }) + '</div>' +
     '<div class="alert-card"><h3>The Friday Price Report</h3>' +
     '<p>An email on Fridays when the record holds real drops. What actually got cheaper at Canadian stores that week, from the record, biggest saving first.</p>' +
-    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card" }) + '</div>' +
+    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card", foldLabel:"Join the Friday Price Report by email" }) + '</div>' +
     '</div>' +
     '<p class="alert-note">Add your email address in the card for the list you want and send the signup from this page. It is set up the same day, and no account is needed.</p>' +
     '<p class="alert-note">Emails come from Canada Golf Price Watch. Your address is used only for the list you joined.</p>' +

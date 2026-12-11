@@ -620,3 +620,57 @@
   .related-photo{display:block;height:110px;overflow:hidden;background:#fff;padding:10px}
   .related-photo img{display:block;width:100%;height:100%;object-fit:contain}
   .related-name{display:block;padding:12px 14px 14px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+
+  /* Shorter pages pass (Dec 11, 2026): folded sections and signup
+     forms behind one visible summary line. Green summary text, a tap
+     target at least 44px tall, and the chevron turned down while open
+     so the open state reads at a glance. */
+  .page.product-page{padding-top:32px}
+  .product-photo-wrap{position:relative;margin-top:8px}
+  .fold{margin-top:12px}
+  .fold>summary{
+    display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 2px;
+    cursor:pointer;list-style:none;font-family:var(--sans);font-size:14px;
+    font-weight:600;line-height:1.45;color:var(--green);
+  }
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary::after{
+    content:"\203A";margin-left:auto;font-size:20px;line-height:1;
+    color:var(--brass);transition:transform .15s ease;
+  }
+  .fold[open]>summary::after{transform:rotate(90deg)}
+  .fold>summary:hover{text-decoration:underline;text-underline-offset:4px}
+  .fold>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .fold-note{margin:12px 0 0;font-family:var(--sans);font-size:14px;line-height:1.65;color:var(--dim)}
+  .fold .read-cards{margin-top:8px}
+  .fold .notes-text:first-child{margin-top:8px}
+  .fold .history-head{margin-top:20px}
+  .fold .history-head:first-child{margin-top:8px}
+  .watch-box .fold{margin-top:0}
+  .watch-box .signup-form{margin-top:8px}
+  .alert-card .fold{margin-top:12px}
+  .alert-card .signup-form{margin-top:8px}
+  .cs-card .fold{margin-top:auto;padding-top:16px}
+  .cs-card .signup-form{margin-top:0;padding-top:0}
+  .friday-band .fold{max-width:576px;margin:16px auto 0;text-align:left}
+  .friday-band .fold>summary{color:var(--brass-soft)}
+  .friday-band .signup-form{margin-top:8px}
+  @media (prefers-reduced-motion: reduce){
+    .fold>summary::after{transition:none}
+  }
+
+  /* Photo and price share the first phone screen: on phone widths
+     the product photo, its padding and caption, the title, and the
+     answer spacing tighten so the price box starts inside the first
+     viewport. Desktop sizes stand as they were. */
+  @media(max-width:767px){
+    .page.product-page{padding-top:8px}
+    .product-photo-wrap{margin-top:2px}
+    .product-photo{margin-bottom:6px;padding:8px}
+    .product-photo img{height:150px}
+    .product-photo .cap{margin-top:4px;font-size:11px;line-height:1.5}
+    .product-title{margin-top:6px;font-size:24px;line-height:1.15}
+    .product-meta{margin-top:1px;font-size:13px;line-height:1.4}
+    .answer-line{margin-top:8px;font-size:16px;line-height:1.5}
+    .price-box{margin-top:10px}
+  }

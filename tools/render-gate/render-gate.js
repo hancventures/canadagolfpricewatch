@@ -578,7 +578,8 @@ async function main() {
         q.lowestPriceCad != null && q.photo &&
         (p.category !== "Balls" || q.subcategory === p.subcategory) &&
         !(p.audience && q.audience && p.audience !== q.audience)).length;
-      const wantCount = Math.min(8, eligible);
+      /* Keep comparing cap 4 (Dec 11, 2026 shorter pages pass). */
+      const wantCount = Math.min(4, eligible);
       if (unique.length !== wantCount) {
         problems.push(sku + ": " + unique.length + " related targets, expected " + wantCount +
           " (eligible pool " + eligible + ")");
