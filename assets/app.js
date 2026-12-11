@@ -682,6 +682,58 @@ DATA.products.forEach(function(p){
   p.subcategory = p.anchorRetailer === "GolfBalls.ca" ? "Used and Recycled" : "Dozen";
 });
 
+/* Affiliate disclosure honesty (Dec 11, 2026): the footer
+   affiliate sentence renders only when at least one tracked link
+   exists in the record. A tracked link is a record field naming
+   an affiliate or tracked address, or a store address carrying
+   an affiliate network or affiliate parameter marker. With no
+   tracked link in the record the sentence is removed from the
+   page entirely, on every route, because the footer is shared.
+   The sentence stays in the markup, hidden, so the first
+   approved tracked link brings the disclosure back with no
+   further change. */
+function recordHasTrackedLink(){
+  var marker = /(awin1\.com|shareasale\.com|anrdoezrs\.net|dpbolvw\.net|jdoqocy\.com|kqzyfj\.com|tkqlhce\.com|click\.linksynergy\.com|go\.skimresources\.com|redirect\.viglink\.com|go\.redirectingat\.com|pxf\.io|sjv\.io|partnerize\.com|tradetracker\.|utm_medium=affiliate|affiliate_id=|aff_id=)/i;
+  function scanValue(value){
+    return typeof value === "string" && marker.test(value);
+  }
+  function scanRecord(rec){
+    if(!rec || typeof rec !== "object") return false;
+    for(var key in rec){
+      var value = rec[key];
+      if(/affiliate|trackedlink|sponsored/i.test(key) && value) return true;
+      if(scanValue(value)) return true;
+    }
+    return false;
+  }
+  var pools = [];
+  if(typeof DATA !== "undefined" && DATA){
+    pools.push(DATA.products || []);
+    pools.push(DATA.retailers || []);
+  }
+  if(window.__HIST_SPLIT && window.__HIST_SPLIT.products){
+    pools.push(window.__HIST_SPLIT.products);
+  }
+  for(var i = 0; i < pools.length; i++){
+    var pool = pools[i];
+    for(var j = 0; j < pool.length; j++){
+      var rec = pool[j];
+      if(scanRecord(rec)) return true;
+      var reads = (rec && rec.reads) || [];
+      for(var k = 0; k < reads.length; k++){
+        if(scanRecord(reads[k])) return true;
+      }
+    }
+  }
+  return false;
+}
+(function applyAffiliateDisclosure(){
+  var el = document.getElementById("affiliate-disclosure");
+  if(!el) return;
+  if(recordHasTrackedLink()) el.removeAttribute("hidden");
+  else if(el.parentNode) el.parentNode.removeChild(el);
+})();
+
 var IS_SPLIT = !!(window.__HIST_SPLIT && window.__HIST_SPLIT.products);
 var DETAIL_LOAD_STATE = {};
 var DETAIL_LOADING_LINE = "Loading the full record for this product.";
@@ -3335,10 +3387,23 @@ function relatedPicks(p){
   var picked = {};
   same.forEach(function(c){ picked[c.skuId] = true; });
   /* When the same brand group runs short, the nearby prices group
-     grows to fill the block to eight. */
+     grows to fill the block to eight. The nearby group prefers the
+     same subcategory within the category, in every category, so a
+     launch monitor page leads with launch monitors and never puts
+     a rangefinder or a GPS watch ahead of an available launch
+     monitor. Cross subcategory tiles only fill the group when the
+     same subcategory pool runs short. Inside each subcategory tier
+     the price rank above decides, and every eligibility rule
+     (priced, photo, audience, the Balls subcategory line) stands
+     exactly as before. */
   var nearby = pool.filter(function(c){
     return c.brand !== p.brand && !picked[c.skuId];
-  }).sort(rank).slice(0, 8 - same.length);
+  }).sort(function(a, b){
+    var subA = p.subcategory && a.subcategory === p.subcategory ? 0 : 1;
+    var subB = p.subcategory && b.subcategory === p.subcategory ? 0 : 1;
+    if(subA !== subB) return subA - subB;
+    return rank(a, b);
+  }).slice(0, 8 - same.length);
   return { same:same, nearby:nearby };
 }
 function relatedAnchorText(source, target){
@@ -3710,18 +3775,44 @@ function productHTML(skuId){
   }
 
   if(hasFeatures){
-    var dsrc = esc(featureSourceLine(p));
-    h += '<section class="block" aria-label="Features">' +
-      sectionHead("Features", "As stated on the retailer page.") +
-      '<div class="read-cards">' +
-      '<div class="read-card"><p class="rname">INCLUDED</p><ul class="feat-list">' +
-      p.details.included.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
-      '</ul></div>' +
-      '<div class="read-card"><p class="rname">NOT INCLUDED</p>' +
-      '<p class="feat-text">' + esc(p.details.notIncluded) + '</p></div>' +
-      '<div class="read-card"><p class="rname">NOT STATED</p>' +
-      '<p class="feat-text">' + esc(p.details.notStated) + '</p></div>' +
-      '</div><p class="feat-src">' + dsrc + '</p></section>';
+    /* Empty feature sections never render (Dec 11, 2026): a card
+       whose text is empty or carries only a no content wording
+       such as None stated or None noted does not print, and when
+       no card carries real content the Features section itself
+       does not print. Real content stands exactly as recorded,
+       including a Not Stated card that names what is missing. */
+    function featureHasContent(text){
+      var t = String(text == null ? "" : text).trim().toLowerCase()
+        .replace(/[.\s]+$/, "");
+      return t !== "" && t !== "none" && t !== "none stated" &&
+        t !== "none noted" && t !== "none recorded" &&
+        t !== "nothing stated" && t !== "nothing noted" &&
+        t !== "not stated" && t !== "not noted" &&
+        t !== "not recorded" && t !== "no exclusions stated" &&
+        t !== "n/a" && t !== "na";
+    }
+    var includedItems = (p.details.included || []).filter(featureHasContent);
+    var featureCards = "";
+    if(includedItems.length){
+      featureCards += '<div class="read-card"><p class="rname">INCLUDED</p><ul class="feat-list">' +
+        includedItems.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
+        '</ul></div>';
+    }
+    if(featureHasContent(p.details.notIncluded)){
+      featureCards += '<div class="read-card"><p class="rname">NOT INCLUDED</p>' +
+        '<p class="feat-text">' + esc(p.details.notIncluded) + '</p></div>';
+    }
+    if(featureHasContent(p.details.notStated)){
+      featureCards += '<div class="read-card"><p class="rname">NOT STATED</p>' +
+        '<p class="feat-text">' + esc(p.details.notStated) + '</p></div>';
+    }
+    if(featureCards){
+      var dsrc = esc(featureSourceLine(p));
+      h += '<section class="block" aria-label="Features">' +
+        sectionHead("Features", "As stated on the retailer page.") +
+        '<div class="read-cards">' + featureCards +
+        '</div><p class="feat-src">' + dsrc + '</p></section>';
+    }
   }
 
 

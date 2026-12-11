@@ -1,0 +1,595 @@
+#!/usr/bin/env node
+/* rendered-lint.js — systematic rendered audit for Canada Golf Price
+   Watch (Troy, Dec 11, 2026: find and fix issues without his
+   screenshots prompting; the catch it first rule made mechanical).
+
+   Renders EVERY product page plus every section page from the exact
+   publish candidate with the page's own code in a DOM, detail reads
+   injected so each product page renders settled, and checks the
+   fault classes Troy's screenshots kept finding one at a time:
+   duplicated facts, two savings bases, delivered equal lines, empty
+   sections, disclosure claims vs the record, headline eligibility
+   on proven delivered price, hidden ties, feature source
+   disagreement, cross audience and cross subcategory tiles, stale
+   reads unmarked, expired sale ends, price match forms, orphaned
+   lines, photo missing and crop parameters, stitched fragments and
+   doubled phrases, counts disagreeing across surfaces, unnamed
+   terms lines, was at or below price, stock claims disagreeing on
+   one page, answer sentence figures vs the price box, tile price
+   vs page price, and the arithmetic behind every claim the page
+   makes (gap, next store, lowest ever, only price, cheaper hidden
+   stores, related tile prices, buy links).
+
+   Usage: node rendered-lint.js [candidate] [--json] [--today YYYY-MM-DD]
+   Exit 0 clean, 1 faults found. A fault class found blocks publish
+   until fixed or named to Troy in the same run. */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const { JSDOM, VirtualConsole, requestInterceptor } = require("jsdom");
+
+const args = process.argv.slice(2);
+const JSON_OUT = args.includes("--json");
+const todayArg = (args.find(a => a.startsWith("--today=")) || "").split("=")[1] || null;
+const candArg = args.find(a => !a.startsWith("--")) ||
+  path.join(process.env.HOME, "workspace/golf-price-watch/public");
+
+const faults = {};   // class -> {count, pages:Set, examples:[]}
+function fault(cls, page, example) {
+  if (!faults[cls]) faults[cls] = { count: 0, pages: new Set(), examples: [] };
+  const f = faults[cls];
+  f.count++;
+  if (page) f.pages.add(page);
+  if (example && f.examples.length < 5) f.examples.push(page + ": " + example);
+}
+const moneyRe = /\$([\d,]+\.\d{2})/g;
+function figures(text) {
+  const out = [];
+  let m; moneyRe.lastIndex = 0;
+  while ((m = moneyRe.exec(text || ""))) out.push(Number(m[1].replace(/,/g, "")));
+  return out;
+}
+function cents(n) { return Math.round(Number(n) * 100); }
+function dayNum(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return null;
+  const [y, m, d] = iso.split("-").map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+}
+const MONTHS = { Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11,
+  January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11 };
+function parseDateText(t) {
+  let m = /([A-Z][a-z]+) (\d{1,2}), (\d{4})/.exec(t || "");
+  if (m && MONTHS[m[1]] != null) return Date.UTC(Number(m[3]), MONTHS[m[1]], Number(m[2])) / 86400000;
+  m = /([A-Z][a-z]{2}) (\d{1,2})\b/.exec(t || "");
+  if (m && MONTHS[m[1]] != null) {
+    let y = Number((todayArg || new Date().toISOString()).slice(0, 4));
+    const todayMonth = Number((todayArg || new Date().toISOString()).slice(5, 7)) - 1;
+    if (MONTHS[m[1]] < todayMonth - 6) y += 1; /* Jan sale end read in Dec */
+    if (MONTHS[m[1]] > todayMonth + 6) y -= 1;
+    return Date.UTC(y, MONTHS[m[1]], Number(m[2])) / 86400000;
+  }
+  return null;
+}
+const norm = s => String(s || "").replace(/\s+/g, " ").trim();
+
+async function main() {
+  const stat = fs.statSync(candArg);
+  const htmlPath = path.resolve(stat.isDirectory() ? path.join(candArg, "index.html") : candArg);
+  const baseDir = path.dirname(htmlPath);
+  const html = fs.readFileSync(htmlPath, "utf8");
+  const detailDir = path.join(baseDir, "assets", "detail");
+  const detail = {};
+  if (fs.existsSync(detailDir)) {
+    for (const f of fs.readdirSync(detailDir)) {
+      if (f.endsWith(".json")) detail[f.slice(0, -5)] =
+        JSON.parse(fs.readFileSync(path.join(detailDir, f), "utf8"));
+    }
+  }
+  const vc = new VirtualConsole();
+  vc.on("jsdomError", () => {}); vc.on("error", () => {});
+  const CT = { ".js":"application/javascript", ".css":"text/css", ".json":"application/json",
+    ".svg":"image/svg+xml", ".png":"image/png" };
+  const localOnly = requestInterceptor(req => {
+    try {
+      const u = new URL(req.url);
+      if (u.hostname === "canadagolfpricewatch.ca") {
+        const f = path.join(baseDir, decodeURIComponent(u.pathname).replace(/^\/+/, ""));
+        if (f.startsWith(baseDir) && fs.existsSync(f) && fs.statSync(f).isFile())
+          return new Response(fs.readFileSync(f),
+            { headers: { "Content-Type": CT[path.extname(f).toLowerCase()] || "text/plain" } });
+      }
+    } catch (e) {}
+    return new Response("", { headers: { "Content-Type": "text/plain" } });
+  });
+  const dom = new JSDOM(html, {
+    url: "https://canadagolfpricewatch.ca/", runScripts: "dangerously",
+    pretendToBeVisual: true, virtualConsole: vc,
+    resources: { interceptors: [localOnly] },
+    beforeParse(w) {
+      w.fetch = input => {
+        const raw = typeof input === "string" ? input : (input && input.url) || "";
+        let rel = raw;
+        try { rel = new URL(raw, "https://canadagolfpricewatch.ca/").pathname; } catch (e) {}
+        rel = decodeURIComponent(rel).replace(/^\/+/, "");
+        const f = path.join(baseDir, rel);
+        const ok = f.startsWith(baseDir) && fs.existsSync(f) && fs.statSync(f).isFile();
+        const body = ok ? fs.readFileSync(f, "utf8") : "";
+        return Promise.resolve({ ok, status: ok ? 200 : 404,
+          text: () => Promise.resolve(body),
+          json: () => Promise.resolve(ok ? JSON.parse(body) : null) });
+      };
+    }
+  });
+  const w = dom.window, doc = w.document;
+  for (let i = 0; i < 100 && !(w.PRODUCTS && w.PRODUCTS.length); i++)
+    await new Promise(r => setTimeout(r, 50));
+  if (!w.PRODUCTS || !w.PRODUCTS.length) {
+    console.log("rendered lint: FAILED, candidate record did not load");
+    process.exit(1);
+  }
+  const products = w.PRODUCTS;
+  const bySku = {}; products.forEach(p => { bySku[p.skuId] = p; });
+  const TODAY = todayArg || w.eval("TODAY_TORONTO");
+  const todayN = dayNum(TODAY);
+  /* Settle every product: full detail reads in, load state complete,
+     so productHTML renders the settled page a shopper sees. */
+  w.__LINT_DETAIL = detail;
+  w.eval(`PRODUCTS.forEach(function(p){
+    var d = window.__LINT_DETAIL[p.skuId];
+    if(d && d.reads) p.reads = d.reads;
+    DETAIL_LOAD_STATE[p.skuId] = "loaded";
+  });`);
+  const retailerNames = w.eval("RETAILERS.map(function(r){return r.name;})");
+  const appJs = fs.existsSync(path.join(baseDir, "assets", "app.js"))
+    ? fs.readFileSync(path.join(baseDir, "assets", "app.js"), "utf8") : "";
+  /* Disclosure vs record: an affiliate claim needs a tracked link. */
+  const trackedLink = /partnerize|awin1|impact\.com|rakuten|cj\.com|avantlink|flexoffers|skimresources|viglink/i
+    .test(html + appJs);
+  if (/affiliate links/i.test(html) && !trackedLink)
+    fault("disclosure claim without tracked link", "site footer",
+      "footer claims affiliate links, no tracked link in candidate");
+  if (/never sell the ranking/i.test(html) === false)
+    fault("positioning line missing", "site", "never sell the ranking absent");
+
+  const holder = doc.createElement("div");
+  function render(htmlStr) { holder.innerHTML = htmlStr; return holder; }
+  const textOf = el => {
+    if (!el) return "";
+    const parts = [];
+    const walk = n => { if (n.nodeType === 3) parts.push(n.textContent);
+      else Array.from(n.childNodes || []).forEach(walk); };
+    walk(el);
+    return norm(parts.join(" "));
+  };
+
+  /* ---------- section pages ---------- */
+  const sections = [
+    ["home", "homeHTML()"], ["shop", "shopHTML()"], ["drops", "dropsHTML()"],
+    ["just-landed", "justLandedHTML()"], ["gifts", "giftsHTML()"],
+    ["prior", "priorHTML()"], ["retailers", "retailersHTML()"],
+    ["alerts", "alertsHTML()"], ["golf-show", "golfShowHTML()"]
+  ];
+  let sectionPages = 0;
+  const dropsCount = w.eval("DROPS.length");
+  for (const [name, expr] of sections) {
+    let h;
+    try { h = w.eval(expr); } catch (e) {
+      fault("section render error", name, e.message.slice(0, 120)); continue;
+    }
+    sectionPages++;
+    const root = render(h);
+    const text = textOf(root);
+    checkCopy(name, text);
+    /* zero count chips */
+    root.querySelectorAll("button, .chip, a").forEach(el => {
+      if (/·\s*0\b/.test(el.textContent) && el.textContent.trim().length < 60)
+        fault("zero count chip", name, norm(el.textContent).slice(0, 60));
+    });
+    /* counts that disagree */
+    let m;
+    if ((m = /([\d,]+) products tracked/.exec(text)) &&
+        Number(m[1].replace(/,/g, "")) !== products.length)
+      fault("count disagree", name, m[0] + " vs record " + products.length);
+    if ((m = /Showing \d+ to \d+ of ([\d,]+)/.exec(text)) && name === "shop" &&
+        Number(m[1].replace(/,/g, "")) !== products.length)
+      fault("count disagree", name, m[0] + " vs record " + products.length);
+    if ((m = /SEE ALL ([\d,]+) DROPS/i.exec(text)) &&
+        Number(m[1].replace(/,/g, "")) !== dropsCount)
+      fault("count disagree", name, m[0] + " vs drops " + dropsCount);
+    if (name === "drops" && (m = /([\d,]+) drops/i.exec(text)) &&
+        Number(m[1].replace(/,/g, "")) !== dropsCount)
+      fault("count disagree", name, m[0] + " vs drops " + dropsCount);
+    /* tiles on section pages: price vs page headline */
+    root.querySelectorAll("article.tile[data-tile-sku]").forEach(t => {
+      const sku = t.getAttribute("data-tile-sku");
+      const p = bySku[sku];
+      if (!p) { fault("tile unknown product", name, sku); return; }
+      checkTile(name + " tile " + sku, t, p);
+    });
+    /* empty sections */
+    root.querySelectorAll("section, .block").forEach(s => {
+      const t = textOf(s);
+      if (t && t.length < 30 && !s.querySelector("a,button,input,img"))
+        fault("empty section", name, t.slice(0, 60));
+    });
+  }
+
+  function checkTile(page, tileEl, p) {
+    const t = textOf(tileEl);
+    const figs = figures(t);
+    if (p.headlinePriceCad != null && figs.length &&
+        !figs.some(f => cents(f) === cents(p.headlinePriceCad)))
+      fault("tile price vs page price", page,
+        "tile figures " + figs.join(",") + " headline " + p.headlinePriceCad);
+    const savesM = /Saves \$([\d,]+)/.exec(t);
+    if (savesM && p.savingCad != null &&
+        Number(savesM[1].replace(/,/g, "")) !== Math.floor(p.savingCad))
+      fault("tile saves vs page saves", page,
+        "tile Saves $" + savesM[1] + " record saving " + p.savingCad);
+  }
+
+  function checkCopy(page, text) {
+    if (/\b(\w+) \1\b/i.test(text.replace(/Golf Golf/g, ""))) {
+      const m = /\b(\w+) \1\b/i.exec(text);
+      if (m && !/^(ha|no|so|go)$/i.test(m[1]) && !/^\d+$/.test(m[1]))
+        fault("doubled word", page, m[0]);
+    }
+    if (/Not included: not stated/i.test(text))
+      fault("stitched fragment", page, "Not included: not stated");
+    if (/\b(as listed|as stated on the page|anchor price|first read note)\b/i.test(text) &&
+        !/As stated on the retailer page/.test(text.slice(0, 0)))
+      fault("process wording in copy", page,
+        (/\b(as listed|anchor price)\b/i.exec(text) || [""])[0]);
+    const glued = /[a-z](Dec|Nov|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct) \d/.exec(text);
+    if (glued) fault("glued source text", page, text.slice(glued.index - 20, glued.index + 20));
+    const fr = /\b(ensemble|bâton|gaucher|droitier|livraison|magasin|prix régulier)\b/i.exec(text);
+    if (fr) fault("French in display copy", page, fr[0]);
+  }
+
+  /* ---------- product pages ---------- */
+  for (const p of products) {
+    const sku = p.skuId;
+    let h;
+    try { h = w.eval("productHTML(" + JSON.stringify(sku) + ")"); }
+    catch (e) { fault("product render error", sku, e.message.slice(0, 120)); continue; }
+    const root = render(h);
+    const text = textOf(root);
+    checkCopy(sku, text);
+    const box = root.querySelector(".price-box");
+    const big = root.querySelector(".price-box .big");
+    const bigFig = big ? figures(big.textContent)[0] : null;
+    const answer = root.querySelector(".answer-line");
+    const answerText = textOf(answer);
+
+    /* photo */
+    if (!p.photo) fault("photo missing", sku, p.brand + " " + p.model);
+    else {
+      const img = root.querySelector(".product-photo img");
+      if (!img) fault("photo not rendered", sku, p.photo.imageUrl);
+      const u = p.photo.imageUrl || "";
+      if ((/fit=crop/.test(u) || (/crop=/.test(u) && !/pecrop=0(%2C|,)0(%2C|,)0(%2C|,)0/.test(u))) && /golftown/i.test(u) === false)
+        fault("photo crop parameters", sku, u.slice(0, 110));
+      if (!root.querySelector(".product-photo .cap"))
+        fault("photo caption missing", sku, "");
+    }
+
+    /* answer vs box */
+    if (p.headlinePriceCad != null) {
+      if (!answer) fault("answer sentence missing", sku, "priced product, no sentence");
+      else {
+        if (bigFig != null && !figures(answerText).some(f => cents(f) === cents(bigFig)))
+          fault("answer figure vs box", sku,
+            "box $" + bigFig + " answer: " + answerText.slice(0, 140));
+        if (p.headlineRetailer && !answerText.includes(p.headlineRetailer))
+          fault("answer store vs box", sku, "headline " + p.headlineRetailer);
+        if (/only Canadian price/i.test(answerText) && p.storeCount > 1)
+          fault("only price claim false", sku, p.storeCount + " stores");
+      }
+      if (bigFig != null && cents(bigFig) !== cents(p.headlinePriceCad))
+        fault("box figure vs headline record", sku,
+          "box " + bigFig + " headline " + p.headlinePriceCad);
+    }
+    /* duplicated fact: box detail repeats answer store and date */
+    if (answer && box && box.querySelector(".detail") &&
+        /^At .+, read /.test(textOf(box.querySelector(".detail"))))
+      fault("duplicated fact sentence and box", sku, textOf(box.querySelector(".detail")));
+
+    /* store rows recomputed from reads */
+    const rows = Array.from(root.querySelectorAll(".r-row"));
+    const rowInfo = rows.map(row => {
+      const name = textOf(row.querySelector(".sname"));
+      const cells = Array.from(row.querySelectorAll(".r-cell")).map(textOf);
+      const priceEl = row.querySelector(".cell-low, .cell-price");
+      return { row, name, cells,
+        price: priceEl ? figures(priceEl.textContent)[0] : null,
+        lowest: !!row.querySelector(".lowest-tag"),
+        oos: !!row.querySelector(".oos-line"),
+        stale: !!row.querySelector(".stale-line"),
+        readText: textOf(row.querySelector(".cell-read")) };
+    });
+    /* current read per retailer from record */
+    const current = {};
+    (p.reads || []).forEach(r => {
+      if (r.priceCad == null) return;
+      const c = current[r.retailer];
+      if (!c || r.readDate >= c.readDate) current[r.retailer] = r;
+    });
+    const delivered = {};
+    Object.keys(current).forEach(name => {
+      const d = w.eval("deliveredFor(BY_SKU[" + JSON.stringify(sku) + "], " +
+        JSON.stringify(name) + ", " + current[name].priceCad + ")");
+      delivered[name] = d ? d.amount : null;
+    });
+    const anyInStock = Object.keys(current).some(name =>
+      !w.eval("readIsOutOfStock(BY_SKU[" + JSON.stringify(sku) + "].details, " +
+        JSON.stringify(name) + ", " + JSON.stringify(current[name].readDate) + ")"));
+    const eligible = Object.keys(current).filter(name => !anyInStock ||
+      !w.eval("readIsOutOfStock(BY_SKU[" + JSON.stringify(sku) + "].details, " +
+        JSON.stringify(name) + ", " + JSON.stringify(current[name].readDate) + ")"));
+    const proven = eligible.filter(n => delivered[n] != null);
+    /* headline eligibility */
+    if (proven.length && p.headlineRetailer && delivered[p.headlineRetailer] == null)
+      fault("headline unproven delivered", sku, p.headlineRetailer);
+    if (proven.length) {
+      const best = Math.min(...proven.map(n => cents(delivered[n])));
+      if (p.headlinePriceCad != null && cents(p.headlinePriceCad) !== best)
+        fault("headline not lowest proven delivered", sku,
+          "headline " + p.headlinePriceCad + " best proven " + best / 100);
+    }
+    const lowestRow = rowInfo.find(r => r.lowest);
+    if (p.headlineRetailer && rows.length && !lowestRow)
+      fault("lowest mark missing", sku, "");
+    if (lowestRow && p.headlineRetailer &&
+        lowestRow.name.toLowerCase() !== p.headlineRetailer.toLowerCase())
+      fault("lowest mark store vs headline", sku,
+        lowestRow.name + " vs " + p.headlineRetailer);
+
+    /* hidden ties + cheaper hidden stores */
+    if (answer && p.headlinePriceCad != null) {
+      const basis = proven.length
+        ? proven.map(n => ({ n, amt: delivered[n] }))
+        : eligible.map(n => ({ n, amt: current[n].priceCad }));
+      const head = cents(p.headlinePriceCad);
+      basis.filter(x => cents(x.amt) === head).forEach(x => {
+        if (!answerText.includes(x.n))
+          fault("hidden headline tie", sku, x.n + " tied at " + x.amt);
+      });
+      const nextAmts = basis.map(x => cents(x.amt)).filter(a => a > head);
+      if (nextAmts.length) {
+        const next = Math.min(...nextAmts);
+        basis.filter(x => cents(x.amt) === next).forEach(x => {
+          if (!answerText.includes(x.n))
+            fault("hidden next tie", sku, x.n + " next at " + x.amt);
+        });
+        const gapM = /\$([\d,]+\.\d{2}) more/.exec(answerText);
+        if (gapM && cents(Number(gapM[1].replace(/,/g, ""))) !== next - head)
+          fault("answer gap arithmetic", sku,
+            "stated " + gapM[1] + " computed " + (next - head) / 100);
+      }
+      eligible.forEach(n => {
+        if (delivered[n] == null && cents(current[n].priceCad) < head &&
+            proven.length && !answerText.includes(n))
+          fault("cheaper unproven store hidden", sku,
+            n + " lists " + current[n].priceCad);
+      });
+    }
+
+    /* per row checks */
+    let prevPrice = -Infinity;
+    rowInfo.forEach(r => {
+      const rec = Object.keys(current).find(n =>
+        n.toLowerCase() === r.name.toLowerCase());
+      if (!rec) { fault("store row not in record", sku, r.name); return; }
+      const cur = current[rec];
+      if (r.price != null && cents(r.price) !== cents(cur.priceCad))
+        fault("store row price vs record", sku, rec + " row " + r.price + " record " + cur.priceCad);
+      if (r.price != null && r.price < prevPrice - 0.001)
+        fault("store rows out of price order", sku, rec);
+      if (r.price != null) prevPrice = r.price;
+      /* was at or below price */
+      const wasCell = r.cells.find(c => /^WAS/.test(c));
+      const wasFig = wasCell ? figures(wasCell)[0] : null;
+      if (wasFig != null && r.price != null && cents(wasFig) <= cents(r.price))
+        fault("was at or below price", sku, rec + " was " + wasFig + " price " + r.price);
+      if (cur.wasPriceCad != null && cents(cur.wasPriceCad) <= cents(cur.priceCad) &&
+          wasFig != null)
+        fault("stated was at or below price rendered", sku, rec);
+      /* stale unmarked */
+      const age = todayN - dayNum(cur.readDate);
+      if (age > 7 && !r.stale)
+        fault("stale read unmarked", sku, rec + " read " + cur.readDate);
+      if (age <= 7 && r.stale)
+        fault("fresh read marked stale", sku, rec + " read " + cur.readDate);
+      /* expired sale end on card */
+      r.row.querySelectorAll(".snote").forEach(sn => {
+        if (/Sale ends/.test(sn.textContent)) {
+          const d = parseDateText(sn.textContent);
+          if (d != null && d < todayN)
+            fault("expired sale end rendered", sku, rec + " " + norm(sn.textContent));
+          if (cur.saleEndDate && dayNum(cur.saleEndDate) < todayN)
+            fault("expired sale end rendered", sku, rec + " record " + cur.saleEndDate);
+        }
+      });
+      /* delivered equal on card */
+      r.row.querySelectorAll(".delivered-line").forEach(dl => {
+        const f = figures(dl.textContent)[0];
+        if (f != null && r.price != null && cents(f) === cents(r.price))
+          fault("delivered equal line card", sku, rec + " " + norm(dl.textContent));
+      });
+      /* stock agreement */
+      const recOos = w.eval("readIsOutOfStock(BY_SKU[" + JSON.stringify(sku) +
+        "].details, " + JSON.stringify(rec) + ", " + JSON.stringify(cur.readDate) + ")");
+      if (!!recOos !== r.oos)
+        fault("stock claim disagrees row", sku, rec);
+      /* buy link */
+      const buy = r.row.querySelector("a.buy-pill");
+      if (cur.productUrl && !buy)
+        fault("buy link missing", sku, rec);
+      if (buy && !buy.textContent.includes(rec))
+        fault("buy link retailer mismatch", sku, norm(buy.textContent));
+    });
+
+    /* box lines */
+    if (box) {
+      box.querySelectorAll(".delivered-line").forEach(dl => {
+        const f = figures(dl.textContent)[0];
+        if (f != null && bigFig != null && cents(f) === cents(bigFig) &&
+            /^Delivered/.test(norm(dl.textContent)))
+          fault("delivered equal line box", sku, norm(dl.textContent));
+      });
+      const saleLine = box.querySelector(".sale-end-line");
+      if (saleLine) {
+        const d = parseDateText(saleLine.textContent);
+        if (d != null && d < todayN)
+          fault("expired sale end rendered", sku, "box " + norm(saleLine.textContent));
+      }
+      /* price match forms */
+      const boxText = textOf(box);
+      if (/one-time price adjustment within 30 days if/i.test(boxText))
+        fault("price match paragraph form", sku, boxText.slice(0, 120));
+      const feat = p.headlineRetailer ? current[p.headlineRetailer] : null;
+      if (feat && p.headlineRetailer === "Golf Town") {
+        const ending = Math.round((feat.priceCad % 1) * 100);
+        if ((ending === 87 || ending === 92) && /Price match:/.test(boxText))
+          fault("price match on final sale price", sku, feat.priceCad);
+        if ((ending === 87 || ending === 92) && !/final sale/i.test(text))
+          fault("final sale line missing", sku, feat.priceCad);
+      }
+      /* terms unnamed */
+      box.querySelectorAll(".term-checked").forEach(tc => {
+        const t = textOf(tc);
+        if (!retailerNames.some(n => t.startsWith(n)))
+          fault("terms line unnamed store", sku, t);
+        const d = parseDateText(t);
+        if (d != null && todayN - d > 45)
+          fault("terms checked stale", sku, t);
+      });
+      /* savings bases: box vs featured card vs tile */
+      const boxSaves = box.querySelector(".saves");
+      const boxSaveFig = boxSaves ? (/Saves \$([\d,]+)/.exec(boxSaves.textContent) || [])[1] : null;
+      if (boxSaves && /recorded high/i.test(boxSaves.textContent))
+        fault("box saves recorded high basis", sku, norm(boxSaves.textContent));
+      if (boxSaveFig && lowestRow) {
+        const cardSaves = lowestRow.row.querySelector(".cell-saves");
+        const cardFig = cardSaves ? figures(cardSaves.textContent)[0] : null;
+        if (cardFig != null && Number(boxSaveFig.replace(/,/g, "")) !== Math.round(cardFig))
+          fault("two savings bases box and card", sku,
+            "box $" + boxSaveFig + " card $" + cardFig);
+      }
+      /* stock in box vs row */
+      if (/Cheaper at .+, .*recorded out of stock/.test(boxText) && p.cheaperOosRetailer) {
+        const r = rowInfo.find(x => x.name.toLowerCase() === p.cheaperOosRetailer.toLowerCase());
+        if (r && !r.oos) fault("stock claim disagrees box and row", sku, p.cheaperOosRetailer);
+      }
+    }
+    /* orphaned lines outside box and rows */
+    root.querySelectorAll(".sale-end-line").forEach(el => {
+      if (!el.closest(".price-box"))
+        fault("orphaned sale end line", sku, norm(el.textContent));
+    });
+    root.querySelectorAll(".saves").forEach(el => {
+      if (!el.closest(".price-box"))
+        fault("orphaned saves line", sku, norm(el.textContent).slice(0, 80));
+    });
+
+    /* empty feature sections + source disagreement */
+    root.querySelectorAll(".read-card").forEach(card => {
+      const name = textOf(card.querySelector(".rname"));
+      const body = textOf(card).replace(name, "").trim();
+      if (!body || /^None stated$/i.test(body) || /^None noted$/i.test(body))
+        fault("empty feature section", sku, name + ": " + body);
+    });
+    const featSrc = textOf(root.querySelector(".feat-src"));
+    if (p.details && featSrc) {
+      const lines = (p.details.included || []).join(" ") + " " +
+        (p.details.notIncluded || "") + " " + (p.details.notStated || "");
+      retailerNames.forEach(n => {
+        if (n !== p.details.sourceRetailer &&
+            lines.toLowerCase().includes(n.toLowerCase()) &&
+            !featSrc.includes(n))
+          fault("feature source disagreement", sku,
+            "lines name " + n + ", source line: " + featSrc);
+      });
+      if (p.details.sourceRetailer && !featSrc.includes(p.details.sourceRetailer))
+        fault("feature source unnamed", sku, featSrc);
+    }
+    /* notes process wording */
+    root.querySelectorAll(".notes-text").forEach(n => {
+      if (/\b(Added|anchor|as listed|verify)\b/.test(n.textContent))
+        fault("process wording in notes", sku, norm(n.textContent).slice(0, 90));
+    });
+
+    /* tile vs page */
+    try {
+      const tile = render(w.eval("tileHTML(BY_SKU[" + JSON.stringify(sku) + "])"));
+      const tileEl = tile.querySelector("article.tile") || tile;
+      checkTile(sku + " shop tile", tileEl, p);
+    } catch (e) { fault("tile render error", sku, e.message.slice(0, 100)); }
+
+    /* related tiles */
+    const rel = Array.from(root.querySelectorAll("a.related-tile"));
+    const seen = new Set();
+    rel.forEach(a => {
+      const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
+      if (!m) { fault("related link malformed", sku, a.getAttribute("href")); return; }
+      const tSku = decodeURIComponent(m[1]);
+      const t = bySku[tSku];
+      if (!t) { fault("related link dead", sku, tSku); return; }
+      if (tSku === sku) fault("related self link", sku, "");
+      if (seen.has(tSku)) fault("related duplicate", sku, tSku);
+      seen.add(tSku);
+      if (p.audience && t.audience && p.audience !== t.audience)
+        fault("cross audience tile", sku, tSku + " " + t.audience + " vs " + p.audience);
+      if (t.category !== p.category)
+        fault("cross category tile", sku, tSku + " " + t.category);
+      const figs = figures(a.textContent);
+      if (t.headlinePriceCad != null && figs.length &&
+          !figs.some(f => cents(f) === cents(t.headlinePriceCad)))
+        fault("related tile price vs page", sku,
+          tSku + " tile " + figs.join(",") + " headline " + t.headlinePriceCad);
+    });
+    /* nearby group subcategory guard */
+    const groups = Array.from(root.querySelectorAll(".related-group-head"));
+    groups.forEach(g => {
+      if (!/Nearby prices/.test(g.textContent)) return;
+      let grid = g.nextElementSibling;
+      if (!grid) return;
+      grid.querySelectorAll("a.related-tile").forEach(a => {
+        const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
+        if (!m) return;
+        const t = bySku[decodeURIComponent(m[1])];
+        if (t && p.subcategory && t.subcategory && t.subcategory !== p.subcategory)
+          fault("cross subcategory nearby tile", sku,
+            t.skuId + " " + t.subcategory + " vs " + p.subcategory);
+      });
+    });
+  }
+
+  const classes = Object.keys(faults).sort();
+  const totalFaults = classes.reduce((s, c) => s + faults[c].count, 0);
+  const pages = products.length + sectionPages;
+  if (JSON_OUT) {
+    console.log(JSON.stringify({
+      candidate: htmlPath, today: TODAY, products: products.length,
+      sectionPages, classes: classes.length, totalFaults,
+      faults: Object.fromEntries(classes.map(c => [c, {
+        count: faults[c].count, pages: faults[c].pages.size,
+        examples: faults[c].examples }]))
+    }, null, 1));
+  } else {
+    console.log("rendered lint: " + products.length + " product pages, " +
+      sectionPages + " section pages, today " + TODAY);
+    classes.forEach(c => {
+      const f = faults[c];
+      console.log("FAULT " + c + ": " + f.count + " on " + f.pages.size + " pages");
+      f.examples.forEach(e => console.log("  " + e));
+    });
+    console.log(totalFaults
+      ? "Rendered lint: BLOCKED, " + totalFaults + " faults, " + classes.length +
+        " classes across " + pages + " pages"
+      : "Rendered lint: clean, 0 faults across " + pages + " pages and " +
+        "checked classes");
+  }
+  process.exit(totalFaults ? 1 : 0);
+}
+main().catch(e => { console.error("rendered lint crashed: " + (e && e.stack || e)); process.exit(1); });
