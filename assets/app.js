@@ -831,18 +831,69 @@ function termsBlockHTML(terms, keys){
 function retailerTermsHTML(r){
   return termsBlockHTML(RETAILER_TERMS[r.retailerId], TERM_CARD_KEYS);
 }
-/* The headline block's terms: the featured store's price match line
-   when it carries one, and the Terms checked line. The short returns
-   line renders in every store row of the price table, under its
-   shipping line (see shortReturnsHTML below). */
-function featuredTermsHTML(retailerName){
+/* The headline block's terms: one short price match line for the
+   featured store when it carries one, and the Terms checked line.
+   The full recorded price match paragraph never sits above the Buy
+   button; it stays in RETAILER_TERMS and powers the Retailers page.
+   The short returns line renders in every store row of the price
+   table, under its shipping line (see shortReturnsHTML below).
+
+   Golf Town's own terms, recorded Dec 10, 2026: products ending in
+   .87 and .92 are not eligible for exchange or return, and the
+   one-time price adjustment exclusions include .87 and .92
+   products. A featured Golf Town price ending in .87 or .92 must
+   not carry a price match line advertising protection the purchase
+   does not have; the final sale line states the exclusion plainly
+   instead, and it is suppressed only where the product facts as
+   rendered (Notes, or the Features cards that replace them)
+   already state final sale for Golf Town. A qualifying featured
+   Golf Town price carries the one line form below. Every other
+   retailer's line is shortened the same way, from its own recorded
+   terms, with no exclusion invented for it. */
+var PRICE_MATCH_SHORT = {
+  "sport-chek": "in store only, before purchase or within 15 days, against a lower advertised Canadian price from an authorized retailer in Canada for the same item; exclusions apply, including limited-time offers, flash sales and closeout items.",
+  "sporting-life": "one-time price adjustment within 14 days for online purchases, and matching against an authorized Canadian retailer with a physical store in the ship-to province; exclusions apply, including limited-time savings events and closeouts.",
+  "canadian-tire": "no price match commitment is stated.",
+  "decathlon": "one-time price adjustment if Decathlon marks the item down within 14 days of purchase; no competitor price match is stated.",
+  "canadian-pro-shop-online": "match or beat a competitor's advertised price on an identical item, shipping considered, and 30-day price protection on its own site; exclusions apply, including clearance, promo codes and discontinued lines.",
+  "cobra-puma-ca": "no competitor price match is stated; if its own price drops within 7 days of purchase, the difference is refunded.",
+  "ernies-sports-experts": "product pages carry a Price Guarantee banner; no price match terms are stated."
+};
+function featuredTermsHTML(retailerName, featuredPriceCad, product){
   var r = RETAILER_BY_NAME[retailerName];
   if(!r) return "";
   var terms = RETAILER_TERMS[r.retailerId];
   if(!terms || (!terms.returns && !terms.priceMatch)) return "";
   var lines = "";
-  if(terms.priceMatch){
-    lines += '<p class="term-line"><strong>Price match:</strong> ' + esc(terms.priceMatch) + '</p>';
+  if(r.retailerId === "golf-town" && featuredPriceCad != null){
+    var ending = cents(featuredPriceCad) % 100;
+    if(ending === 87 || ending === 92){
+      /* Suppression reads the facts as rendered: the Notes section
+         when it renders, or the Features cards when they replace
+         it. A final sale stated only in a Notes field the Features
+         cards hide does not suppress the line. */
+      var d = product && product.details;
+      var hasFeatures = !!(d && (d.included.length > 0 ||
+        d.notIncluded !== "" || d.notStated !== ""));
+      var renderedFacts = hasFeatures
+        ? d.included.join(" ") + " " + d.notIncluded + " " + d.notStated
+        : ((product && product.notes) || "");
+      var notesStateFinalSale = /golf town[^.]*final sale|final sale[^.]*golf town/i
+        .test(renderedFacts);
+      if(!notesStateFinalSale){
+        lines += '<p class="term-line"><strong>Golf Town final sale:</strong> ' +
+          'prices ending in .87 or .92 are excluded from price adjustment and returns.</p>';
+      }
+    } else if(terms.priceMatch){
+      lines += '<p class="term-line"><strong>Price match:</strong> ' +
+        'one-time price adjustment within 30 days if Golf Town or an authorized ' +
+        'Canadian retailer with physical stores lists it lower; exclusions apply, ' +
+        'including clearance and limited-time promotions.</p>';
+    }
+  } else if(terms.priceMatch){
+    var short = PRICE_MATCH_SHORT[r.retailerId];
+    lines += '<p class="term-line"><strong>Price match:</strong> ' +
+      esc(short || terms.priceMatch) + '</p>';
   }
   return '<div class="terms">' + lines + '<p class="term-checked">' + esc(retailerName) + ' terms checked ' + esc(terms.checked || "Nov 30, 2026") + '.</p></div>';
 }
@@ -2648,30 +2699,54 @@ function historyLegendSwatch(i, color){
     (dash ? ' stroke-dasharray="' + dash + '"' : '') + '></line>' +
     historyMarker(i, 13, 5, color) + '</svg>';
 }
-/* The recorded prices axis is a round scale, never a store price:
-   the step is a clean 1, 2 or 5 times a power of ten sized to the
-   price range (at least a dollar on a product over $20, so a few
-   cents between stores never becomes the scale), the axis minimum
-   and maximum round outward to that step, and every label between
-   them is a step value. Whole dollar labels print with no cents. */
+/* The recorded prices axis is a round scale tight to the data,
+   never a store price and never a $0 baseline the data does not
+   approach: the step is the smallest clean 1, 2 or 5 times a power
+   of ten that covers a quarter of the price range (at least a
+   dollar on a product over $20, so a few cents between stores
+   never becomes the scale), the axis minimum and maximum round
+   outward to that step, and each end then pads by a full step
+   unless the nearest point already clears it by a quarter step,
+   so no point sits on the edge of the chart. A single price, or
+   every read at one price, scales to a step near one percent of
+   that price. Every label is a step value; whole dollar labels
+   print with no cents. */
 function historyAxis(minP, maxP){
   var span = maxP - minP;
-  var target = span > 0 ? span / 3 : Math.max(maxP * 0.04, 0.1);
+  /* A range of a few cents on a high price still scales to the
+     price, not to the cents: the target never falls below half a
+     percent of the top price. One price alone targets one percent. */
+  var target = span > 0 ? Math.max(span / 4, maxP * 0.005)
+    : Math.max(maxP * 0.01, 0.1);
   var pow = Math.pow(10, Math.floor(Math.log10(target)));
   var norm = target / pow;
   var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * pow;
   var minStep = maxP >= 20 ? 1 : maxP >= 5 ? 0.5 : 0.1;
   if(step < minStep) step = minStep;
   function clean(v){ return Math.round(v * 100) / 100; }
-  var lo = clean(Math.floor(minP / step) * step);
-  var hi = clean(Math.ceil(maxP / step) * step);
-  if(lo >= minP) lo = clean(lo - step);
-  if(hi <= maxP) hi = clean(hi + step);
-  if(lo < 0) lo = 0;
-  var ticks = [];
-  for(var v = lo; v <= hi + step / 2; v = clean(v + step)) ticks.push(clean(v));
-  if(ticks.length === 2) ticks.splice(1, 0, clean((lo + hi) / 2));
-  return { lo:lo, hi:hi, ticks:ticks };
+  function bounds(s){
+    var lo = clean(Math.floor(minP / s) * s);
+    var hi = clean(Math.ceil(maxP / s) * s);
+    if(minP - lo < s / 4) lo = clean(lo - s);
+    if(hi - maxP < s / 4) hi = clean(hi + s);
+    if(lo < 0) lo = 0;
+    if(hi <= lo) hi = clean(lo + s);
+    var ticks = [];
+    for(var v = lo; v <= hi + s / 2; v = clean(v + s)) ticks.push(clean(v));
+    return { lo:lo, hi:hi, ticks:ticks };
+  }
+  step = clean(step);
+  var axis = bounds(step);
+  /* At least three labels: drop to the next clean step below and
+     recompute, rather than printing a midpoint off the scale. */
+  while(axis.ticks.length < 3 && step > minStep){
+    var p = Math.pow(10, Math.floor(Math.log10(step)));
+    var m = Math.round(step / p);
+    step = clean(m === 1 ? 5 * p / 10 : m === 2 ? p : 2 * p);
+    if(step < minStep) step = minStep;
+    axis = bounds(step);
+  }
+  return axis;
 }
 function historyTickMoney(v){
   if(Math.round(v * 100) % 100 === 0){
@@ -2712,15 +2787,9 @@ function historyChartSVG(byStore, storeOrder, lowest, priced){
     if(r.priceCad < minP) minP = r.priceCad;
     if(r.priceCad > maxP) maxP = r.priceCad;
   });
-  if(priced.length === 1){
-    var r0 = priced[0];
-    var c0 = HISTORY_COLORS[storeOrder.indexOf(r0.retailer) % HISTORY_COLORS.length];
-    return '<svg class="ph-chart" viewBox="0 0 680 108" role="img" aria-label="' +
-      esc("One recorded price: " + money(r0.priceCad) + " at " + r0.retailer + ", read " + fmtDate(r0.readDate) + ".") + '">' +
-      '<circle cx="46" cy="54" r="10" fill="none" stroke="#C8102E" stroke-width="2"></circle>' +
-      '<circle cx="46" cy="54" r="4.5" fill="' + c0 + '"></circle>' +
-      '</svg>';
-  }
+  /* A single recorded price draws on the same tight axis as every
+     other series, centred on its date, never a bare dot with no
+     scale and never a $0 baseline. */
   var W = 680, H = 264, L = 66, R = 14, T = 16, B = 30;
   var iw = W - L - R, ih = H - T - B;
   var minD = dayNum(minIso), maxD = dayNum(maxIso), spanD = maxD - minD;
@@ -2730,7 +2799,8 @@ function historyChartSVG(byStore, storeOrder, lowest, priced){
   function Y(v){ return T + (hiP - v) / (hiP - loP) * ih; }
   function pt(x, y){ return x.toFixed(1) + "," + y.toFixed(1); }
   var s = '<svg class="ph-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-    esc("Step chart of recorded prices by store, " + fmtDate(minIso) + " to " + fmtDate(maxIso) +
+    esc("Step chart of recorded prices by store, " +
+      (minIso === maxIso ? fmtDate(minIso) : fmtDate(minIso) + " to " + fmtDate(maxIso)) +
       ". Lowest price we have ever recorded: " +
       lowestEverText(lowest, byStore[lowest.retailer] || [lowest])) + '">';
   axis.ticks.forEach(function(v){
@@ -2739,9 +2809,13 @@ function historyChartSVG(byStore, storeOrder, lowest, priced){
       '" stroke="#E3DCC8" stroke-width="1"></line>' +
       '<text x="' + (L - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + esc(historyTickMoney(v)) + '</text>';
   });
-  s += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '" stroke="#E3DCC8" stroke-width="1"></line>' +
-    '<text x="' + L + '" y="' + (H - 8) + '">' + esc(fmtDay(minIso)) + '</text>' +
-    '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(fmtDay(maxIso)) + '</text>';
+  s += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '" stroke="#E3DCC8" stroke-width="1"></line>';
+  if(minIso === maxIso){
+    s += '<text x="' + (L + iw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(fmtDay(minIso)) + '</text>';
+  } else {
+    s += '<text x="' + L + '" y="' + (H - 8) + '">' + esc(fmtDay(minIso)) + '</text>' +
+      '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(fmtDay(maxIso)) + '</text>';
+  }
   storeOrder.forEach(function(name, i){
     var reads = byStore[name];
     if(!reads.length) return;
@@ -3202,30 +3276,15 @@ function productHTML(skuId){
        was price (no basis above the current price). */
     var unsupportedWas = current.wasPriceCad != null &&
       p.unsupportedWasRetailers.indexOf(retailer) !== -1;
+    /* Every store card whose was price is above its price shows the
+       SAVES figure, whole dollars, with no exception for a large
+       saving resting on a single read: the was price prints on the
+       card, so the saving against it prints too, or the card states
+       two figures and withholds their difference. The single read
+       big drop guard still governs the drop flag and the drop claim
+       (see computeFlag); it does not blank this card's arithmetic. */
     var savingCad = (basis != null && basis > current.priceCad)
       ? Math.round((basis - current.priceCad) * 100) / 100 : 0;
-    /* Single read big drop guard (Troy, approved Nov 24, 2026): a
-       saving of 40 percent or more against this store's basis does
-       not show while this store's current price has been read on
-       only one date in the record; a second read at the same price
-       confirms it, and the saving then shows as before. The price,
-       its was figure, and its read date still print exactly as
-       recorded; only the saving waits, matching the drop flag for
-       the same product. */
-    if(savingCad > 0 && basis != null && current.priceCad != null){
-      var currentCents = Math.round(current.priceCad * 100);
-      var basisCents = Math.round(basis * 100);
-      var datesAtPrice = {};
-      storeReads.forEach(function(r){
-        if(r.priceCad != null && Math.round(r.priceCad * 100) === currentCents){
-          datesAtPrice[r.readDate] = true;
-        }
-      });
-      if((basisCents - currentCents) * 100 >= 40 * basisCents &&
-        Object.keys(datesAtPrice).length <= 1){
-        savingCad = 0;
-      }
-    }
     var productUrl = current.productUrl || "";
     if(!productUrl){
       newestFirst.forEach(function(r){ if(!productUrl && r.productUrl) productUrl = r.productUrl; });
@@ -3309,7 +3368,7 @@ function productHTML(skuId){
       h += '<p class="delivered-line">' + deliveredText(featuredDelivered) + '</p>';
     }
     if(featuredRow){
-      h += featuredTermsHTML(featuredRow.retailer);
+      h += featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p);
     }
     if(p.cheaperOosRetailer){
       h += '<p class="offer-line">Cheaper at ' + esc(p.cheaperOosRetailer) + ', ' +
@@ -3358,6 +3417,62 @@ function productHTML(skuId){
     featuredRow.saleEndDate >= TODAY_TORONTO){
     h += '<p class="sale-end-line">Sale ends ' + fmtFullDate(featuredRow.saleEndDate) + '.</p>';
   }
+
+  /* Notes and Features render with the product facts, above the
+     Prices by store section: what this product is comes before the
+     store table and the price history chart. */
+  /* Notes as rendered: when a comparison row on this page already
+     shows a sale end, a leading "Sale ends <date>." sentence in the
+     note states the same fact twice, so it drops at render and the
+     rest of the note stands exactly as recorded. When the note is
+     only that sentence, no Notes section renders. */
+  var anyRowSaleEnd = storeRows.some(function(r){ return r.saleEndDate !== ""; });
+  var displayNote = p.notes || "";
+  if(anyRowSaleEnd){
+    displayNote = displayNote.replace(/^Sale ends [^.]*\.\s*/i, "").trim();
+  }
+  /* When the Features cards render for this product, they carry
+     the same build facts the note states, so the Notes section drops
+     and the facts print once, in the cards. A product with no Features
+     keeps its Notes section as recorded. */
+  var hasFeatures = !!(p.details && (p.details.included.length > 0 || p.details.notIncluded !== "" || p.details.notStated !== ""));
+  if(displayNote && !hasFeatures){
+    var noteSegments = splitNoteSegments(displayNote);
+    /* When the price box above already prints the Build line, the
+       note's Included segment states the same build facts a second
+       time, so it drops; Not included and Not stated segments stand
+       as recorded, and a note that was only an Included segment
+       leaves no Notes section at all. */
+    if(buildLine && noteSegments){
+      noteSegments = noteSegments.filter(function(seg){
+        return seg.indexOf("Included:") !== 0;
+      });
+    }
+    if(!noteSegments || noteSegments.length){
+      h += '<section class="block" aria-label="Notes">' +
+        sectionHead("Notes") +
+        (noteSegments
+          ? noteSegments.map(function(seg){ return '<p class="notes-text">' + esc(seg) + '</p>'; }).join("")
+          : '<p class="notes-text">' + esc(displayNote) + '</p>') +
+        '</section>';
+    }
+  }
+
+  if(hasFeatures){
+    var dsrc = esc(p.details.sourceRetailer) + ', read ' + fmtDate(p.details.sourceDate) + '.';
+    h += '<section class="block" aria-label="Features">' +
+      sectionHead("Features", "As stated on the retailer page.") +
+      '<div class="read-cards">' +
+      '<div class="read-card"><p class="rname">INCLUDED</p><ul class="feat-list">' +
+      p.details.included.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
+      '</ul></div>' +
+      '<div class="read-card"><p class="rname">NOT INCLUDED</p>' +
+      '<p class="feat-text">' + esc(p.details.notIncluded) + '</p></div>' +
+      '<div class="read-card"><p class="rname">NOT STATED</p>' +
+      '<p class="feat-text">' + esc(p.details.notStated) + '</p></div>' +
+      '</div><p class="feat-src">' + dsrc + '</p></section>';
+  }
+
 
   h += '<section class="block" aria-label="Prices by store">' +
     sectionHead("Prices by store");
@@ -3458,58 +3573,6 @@ function productHTML(skuId){
   }
   h += '<p class="verify-line">' + VERIFY_LINE + '</p>';
   h += scorecardLineHTML(p);
-
-  /* Notes as rendered: when a comparison row on this page already
-     shows a sale end, a leading "Sale ends <date>." sentence in the
-     note states the same fact twice, so it drops at render and the
-     rest of the note stands exactly as recorded. When the note is
-     only that sentence, no Notes section renders. */
-  var anyRowSaleEnd = storeRows.some(function(r){ return r.saleEndDate !== ""; });
-  var displayNote = p.notes || "";
-  if(anyRowSaleEnd){
-    displayNote = displayNote.replace(/^Sale ends [^.]*\.\s*/i, "").trim();
-  }
-  /* When the Features cards below render for this product, they carry
-     the same build facts the note states, so the Notes section drops
-     and the facts print once, in the cards. A product with no Features
-     keeps its Notes section as recorded. */
-  var hasFeatures = !!(p.details && (p.details.included.length > 0 || p.details.notIncluded !== "" || p.details.notStated !== ""));
-  if(displayNote && !hasFeatures){
-    var noteSegments = splitNoteSegments(displayNote);
-    /* When the price box above already prints the Build line, the
-       note's Included segment states the same build facts a second
-       time, so it drops; Not included and Not stated segments stand
-       as recorded, and a note that was only an Included segment
-       leaves no Notes section at all. */
-    if(buildLine && noteSegments){
-      noteSegments = noteSegments.filter(function(seg){
-        return seg.indexOf("Included:") !== 0;
-      });
-    }
-    if(!noteSegments || noteSegments.length){
-      h += '<section class="block" aria-label="Notes">' +
-        sectionHead("Notes") +
-        (noteSegments
-          ? noteSegments.map(function(seg){ return '<p class="notes-text">' + esc(seg) + '</p>'; }).join("")
-          : '<p class="notes-text">' + esc(displayNote) + '</p>') +
-        '</section>';
-    }
-  }
-
-  if(hasFeatures){
-    var dsrc = esc(p.details.sourceRetailer) + ', read ' + fmtDate(p.details.sourceDate) + '.';
-    h += '<section class="block" aria-label="Features">' +
-      sectionHead("Features", "As stated on the retailer page.") +
-      '<div class="read-cards">' +
-      '<div class="read-card"><p class="rname">INCLUDED</p><ul class="feat-list">' +
-      p.details.included.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
-      '</ul></div>' +
-      '<div class="read-card"><p class="rname">NOT INCLUDED</p>' +
-      '<p class="feat-text">' + esc(p.details.notIncluded) + '</p></div>' +
-      '<div class="read-card"><p class="rname">NOT STATED</p>' +
-      '<p class="feat-text">' + esc(p.details.notStated) + '</p></div>' +
-      '</div><p class="feat-src">' + dsrc + '</p></section>';
-  }
 
   h += relatedHTML(p);
 
