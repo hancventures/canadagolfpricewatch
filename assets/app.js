@@ -893,8 +893,8 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product){
   var terms = RETAILER_TERMS[r.retailerId];
   if(!terms || (!terms.returns && !terms.priceMatch)) return "";
   var lines = "";
-  if(r.retailerId === "golf-town" && featuredPriceCad != null){
-    var ending = cents(featuredPriceCad) % 100;
+  if(r.retailerId === "golf-town"){
+    var ending = featuredPriceCad != null ? cents(featuredPriceCad) % 100 : null;
     if(ending === 87 || ending === 92){
       /* Suppression reads the facts as rendered: the Notes section
          when it renders, or the Features cards when they replace
@@ -916,10 +916,13 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product){
       lines += '<p class="term-line"><strong>Price match:</strong> ' +
         '30-day adjustment. Exclusions apply.</p>';
     }
-  } else if(terms.priceMatch){
-    var short = PRICE_MATCH_SHORT[r.retailerId];
+  } else if(terms.priceMatch && PRICE_MATCH_SHORT[r.retailerId]){
+    /* Short form only, never the full recorded paragraph: a
+       retailer with no short form recorded renders no price match
+       line in the box rather than the paragraph (trim pass,
+       Dec 11, 2026). The full terms stay on the Retailers page. */
     lines += '<p class="term-line"><strong>Price match:</strong> ' +
-      esc(short || terms.priceMatch) + '</p>';
+      esc(PRICE_MATCH_SHORT[r.retailerId]) + '</p>';
   }
   return '<div class="terms">' + lines + '<p class="term-checked">' + esc(retailerName) + ' terms checked ' + esc(terms.checked || "Nov 30, 2026") + '.</p></div>';
 }
@@ -3086,11 +3089,18 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
       p.cheaperOosRetailer + " is recorded out of stock.";
   }
   var lowestEver = null;
+  var distinctPrices = {};
   p.reads.forEach(function(r){
     if(r.priceCad == null) return;
+    distinctPrices[cents(r.priceCad)] = true;
     if(lowestEver == null || cents(r.priceCad) < cents(lowestEver)) lowestEver = r.priceCad;
   });
-  if(lowestEver != null && cents(lowestEver) === cents(p.lowestPriceCad) &&
+  /* Trim pass (Dec 11, 2026): the lowest ever tail renders only
+     when the record holds more than one distinct price for the
+     product. On a single distinct price the claim is trivial and
+     the tail drops; every other sentence form is unchanged. */
+  if(Object.keys(distinctPrices).length > 1 &&
+     lowestEver != null && cents(lowestEver) === cents(p.lowestPriceCad) &&
      cents(headline) === cents(p.lowestPriceCad)){
     text += " That is the lowest price we have ever recorded for it.";
   }
@@ -3396,10 +3406,29 @@ function productHTML(skuId){
     if(lowestPerBall){
       h += '<p class="per-ball-line">' + lowestPerBall + '</p>';
     }
-    h += '<p class="detail">At ' + esc(featuredRow ? featuredRow.retailer : p.lowestRetailer) + ', read ' +
-      fmtDate(featuredRow ? featuredRow.current.readDate : (p.lowestReadDate || p.readDate)) + '.</p>';
-    if(!panelIsDelivered && featuredDelivered){
+    /* Trim pass (Dec 11, 2026): the answer sentence above the box
+       already names the featured store and its read date in plain
+       words, so the box repeats them only when no answer sentence
+       renders (a split detail load still pending, or a featured
+       row the sentence cannot state). */
+    if(!answer){
+      h += '<p class="detail">At ' + esc(featuredRow ? featuredRow.retailer : p.lowestRetailer) + ', read ' +
+        fmtDate(featuredRow ? featuredRow.current.readDate : (p.lowestReadDate || p.readDate)) + '.</p>';
+    }
+    /* The box delivered line shows only in two cases: the
+       delivered figure differs from the listed headline price, or
+       shipping is not stated and the plain reason shows, in the
+       same words as the featured store card below. An equal
+       figure (free shipping, or shipping included in the price)
+       never prints twice. The store cards keep their delivered
+       lines, figure or plain reason, unchanged. */
+    if(!panelIsDelivered && featuredDelivered &&
+      cents(featuredDelivered.amount) !== cents(p.lowestPriceCad)){
       h += '<p class="delivered-line">' + deliveredText(featuredDelivered) + '</p>';
+    } else if(!panelIsDelivered && featuredRow && !featuredDelivered &&
+      deliveredReasonText(p, featuredRow.retailer, featuredRow.current.priceCad) ===
+        'Delivered: shipping not stated'){
+      h += '<p class="delivered-line">Delivered: shipping not stated</p>';
     }
     if(featuredRow){
       h += featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p);
@@ -3411,22 +3440,21 @@ function productHTML(skuId){
     if(featuredRow && featuredRow.productUrl){
       h += '<div class="buy-wrap"><a class="buy-btn" href="' + esc(featuredRow.productUrl) + '" target="_blank" rel="noreferrer">Buy at ' + esc(featuredRow.retailer) + '</a></div>';
     }
-    /* One savings basis: this line and the featured store card's
-       SAVES state the same basis and figure. Where the featured
-       store states a was price above its price, both use that was;
-       where no was is stated, both use the featured store's
-       recorded high there. The line keeps its drop gate: it is the
-       drop claim, while the card prints its arithmetic either way. */
+    /* One savings basis, was only (trim pass, Dec 11, 2026): this
+       line states the featured store's stated was price and the
+       same figure as the featured store card's SAVES and the tile,
+       or it does not render. The recorded high form is gone from
+       the box; where the featured store states no was price above
+       its price, the box carries no saves line, and the recorded
+       high still stands in the store card's WAS cell and the price
+       history below. The line keeps its drop gate: it is the drop
+       claim, while the card prints its arithmetic either way. */
     if(p.isDrop && featuredRow && featuredRow.savingCad > 0){
       var statedWas = featuredRow.current.wasPriceCad;
       if(statedWas != null && cents(statedWas) > cents(featuredRow.current.priceCad)){
         h += '<p class="saves">Saves ' + moneyWhole(featuredRow.savingCad) +
           ' against the was price of ' + money(statedWas) + ' at ' +
           esc(featuredRow.retailer) + '.</p>';
-      } else {
-        h += '<p class="saves">Saves ' + moneyWhole(featuredRow.savingCad) +
-          ' against the recorded high of ' + money(featuredRow.wasPriceCad) +
-          ' at ' + esc(featuredRow.retailer) + '.</p>';
       }
     }
     if(p.details && p.details.offer){
