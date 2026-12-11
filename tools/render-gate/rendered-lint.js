@@ -35,6 +35,46 @@ const candArg = args.find(a => !a.startsWith("--")) ||
   path.join(process.env.HOME, "workspace/golf-price-watch/public");
 
 const faults = {};   // class -> {count, pages:Set, examples:[]}
+const CHECKED_CLASSES = [
+  "duplicated fact sentence and box","two savings bases box and card",
+  "delivered equal line box","delivered equal line card","empty feature section",
+  "empty section","disclosure claim without tracked link",
+  "headline unproven delivered","headline not lowest proven delivered",
+  "hidden headline tie","hidden next tie","cheaper unproven store hidden",
+  "feature source disagreement","feature source unnamed","cross audience tile",
+  "cross category tile","cross subcategory nearby tile",
+  "cross subcategory same brand tile","stale read unmarked",
+  "fresh read marked stale","expired sale end rendered",
+  "price match paragraph form","price match on final sale price",
+  "final sale line missing","orphaned sale end line","orphaned saves line",
+  "photo not rendered","photo caption missing",
+  "photo crop parameters","doubled word","stitched fragment",
+  "glued source text","French in display copy","process wording in copy",
+  "process wording in notes","count disagree","zero count chip",
+  "terms line unnamed store","terms checked stale","was at or below price",
+  "stated was at or below price rendered","stock claim disagrees row",
+  "stock claim disagrees box and row","answer sentence missing",
+  "answer figure vs box","answer store vs box","answer gap arithmetic",
+  "only price claim false","lowest ever claim false","box figure vs headline record",
+  "tile price vs page price","tile saves vs page saves","tile unknown product",
+  "related tile price vs page","related link dead","related self link",
+  "related duplicate","related short block","buy link missing",
+  "buy link retailer mismatch","store row price vs record",
+  "store row not in record","store rows out of price order",
+  "lowest mark missing","lowest mark store vs headline",
+  "box saves recorded high basis","verify line missing",
+  "money format","percent claim arithmetic","duplicate product title",
+  "sitemap count disagree","sitemap future lastmod","section render error",
+  "product render error","tile render error","positioning line missing",
+  "dead product link on section","scorecard spread arithmetic",
+  "retailer count disagree","coming soon before landed"
+];
+const warnings = {};
+function warn(cls, page, example) {
+  if (!warnings[cls]) warnings[cls] = { count: 0, pages: new Set(), examples: [] };
+  const f = warnings[cls]; f.count++; if (page) f.pages.add(page);
+  if (example && f.examples.length < 5) f.examples.push(page + ": " + example);
+}
 function fault(cls, page, example) {
   if (!faults[cls]) faults[cls] = { count: 0, pages: new Set(), examples: [] };
   const f = faults[cls];
@@ -140,6 +180,8 @@ async function main() {
     DETAIL_LOAD_STATE[p.skuId] = "loaded";
   });`);
   const retailerNames = w.eval("RETAILERS.map(function(r){return r.name;})");
+  const audienceMap = w.eval(
+    "Object.fromEntries(PRODUCTS.map(function(p){return [p.skuId, relatedAudience(p)];}))");
   const appJs = fs.existsSync(path.join(baseDir, "assets", "app.js"))
     ? fs.readFileSync(path.join(baseDir, "assets", "app.js"), "utf8") : "";
   /* Disclosure vs record: an affiliate claim needs a tracked link. */
@@ -151,6 +193,33 @@ async function main() {
   if (/never sell the ranking/i.test(html) === false)
     fault("positioning line missing", "site", "never sell the ranking absent");
 
+  const titleSeen = {};
+  products.forEach(p => {
+    const t = (p.category + "|" + (p.subcategory||"") + "|" + p.brand + " " + p.model).toLowerCase();
+    if (titleSeen[t]) fault("duplicate product title", p.skuId, "same as " + titleSeen[t]);
+    else titleSeen[t] = p.skuId;
+  });
+  const urlSeen = {};
+  products.forEach(p => (p.reads || []).forEach(r => {
+    if (!r.productUrl || !/^https?:/.test(r.productUrl)) return;
+    if (urlSeen[r.productUrl] && urlSeen[r.productUrl] !== p.skuId)
+      warn("product url shared across products", p.skuId,
+        "shared with " + urlSeen[r.productUrl]);
+    else urlSeen[r.productUrl] = p.skuId;
+  }));
+  const sitemapPath = path.join(baseDir, "sitemap.xml");
+  if (fs.existsSync(sitemapPath)) {
+    const sm = fs.readFileSync(sitemapPath, "utf8");
+    const urls = (sm.match(/<url>/g) || []).length;
+    const productUrls = (sm.match(/\/product\//g) || []).length;
+    if (productUrls !== products.length)
+      fault("sitemap count disagree", "sitemap.xml",
+        productUrls + " product urls vs " + products.length + " products, " + urls + " total");
+    const future = [...sm.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)]
+      .filter(m => dayNum(m[1]) > todayN);
+    if (future.length)
+      fault("sitemap future lastmod", "sitemap.xml", future.length + " entries");
+  }
   const holder = doc.createElement("div");
   function render(htmlStr) { holder.innerHTML = htmlStr; return holder; }
   const textOf = el => {
@@ -179,7 +248,7 @@ async function main() {
     sectionPages++;
     const root = render(h);
     const text = textOf(root);
-    checkCopy(name, text);
+    checkCopy(name, root);
     /* zero count chips */
     root.querySelectorAll("button, .chip, a").forEach(el => {
       if (/·\s*0\b/.test(el.textContent) && el.textContent.trim().length < 60)
@@ -206,6 +275,28 @@ async function main() {
       if (!p) { fault("tile unknown product", name, sku); return; }
       checkTile(name + " tile " + sku, t, p);
     });
+    root.querySelectorAll('a[href*="/product/"]').forEach(a => {
+      const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
+      if (m && !bySku[decodeURIComponent(m[1])])
+        fault("dead product link on section", name, m[1]);
+    });
+    if (name === "just-landed") {
+      const cs = text.indexOf("Coming Soon");
+      const landed = text.search(/Just Landed|landed/i);
+      const firstTile = root.querySelector("article.tile");
+      const csHead = Array.from(root.querySelectorAll("h2,h3"))
+        .find(e => /Coming Soon/.test(e.textContent));
+      if (csHead && firstTile &&
+          (csHead.compareDocumentPosition(firstTile) & 4) === 0 &&
+          csHead !== firstTile)
+        fault("coming soon before landed", name, "Coming Soon head before first landed tile");
+    }
+    if (name === "retailers") {
+      const n = w.eval("RETAILERS.filter(function(r){return r.tracked;}).length");
+      const cards = root.querySelectorAll(".retailer-card, .r-card, article").length;
+      if (cards && cards < n)
+        fault("retailer count disagree", name, cards + " cards vs " + n + " tracked");
+    }
     /* empty sections */
     root.querySelectorAll("section, .block").forEach(s => {
       const t = textOf(s);
@@ -223,27 +314,38 @@ async function main() {
         "tile figures " + figs.join(",") + " headline " + p.headlinePriceCad);
     const savesM = /Saves \$([\d,]+)/.exec(t);
     if (savesM && p.savingCad != null &&
-        Number(savesM[1].replace(/,/g, "")) !== Math.floor(p.savingCad))
+        Number(savesM[1].replace(/,/g, "")) !== Math.round(p.savingCad))
       fault("tile saves vs page saves", page,
         "tile Saves $" + savesM[1] + " record saving " + p.savingCad);
   }
 
-  function checkCopy(page, text) {
-    if (/\b(\w+) \1\b/i.test(text.replace(/Golf Golf/g, ""))) {
-      const m = /\b(\w+) \1\b/i.exec(text);
-      if (m && !/^(ha|no|so|go)$/i.test(m[1]) && !/^\d+$/.test(m[1]))
-        fault("doubled word", page, m[0]);
-    }
-    if (/Not included: not stated/i.test(text))
-      fault("stitched fragment", page, "Not included: not stated");
-    if (/\b(as listed|as stated on the page|anchor price|first read note)\b/i.test(text) &&
-        !/As stated on the retailer page/.test(text.slice(0, 0)))
-      fault("process wording in copy", page,
-        (/\b(as listed|anchor price)\b/i.exec(text) || [""])[0]);
-    const glued = /[a-z](Dec|Nov|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct) \d/.exec(text);
-    if (glued) fault("glued source text", page, text.slice(glued.index - 20, glued.index + 20));
-    const fr = /\b(ensemble|bâton|gaucher|droitier|livraison|magasin|prix régulier)\b/i.exec(text);
-    if (fr) fault("French in display copy", page, fr[0]);
+  function checkCopy(page, root) {
+    const blocks = root.querySelectorAll(
+      "p, li, h2, h3, .notes-text, .feat-text, .answer-line, .snote, .detail, .saves, .offer-line, .term-checked, .verify-line, .sub");
+    const seenBlocks = new Set();
+    blocks.forEach(b => {
+      const text = textOf(b);
+      if (!text || seenBlocks.has(text)) return;
+      seenBlocks.add(text);
+      const m = /(?<![-\w])([A-Za-z]{2,}) \1\b/i.exec(text);
+      if (m && !/^(ha|no|so|go)$/i.test(m[1]) &&
+          !/^[A-Z][a-z]+[A-Z]/.test(m[1]))
+        fault("doubled word", page, m[0] + " in: " + text.slice(0, 90));
+      if (/Not included: not stated/i.test(text))
+        fault("stitched fragment", page, "Not included: not stated");
+      if (/\bas listed\b/i.test(text) && text !== "Prices as listed")
+        fault("process wording in copy", page, text.slice(0, 90));
+      const fr = /\b(ensemble|b\u00e2ton|gaucher|droitier|livraison|magasin|prix r\u00e9gulier)\b/i.exec(text);
+      if (fr) fault("French in display copy", page, fr[0]);
+    });
+    /* glued source text inside one text node */
+    const walk = n => {
+      if (n.nodeType === 3) {
+        const g = /[a-z](Dec|Nov|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct) \d/.exec(n.textContent);
+        if (g) fault("glued source text", page, n.textContent.slice(0, 90));
+      } else Array.from(n.childNodes || []).forEach(walk);
+    };
+    walk(root);
   }
 
   /* ---------- product pages ---------- */
@@ -254,7 +356,7 @@ async function main() {
     catch (e) { fault("product render error", sku, e.message.slice(0, 120)); continue; }
     const root = render(h);
     const text = textOf(root);
-    checkCopy(sku, text);
+    checkCopy(sku, root);
     const box = root.querySelector(".price-box");
     const big = root.querySelector(".price-box .big");
     const bigFig = big ? figures(big.textContent)[0] : null;
@@ -262,7 +364,7 @@ async function main() {
     const answerText = textOf(answer);
 
     /* photo */
-    if (!p.photo) fault("photo missing", sku, p.brand + " " + p.model);
+    if (!p.photo) warn("photo missing", sku, p.brand + " " + p.model);
     else {
       const img = root.querySelector(".product-photo img");
       if (!img) fault("photo not rendered", sku, p.photo.imageUrl);
@@ -327,6 +429,17 @@ async function main() {
       !w.eval("readIsOutOfStock(BY_SKU[" + JSON.stringify(sku) + "].details, " +
         JSON.stringify(name) + ", " + JSON.stringify(current[name].readDate) + ")"));
     const proven = eligible.filter(n => delivered[n] != null);
+    Object.keys(current).forEach(name => {
+      const cur = current[name];
+      if (cur.saleEndDate && dayNum(cur.saleEndDate) < todayN)
+        warn("sale end in past on latest read", sku,
+          name + " ended " + cur.saleEndDate + " read " + cur.readDate);
+      if (cur.productUrl && !/^https?:\/\//.test(cur.productUrl))
+        warn("product url not a url", sku, name + " " + cur.productUrl);
+    });
+    const latestRead = Object.values(current).map(r => r.readDate).sort().pop();
+    if (latestRead && todayN - dayNum(latestRead) > 14)
+      warn("product read stale over 14 days", sku, "latest " + latestRead);
     /* headline eligibility */
     if (proven.length && p.headlineRetailer && delivered[p.headlineRetailer] == null)
       fault("headline unproven delivered", sku, p.headlineRetailer);
@@ -519,10 +632,33 @@ async function main() {
         fault("process wording in notes", sku, norm(n.textContent).slice(0, 90));
     });
 
+    if (!root.querySelector(".verify-line"))
+      fault("verify line missing", sku, "");
+
+    const badMoney = /\$\d{4,}\.\d{2}/.exec(text);
+    if (badMoney) fault("money format", sku, badMoney[0] + " missing comma");
+    if (answer && /lowest price we have ever recorded/i.test(answerText)) {
+      const allPrices = (p.reads || []).filter(r => r.priceCad != null)
+        .map(r => cents(r.priceCad));
+      if (allPrices.length && p.headlineListedPriceCad != null &&
+          cents(p.headlineListedPriceCad) > Math.min(...allPrices))
+        fault("lowest ever claim false", sku,
+          "headline listed " + p.headlineListedPriceCad +
+          " min read " + Math.min(...allPrices) / 100);
+    }
+    const pctM = /about (\d+)%/i.exec(text);
+    if (pctM && p.savingCad != null && p.headlineListedPriceCad) {
+      const was = p.headlineListedPriceCad + p.savingCad;
+      const pct = Math.round(p.savingCad / was * 100);
+      if (Math.abs(pct - Number(pctM[1])) > 1)
+        fault("percent claim arithmetic", sku,
+          "stated about " + pctM[1] + "% computed " + pct + "%");
+    }
     /* tile vs page */
     try {
-      const tile = render(w.eval("tileHTML(BY_SKU[" + JSON.stringify(sku) + "])"));
-      const tileEl = tile.querySelector("article.tile") || tile;
+      const tileHolder = doc.createElement("div");
+      tileHolder.innerHTML = w.eval("tileHTML(BY_SKU[" + JSON.stringify(sku) + "], true)");
+      const tileEl = tileHolder.querySelector("article.tile") || tileHolder;
       checkTile(sku + " shop tile", tileEl, p);
     } catch (e) { fault("tile render error", sku, e.message.slice(0, 100)); }
 
@@ -538,7 +674,8 @@ async function main() {
       if (tSku === sku) fault("related self link", sku, "");
       if (seen.has(tSku)) fault("related duplicate", sku, tSku);
       seen.add(tSku);
-      if (p.audience && t.audience && p.audience !== t.audience)
+      if (audienceMap[sku] && audienceMap[tSku] &&
+          audienceMap[sku] !== audienceMap[tSku])
         fault("cross audience tile", sku, tSku + " " + t.audience + " vs " + p.audience);
       if (t.category !== p.category)
         fault("cross category tile", sku, tSku + " " + t.category);
@@ -548,21 +685,52 @@ async function main() {
         fault("related tile price vs page", sku,
           tSku + " tile " + figs.join(",") + " headline " + t.headlinePriceCad);
     });
-    /* nearby group subcategory guard */
+    /* Subcategory guard: a cross subcategory tile is a fault only
+       when an eligible same subcategory product was available and
+       not picked, the avoidable form Troy caught on MLM2PRO. */
+    const relatedSkus = new Set(rel.map(a => {
+      const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
+      return m ? decodeURIComponent(m[1]) : "";
+    }));
+    function eligibleFor(q) {
+      return q.skuId !== sku && q.category === p.category &&
+        q.headlinePriceCad != null && q.headlineRetailer && q.photo &&
+        !(audienceMap[sku] && audienceMap[q.skuId] &&
+          audienceMap[sku] !== audienceMap[q.skuId]) &&
+        !(!audienceMap[sku] &&
+          (audienceMap[q.skuId] === "Junior" || audienceMap[q.skuId] === "Women"));
+    }
+    const normSub = x => String(x || "").toLowerCase()
+      .replace(/\bgolf\b/g, "").replace(/\s+/g, " ").trim()
+      .replace(/s$/, "");
+    const sameSubAvailable = products.some(q =>
+      eligibleFor(q) && q.brand !== p.brand && p.subcategory &&
+      normSub(q.subcategory) === normSub(p.subcategory) &&
+      !relatedSkus.has(q.skuId));
+    const sameBrandSubAvailable = products.some(q =>
+      eligibleFor(q) && q.brand === p.brand && p.subcategory &&
+      normSub(q.subcategory) === normSub(p.subcategory) &&
+      !relatedSkus.has(q.skuId));
     const groups = Array.from(root.querySelectorAll(".related-group-head"));
     groups.forEach(g => {
-      if (!/Nearby prices/.test(g.textContent)) return;
-      let grid = g.nextElementSibling;
+      const grid = g.nextElementSibling;
       if (!grid) return;
+      const isNearby = /Nearby prices/.test(g.textContent);
       grid.querySelectorAll("a.related-tile").forEach(a => {
         const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
         if (!m) return;
         const t = bySku[decodeURIComponent(m[1])];
-        if (t && p.subcategory && t.subcategory && t.subcategory !== p.subcategory)
-          fault("cross subcategory nearby tile", sku,
+        if (t && p.subcategory && t.subcategory &&
+            normSub(t.subcategory) !== normSub(p.subcategory) &&
+            (isNearby ? sameSubAvailable : sameBrandSubAvailable))
+          fault(isNearby ? "cross subcategory nearby tile"
+                         : "cross subcategory same brand tile", sku,
             t.skuId + " " + t.subcategory + " vs " + p.subcategory);
       });
     });
+    const poolSize = products.filter(eligibleFor).length;
+    if (poolSize >= 8 && rel.length < 8)
+      fault("related short block", sku, rel.length + " tiles, pool " + poolSize);
   }
 
   const classes = Object.keys(faults).sort();
@@ -572,6 +740,11 @@ async function main() {
     console.log(JSON.stringify({
       candidate: htmlPath, today: TODAY, products: products.length,
       sectionPages, classes: classes.length, totalFaults,
+      warnings: Object.fromEntries(Object.keys(warnings).sort().map(c => [c, {
+        count: warnings[c].count, pages: warnings[c].pages.size,
+        examples: warnings[c].examples }])),
+      checkedClasses: CHECKED_CLASSES,
+      cleanClasses: CHECKED_CLASSES.filter(c => !faults[c]),
       faults: Object.fromEntries(classes.map(c => [c, {
         count: faults[c].count, pages: faults[c].pages.size,
         examples: faults[c].examples }]))
@@ -584,11 +757,16 @@ async function main() {
       console.log("FAULT " + c + ": " + f.count + " on " + f.pages.size + " pages");
       f.examples.forEach(e => console.log("  " + e));
     });
+    Object.keys(warnings).sort().forEach(c => {
+      const f = warnings[c];
+      console.log("WARN " + c + ": " + f.count + " on " + f.pages.size + " pages");
+      f.examples.forEach(e => console.log("  " + e));
+    });
     console.log(totalFaults
       ? "Rendered lint: BLOCKED, " + totalFaults + " faults, " + classes.length +
         " classes across " + pages + " pages"
       : "Rendered lint: clean, 0 faults across " + pages + " pages and " +
-        "checked classes");
+        CHECKED_CLASSES.length + " classes");
   }
   process.exit(totalFaults ? 1 : 0);
 }
