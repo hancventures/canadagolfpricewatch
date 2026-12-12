@@ -65,7 +65,7 @@
 
   /* Back to top */
   .to-top{
-    position:fixed;right:20px;bottom:calc(max(20px, env(safe-area-inset-bottom)) + var(--vvb, 0px));z-index:40;
+    position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + var(--vvb, 0px));z-index:40;
     width:48px;height:48px;border-radius:50%;background:var(--green);
     display:none;align-items:center;justify-content:center;
     box-shadow:0 8px 20px rgba(0,0,0,.28);
@@ -503,8 +503,12 @@
   /* Recorded low sparkline (Dec 12, 2026): visible in the Summary
      without a tap, full width of the summary, 64px tall. */
   .ph-spark{margin-top:12px;border:1px solid var(--border);background:#fff;padding:10px 12px}
-  .ph-spark-label{margin:0;font-family:var(--sans);font-size:13px;line-height:1.55}
-  .ph-spark-svg{display:block;width:100%;height:64px;margin-top:6px}
+  .ph-spark-svg{display:block;width:100%;height:64px}
+  .ph-spark-ends{
+    display:flex;justify-content:space-between;gap:16px;margin-top:6px;
+    font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--dim);
+  }
+  .ph-spark-ends span:last-child{text-align:right}
   .ph-chart{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--border);background:#fff}
   .ph-chart text{font-family:var(--sans);font-size:11px;fill:var(--dim)}
   .ph-chart .ph-chart-big{font-size:14px;fill:var(--text)}
@@ -687,6 +691,13 @@
   section.block.related-block{padding-top:36px}
   .related-group-head{margin:24px 0 0;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
   .related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+  @media(max-width:767px){
+    /* An odd related grid never leaves a half width orphan: the
+       last tile spans both phone columns, and equal row tracks
+       keep it the same height as the row above. */
+    .related-grid{grid-auto-rows:1fr}
+    .related-grid>.related-tile:last-child:nth-child(odd){grid-column:1/-1}
+  }
   @media(min-width:1024px){.related-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .related-tile{display:flex;flex-direction:column;border:1px solid var(--border);background:#fff;text-decoration:none;color:var(--text)}
   .related-tile:hover{border-color:var(--brass)}
@@ -840,4 +851,77 @@
   }
   @media(prefers-reduced-motion:reduce){
     .sticky-buy{transition:none}
+  }
+
+  /* Larger text phone pass (Dec 12, 2026): at phone widths, and
+     at the roughly 320 CSS px layout larger text produces, the
+     masthead nav stands in one scrollable row and the full nav
+     never sticks; store rows share one header row with compact
+     cells; the product photo frame narrows and grows slightly
+     taller so the subject fills more of it, whole, with Buy
+     still on the first screen. Desktop stands as it was. */
+  .cell-empty{display:none}
+  @media(max-width:767px){
+    .slim{display:none!important}
+    .masthead{flex-direction:column;align-items:stretch;gap:6px;padding:10px 0 4px}
+    .brand{gap:10px;min-width:0}
+    .brand svg{width:36px;height:36px;flex:none}
+    .brand .name{font-size:20px;white-space:nowrap}
+    .brand .strapline{font-size:9px;letter-spacing:.14em;white-space:nowrap}
+    nav.main{
+      margin-left:0;width:100%;flex-wrap:nowrap;gap:18px;
+      overflow-x:auto;overflow-y:hidden;padding-bottom:2px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    nav.main::-webkit-scrollbar{display:none}
+    nav.main a{flex:0 0 auto;white-space:nowrap;padding:8px 1px;min-height:36px}
+
+    .product-photo-wrap:not(.product-photo-wrap--tall){
+      width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;
+    }
+    .product-photo:not(.product-photo--tall) img{
+      width:min(320px,88vw);height:188px;padding:8px;
+    }
+    .product-photo .cap{position:relative;z-index:1;background:#fff}
+
+    .store-ruled .r-head{
+      display:grid;grid-template-columns:var(--store-mobile-cols)!important;
+      padding:7px 9px 3px;border-bottom:1px solid var(--border);
+    }
+    .store-ruled .r-head span{
+      padding:0 3px;font-family:var(--sans);font-size:10px;
+      font-weight:600;letter-spacing:.12em;color:var(--dim);
+    }
+    .store-ruled .r-head span:first-child,
+    .store-ruled .r-head span:last-child{display:none}
+    .store-ruled .r-row{position:relative}
+    .store-ruled .r-first{padding:11px 12px 16px}
+    .store-ruled .r-first:has(.snote){padding-bottom:2px}
+    .store-ruled .r-first .sname{
+      display:block;min-height:24px;padding-right:74px;line-height:1.35;
+    }
+    .store-ruled .r-first .snote{line-height:1.45}
+    .store-ruled .r-cells{padding:0 9px 10px;align-items:start}
+    .store-ruled .r-cell{position:relative;padding:2px 3px}
+    .store-ruled .r-cell .rlabel{
+      position:absolute;width:1px;height:1px;overflow:hidden;
+      clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+    }
+    .store-ruled .cell-low{padding:2px 3px;font-size:12.5px}
+    .store-ruled .cell-price,
+    .store-ruled .cell-saves{font-size:13px}
+    .store-ruled .cell-read{font-size:11.5px;line-height:1.35;white-space:normal}
+    .store-ruled .cell-empty{
+      display:inline;font-family:var(--sans);font-size:13px;color:var(--dim);
+    }
+    .store-ruled .lowest-tag{
+      display:block;margin:3px 0 0;font-size:9px;letter-spacing:.12em;
+    }
+    .store-ruled .r-cell.buy-cell{
+      position:absolute;top:9px;right:12px;padding:0;text-align:right;
+    }
+    .store-ruled .buy-pill{min-height:40px;padding:9px 18px;white-space:nowrap}
+    .store-ruled .per-ball-line,
+    .store-ruled .delivered-line{padding-left:12px;padding-right:12px}
+    .store-ruled .r-note{padding:2px 12px 10px}
   }

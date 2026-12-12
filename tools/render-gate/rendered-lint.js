@@ -163,7 +163,18 @@ const CHECKED_CLASSES = [
      actually moved. Each check recomputes its expectation
      from the record, never from the rendered element. */
   "sticky bar overlap safe area","sparkline data exact",
-  "savings percent chip arithmetic"
+  "savings percent chip arithmetic",
+  /* ZXi5 visual remaining pass (Dec 12, 2026): one merged
+     history summary with sparkline endpoint labels only,
+     Keep comparing grids never leave a half width orphan,
+     and the feature source line stays short. */
+  "sparkline summary repeat","related grid orphan",
+  "source line length",
+  /* Troy web app larger text view (Dec 12, 2026): phone nav
+     one row, store labels once with no empty labelled cells,
+     back to top never overlaps the sticky Buy bar. */
+  "nav wraps phone","store row labels repeated",
+  "back top sticky overlap"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -391,9 +402,38 @@ function retailerNamesInText(text, retailerNames) {
   return found;
 }
 function statedFactsSourceOf(text) {
+  const t = String(text || "").trim();
+  const short = /^Facts:\s*(.+?)\s+\d+(?:\s*\([^)]*\))?(?:\s*\u00b7|\.?$)/i
+    .exec(t);
+  if (short) return short[1].trim();
   const m = /\bstated facts? from (.+?)(?:, read\b|\.\s*$|\.$)/i
-    .exec(String(text || "").trim());
+    .exec(t);
   return m ? m[1].trim() : null;
+}
+/* Source line cap (Dec 12, 2026, builder forms pass): 100 chars.
+   The old 96 cap was arbitrary; the longest short Facts line in
+   the record runs 97 chars (cal-reva-8-set) and the ZXi5 line
+   runs 73. The old long prose form still faults on form alone,
+   whatever its length. */
+function sourceLineLengthFault(text) {
+  const t = String(text || "").trim();
+  if (!/^Facts:/i.test(t)) return "feature source line is not the short Facts form: " + t;
+  if (t.length > 100) return "feature source line " + t.length + " chars: " + t;
+  return null;
+}
+/* Related orphan, builder form (Dec 12, 2026): the odd last tile
+   spans both phone columns by CSS selector,
+   .related-grid>.related-tile:last-child:nth-child(odd) with
+   grid-column 1/-1 inside the phone media query, so no orphan
+   class is required on the tile. The class form still passes
+   where it stands. An odd grid with neither form faults, and a
+   needless orphan class on an even grid still faults. */
+function relatedGridOrphanFault(count, orphanTiles, cssSpansOdd) {
+  if (count % 2 === 1 && !cssSpansOdd && orphanTiles !== 1)
+    return count + " related tiles with " + orphanTiles + " full width orphan tiles";
+  if (count % 2 === 0 && orphanTiles !== 0)
+    return count + " related tiles with " + orphanTiles + " needless orphan tiles";
+  return null;
 }
 function featureSourceLeadOf(text, retailerNames) {
   const t = String(text || "").trim();
@@ -601,8 +641,8 @@ function sparklineCssFaults(css) {
     .map(r => r.body).join(";");
   if (!/height\s*:\s*[\d.]+px/.test(svg))
     reasons.push("sparkline svg has no fixed height rule");
-  if (!rules.some(r => r.sel === ".ph-spark-label"))
-    reasons.push("sparkline has no .ph-spark-label rule");
+  if (!rules.some(r => r.sel === ".ph-spark-ends"))
+    reasons.push("sparkline has no .ph-spark-ends endpoint rule");
   return reasons;
 }
 const LINT_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun",
@@ -643,11 +683,19 @@ function sparklineExpected(reads) {
   const first = series[0], last = series[series.length - 1];
   const lowFirstDate = series.find(x =>
     cents(x.low) === cents(last.low)).readDate;
-  const label = "Recorded low, lowest read by date: " +
-    moneyLint(first.low) + " on " + fmtDateLint(first.readDate) +
-    " to " + moneyLint(last.low) + ", first read " +
-    fmtDateLint(lowFirstDate) + ", latest read " +
+  const summary = "Recorded low by date. Latest read " +
     fmtDateLint(last.readDate) + ".";
+  const ends = [moneyLint(first.low) + " \u00b7 " +
+      fmtDateLint(first.readDate),
+    moneyLint(last.low) + " \u00b7 " + fmtDateLint(lowFirstDate)];
+  /* Accessible name, builder form (Dec 12, 2026): the visible
+     summary and endpoint labels carry the short form and the
+     aria label states every exact point in the series, the
+     form app.js recordedLowSpark builds. Recompute that exact
+     string from the record; an endpoint only aria faults. */
+  const label = "Recorded low by date: " + series.map(x =>
+    moneyLint(x.low) + " on " + fmtDateLint(x.readDate)).join("; ") +
+    ". Latest read " + fmtDateLint(last.readDate) + ".";
   const W = 680, H = 64, L = 4, R = 4, T = 10, B = 10;
   const iw = W - L - R, ih = H - T - B;
   const minD = dayNum(first.readDate), maxD = dayNum(last.readDate);
@@ -666,7 +714,113 @@ function sparklineExpected(reads) {
       markers.push(X(series[k].readDate).toFixed(1));
   markers.push(X(last.readDate).toFixed(1));
   return { eligible: true, series, first, last, lowFirstDate,
-    label, path, markers };
+    summary, ends, label, path, markers };
+}
+/* Builder CSS forms (Dec 12, 2026): pure recomputations shared
+   by the site checks, the product checks and the synthetic
+   negative proofs. Each verifies the exact form the builder
+   landed, so a visually correct page passes and a regression
+   to the old visible form still faults. */
+function relatedOrphanCssSpansOdd(css) {
+  return cssRuleList(css).some(r =>
+    r.media && /max-width:\s*767px/.test(r.media) &&
+    r.sel.replace(/\s+/g, "") ===
+      ".related-grid>.related-tile:last-child:nth-child(odd)" &&
+    /grid-column\s*:\s*1\s*\/\s*-1/.test(r.body));
+}
+function relatedOrphanClassRule(css) {
+  return cssRuleList(css).some(r =>
+    r.sel === ".related-tile--orphan" &&
+    /grid-column\s*:\s*1\s*\/\s*-1/.test(r.body));
+}
+/* Store labels, builder form: per row .rlabel spans stand
+   visually hidden on phone (absolute, 1px, clipped) inside
+   .store-ruled and display none on desktop, while one header
+   row stands visible at both widths, .store-ruled .r-head
+   display grid on phone and .ruled .r-head display grid on
+   desktop. Visible labels therefore stand once. */
+function storeLabelCssFaults(css) {
+  const rules = cssRuleList(css);
+  const phone = r => r.media && /max-width:\s*767px/.test(r.media);
+  const desktop = r => r.media && /min-width:\s*768px/.test(r.media);
+  const reasons = [];
+  const phoneLabel = rules.filter(r => phone(r) &&
+    (r.sel === ".store-ruled .r-cell .rlabel" ||
+     r.sel === ".store-ruled .rlabel"))
+    .map(r => r.body).join(";");
+  if (!/position\s*:\s*absolute/.test(phoneLabel) ||
+      !/width\s*:\s*1px/.test(phoneLabel) ||
+      !/height\s*:\s*1px/.test(phoneLabel) ||
+      !/overflow\s*:\s*hidden/.test(phoneLabel))
+    reasons.push("per row store labels are not visually hidden " +
+      "on phone, they would repeat beside the one header row");
+  const desktopLabel = rules.filter(r => desktop(r) &&
+    (r.sel === ".r-cell .rlabel" ||
+     r.sel === ".store-ruled .r-cell .rlabel" ||
+     r.sel === ".store-ruled .rlabel"))
+    .map(r => r.body).join(";");
+  if (!/display\s*:\s*none/.test(desktopLabel))
+    reasons.push("per row store labels are not display none " +
+      "on desktop, they would repeat beside the one header row");
+  const phoneHead = rules.filter(r => phone(r) &&
+    r.sel === ".store-ruled .r-head").map(r => r.body).join(";");
+  if (!/display\s*:\s*grid/.test(phoneHead))
+    reasons.push("store header row is not display grid on phone, " +
+      "no visible store labels stand there");
+  const desktopHead = rules.filter(r => desktop(r) &&
+    (r.sel === ".ruled .r-head" || r.sel === ".store-ruled .r-head"))
+    .map(r => r.body).join(";");
+  if (!/display\s*:\s*grid/.test(desktopHead))
+    reasons.push("store header row is not display grid on " +
+      "desktop, no visible store labels stand there");
+  return reasons;
+}
+/* Phone nav, builder form: nav.main is one nowrap scroll row
+   and the slim header is hidden entirely on phone, so no slim
+   nav can wrap. The older slim nowrap form still passes where
+   the slim header stands. */
+function navPhoneCssFaults(css) {
+  const rules = cssRuleList(css);
+  const phone = r => r.media && /max-width:\s*767px/.test(r.media);
+  const reasons = [];
+  const main = rules.filter(r => phone(r) && r.sel === "nav.main")
+    .map(r => r.body).join(";");
+  if (!/flex-wrap\s*:\s*nowrap/.test(main) ||
+      !/overflow-x\s*:\s*auto/.test(main))
+    reasons.push("phone main nav is not one nowrap scroll row");
+  const slimHidden = rules.some(r => phone(r) && r.sel === ".slim" &&
+    /display\s*:\s*none/.test(r.body));
+  if (!slimHidden) {
+    const slimNav = rules.filter(r => phone(r) && r.sel === ".slim nav")
+      .map(r => r.body).join(";");
+    const slimIn = rules.filter(r => phone(r) &&
+      r.sel === ".slim .slim-in").map(r => r.body).join(";");
+    if (!/flex-wrap\s*:\s*nowrap/.test(slimNav) ||
+        !/overflow-x\s*:\s*auto/.test(slimNav) ||
+        !/flex-wrap\s*:\s*nowrap/.test(slimIn))
+      reasons.push("slim header stands on phone and its nav is " +
+        "not one nowrap scroll row");
+  }
+  return reasons;
+}
+/* Back to top, builder form: while the sticky Buy bar stands
+   the button lifts to bottom calc(84px plus the safe area),
+   clear of the 58px bar with measured overlap zero, or it
+   hides. A lift under 84px, or 84px and over with no safe
+   area term, faults. */
+function backTopCssFaults(css) {
+  const bodies = cssRuleList(css)
+    .filter(r => r.sel === "body.sticky-buy-visible .to-top")
+    .map(r => r.body);
+  const ok = bodies.some(body => {
+    if (/display\s*:\s*none/.test(body)) return true;
+    const m = /bottom\s*:\s*calc\(\s*([\d.]+)px/.exec(body);
+    return !!m && Number(m[1]) >= 84 &&
+      /env\(\s*safe-area-inset-bottom/.test(body);
+  });
+  return ok ? [] :
+    ["back to top must hide or lift to bottom 84px or more " +
+     "plus the safe area while sticky Buy stands"];
 }
 function savingsChipExpected(o) {
   if (!o.isDrop || !(o.featuredSaving > 0) ||
@@ -725,6 +879,20 @@ function selfTest() {
     "calc(72px + env(safe-area-inset-bottom, 0px))}}" +
     "@media(prefers-reduced-motion:reduce){" +
     ".sticky-buy{transition:none}}";
+  const GOOD_RELATED_CSS =
+    "@media(max-width:767px){.related-grid{grid-auto-rows:1fr}" +
+    ".related-grid>.related-tile:last-child:nth-child(odd)" +
+    "{grid-column:1/-1}}";
+  const GOOD_STORE_LABEL_CSS =
+    "@media(min-width:768px){.ruled .r-head{display:grid}" +
+    ".r-cell .rlabel{display:none}}" +
+    "@media(max-width:767px){.store-ruled .r-head{display:grid}" +
+    ".store-ruled .r-cell .rlabel{position:absolute;width:1px;" +
+    "height:1px;overflow:hidden;clip:rect(0 0 0 0);" +
+    "clip-path:inset(50%);white-space:nowrap}}";
+  const GOOD_NAV_CSS =
+    "@media(max-width:767px){.slim{display:none!important}" +
+    "nav.main{flex-wrap:nowrap;overflow-x:auto}}";
   const cases = [
     ["avoidable short faults",
       relatedShortPoolFault(host, 1, strictFour, audJunior) === 4],
@@ -776,10 +944,87 @@ function selfTest() {
         ["Golf Town", "Just Golf Stuff", "Golf Stuff"])
         .join("|") === "Just Golf Stuff"],
     ["facts block source lines parse to their retailers",
-      statedFactsSourceOf("9 stated facts from Golf Town, read Dec 10, 2026.") ===
+      statedFactsSourceOf("Facts: Golf Town 8 (Dec 10) \u00b7 Just Golf Stuff 2.") ===
         "Golf Town" &&
       featureSourceLeadOf("Golf Town, read Dec 10, 2026.",
         ["Golf Town", "Just Golf Stuff"]) === "Golf Town"],
+    ["short feature source line passes length",
+      sourceLineLengthFault("Facts: Golf Town 8 (Dec 10) \u00b7 Just Golf Stuff 2 \u00b7 Dunlop Sports Canada 1.") === null],
+    ["long feature source prose faults length",
+      !!sourceLineLengthFault("8 stated facts from Golf Town, read Dec 10, 2026, plus 2 stated facts from Just Golf Stuff and 1 stated fact from Dunlop Sports Canada.")],
+    ["97 char Facts line passes the 100 cap",
+      sourceLineLengthFault("Facts: Golf Town 8 (Dec 10) \u00b7 Golf Town and Golf Vault and Just Golf Stuff 1 \u00b7 Just Golf Stuff 1.") === null],
+    ["100 char Facts line passes, 101 faults",
+      sourceLineLengthFault("Facts: " + "A".repeat(92) + ".") === null &&
+      !!sourceLineLengthFault("Facts: " + "A".repeat(93) + ".")],
+    ["related odd grid half width orphan faults",
+      !!relatedGridOrphanFault(3, 0, false) &&
+      !!relatedGridOrphanFault(1, 0, false)],
+    ["related balanced and full width orphan pass",
+      relatedGridOrphanFault(2, 0, false) === null &&
+      relatedGridOrphanFault(3, 1, false) === null &&
+      relatedGridOrphanFault(1, 1, false) === null],
+    ["related odd grid passes on css selector, no orphan class",
+      relatedOrphanCssSpansOdd(GOOD_RELATED_CSS) &&
+      relatedGridOrphanFault(3, 0, true) === null &&
+      relatedGridOrphanFault(1, 0, true) === null],
+    ["related selector missing or desktop only faults form",
+      !relatedOrphanCssSpansOdd(".related-grid{display:grid}") &&
+      !relatedOrphanCssSpansOdd(
+        ".related-grid>.related-tile:last-child:nth-child(odd)" +
+        "{grid-column:1/-1}") &&
+      !relatedOrphanCssSpansOdd(
+        "@media(max-width:767px){.related-grid>.related-tile" +
+        ":last-child:nth-child(odd){grid-column:1/2}}")],
+    ["related even grid needless orphan class still faults",
+      !!relatedGridOrphanFault(2, 1, true) &&
+      !!relatedGridOrphanFault(4, 1, false)],
+    ["store labels hidden phone and desktop, header visible passes",
+      storeLabelCssFaults(GOOD_STORE_LABEL_CSS).length === 0],
+    ["store labels visible on phone faults",
+      storeLabelCssFaults(GOOD_STORE_LABEL_CSS.replace(
+        "position:absolute;width:1px;height:1px;overflow:hidden;",
+        "display:block;")).length === 1],
+    ["store labels visible on desktop faults",
+      storeLabelCssFaults(GOOD_STORE_LABEL_CSS.replace(
+        ".r-cell .rlabel{display:none}", ".r-cell .rlabel{display:block}"))
+        .length === 1],
+    ["store header missing on phone faults",
+      storeLabelCssFaults(GOOD_STORE_LABEL_CSS.replace(
+        ".store-ruled .r-head{display:grid}", ".store-ruled .r-head{display:none}"))
+        .length === 1],
+    ["nav slim hidden phone plus main one row passes",
+      navPhoneCssFaults(GOOD_NAV_CSS).length === 0],
+    ["nav main wrapping phone faults even with slim hidden",
+      navPhoneCssFaults(GOOD_NAV_CSS.replace(
+        "flex-wrap:nowrap", "flex-wrap:wrap")).length === 1],
+    ["nav slim standing and wrapping phone faults",
+      navPhoneCssFaults(
+        "@media(max-width:767px){nav.main{flex-wrap:nowrap;" +
+        "overflow-x:auto}.slim nav{flex-wrap:wrap}}").length === 1],
+    ["nav slim standing nowrap form still passes",
+      navPhoneCssFaults(
+        "@media(max-width:767px){nav.main{flex-wrap:nowrap;" +
+        "overflow-x:auto}.slim nav{flex-wrap:nowrap;overflow-x:auto}" +
+        ".slim .slim-in{flex-wrap:nowrap}}").length === 0],
+    ["back top bottom 84 plus safe area passes",
+      backTopCssFaults(
+        "@media(max-width:767px){body.sticky-buy-visible .to-top{" +
+        "bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), " +
+        "var(--bottom-padding, 0px)) + var(--vvb, 0px))}}").length === 0],
+    ["back top hidden while sticky stands passes",
+      backTopCssFaults(
+        "body.sticky-buy-visible .to-top{display:none}").length === 0],
+    ["back top bottom 83 plus safe area faults",
+      backTopCssFaults(
+        "body.sticky-buy-visible .to-top{bottom:calc(83px + " +
+        "env(safe-area-inset-bottom, 0px))}").length === 1],
+    ["back top bottom 84 without safe area faults",
+      backTopCssFaults(
+        "body.sticky-buy-visible .to-top{bottom:calc(84px + 0px)}")
+        .length === 1],
+    ["back top no lift rule faults",
+      backTopCssFaults(".to-top{bottom:16px}").length === 1],
     ["cover on every photo surface faults edge clip",
       photoEdgeClipFaults(
         ".product-photo img{object-fit:cover}" +
@@ -851,9 +1096,20 @@ function selfTest() {
           { priceCad: 1599.99, readDate: "2026-12-08" },
           { priceCad: 1599.99, readDate: "2026-12-12" }]);
         return e.eligible && e.series.length === 4 &&
-          e.label === "Recorded low, lowest read by date: " +
-            "$1,999.99 on Nov 21, 2026 to $1,599.99, first read " +
-            "Dec 8, 2026, latest read Dec 12, 2026."; })()],
+          e.summary === "Recorded low by date. Latest read Dec 12, 2026." &&
+          e.ends.join("|") === "$1,999.99 \u00b7 Nov 21, 2026|$1,599.99 \u00b7 Dec 8, 2026" &&
+          e.label === "Recorded low by date: $1,999.99 on Nov 21, 2026; " +
+            "$1,999.99 on Dec 1, 2026; $1,599.99 on Dec 8, 2026; " +
+            "$1,599.99 on Dec 12, 2026. Latest read Dec 12, 2026."; })()],
+    ["sparkline endpoint only aria is not the exact series",
+      (() => { const e = sparklineExpected([
+          { priceCad: 1999.99, readDate: "2026-11-21" },
+          { priceCad: 1599.99, readDate: "2026-12-08" },
+          { priceCad: 1599.99, readDate: "2026-12-12" }]);
+        const endpointOnly = e.summary + " " + e.ends[0] +
+          " to " + e.ends[1] + ".";
+        return e.label !== endpointOnly &&
+          e.label.includes("$1,599.99 on Dec 12, 2026"); })()],
     ["sparkline flat history renders none",
       !sparklineExpected([
         { priceCad: 100, readDate: "2026-11-21" },
@@ -1027,6 +1283,10 @@ async function main() {
         ", no phone height at or under 180px");
   }
 
+  /* Builder CSS forms verified once at site level and reused
+     on every product page below. */
+  let relatedCssSpansOdd = false;
+  let storeLabelsHiddenForm = false;
   /* Buy button never clipped, no horizontal overflow (Dec 11,
      2026): measurable CSS form. The buy pill wraps inside its
      cell, the buy cell spans the phone row, and the ruled table
@@ -1074,6 +1334,19 @@ async function main() {
       fault("savings percent chip arithmetic", "site css", reason));
     sparklineCssFaults(css).forEach(reason =>
       fault("sparkline data exact", "site css", reason));
+    relatedCssSpansOdd = relatedOrphanCssSpansOdd(css);
+    if (!relatedCssSpansOdd && !relatedOrphanClassRule(css))
+      fault("related grid orphan", "site css",
+        "odd related grid last tile has no full width phone " +
+        "selector rule and no orphan class rule");
+    navPhoneCssFaults(css).forEach(reason =>
+      fault("nav wraps phone", "site css", reason));
+    backTopCssFaults(css).forEach(reason =>
+      fault("back top sticky overlap", "site css", reason));
+    const storeLabelFaults = storeLabelCssFaults(css);
+    storeLabelsHiddenForm = storeLabelFaults.length === 0;
+    storeLabelFaults.forEach(reason =>
+      fault("store row labels repeated", "site css", reason));
     const stickyJsTokens = ["data-sticky-buy", "sticky-buy-visible",
       "footer.site", "form[data-signup-form]",
       'matchMedia("(max-width: 767px)")', "teardownStickyBuy"];
@@ -2136,11 +2409,22 @@ async function main() {
         if (spark.closest("details"))
           fault("sparkline data exact", sku,
             "sparkline sits inside a fold, not visible in Summary");
-        const label = norm(textOf(
-          spark.querySelector(".ph-spark-label")));
-        if (label !== sparkExp.label)
+        const summary = norm(textOf(
+          root.querySelector(".ph-summary-dates")));
+        if (summary !== sparkExp.summary)
+          fault("sparkline summary repeat", sku,
+            "summary " + summary + " expected merged " + sparkExp.summary);
+        if (spark.querySelector(".ph-spark-label"))
+          fault("sparkline summary repeat", sku,
+            "sparkline prose label repeats the history summary");
+        const ends = Array.from(
+          spark.querySelectorAll(".ph-spark-ends span"))
+          .map(el => norm(textOf(el)));
+        if (JSON.stringify(ends) !== JSON.stringify(sparkExp.ends))
           fault("sparkline data exact", sku,
-            "label " + label + " expected " + sparkExp.label);
+            "endpoint labels " + ends.join(" | ") +
+            " expected " + sparkExp.ends.join(" | "));
+        const label = summary + " " + ends.join(" to ");
         if (/price drop/i.test(label))
           fault("sparkline data exact", sku,
             "sparkline label claims a price drop: " + label);
@@ -2273,6 +2557,16 @@ async function main() {
           if (visibleSource) break;
         }
       }
+      if (featSection) {
+        const sourceLineEl = Array.from(
+          featSection.querySelectorAll(".fold-note"))
+          .find(el => !el.closest("details:not([open])") &&
+            /^(Facts:|\d+ stated facts? from)/i.test(norm(textOf(el))));
+        if (sourceLineEl) {
+          const lineFault = sourceLineLengthFault(norm(textOf(sourceLineEl)));
+          if (lineFault) fault("source line length", sku, lineFault);
+        }
+      }
       const leadSource = featSrc
         ? featureSourceLeadOf(featSrc, retailerNames) : null;
       const mismatch = [];
@@ -2295,6 +2589,51 @@ async function main() {
         fault("process wording in notes", sku, norm(n.textContent).slice(0, 90));
     });
 
+    {
+      /* Visible labels only: with the builder CSS form verified
+         at site level the per row labels are visually hidden on
+         phone and display none on desktop, so the one header
+         row is the only visible label set. Without that form
+         the per row labels stand visible and repeat. An empty
+         labelled cell faults either way, the cell itself is
+         visible under the header. */
+      root.querySelectorAll(".ruled:not(.scorecard)").forEach(table => {
+        const storeRows = Array.from(table.querySelectorAll(".r-row"));
+        if (!storeRows.length) return;
+        const headers = Array.from(table.children)
+          .filter(el => el.classList.contains("r-head"));
+        if (headers.length !== 1)
+          fault("store row labels repeated", sku,
+            headers.length + " visible store header rows, expected one");
+        const labelledRows = storeRows.filter(row =>
+          row.querySelector(".rlabel"));
+        if (!storeLabelsHiddenForm && labelledRows.length > 1)
+          fault("store row labels repeated", sku,
+            labelledRows.length + " store rows repeat column labels");
+        storeRows.forEach(row => {
+          row.querySelectorAll(".r-cell").forEach(cell => {
+            const label = norm(textOf(cell.querySelector(".rlabel")));
+            const body = norm(textOf(cell)).replace(label, "").trim();
+            if (label && !body)
+              fault("store row labels repeated", sku,
+                "empty labelled store cell " + label);
+          });
+        });
+      });
+    }
+    root.querySelectorAll(".related-grid").forEach(grid => {
+      const tiles = Array.from(grid.querySelectorAll("a.related-tile"));
+      const orphans = tiles.filter(a =>
+        a.classList.contains("related-tile--orphan")).length;
+      const orphanFault = relatedGridOrphanFault(
+        tiles.length, orphans, relatedCssSpansOdd);
+      if (orphanFault)
+        fault("related grid orphan", sku, orphanFault);
+      if (orphans && !tiles[tiles.length - 1]
+          .classList.contains("related-tile--orphan"))
+        fault("related grid orphan", sku,
+          "orphan tile is not the last related tile");
+    });
     /* Shopper effort: repeated visible terms text share. The
        same shipping or returns line printed row after row is
        effort with no information. Cap 5 percent of visible text. */

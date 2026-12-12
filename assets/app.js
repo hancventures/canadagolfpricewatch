@@ -4014,7 +4014,7 @@ function dayNum(iso){
    It is never called a price drop, because the low can move when
    a new store enters the record. The full chart, legend, change
    log and all checks stay in the fold below, unchanged. */
-function recordedLowSparkHTML(priced){
+function recordedLowSpark(priced){
   var sorted = priced.slice().sort(function(a, b){
     var byDate = a.readDate.localeCompare(b.readDate);
     return byDate !== 0 ? byDate : a.idx - b.idx;
@@ -4029,17 +4029,18 @@ function recordedLowSparkHTML(priced){
       series.push({ readDate:r.readDate, low:cumLow });
     }
   });
-  if(series.length < 2) return "";
+  if(series.length < 2) return null;
   var first = series[0], last = series[series.length - 1];
-  if(cents(first.low) === cents(last.low)) return "";
+  if(cents(first.low) === cents(last.low)) return null;
   var lowFirstDate = last.readDate;
   for(var i = 0; i < series.length; i++){
     if(cents(series[i].low) === cents(last.low)){ lowFirstDate = series[i].readDate; break; }
   }
-  var label = "Recorded low, lowest read by date: " + money(first.low) +
-    " on " + fmtDate(first.readDate) + " to " + money(last.low) +
-    ", first read " + fmtDate(lowFirstDate) +
-    ", latest read " + fmtDate(last.readDate) + ".";
+  /* The visible summary and endpoint labels carry the short form;
+     the accessible name states every exact point in the series. */
+  var label = "Recorded low by date: " + series.map(function(point){
+    return money(point.low) + " on " + fmtDate(point.readDate);
+  }).join("; ") + ". Latest read " + fmtDate(last.readDate) + ".";
   var W = 680, H = 64, L = 4, R = 4, T = 10, B = 10;
   var iw = W - L - R, ih = H - T - B;
   var minD = dayNum(first.readDate), maxD = dayNum(last.readDate);
@@ -4065,15 +4066,22 @@ function recordedLowSparkHTML(priced){
   markers += '<line x1="' + endX.toFixed(1) + '" y1="' + (endY - 7).toFixed(1) +
     '" x2="' + endX.toFixed(1) + '" y2="' + (endY + 7).toFixed(1) +
     '" stroke="#C8102E" stroke-width="2" vector-effect="non-scaling-stroke"></line>';
-  return '<div class="ph-spark"><p class="ph-spark-label">' + esc(label) + '</p>' +
-    '<svg class="ph-spark-svg" viewBox="0 0 ' + W + ' ' + H + '"' +
-    ' preserveAspectRatio="none" role="img" data-points="' + series.length + '"' +
-    ' aria-label="' + esc(label +
-      " Step line of the cumulative lowest recorded price by read date.") + '">' +
-    '<line x1="' + L + '" y1="' + (H - 4) + '" x2="' + (W - R) + '" y2="' + (H - 4) +
-    '" stroke="#E3DCC8" stroke-width="1" vector-effect="non-scaling-stroke"></line>' +
-    '<path d="' + dAttr + '" fill="none" stroke="#0B382B" stroke-width="2"' +
-    ' vector-effect="non-scaling-stroke"></path>' + markers + '</svg></div>';
+  return {
+    latestReadDate:last.readDate,
+    html:'<div class="ph-spark">' +
+      '<svg class="ph-spark-svg" viewBox="0 0 ' + W + ' ' + H + '"' +
+      ' preserveAspectRatio="none" role="img" data-points="' + series.length + '"' +
+      ' aria-label="' + esc(label +
+        " Step line of the cumulative lowest recorded price by read date.") + '">' +
+      '<line x1="' + L + '" y1="' + (H - 4) + '" x2="' + (W - R) + '" y2="' + (H - 4) +
+      '" stroke="#E3DCC8" stroke-width="1" vector-effect="non-scaling-stroke"></line>' +
+      '<path d="' + dAttr + '" fill="none" stroke="#0B382B" stroke-width="2"' +
+      ' vector-effect="non-scaling-stroke"></path>' + markers + '</svg>' +
+      '<div class="ph-spark-ends" aria-hidden="true">' +
+      '<span>' + esc(money(first.low) + " · " + fmtDate(first.readDate)) + '</span>' +
+      '<span>' + esc(money(last.low) + " · " + fmtDate(lowFirstDate)) + '</span>' +
+      '</div></div>'
+  };
 }
 function historyChartSVG(byStore, storeOrder, lowest, priced){
   var minIso = priced[0].readDate, maxIso = priced[0].readDate;
@@ -4160,11 +4168,12 @@ function priceHistoryHTML(p, storeRows){
      store and its date; a tie goes to the earliest read in the record. */
   var lowest = priced[0];
   priced.forEach(function(r){ if(cents(r.priceCad) < cents(lowest.priceCad)) lowest = r; });
-  /* Summary states dates only (Dec 12, 2026): the recorded low's
-     first and latest read dates, then the price history's first
-     and latest check dates. Its price and store already stand in
-     the answer, the price box and Prices by store above, and never
-     repeat here. The full form stays in the chart description. */
+  /* With a sparkline, one merged summary line names the recorded
+     low by date and the latest read; endpoint labels under the
+     line carry the first and recorded low prices and dates, with
+     no second prose label repeating them. Without a sparkline,
+     the existing dates summary stands. The full exact series
+     stays in the sparkline accessible name and chart below. */
   var lowDates = (byStore[lowest.retailer] || []).filter(function(r){
     return cents(r.priceCad) === cents(lowest.priceCad);
   }).map(function(r){ return r.readDate; }).sort();
@@ -4174,19 +4183,23 @@ function priceHistoryHTML(p, storeRows){
     .filter(isRealDate).sort();
   var historyFirst = checkDates[0] || lowFirst;
   var historyLatest = checkDates[checkDates.length - 1] || lowLatest;
+  var spark = recordedLowSpark(priced);
   var h = '<h3 class="history-head">Summary</h3><ul class="ph-list">';
   h += '<li><span class="ph-v ph-summary-dates">' +
-    (lowFirst === lowLatest
-      ? "Recorded low read " + fmtDate(lowFirst) + ". "
-      : "Recorded low first read " + fmtDate(lowFirst) +
-        ", latest read " + fmtDate(lowLatest) + ". ") +
-    (historyFirst === historyLatest
-      ? "Price history " + fmtDate(historyFirst) + "."
-      : "Price history " + fmtDate(historyFirst) + " to " +
-        fmtDate(historyLatest) + ".") +
+    (spark
+      ? "Recorded low by date. Latest read " +
+        fmtDate(spark.latestReadDate) + "."
+      : (lowFirst === lowLatest
+          ? "Recorded low read " + fmtDate(lowFirst) + ". "
+          : "Recorded low first read " + fmtDate(lowFirst) +
+            ", latest read " + fmtDate(lowLatest) + ". ") +
+        (historyFirst === historyLatest
+          ? "Price history " + fmtDate(historyFirst) + "."
+          : "Price history " + fmtDate(historyFirst) + " to " +
+            fmtDate(historyLatest) + ".")) +
     "</span></li>";
   h += "</ul>";
-  h += recordedLowSparkHTML(priced);
+  if(spark) h += spark.html;
   var detail = '<h3 class="history-head">Recorded prices</h3>' +
     '<ul class="ph-legend">' + storeOrder.map(function(name, i){
       var reads = byStore[name];
@@ -4751,26 +4764,28 @@ function relatedPicks(p){
   }).sort(rank);
   /* The block holds up to four tiles, drawn from inside the half
      to double band first (Dec 12, 2026), same brand and nearby
-     alike. Same brand tiles under More Brand lead: three when at
-     least three same brand candidates in the strict pool sit
-     inside the band, so a current same brand line never pushes
-     another current same brand set out of the block, and two
-     otherwise. Nearby prices from other brands inside the band
-     fill the rest, and the same brand cap relaxes only when the
-     other brand inside band pool cannot fill the block. An
-     outside band tile, same brand or nearby, fills only when the
-     strict pool inside the band holds fewer than four, and then
-     nearest ratio first across both groups, so no outside tile
-     ever stands beside an inside tile the cap left out. The block
-     therefore fills four whenever the strict pool holds four, and
-     stands short only when the strict pool holds fewer. Inside
-     each group the price rank decides. The Cobra Fly-XL2 at
-     $1,049.99 beside the Air-X at $1,599.99 sits at ratio 0.66,
-     inside the band, and its generation and audience match the
-     host strictly, so it may stand. */
+     alike. Same brand tiles under More Brand cap at two when at
+     least two nearby in band candidates stand, balancing the
+     block two plus two instead of three plus one. With fewer
+     nearby candidates, three same brand tiles may lead so a
+     current same brand line never pushes another current same
+     brand set out of the block. Nearby prices from other brands
+     inside the band fill the rest, and the same brand cap relaxes
+     only when the other brand inside band pool cannot fill the
+     block. An outside band tile, same brand or nearby, fills only
+     when the strict pool inside the band holds fewer than four,
+     and then nearest ratio first across both groups, so no
+     outside tile ever stands beside an inside tile the cap left
+     out. The block therefore fills four whenever the strict pool
+     holds four, and stands short only when the strict pool holds
+     fewer. Inside each group the price rank decides. The Cobra
+     Fly-XL2 at $1,049.99 beside the Air-X at $1,599.99 sits at
+     ratio 0.66, inside the band, and its generation and audience
+     match the host strictly, so it may stand. */
   var sameIn = sameAll.filter(inPriceBand);
   var nearbyIn = nearbyAll.filter(inPriceBand);
-  var same = sameIn.slice(0, sameIn.length >= 3 ? 3 : 2);
+  var sameCap = nearbyIn.length >= 2 ? 2 : (sameIn.length >= 3 ? 3 : 2);
+  var same = sameIn.slice(0, sameCap);
   var nearby = nearbyIn.slice(0, 4 - same.length);
   var shortBy = 4 - same.length - nearby.length;
   if(shortBy > 0 && sameIn.length > same.length){
@@ -5431,31 +5446,25 @@ function productHTML(skuId){
     if(featureCards || notStatedItems.length || visibleFacts.length ||
       visibleNotIncluded || visibleOtherGroup){
       var dsrc = esc(featureSourceLine(p));
-      /* The visible line counts the stated facts split by source:
-         the stated source count with its read date, then each
-         other source block count under its own retailer names. */
+      /* Short source form: every source and count named, with the
+         primary read day in parentheses, as in Facts: Golf Town 8
+         (Dec 10) · Just Golf Stuff 2 · Dunlop Sports Canada 1. */
       var primaryCount = primaryIncluded.length +
         (primaryNotIncluded ? 1 : 0);
       var countParts = [];
       if(primaryCount > 0){
-        countParts.push(primaryCount +
-          (primaryCount === 1 ? " stated fact from " : " stated facts from ") +
-          p.details.sourceRetailer +
-          (fmtDate(p.details.sourceDate)
-            ? ", read " + fmtDate(p.details.sourceDate) : ""));
+        countParts.push(p.details.sourceRetailer + " " + primaryCount +
+          (fmtDay(p.details.sourceDate)
+            ? " (" + fmtDay(p.details.sourceDate) + ")" : ""));
       }
       otherFactGroups.forEach(function(group){
-        countParts.push(group.items.length +
-          (group.items.length === 1
-            ? " stated fact from " : " stated facts from ") +
-          group.names.join(" and "));
+        countParts.push(group.names.join(" and ") + " " +
+          group.items.length);
       });
       h += '<section class="block" aria-label="Features">' +
         sectionHead("Features", "As stated on the retailer page.");
       if(countParts.length){
-        var factLine = countParts[0] +
-          (countParts.length > 1
-            ? ", plus " + countParts.slice(1).join(" and ") : "") + ".";
+        var factLine = "Facts: " + countParts.join(" · ") + ".";
         h += '<p class="fold-note">' + esc(factLine) + '</p>';
       }
       if(decisionLine){
@@ -5579,8 +5588,15 @@ function productHTML(skuId){
        it stays narrow and the store column takes the width. */
     var grid = 'style="grid-template-columns:minmax(0,2.3fr) repeat(' +
       middleCols + ',minmax(0,1fr)) minmax(0,1fr) minmax(84px,0.55fr)"';
-    var mobileGrid = 'style="grid-template-columns:repeat(' +
-      (middleCols + 1) + ',minmax(0,1fr))"';
+    /* Phone columns share the one header row in app.css: price,
+       was and saves take only the width their figures need, read
+       keeps the date, and Buy stands on the store line. */
+    var mobileCols = ["minmax(0,1.22fr)"];
+    if(showWas) mobileCols.push("minmax(0,1.05fr)");
+    if(showSaves) mobileCols.push("minmax(0,0.68fr)");
+    mobileCols.push("minmax(0,1fr)");
+    var mobileGrid = 'style="grid-template-columns:' +
+      mobileCols.join(" ") + '"';
     function storeRowHTML(row, idx, omitTermsLine, omitDeliveredReason){
       var price = row.current.priceCad;
       /* The ring and the LOWEST tag sit on the featured store's row:
@@ -5636,12 +5652,15 @@ function productHTML(skuId){
           !(headlineFigure != null &&
             cents(row.wasPriceCad) === cents(headlineFigure))){
           rh += '<span class="cell-price">' + money(row.wasPriceCad) + '</span>';
+        } else {
+          rh += '<span class="cell-empty" aria-label="No was price shown">—</span>';
         }
         rh += '</div>';
       }
       if(showSaves){
         rh += '<div class="r-cell"><span class="rlabel">SAVES</span>';
         if(row.savingCad > 0) rh += '<span class="cell-saves">' + moneyWhole(row.savingCad) + '</span>';
+        else rh += '<span class="cell-empty" aria-label="No saving shown">—</span>';
         rh += '</div>';
       }
       rh += '<div class="r-cell"><span class="rlabel">READ</span>' +
@@ -5756,7 +5775,8 @@ function productHTML(skuId){
       h += '<p class="all-stores-terms">' + esc(reasonLabel) + ': ' +
         esc(reason) + '</p>';
     });
-    h += '<div class="ruled" style="margin-top:16px">';
+    h += '<div class="ruled store-ruled" style="margin-top:16px;--store-mobile-cols:' +
+      mobileCols.join(" ") + '">';
     h += '<div class="r-head" ' + grid + ' aria-hidden="true"><span>STORE</span>' +
       '<span class="r">PRICE</span>' +
       (showWas ? '<span class="r">WAS</span>' : '') +
@@ -7032,11 +7052,15 @@ function updateChrome(y, screen){
   var viewport = screen || window.innerHeight;
   var slim = document.getElementById("slim-header");
   if(slim){
-    if(y > 160){ slim.classList.add("show"); slim.setAttribute("aria-hidden","false"); }
+    /* The full nav never sticks on phone widths: the masthead nav
+       stands once at the top in one scrollable row (app.css), and
+       the slim header stays hidden there at every scroll depth. */
+    var showSlim = y > 160 && window.innerWidth > 767;
+    if(showSlim){ slim.classList.add("show"); slim.setAttribute("aria-hidden","false"); }
     else { slim.classList.remove("show"); slim.setAttribute("aria-hidden","true"); }
     var links = slim.querySelectorAll("a");
     Array.prototype.forEach.call(links, function(a){
-      if(y > 160) a.removeAttribute("tabindex"); else a.setAttribute("tabindex","-1");
+      if(showSlim) a.removeAttribute("tabindex"); else a.setAttribute("tabindex","-1");
     });
   }
   var top = document.getElementById("to-top");
@@ -7093,13 +7117,14 @@ function onToTopClick(){
     scrollerEl.scrollTo({ top:0, behavior:"smooth" });
   }
 }
-/* Back to top renders on every view except home: the render condition
-   is route name !== "home". On home the element is removed from the
-   document; on any other view it is restored with its original markup,
-   style class and click behaviour if it is not already present. */
+/* Back to top renders on section views only. Home and product
+   pages carry none: on a product page the floating arrow would
+   overlap content and the sticky Buy bar, so it is removed from
+   the document there. On a section view it is restored with its
+   original markup, style class and click behaviour if absent. */
 function syncToTopButton(routeName){
   var existing = document.getElementById("to-top");
-  if(routeName === "home"){
+  if(routeName === "home" || routeName === "product"){
     if(existing && existing.parentNode) existing.parentNode.removeChild(existing);
     toTopVisible = false;
     return;
@@ -7550,12 +7575,20 @@ function route(){
   syncFooterVerify(name, app);
   lintPhotoSubjectShare();
   updateHead(current);
-  syncToTopButton(navName);
+  syncToTopButton(name);
   var links = document.querySelectorAll("#main-nav a, #slim-nav a");
   Array.prototype.forEach.call(links, function(a){
     if(a.getAttribute("data-nav") === navName) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
   });
+  /* Phone nav is one scrollable row: bring the current section
+     into that row without moving the page. */
+  var mainNav = document.getElementById("main-nav");
+  var currentNav = mainNav &&
+    mainNav.querySelector('a[aria-current="page"]');
+  if(mainNav && currentNav && window.innerWidth <= 767){
+    mainNav.scrollLeft = Math.max(0, currentNav.offsetLeft - 16);
+  }
   resetScrollToTop();
   requestAnimationFrame(function(){ resetScrollToTop(); });
   window.setTimeout(function(){ resetScrollToTop(); }, 50);
