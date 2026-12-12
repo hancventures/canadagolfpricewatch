@@ -1386,6 +1386,269 @@ function membershipDecisionLine(includedItems, notStatedItems){
   return "";
 }
 
+/* Structured feature record merge (Dec 11, 2026): a structured
+   inventory note (labelled Included, Not included and Not stated
+   segments) is the product feature record, so neither a Features
+   card nor a Build line suppresses it whole. Each semicolon item
+   in the note renders unless that fact is already stated in the
+   Features card or as a pure build fact in the Build line; the
+   remainder renders in the existing Notes presentation, short
+   remainders visible and longer ones behind the See product notes
+   fold. Not stated items never print as an open list: items the
+   Features card does not already state fold under Notes in the
+   same folded count form, and a single such item keeps its
+   existing sentence form. When every item
+   is already stated in the card or the Build line, no Notes
+   section renders, because the record already stands on the page.
+   No note wording is rewritten: kept items print exactly as
+   recorded, rejoined with the same semicolons. */
+function noteFactTokens(text, keepStops){
+  var raw = String(text == null ? "" : text).toLowerCase()
+    .replace(/['’]/g, "").match(/[a-z]+|\d+(?:\.\d+)?/g) || [];
+  var stop = { a:1, an:1, the:1, and:1, or:1, of:1, for:1, with:1,
+    in:1, on:1, at:1, to:1, as:1, is:1, are:1, by:1, from:1 };
+  var seen = {}, out = [];
+  raw.forEach(function(tok){
+    if(/^\d/.test(tok)) tok = String(parseFloat(tok));
+    else if(tok.length > 4 && tok.charAt(tok.length - 1) === "s"){
+      tok = tok.slice(0, -1);
+    }
+    if((!keepStops && stop[tok]) || seen[tok]) return;
+    seen[tok] = 1;
+    out.push(tok);
+  });
+  return out;
+}
+function noteFactTokenMatch(a, b){
+  if(a === b) return true;
+  var common = 0;
+  while(common < a.length && common < b.length &&
+    a.charAt(common) === b.charAt(common)) common++;
+  if(common >= 7) return true;
+  return common === Math.min(a.length, b.length) && common >= 5;
+}
+/* A note item is already stated when a stated line's words all
+   appear in it, when its words all appear in a stated line, or
+   when the two lines share at least two thirds of the shorter
+   line's words (a paraphrase of the same fact, as a glove note
+   restating the card's leather and mesh lines with qualifiers). */
+function noteFactCovered(item, statedItems){
+  var itemTokens = noteFactTokens(item);
+  if(!itemTokens.length) return true;
+  for(var i = 0; i < statedItems.length; i++){
+    var statedTokens = noteFactTokens(statedItems[i]);
+    if(!statedTokens.length) continue;
+    var used = {}, matched = 0;
+    itemTokens.forEach(function(tok){
+      for(var j = 0; j < statedTokens.length; j++){
+        if(!used[j] && noteFactTokenMatch(tok, statedTokens[j])){
+          used[j] = 1;
+          matched++;
+          break;
+        }
+      }
+    });
+    if(matched === itemTokens.length ||
+      matched === statedTokens.length) return true;
+    if(matched >= 2 &&
+      matched / Math.min(itemTokens.length, statedTokens.length) >= 2 / 3){
+      return true;
+    }
+  }
+  return false;
+}
+function noteFlexValues(item){
+  var text = " " + String(item).toLowerCase()
+    .replace(/[^a-z]+/g, " ") + " ";
+  var values = {};
+  [["extra stiff", "X-Stiff"], ["x stiff", "X-Stiff"],
+   ["soft regular", "Soft Regular"]].forEach(function(pair){
+    if(text.indexOf(" " + pair[0] + " ") !== -1){
+      values[pair[1]] = 1;
+      text = text.split(pair[0]).join(" ");
+    }
+  });
+  [["lite", "Lite"], ["light", "Lite"], ["senior", "Senior"],
+   ["ladies", "Ladies"], ["regular", "Regular"],
+   ["stiff", "Stiff"]].forEach(function(pair){
+    if(text.indexOf(" " + pair[0] + " ") !== -1) values[pair[1]] = 1;
+  });
+  var tokens = noteFactTokens(item);
+  if(tokens.indexOf("flex") !== -1 || tokens.length <= 3){
+    [["a", "Lite"], ["l", "Lite"], ["r", "Regular"],
+     ["s", "Stiff"], ["x", "X-Stiff"]].forEach(function(pair){
+      if(tokens.indexOf(pair[0]) !== -1) values[pair[1]] = 1;
+    });
+  }
+  return Object.keys(values);
+}
+/* A note item is a pure build fact, already stated in the Build
+   line, only when every word in it is build vocabulary, the
+   product brand, or a value the rendered Build line states, and
+   every hand, loft and flex value it names stands in that line.
+   An item carrying anything more (a head size, a grip, a loft the
+   Build line does not list, a hand and flex mapping, a retailer
+   condition) is a further fact and renders. Topics the Build line
+   does not render, because the Features card states them, are
+   left to the Features dedupe above. */
+function buildFactCovered(item, p, buildLine){
+  if(!buildLine) return false;
+  var buildText = buildLine.replace(/<[^>]+>/g, " ");
+  var normalizedItem = noteFactTokens(item).join(" ");
+  if(normalizedItem &&
+    noteFactTokens(buildText).join(" ").indexOf(normalizedItem) !== -1){
+    return true;
+  }
+  var rec = PRODUCT_BUILD[p.skuId];
+  if(!rec) return false;
+  var rendered = {};
+  ["Hand", "Loft", "Flex", "Shaft", "Set"].forEach(function(topic){
+    if(buildText.indexOf(topic + ":") !== -1) rendered[topic] = 1;
+  });
+  if(!Object.keys(rendered).length) return false;
+  var tokens = noteFactTokens(item);
+  var tokenSet = {};
+  tokens.forEach(function(tok){ tokenSet[tok] = 1; });
+  var shaftTokens = {}, makeupTokens = {};
+  (rec.shafts || []).forEach(function(s){
+    noteFactTokens(s).forEach(function(tok){ shaftTokens[tok] = 1; });
+  });
+  (rec.makeups || []).forEach(function(s){
+    noteFactTokens(s).forEach(function(tok){ makeupTokens[tok] = 1; });
+  });
+  var topics = {};
+  if(tokenSet.hand || tokenSet.right || tokenSet.left) topics.Hand = 1;
+  if(tokenSet.loft) topics.Loft = 1;
+  if(tokenSet.flex || tokenSet.regular || tokenSet.stiff ||
+    tokenSet.senior || tokenSet.ladies || tokenSet.lite) topics.Flex = 1;
+  if(tokenSet.shaft) topics.Shaft = 1;
+  if(tokenSet.makeup || tokenSet.piece ||
+    /\b\d\s*-?\s*(pw|aw|uw|gw)\b/i.test(item)) topics.Set = 1;
+  if(!Object.keys(topics).length){
+    var allShaft = tokens.length > 0 && tokens.every(function(tok){
+      return shaftTokens[tok];
+    });
+    var allMakeup = tokens.length > 0 && tokens.every(function(tok){
+      return makeupTokens[tok];
+    });
+    if(allShaft) topics.Shaft = 1;
+    else if(allMakeup) topics.Set = 1;
+    else if(/^[\d\.\s,and]+(degrees?)?$/i.test(item.trim())) topics.Loft = 1;
+    else if(noteFlexValues(item).length && tokens.every(function(tok){
+      return { a:1, r:1, s:1, x:1, l:1, extra:1, soft:1 }[tok];
+    })) topics.Flex = 1;
+    else return false;
+  }
+  for(var topic in topics){
+    if(!rendered[topic]) return false;
+  }
+  if(topics.Hand){
+    var hands = [];
+    if(tokenSet.right) hands.push("Right");
+    if(tokenSet.left) hands.push("Left");
+    for(var i = 0; i < hands.length; i++){
+      if((rec.hands || []).indexOf(hands[i]) === -1) return false;
+    }
+  }
+  if(topics.Loft){
+    var recLofts = (rec.lofts || []).map(function(v){ return parseFloat(v); });
+    var loftNumbers = tokens.filter(function(tok){
+      return /^\d/.test(tok) && parseFloat(tok) >= 7 &&
+        parseFloat(tok) <= 14;
+    }).map(function(tok){ return parseFloat(tok); });
+    for(var j = 0; j < loftNumbers.length; j++){
+      if(recLofts.indexOf(loftNumbers[j]) === -1) return false;
+    }
+  }
+  if(topics.Flex){
+    var flexes = noteFlexValues(item);
+    for(var k = 0; k < flexes.length; k++){
+      if((rec.flexes || []).indexOf(flexes[k]) === -1) return false;
+    }
+  }
+  var generic = {};
+  ("right left hand loft degree flex shaft set makeup piece option " +
+   "variant listed list listing stock standard available offered only " +
+   "graphite steel spec table page state stated model both all any " +
+   "regular stiff senior ladies lite extra soft iron club driver " +
+   "wood hybrid wedge putter canada canadian pw aw uw gw sw " +
+   "and or as the a an of to are is " +
+   "r s x l").split(" ").forEach(function(tok){ generic[tok] = 1; });
+  noteFactTokens(p.brand).forEach(function(tok){ generic[tok] = 1; });
+  (rec.lofts || []).forEach(function(v){
+    noteFactTokens(v).forEach(function(tok){ generic[tok] = 1; });
+  });
+  /* Relational words stay in this token list on purpose: an item
+     tying a flex to a hand or a loft, or a build to one retailer,
+     states more than the Build line summary and renders. */
+  return noteFactTokens(item, true).every(function(tok){
+    return generic[tok] || shaftTokens[tok] || makeupTokens[tok];
+  });
+}
+/* Split a structured note into the body segments that still need
+   to render and the not stated items that are not already stated
+   in the Features card. */
+function structuredNoteParts(p, segments, buildLine, hasFeatures){
+  var statedItems = [];
+  var statedNotStated = [];
+  if(hasFeatures && p.details){
+    statedItems = (p.details.included || []).filter(featureHasContent);
+    if(featureHasContent(p.details.notIncluded)){
+      statedItems = statedItems.concat(
+        String(p.details.notIncluded).split(/;\s*/)
+          .map(function(item){ return item.trim(); })
+          .filter(function(item){ return !!item; }));
+    }
+    statedNotStated = splitNotStatedItems(p.details.notStated, false);
+  }
+  var bodySegments = [];
+  var notStatedItems = [];
+  var includedText = "";
+  segments.forEach(function(seg){
+    var label = seg.indexOf("Included:") === 0 ? "Included:"
+      : seg.indexOf("Not included:") === 0 ? "Not included:"
+      : seg.indexOf("Not stated:") === 0 ? "Not stated:" : null;
+    if(!label){
+      if(!isNoneWording(seg)) bodySegments.push(seg);
+      return;
+    }
+    var body = seg.slice(label.length).trim();
+    if(isNoneWording(body)) return;
+    if(label === "Not stated:"){
+      splitNotStatedItems(body, true).forEach(function(item){
+        if(noteFactCovered(item, statedNotStated)) return;
+        if(notStatedItems.some(function(kept){
+          return noteFactTokens(kept).join(" ") ===
+            noteFactTokens(item).join(" ");
+        })) return;
+        notStatedItems.push(item);
+      });
+      return;
+    }
+    if(label === "Included:") includedText = body;
+    var items = body.replace(/\.$/, "").split(/;\s*/)
+      .map(function(item){ return item.trim(); })
+      .filter(function(item){ return !!item && !isNoneWording(item); });
+    var seen = {};
+    var kept = items.filter(function(item){
+      var key = noteFactTokens(item).join(" ");
+      if(seen[key]) return false;
+      seen[key] = 1;
+      if(noteFactCovered(item, statedItems)) return false;
+      if(buildFactCovered(item, p, buildLine)) return false;
+      return true;
+    });
+    if(!kept.length) return;
+    bodySegments.push(kept.length === items.length
+      ? seg : label + " " + kept.join("; ") + ".");
+  });
+  return {
+    bodySegments: bodySegments,
+    notStatedItems: notStatedItems,
+    includedText: includedText
+  };
+}
+
 /* Scorecard: one ruled grid. For every product with priced reads at two
    or more retailers, take the latest read per retailer; spread is
    highest minus lowest at store listed prices. Biggest first; top
@@ -1708,12 +1971,90 @@ var shopState = {
   catSort:null, hideUnpriced:false, filtersOpen:false, activeCategory:null,
   search:"", techSub:"All", ballsSub:"All", brandSearch:"", retailer:null,
   buildHand:"All", buildLoft:"All", buildFlex:"All",
-  ironHand:"All", ironFlex:"All", ironShaft:"All", ironMakeup:"All", page:1
+  ironBrand:"All", ironGender:"All", ironPrice:"All",
+  ironFlex:"All", ironHand:"All", page:1,
+  facetOpen:{}, facetSearch:{}
 };
 /* The category the shop results were last painted for. The in category
    brand search lives only in a single category view, so a change of
    category clears it. */
 var lastShopCategory = "All";
+
+/* Shop facet rows (Dec 12, 2026). Every facet lives inside the
+   Filters panel, closed by default, so the category chips, the sort
+   chips and the first products come first on a phone. Inside the
+   panel a facet shows by default only its values with a count of at
+   least 3, capped at the 8 most covered values; the rest of the
+   values, singletons included, sit behind a Show all values toggle
+   with a search box inside the expanded facet. A value the shopper
+   has selected always stays visible, even when it is not a default
+   value. The All chip stands first in each row, as before. */
+function facetDefaultNameSet(values){
+  var eligible = values.filter(function(v){ return v.count != null && v.count >= 3; })
+    .slice()
+    .sort(function(a, b){
+      if(a.count !== b.count) return b.count - a.count;
+      return String(a.label || a.name).localeCompare(String(b.label || b.name));
+    })
+    .slice(0, 8);
+  var set = {};
+  eligible.forEach(function(v){ set[v.name] = true; });
+  return set;
+}
+function facetRowHTML(cfg){
+  var current = shopState[cfg.stateKey];
+  var expanded = !!shopState.facetOpen[cfg.id];
+  var query = String(shopState.facetSearch[cfg.id] || "").trim().toLowerCase();
+  var defaults = facetDefaultNameSet(cfg.values);
+  var hasHidden = cfg.values.some(function(v){
+    return !defaults[v.name] && v.name !== current;
+  });
+  var visibleValues;
+  if(expanded){
+    visibleValues = cfg.values.filter(function(v){
+      if(!query) return true;
+      return String(v.label || v.name).toLowerCase().indexOf(query) !== -1 ||
+        String(v.name).toLowerCase().indexOf(query) !== -1;
+    });
+  } else {
+    visibleValues = cfg.values.filter(function(v){
+      return defaults[v.name] || v.name === current;
+    });
+  }
+  if(current !== "All" && !visibleValues.some(function(v){ return v.name === current; })){
+    var curVal = cfg.values.filter(function(v){ return v.name === current; })[0] ||
+      { name:current, label:cfg.currentLabel || current, count:0 };
+    visibleValues = [curVal].concat(visibleValues);
+  }
+  function chip(name, label, count){
+    var active = current === name;
+    return '<button type="button" data-filter-key="' + esc(cfg.stateKey) +
+      '" data-filter-value="' + esc(name) + '"' +
+      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+      esc(label) + (count == null ? '' : ' <span class="cnt">\u00B7 ' + count + '</span>') +
+      '</button>';
+  }
+  var h = '<div class="chips facet-row" role="group" aria-label="' + esc(cfg.ariaLabel) + '">' +
+    '<span class="build-label">' + esc(cfg.label) + '</span>';
+  if(expanded && (hasHidden || query)){
+    h += '<span class="facet-search"><input type="search" data-facet-search="' + esc(cfg.id) +
+      '" placeholder="Search ' + esc(cfg.label.toLowerCase()) + ' values"' +
+      ' aria-label="Search ' + esc(cfg.label) + ' values" value="' +
+      esc(shopState.facetSearch[cfg.id] || "") + '" autocomplete="off"></span>';
+  }
+  if(cfg.allLabel !== null){
+    h += chip("All", cfg.allLabel || "All", cfg.allCount == null ? null : cfg.allCount);
+  }
+  visibleValues.forEach(function(v){ h += chip(v.name, v.label || v.name, v.count); });
+  if(hasHidden || expanded){
+    h += '<button type="button" class="facet-toggle" data-facet-toggle="' + esc(cfg.id) +
+      '" aria-expanded="' + (expanded ? "true" : "false") + '">' +
+      (expanded ? "Show fewer values" : "Show all " + cfg.values.length + " values") +
+      '</button>';
+  }
+  if(cfg.note) h += '<p class="facet-note">' + esc(cfg.note) + '</p>';
+  return h + '</div>';
+}
 /* Driver build filters: the recorded build options (hand, loft and
    flex) for the 104 Drivers in builds.csv, re imported on Dec 1, 2026
    with the cleaned vocabularies: the flex values are the ten recorded
@@ -1735,35 +2076,37 @@ function driversInView(){
 function driverBuildActive(){
   return shopState.buildHand !== "All" || shopState.buildLoft !== "All" || shopState.buildFlex !== "All";
 }
-function driverMatchesBuild(p){
-  var rec = DRIVER_BUILD_INDEX[p.skuId];
-  if(!rec) return false;
-  if(shopState.buildHand !== "All" && rec.hands.indexOf(shopState.buildHand) === -1) return false;
-  if(shopState.buildLoft !== "All" && rec.lofts.indexOf(shopState.buildLoft) === -1) return false;
-  if(shopState.buildFlex !== "All" && rec.flexes.indexOf(shopState.buildFlex) === -1) return false;
+function driverMatchesSelection(p, skip){
+  var rec = DRIVER_BUILD_INDEX[p.skuId] || {};
+  if(skip !== "hand" && shopState.buildHand !== "All" &&
+    (rec.hands || []).indexOf(shopState.buildHand) === -1) return false;
+  if(skip !== "loft" && shopState.buildLoft !== "All" &&
+    (rec.lofts || []).indexOf(shopState.buildLoft) === -1) return false;
+  if(skip !== "flex" && shopState.buildFlex !== "All" &&
+    (rec.flexes || []).indexOf(shopState.buildFlex) === -1) return false;
   return true;
+}
+function driverMatchesBuild(p){
+  return driverMatchesSelection(p, null);
 }
 /* Build filter values and counts narrow inside the shopper's current
    selection: the count on a chip in one row is the number of covered
-   Drivers whose recorded options include the value and that also
-   match the selections standing in the other two rows. A value with
-   no offering under the current selections carries no count, so its
-   chip is not rendered; the ALL chips keep their plain behaviour.
-   Hand reads Right then Left, Loft reads in numeric order, and Flex
-   reads most covered first. */
+   Drivers in the current base set whose recorded options include the
+   value and that also match the selections standing in the other two
+   rows. A value with no offering under the current selections
+   carries no count, so its chip is not rendered unless it is the
+   selected value; the ALL chips keep their plain behaviour. Hand
+   reads Right then Left, Loft reads in numeric order, and Flex reads
+   most covered first. Which of those values show by default follows
+   the facet rule in facetRowHTML. */
 function driverBuildOptions(){
-  function matchesOthers(rec, skip){
-    if(skip !== "hand" && shopState.buildHand !== "All" && rec.hands.indexOf(shopState.buildHand) === -1) return false;
-    if(skip !== "loft" && shopState.buildLoft !== "All" && rec.lofts.indexOf(shopState.buildLoft) === -1) return false;
-    if(skip !== "flex" && shopState.buildFlex !== "All" && rec.flexes.indexOf(shopState.buildFlex) === -1) return false;
-    return true;
-  }
+  var base = shopBaseProducts().filter(function(p){ return p.category === "Drivers"; });
   function countsFor(field, skip){
     var counts = {};
-    Object.keys(DRIVER_BUILD_INDEX).forEach(function(sku){
-      var rec = DRIVER_BUILD_INDEX[sku];
-      if(!matchesOthers(rec, skip)) return;
-      rec[field].forEach(function(v){ counts[v] = (counts[v] || 0) + 1; });
+    base.forEach(function(p){
+      if(!driverMatchesSelection(p, skip)) return;
+      var rec = DRIVER_BUILD_INDEX[p.skuId] || {};
+      (rec[field] || []).forEach(function(v){ counts[v] = (counts[v] || 0) + 1; });
     });
     return counts;
   }
@@ -1785,138 +2128,100 @@ function driverBuildOptions(){
     });
   return { hands:hands, lofts:lofts, flexes:flexes };
 }
-function buildChipsHTML(group){
-  var opts = driverBuildOptions();
-  var list = group === "hand" ? opts.hands : group === "loft" ? opts.lofts : opts.flexes;
-  var current = group === "hand" ? shopState.buildHand : group === "loft" ? shopState.buildLoft : shopState.buildFlex;
-  var attr = "data-build-" + group;
-  function chip(name, count){
-    var active = current === name;
-    return '<button type="button" ' + attr + '="' + esc(name) + '"' +
-      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
-      esc(name) + (count == null ? '' : ' <span class="cnt">\u00B7 ' + count + '</span>') + '</button>';
-  }
-  var h = chip("All", null);
-  list.forEach(function(o){ h += chip(o.name, o.count); });
-  return h;
-}
 function buildFiltersHTML(){
-  return '<div class="chips build-chips" role="group" aria-label="Filter Drivers by hand"><span class="build-label">Hand</span>' + buildChipsHTML("hand") + '</div>' +
-    '<div class="chips build-chips" role="group" aria-label="Filter Drivers by loft"><span class="build-label">Loft</span>' + buildChipsHTML("loft") + '</div>' +
-    '<div class="chips build-chips" role="group" aria-label="Filter Drivers by flex"><span class="build-label">Flex</span>' + buildChipsHTML("flex") + '</div>';
+  var opts = driverBuildOptions();
+  return facetRowHTML({ id:"driver-hand", label:"Hand", stateKey:"buildHand",
+      ariaLabel:"Filter Drivers by hand", values:opts.hands }) +
+    facetRowHTML({ id:"driver-loft", label:"Loft", stateKey:"buildLoft",
+      ariaLabel:"Filter Drivers by loft", values:opts.lofts }) +
+    facetRowHTML({ id:"driver-flex", label:"Flex", stateKey:"buildFlex",
+      ariaLabel:"Filter Drivers by flex", values:opts.flexes });
 }
-/* Iron Sets build filters: the recorded build options (hand, flex,
-   shaft and set makeup) for the Iron Sets in builds.csv, held in
-   PRODUCT_BUILD alongside the Drivers. The rows follow the Drivers
-   pattern exactly: counts narrow inside the shopper's current
-   selection across the other rows, a value with no offering under
-   the current selections is not rendered, and the All chip stands
-   first in each row. Hand reads Right then Left, and Flex, Shaft
-   and Set makeup each read most covered first. A product with no
-   build record, or an empty list for a group, matches no value in
-   that group while that group's filter is on. */
+/* Iron Sets filters follow the way Golf Town filters iron sets
+   (Dec 12, 2026): Brand, Gender, Price, Flex and Hand, in that
+   order, inside the Filters panel. There is no Shaft facet and no
+   Set makeup facet: the exact shaft model and the set makeup are
+   product name and product page facts, and both stay findable in
+   catalogue search. Brand, Gender and Price read the product
+   record itself; Flex and Hand read the recorded build options in
+   PRODUCT_BUILD, and a set with no build record, or an empty list
+   for the group, matches no Flex or Hand value while that filter
+   is on, exactly as before. Counts narrow inside the shopper's
+   current selection across the other four facets. */
 function ironsInView(){
   return shopState.category === "Iron Sets";
 }
-function ironBuildActive(){
-  return shopState.ironHand !== "All" || shopState.ironFlex !== "All" || shopState.ironShaft !== "All" || shopState.ironMakeup !== "All";
+function ironFilterActive(){
+  return shopState.ironBrand !== "All" || shopState.ironGender !== "All" ||
+    shopState.ironPrice !== "All" || shopState.ironFlex !== "All" ||
+    shopState.ironHand !== "All";
 }
-/* Shaft chips merge at render by a normalized shaft key, so one
-   shaft shows once however the record spells it: case folded and
-   whitespace collapsed, a standalone year token (2023 to 2026)
-   removed, a leading maker prefix dropped (True Temper, Mitsubishi,
-   Nippon, Ping, Fujikura, MCA, Cobra, UST Mamiya), a trailing
-   material word dropped (steel, graphite), and a trailing weight
-   written NN g read as NN (80g becomes 80). The chip label is the
-   cleanest recorded variant of the key: a spelling that already
-   stands clean (no prefix, year or unit to strip) wins, and a mixed
-   case spelling wins over an all caps or all lower one. The state
-   holds the key, and a product matches when any of its recorded
-   shafts normalizes to that key. */
-var SHAFT_MAKERS = ["True Temper", "Mitsubishi", "Nippon", "Ping", "Fujikura", "MCA", "Cobra", "UST Mamiya"];
-function shaftDisplayForm(raw){
-  var s = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
-  s = s.replace(/\b(2023|2024|2025|2026)\b/g, "").replace(/\s+/g, " ").trim();
-  var lower = s.toLowerCase();
-  for(var i = 0; i < SHAFT_MAKERS.length; i++){
-    var mk = SHAFT_MAKERS[i].toLowerCase();
-    if(lower.indexOf(mk + " ") === 0){ s = s.slice(mk.length + 1); break; }
+/* Price bands over the headline listed price, before tax. A set
+   with no price recorded matches no band, so choosing a band
+   leaves it out; the Price facet note names that count whenever
+   the current selection holds such a set. */
+var IRON_PRICE_BANDS = [
+  { name:"under-500", label:"Under $500", minCents:null, maxCents:50000 },
+  { name:"500-1000", label:"$500 to $999.99", minCents:50000, maxCents:100000 },
+  { name:"1000-1500", label:"$1,000 to $1,499.99", minCents:100000, maxCents:150000 },
+  { name:"1500-2000", label:"$1,500 to $1,999.99", minCents:150000, maxCents:200000 },
+  { name:"2000-2500", label:"$2,000 to $2,499.99", minCents:200000, maxCents:250000 },
+  { name:"2500-plus", label:"$2,500 and over", minCents:250000, maxCents:null }
+];
+function ironPriceBandOf(p){
+  if(p.headlineListedPriceCad == null) return null;
+  var c = cents(p.headlineListedPriceCad);
+  for(var i = 0; i < IRON_PRICE_BANDS.length; i++){
+    var b = IRON_PRICE_BANDS[i];
+    if((b.minCents == null || c >= b.minCents) &&
+      (b.maxCents == null || c < b.maxCents)) return b.name;
   }
-  s = s.replace(/\s+(steel|graphite)$/i, "");
-  s = s.replace(/(\d+)\s*g$/i, "$1");
-  return s.replace(/\s+/g, " ").trim();
+  return null;
 }
-function shaftKeyOf(raw){
-  return shaftDisplayForm(raw).toLowerCase();
+function ironPriceBandLabel(name){
+  for(var i = 0; i < IRON_PRICE_BANDS.length; i++){
+    if(IRON_PRICE_BANDS[i].name === name) return IRON_PRICE_BANDS[i].label;
+  }
+  return name;
 }
-function shaftMatches(shafts, key){
-  return (shafts || []).some(function(v){ return shaftKeyOf(v) === key; });
+/* Gender reads the recorded audience tag. Women filters the sets
+   tagged Women. The record tags only a handful of sets Men and
+   leaves most sets with no gender stated, so Men filters the sets
+   tagged Men plus the sets with no gender stated, and the Gender
+   facet says so in plain words. Junior sets appear under neither
+   Men nor Women. */
+function ironGenderOf(p){
+  if(p.audience === "Women") return "Women";
+  if(p.audience === "Men" || !p.audience) return "Men";
+  return null;
 }
-function shaftLabelFor(variants){
-  var best = null, bestScore = null;
-  variants.forEach(function(v){
-    var clean = shaftDisplayForm(v);
-    var plain = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
-    var score = (clean === plain ? 0 : 2) + ((/[a-z]/.test(clean) && /[A-Z]/.test(clean)) ? 0 : 1);
-    if(bestScore === null || score < bestScore){ bestScore = score; best = clean; }
-  });
-  return best;
-}
-function ironMatchesBuild(p){
-  var rec = PRODUCT_BUILD[p.skuId];
-  if(!rec) return false;
-  if(shopState.ironHand !== "All" && (!rec.hands || rec.hands.indexOf(shopState.ironHand) === -1)) return false;
-  if(shopState.ironFlex !== "All" && (!rec.flexes || rec.flexes.indexOf(shopState.ironFlex) === -1)) return false;
-  if(shopState.ironShaft !== "All" && !shaftMatches(rec.shafts, shopState.ironShaft)) return false;
-  if(shopState.ironMakeup !== "All" && (!rec.makeups || rec.makeups.indexOf(shopState.ironMakeup) === -1)) return false;
+function ironMatchesSelection(p, skip){
+  if(skip !== "brand" && shopState.ironBrand !== "All" &&
+    p.brand !== shopState.ironBrand) return false;
+  if(skip !== "gender" && shopState.ironGender !== "All" &&
+    ironGenderOf(p) !== shopState.ironGender) return false;
+  if(skip !== "price" && shopState.ironPrice !== "All" &&
+    ironPriceBandOf(p) !== shopState.ironPrice) return false;
+  var rec = PRODUCT_BUILD[p.skuId] || {};
+  if(skip !== "flex" && shopState.ironFlex !== "All" &&
+    (rec.flexes || []).indexOf(shopState.ironFlex) === -1) return false;
+  if(skip !== "hand" && shopState.ironHand !== "All" &&
+    (rec.hands || []).indexOf(shopState.ironHand) === -1) return false;
   return true;
 }
-function ironBuildOptions(){
-  function matchesOthers(rec, skip){
-    if(skip !== "hand" && shopState.ironHand !== "All" && (!rec.hands || rec.hands.indexOf(shopState.ironHand) === -1)) return false;
-    if(skip !== "flex" && shopState.ironFlex !== "All" && (!rec.flexes || rec.flexes.indexOf(shopState.ironFlex) === -1)) return false;
-    if(skip !== "shaft" && shopState.ironShaft !== "All" && !shaftMatches(rec.shafts, shopState.ironShaft)) return false;
-    if(skip !== "makeup" && shopState.ironMakeup !== "All" && (!rec.makeups || rec.makeups.indexOf(shopState.ironMakeup) === -1)) return false;
-    return true;
-  }
-  function countsFor(field, skip){
+function ironMatches(p){
+  return ironMatchesSelection(p, null);
+}
+function ironOptions(){
+  var base = shopBaseProducts().filter(function(p){ return p.category === "Iron Sets"; });
+  function countsFor(skip, valuesOf){
     var counts = {};
-    Object.keys(PRODUCT_BUILD).forEach(function(sku){
-      var prod = BY_SKU[sku];
-      if(!prod || prod.category !== "Iron Sets") return;
-      var rec = PRODUCT_BUILD[sku];
-      if(!matchesOthers(rec, skip)) return;
-      (rec[field] || []).forEach(function(v){ counts[v] = (counts[v] || 0) + 1; });
+    base.forEach(function(p){
+      if(!ironMatchesSelection(p, skip)) return;
+      valuesOf(p).forEach(function(v){ counts[v] = (counts[v] || 0) + 1; });
     });
     return counts;
   }
-  var handCounts = countsFor("hands", "hand");
-  var flexCounts = countsFor("flexes", "flex");
-  var makeupCounts = countsFor("makeups", "makeup");
-  /* Shaft counts merge by normalized key: a product offering several
-     spellings of one shaft counts once under that key. */
-  var shaftMerged = {};
-  Object.keys(PRODUCT_BUILD).forEach(function(sku){
-    var prod = BY_SKU[sku];
-    if(!prod || prod.category !== "Iron Sets") return;
-    var rec = PRODUCT_BUILD[sku];
-    if(!matchesOthers(rec, "shaft")) return;
-    var seen = {};
-    (rec.shafts || []).forEach(function(v){
-      var k = shaftKeyOf(v);
-      if(seen[k]) return;
-      seen[k] = true;
-      if(!shaftMerged[k]) shaftMerged[k] = { count:0, variants:[] };
-      shaftMerged[k].count += 1;
-      if(shaftMerged[k].variants.indexOf(v) === -1) shaftMerged[k].variants.push(v);
-    });
-  });
-  var shaftList = Object.keys(shaftMerged).map(function(k){
-    return { name:k, label:shaftLabelFor(shaftMerged[k].variants), count:shaftMerged[k].count };
-  }).sort(function(a, b){
-    if(a.count !== b.count) return b.count - a.count;
-    return a.label.localeCompare(b.label);
-  });
   function byCoverage(counts){
     return Object.keys(counts).map(function(n){ return { name:n, count:counts[n] }; })
       .sort(function(a, b){
@@ -1924,30 +2229,58 @@ function ironBuildOptions(){
         return a.name.localeCompare(b.name);
       });
   }
-  var hands = ["Right", "Left"].filter(function(n){ return handCounts[n] > 0; })
-    .map(function(n){ return { name:n, count:handCounts[n] }; });
-  return { hands:hands, flexes:byCoverage(flexCounts), shafts:shaftList, makeups:byCoverage(makeupCounts) };
+  var brandCounts = countsFor("brand", function(p){ return [p.brand]; });
+  var genderCounts = countsFor("gender", function(p){
+    var g = ironGenderOf(p);
+    return g ? [g] : [];
+  });
+  var priceCounts = countsFor("price", function(p){
+    var b = ironPriceBandOf(p);
+    return b ? [b] : [];
+  });
+  var flexCounts = countsFor("flex", function(p){
+    var rec = PRODUCT_BUILD[p.skuId] || {};
+    return rec.flexes || [];
+  });
+  var handCounts = countsFor("hand", function(p){
+    var rec = PRODUCT_BUILD[p.skuId] || {};
+    return rec.hands || [];
+  });
+  var unpriced = base.filter(function(p){
+    return ironMatchesSelection(p, "price") && p.headlineListedPriceCad == null;
+  }).length;
+  return {
+    brands:byCoverage(brandCounts),
+    genders:["Men", "Women"].filter(function(n){ return genderCounts[n] > 0; })
+      .map(function(n){ return { name:n, count:genderCounts[n] }; }),
+    prices:IRON_PRICE_BANDS.filter(function(b){ return priceCounts[b.name] > 0; })
+      .map(function(b){ return { name:b.name, label:b.label, count:priceCounts[b.name] }; }),
+    flexes:byCoverage(flexCounts),
+    hands:["Right", "Left"].filter(function(n){ return handCounts[n] > 0; })
+      .map(function(n){ return { name:n, count:handCounts[n] }; }),
+    unpriced:unpriced
+  };
 }
-function ironBuildChipsHTML(group){
-  var opts = ironBuildOptions();
-  var list = group === "hand" ? opts.hands : group === "flex" ? opts.flexes : group === "shaft" ? opts.shafts : opts.makeups;
-  var current = group === "hand" ? shopState.ironHand : group === "flex" ? shopState.ironFlex : group === "shaft" ? shopState.ironShaft : shopState.ironMakeup;
-  var attr = "data-iron-" + group;
-  function chip(name, count, label){
-    var active = current === name;
-    return '<button type="button" ' + attr + '="' + esc(name) + '"' +
-      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
-      esc(label || name) + (count == null ? '' : ' <span class="cnt">\u00B7 ' + count + '</span>') + '</button>';
-  }
-  var h = chip("All", null);
-  list.forEach(function(o){ h += chip(o.name, o.count, o.label); });
-  return h;
-}
-function ironBuildFiltersHTML(){
-  return '<div class="chips build-chips" role="group" aria-label="Filter Iron Sets by hand"><span class="build-label">Hand</span>' + ironBuildChipsHTML("hand") + '</div>' +
-    '<div class="chips build-chips" role="group" aria-label="Filter Iron Sets by flex"><span class="build-label">Flex</span>' + ironBuildChipsHTML("flex") + '</div>' +
-    '<div class="chips build-chips" role="group" aria-label="Filter Iron Sets by shaft"><span class="build-label">Shaft</span>' + ironBuildChipsHTML("shaft") + '</div>' +
-    '<div class="chips build-chips" role="group" aria-label="Filter Iron Sets by set makeup"><span class="build-label">Set makeup</span>' + ironBuildChipsHTML("makeup") + '</div>';
+function ironFiltersHTML(){
+  var opts = ironOptions();
+  var priceNote = "Headline listed price before tax." +
+    (opts.unpriced > 0
+      ? " " + opts.unpriced + (opts.unpriced === 1 ? " set has" : " sets have") +
+        " no price recorded; choosing a price band leaves " +
+        (opts.unpriced === 1 ? "it" : "them") + " out."
+      : "");
+  return facetRowHTML({ id:"iron-brand", label:"Brand", stateKey:"ironBrand",
+      ariaLabel:"Filter Iron Sets by brand", values:opts.brands }) +
+    facetRowHTML({ id:"iron-gender", label:"Gender", stateKey:"ironGender",
+      ariaLabel:"Filter Iron Sets by gender", values:opts.genders,
+      note:"Men includes sets with no gender stated in the record." }) +
+    facetRowHTML({ id:"iron-price", label:"Price", stateKey:"ironPrice",
+      ariaLabel:"Filter Iron Sets by price", values:opts.prices,
+      currentLabel:ironPriceBandLabel(shopState.ironPrice), note:priceNote }) +
+    facetRowHTML({ id:"iron-flex", label:"Flex", stateKey:"ironFlex",
+      ariaLabel:"Filter Iron Sets by flex", values:opts.flexes }) +
+    facetRowHTML({ id:"iron-hand", label:"Hand", stateKey:"ironHand",
+      ariaLabel:"Filter Iron Sets by hand", values:opts.hands });
 }
 
 var SORT_CHIPS = [
@@ -2004,8 +2337,10 @@ function audienceCounts(){
 }
 /* Club categories carry no audience row: most clubs are sold under a
    plain model name with no audience tag, so the chips would mislead.
-   The row stays exactly as it was on Shoes, Gloves and every other
-   category, including the All view. */
+   Iron Sets carry their own Gender facet in the Filters panel,
+   worded for that record. The audience row stays on Shoes, Gloves
+   and every other category where it already stood, including the
+   All view, now inside the Filters panel. */
 var CLUB_CATEGORIES_WITHOUT_AUDIENCE = ["Drivers","Fairways and Hybrids","Iron Sets","Wedges","Putters","Package Sets"];
 function audienceChipsHidden(){
   /* Balls carries no audience row either: the record holds no
@@ -2030,17 +2365,15 @@ function audienceChipsHidden(){
 }
 function audienceChipsHTML(){
   var counts = audienceCounts();
-  function chip(name, count){
-    var active = shopState.audience === name;
-    return '<button type="button" data-audience="' + esc(name) + '"' +
-      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
-      esc(name) + ' <span class="cnt">· ' + count + '</span></button>';
+  var values = ["Men", "Women"].map(function(n){
+    return { name:n, count:counts[n] };
+  });
+  if(counts.Junior > 0 || shopState.audience === "Junior"){
+    values.push({ name:"Junior", count:counts.Junior });
   }
-  var h = chip("All", audienceBaseProducts().length);
-  h += chip("Men", counts.Men);
-  h += chip("Women", counts.Women);
-  if(counts.Junior > 0) h += chip("Junior", counts.Junior);
-  return h;
+  return facetRowHTML({ id:"audience", label:"Audience", stateKey:"audience",
+    ariaLabel:"Filter by audience", values:values,
+    allCount:audienceBaseProducts().length });
 }
 /* Tech subcategories come from the subcategory values recorded on Tech
    products, each with its count, sorted by name. */
@@ -2063,16 +2396,9 @@ function techInView(){
     (shopState.category === "All" && shopState.activeCategory === "Tech");
 }
 function techChipsHTML(){
-  var subs = techSubcategories();
-  function chip(name, label, count){
-    var active = shopState.techSub === name;
-    return '<button type="button" data-tech-sub="' + esc(name) + '"' +
-      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
-      esc(label) + (count == null ? '' : ' <span class="cnt">· ' + count + '</span>') + '</button>';
-  }
-  var h = chip("All", "All subcategories", null);
-  subs.forEach(function(s){ h += chip(s.name, s.name, s.count); });
-  return h;
+  return facetRowHTML({ id:"tech-sub", label:"Subcategory", stateKey:"techSub",
+    ariaLabel:"Filter Tech by subcategory", values:techSubcategories(),
+    allLabel:"All subcategories" });
 }
 /* Balls subcategories come from the subcategory values recorded on
    Balls products, each with its count, sorted by name. */
@@ -2093,16 +2419,37 @@ function ballsInView(){
   return shopState.category === "Balls";
 }
 function ballsChipsHTML(){
-  var subs = ballsSubcategories();
-  function chip(name, label, count){
-    var active = shopState.ballsSub === name;
-    return '<button type="button" data-balls-sub="' + esc(name) + '"' +
-      (active ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
-      esc(label) + (count == null ? '' : ' <span class="cnt">· ' + count + '</span>') + '</button>';
+  return facetRowHTML({ id:"balls-sub", label:"Subcategory", stateKey:"ballsSub",
+    ariaLabel:"Filter Balls by subcategory", values:ballsSubcategories(),
+    allLabel:"All subcategories" });
+}
+/* Catalogue search text: the product title, brand, model, category
+   and subcategory, plus the recorded shaft models and set makeups
+   from the build record, so an exact shaft or a set makeup finds
+   its sets in search now that neither is a filter facet. Commas
+   and slashes read as spaces on both sides, so 5-PW,AW and
+   5-PW AW find the same sets. */
+var SEARCH_TEXT_CACHE = {};
+function normalizeSearchText(s){
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/[,/]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function productSearchText(p){
+  var cached = SEARCH_TEXT_CACHE[p.skuId];
+  if(cached != null) return cached;
+  var parts = [productTitle(p.brand, p.model), p.brand, p.model,
+    p.category, p.subcategory];
+  var rec = PRODUCT_BUILD[p.skuId];
+  if(rec){
+    (rec.shafts || []).forEach(function(v){ parts.push(v); });
+    (rec.makeups || []).forEach(function(v){ parts.push(v); });
   }
-  var h = chip("All", "All subcategories", null);
-  subs.forEach(function(s){ h += chip(s.name, s.name, s.count); });
-  return h;
+  var text = normalizeSearchText(parts.join(" "));
+  SEARCH_TEXT_CACHE[p.skuId] = text;
+  return text;
+}
+function productSearchMatch(p, normalizedQuery){
+  return productSearchText(p).indexOf(normalizedQuery) !== -1;
 }
 /* The search status line counts matches in the scope the search
    actually ran in: the selected category, or the whole filtered set
@@ -2112,19 +2459,16 @@ function shopSearchMatchCount(){
   return shopFiltered().filter(function(p){ return p.category === shopState.category; }).length;
 }
 function shopFiltered(){
-  var query = shopState.search.trim().toLowerCase();
+  var query = normalizeSearchText(shopState.search);
   return shopBaseProducts().filter(function(p){
-    if(query){
-      var haystack = productTitle(p.brand, p.model).toLowerCase();
-      if(haystack.indexOf(query) === -1) return false;
-    }
+    if(query && !productSearchMatch(p, query)) return false;
     if(shopState.generation !== "All" && p.generation !== shopState.generation) return false;
     if(shopState.audience !== "All" && p.audience !== shopState.audience) return false;
     if(shopState.hideUnpriced && p.headlinePriceCad == null) return false;
     if(shopState.techSub !== "All" && p.category === "Tech" && p.subcategory !== shopState.techSub) return false;
     if(shopState.ballsSub !== "All" && p.category === "Balls" && p.subcategory !== shopState.ballsSub) return false;
     if(shopState.category === "Drivers" && driverBuildActive() && p.category === "Drivers" && !driverMatchesBuild(p)) return false;
-    if(shopState.category === "Iron Sets" && ironBuildActive() && p.category === "Iron Sets" && !ironMatchesBuild(p)) return false;
+    if(shopState.category === "Iron Sets" && ironFilterActive() && p.category === "Iron Sets" && !ironMatches(p)) return false;
     return true;
   });
 }
@@ -2197,6 +2541,96 @@ function filterChipsHTML(){
     (shopState.hideUnpriced ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') + '>Hide unpriced</button>';
   return h;
 }
+
+/* A filter selection that belongs to another category never keeps
+   filtering in silence: leaving the category clears it. The Tech
+   subcategory selection also lives while the reader passes the Tech
+   section in the All view, as before. */
+function normalizeShopFilters(){
+  if(shopState.category !== "Drivers"){
+    shopState.buildHand = "All";
+    shopState.buildLoft = "All";
+    shopState.buildFlex = "All";
+  }
+  if(shopState.category !== "Iron Sets"){
+    shopState.ironBrand = "All";
+    shopState.ironGender = "All";
+    shopState.ironPrice = "All";
+    shopState.ironFlex = "All";
+    shopState.ironHand = "All";
+  }
+  if(!techInView()) shopState.techSub = "All";
+  if(!ballsInView()) shopState.ballsSub = "All";
+  if(audienceChipsHidden()) shopState.audience = "All";
+}
+/* The Filters panel holds every facet for the current view, in the
+   order the shopper meets them: the category facets first (Iron
+   Sets in Golf Town order), then audience where it stands, then
+   the generation and recorded price row that was always behind
+   the Filters button. */
+function facetsPanelHTML(){
+  var h = "";
+  if(driversInView()) h += buildFiltersHTML();
+  if(ironsInView()) h += ironFiltersHTML();
+  if(techInView()) h += techChipsHTML();
+  if(ballsInView()) h += ballsChipsHTML();
+  if(!audienceChipsHidden()) h += audienceChipsHTML();
+  h += '<div class="chips facet-row" role="group" ' +
+    'aria-label="Filter by generation and recorded price">' +
+    '<span class="build-label">Generation</span>' +
+    filterChipsHTML() + '</div>';
+  return h;
+}
+/* Active filter chips stand outside the panel, always visible
+   while a filter is on, even with Filters closed, each with its
+   own clear and a clear all beside them. The Filters button
+   carries the same count. Category, sort and search are visible
+   controls of their own and do not count here. */
+function activeFilterList(){
+  var list = [];
+  function add(key, label){
+    list.push({ key:key, label:label });
+  }
+  if(shopState.ironBrand !== "All") add("ironBrand", "Brand: " + shopState.ironBrand);
+  if(shopState.ironGender !== "All") add("ironGender", "Gender: " + shopState.ironGender);
+  if(shopState.ironPrice !== "All") add("ironPrice", "Price: " + ironPriceBandLabel(shopState.ironPrice));
+  if(shopState.ironFlex !== "All") add("ironFlex", "Flex: " + shopState.ironFlex);
+  if(shopState.ironHand !== "All") add("ironHand", "Hand: " + shopState.ironHand);
+  if(shopState.buildHand !== "All") add("buildHand", "Hand: " + shopState.buildHand);
+  if(shopState.buildLoft !== "All") add("buildLoft", "Loft: " + shopState.buildLoft);
+  if(shopState.buildFlex !== "All") add("buildFlex", "Flex: " + shopState.buildFlex);
+  if(shopState.techSub !== "All") add("techSub", "Subcategory: " + shopState.techSub);
+  if(shopState.ballsSub !== "All") add("ballsSub", "Subcategory: " + shopState.ballsSub);
+  if(shopState.audience !== "All") add("audience", "Audience: " + shopState.audience);
+  if(shopState.generation !== "All") add("generation", "Generation: " + shopState.generation);
+  if(shopState.hideUnpriced) add("hideUnpriced", "Hide unpriced");
+  return list;
+}
+function activeFilterChipsHTML(){
+  var list = activeFilterList();
+  if(!list.length) return "";
+  var h = list.map(function(f){
+    return '<button type="button" class="active" data-clear-filter="' + esc(f.key) +
+      '" aria-label="Clear filter ' + esc(f.label) + '">' + esc(f.label) +
+      ' <span aria-hidden="true">\u00D7</span></button>';
+  }).join("");
+  h += '<button type="button" class="clear-all" data-clear-all-filters="1">Clear all</button>';
+  return h;
+}
+function filtersButtonHTML(){
+  var n = activeFilterList().length;
+  return "Filters" + (n ? ' <span class="cnt">\u00B7 ' + n + '</span>' : "");
+}
+var FILTER_STATE_KEYS = ["ironBrand", "ironGender", "ironPrice", "ironFlex",
+  "ironHand", "buildHand", "buildLoft", "buildFlex", "techSub", "ballsSub",
+  "audience", "generation", "hideUnpriced"];
+function clearFilterKey(key){
+  if(key === "hideUnpriced") shopState.hideUnpriced = false;
+  else shopState[key] = "All";
+}
+function clearAllFilters(){
+  FILTER_STATE_KEYS.forEach(clearFilterKey);
+}
 /* Shop paging: the full catalogue is searched, filtered and sorted
    first, exactly as before, and only the resulting list is paged, 24
    products to a page. The order paged is the order the Shop rendered
@@ -2247,15 +2681,32 @@ function shopPaginationHTML(total){
     '<p class="shop-page-info">Page ' + page + ' of ' + totalPages + '</p>' +
     '<div class="shop-page-btns" role="group" aria-label="Shop pages">' + btns + '</div></div>';
 }
+/* The in category search above a single category grid searches the
+   same text as catalogue search, brand and model included, so an
+   exact shaft model or set makeup finds its iron sets from inside
+   Iron Sets as well as from the whole catalogue. */
+function categorySearchPlaceholder(c){
+  if(c === "Iron Sets") return "Search brand, model, shaft or set makeup";
+  if(c === "Drivers") return "Search brand, model or shaft";
+  return "Search brand or model";
+}
+function categorySearchHTML(c){
+  var id = "brand-search-" + c.replace(/[^a-z0-9]+/gi, "-");
+  return '<div class="brand-search"><label for="' + id + '">SEARCH IN ' +
+    esc(c.toUpperCase()) + '</label>' +
+    '<input type="search" id="' + id + '" data-brand-search="' + esc(c) + '"' +
+    ' placeholder="' + esc(categorySearchPlaceholder(c)) + '" value="' +
+    esc(shopState.brandSearch) + '" autocomplete="off"></div>';
+}
 function shopResultsHTML(){
   var counts = shopCounts();
   var singleView = shopState.category !== "All";
   var fullList = shopOrderedList();
-  var brandQuery = shopState.brandSearch.trim().toLowerCase();
-  /* The in category brand search narrows the single category list
-     before paging, the same set it narrowed before paging existed. */
+  var brandQuery = normalizeSearchText(shopState.brandSearch);
+  /* The in category search narrows the single category list before
+     paging, the same set it narrowed before paging existed. */
   var displayList = (singleView && brandQuery !== "")
-    ? fullList.filter(function(p){ return p.brand.toLowerCase().indexOf(brandQuery) !== -1; })
+    ? fullList.filter(function(p){ return productSearchMatch(p, brandQuery); })
     : fullList;
   var total = displayList.length;
   if(singleView && brandQuery !== "" && total === 0){
@@ -2263,10 +2714,8 @@ function shopResultsHTML(){
     return '<section class="cat-section" id="' + catId(bc) + '" aria-label="' + esc(bc) + '">' +
       '<div class="cat-head"><h3>' + esc(bc) + '</h3>' +
       '<span class="count">0 of ' + (counts[bc] || 0) + '</span></div>' +
-      '<div class="brand-search"><label for="brand-search-' + bc.replace(/[^a-z0-9]+/gi,"-") + '">SEARCH BRANDS IN ' + esc(bc.toUpperCase()) + '</label>' +
-      '<input type="search" id="brand-search-' + bc.replace(/[^a-z0-9]+/gi,"-") + '" data-brand-search="' + esc(bc) + '"' +
-      ' placeholder="Search brands in ' + esc(bc) + '" value="' + esc(shopState.brandSearch) + '" autocomplete="off"></div>' +
-      '<p class="empty-note" style="margin-top:20px" role="status">No brands in ' + esc(bc) + ' match your search.</p></section>';
+      categorySearchHTML(bc) +
+      '<p class="empty-note" style="margin-top:20px" role="status">No products in ' + esc(bc) + ' match your search.</p></section>';
   }
   if(!total) return '<p class="empty-note">No products match those filters in the record.</p>';
   var totalPages = shopPageCount(total);
@@ -2290,9 +2739,7 @@ function shopResultsHTML(){
     var h = '<section class="cat-section" id="' + catId(c) + '" aria-label="' + esc(c) + '">';
     h += '<div class="cat-head"><h3>' + esc(c) + '</h3>' +
       '<span class="count">' + total + ' of ' + (counts[c] || 0) + '</span></div>';
-    h += '<div class="brand-search"><label for="brand-search-' + c.replace(/[^a-z0-9]+/gi,"-") + '">SEARCH BRANDS IN ' + esc(c.toUpperCase()) + '</label>' +
-      '<input type="search" id="brand-search-' + c.replace(/[^a-z0-9]+/gi,"-") + '" data-brand-search="' + esc(c) + '"' +
-      ' placeholder="Search brands in ' + esc(c) + '" value="' + esc(shopState.brandSearch) + '" autocomplete="off"></div>';
+    h += categorySearchHTML(c);
     h += '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
     return h + pagination;
   }
@@ -2319,13 +2766,13 @@ function sortSublineText(){
   return "Sorted by " + (SORT_SUBLINE[key] || "lowest price first") + ".";
 }
 function shopHTML(){
-  if(audienceChipsHidden() && shopState.audience !== "All") shopState.audience = "All";
+  normalizeShopFilters();
   var counts = shopCounts();
   var singleView = shopState.category !== "All" && shopState.search.trim() === "";
   var allActive = shopState.category === "All" && shopState.activeCategory === null && shopState.search.trim() === "";
   var chips = '<button type="button" data-jump="All"' +
     (allActive ? ' class="active" aria-current="true"' : '') + '>All' +
-    ' <span class="cnt">· ' + shopAudienceScoped().length + '</span></button>';
+    ' <span class="cnt">\u00B7 ' + shopAudienceScoped().length + '</span></button>';
   /* A category with no products in the current base set renders no
      chip: a zero count chip is a dead end, and in a retailer filtered
      view it would promise a range that store does not carry. */
@@ -2334,7 +2781,7 @@ function shopHTML(){
     var active = singleView ? shopState.category === c : shopState.activeCategory === c;
     return '<button type="button" data-jump="' + esc(c) + '"' +
       (active ? ' class="active" aria-current="true"' : '') + '>' + esc(c) +
-      ' <span class="cnt">· ' + (counts[c] || 0) + '</span></button>';
+      ' <span class="cnt">\u00B7 ' + (counts[c] || 0) + '</span></button>';
   }).join("");
   var query = shopState.search.trim().toLowerCase();
   var matchCount = query === "" ? 0 : shopSearchMatchCount();
@@ -2346,10 +2793,13 @@ function shopHTML(){
       '<span class="rb-count" id="retailer-band-count">' + retailerBandCountText(shopFiltered().length, shopBaseProducts().length) + '</span>' +
       '<button type="button" class="rb-clear" id="clear-retailer-filter">Clear filter</button></div>';
   }
+  var activeChips = activeFilterChipsHTML();
   /* The catalogue wide search belongs to the All view only. In a
      single category view the search box is hidden entirely; the in
-     category brand search above the single category grid is the
-     search that view carries. */
+     category search above the single category grid is the search
+     that view carries. Category chips and sort chips stay visible;
+     every facet sits in the Filters panel, closed by default, with
+     the active filter chips standing outside it. */
   return '<div class="wrap"><div class="page">' +
     /* With a retailer filter on, the retailer banner below states the
        count, so the section head does not repeat it. Unfiltered, the
@@ -2358,7 +2808,7 @@ function shopHTML(){
       shopBaseProducts().length + " products in the record.") +
     retBand +
     '<div class="shop-search" id="shop-search-wrap"' + (shopState.category !== "All" ? ' hidden' : '') + '><label for="shop-search" id="shop-search-label">' +
-    (shopState.category !== "All" ? 'SEARCH IN ' + esc(shopState.category.toUpperCase()) : 'SEARCH BY BRAND OR MODEL') + '</label>' +
+    (shopState.category !== "All" ? 'SEARCH IN ' + esc(shopState.category.toUpperCase()) : 'SEARCH BY BRAND, MODEL, SHAFT OR SET MAKEUP') + '</label>' +
     '<input type="search" id="shop-search" placeholder="' +
     (shopState.category !== "All" ? 'Search in ' + esc(shopState.category) : 'Search the catalogue') +
     '" value="' + esc(shopState.search) + '" autocomplete="off">' +
@@ -2366,19 +2816,17 @@ function shopHTML(){
     '</div>' +
     '<div class="shop-sticky" id="shop-sticky">' +
     '<div class="chips" role="group" aria-label="Choose a category">' + chips + '</div>' +
-    '<div class="chips tech-chips" id="tech-chips" role="group" aria-label="Filter Tech by subcategory"' + (techInView() ? '' : ' hidden') + '>' + techChipsHTML() + '</div>' +
-    '<div class="chips tech-chips" id="balls-chips" role="group" aria-label="Filter Balls by subcategory"' + (ballsInView() ? '' : ' hidden') + '>' + ballsChipsHTML() + '</div>' +
     '</div>' +
-    '<div class="build-filters" id="driver-build-filters"' + (driversInView() ? '' : ' hidden') + '>' + buildFiltersHTML() + '</div>' +
-    '<div class="build-filters" id="iron-build-filters"' + (ironsInView() ? '' : ' hidden') + '>' + ironBuildFiltersHTML() + '</div>' +
-    '<div class="chips audience-chips" id="shop-audience-chips" role="group" aria-label="Filter by audience"' + (audienceChipsHidden() ? ' hidden' : '') + '>' + audienceChipsHTML() + '</div>' +
     '<div class="chips sort-chips" id="shop-sort-chips" role="group" aria-label="Sort products by">' + sortChipsHTML() + '</div>' +
     '<p class="sort-subline" id="shop-sort-subline">' + sortSublineText() + '</p>' +
     '<div class="chips filter-toggle"><button type="button" id="shop-filters-toggle" data-filters-toggle="1"' +
-    ((shopState.generation !== "All" || shopState.hideUnpriced) ? ' class="active"' : '') +
-    ' aria-expanded="' + (shopState.filtersOpen ? "true" : "false") + '" aria-controls="shop-filter-chips">Filters</button></div>' +
-    '<div class="chips filter-chips" id="shop-filter-chips" role="group" aria-label="Filter by generation and recorded price"' +
-    (shopState.filtersOpen ? '' : ' hidden') + '>' + filterChipsHTML() + '</div>' +
+    (activeFilterList().length ? ' class="active"' : '') +
+    ' aria-expanded="' + (shopState.filtersOpen ? "true" : "false") +
+    '" aria-controls="shop-filters-panel">' + filtersButtonHTML() + '</button></div>' +
+    '<div class="chips active-filter-chips" id="shop-active-filters" role="group" aria-label="Active filters"' +
+    (activeChips ? '' : ' hidden') + '>' + activeChips + '</div>' +
+    '<div class="filters-panel" id="shop-filters-panel"' +
+    (shopState.filtersOpen ? '' : ' hidden') + '>' + facetsPanelHTML() + '</div>' +
     '<div id="shop-results">' + shopResultsHTML() + '</div>' +
     '</div></div>';
 }
@@ -2436,25 +2884,25 @@ function bindShop(){
     if(sub) sub.textContent = sortSublineText();
     var label = document.getElementById("shop-search-label");
     if(label) label.textContent = shopState.category !== "All"
-      ? "SEARCH IN " + shopState.category.toUpperCase() : "SEARCH BY BRAND OR MODEL";
+      ? "SEARCH IN " + shopState.category.toUpperCase()
+      : "SEARCH BY BRAND, MODEL, SHAFT OR SET MAKEUP";
     var input = document.getElementById("shop-search");
     if(input) input.placeholder = shopState.category !== "All"
       ? "Search in " + shopState.category : "Search the catalogue";
   }
   function refresh(){
+    normalizeShopFilters();
     paintShopChrome();
-    /* Leaving the category clears the in category brand search, so it
+    /* Leaving the category clears the in category search, so it
        never leaks into another category or the all categories view. */
     if(shopState.category !== lastShopCategory){
       shopState.brandSearch = "";
       lastShopCategory = shopState.category;
     }
     paintJumpChips();
-    paintAudienceChips();
-    paintBuildFilters();
-    paintIronBuildFilters();
     paintSortChips();
-    paintFilterChips();
+    paintFiltersPanel();
+    paintActiveFilters();
     paintFiltersChrome();
     var bandCount = document.getElementById("retailer-band-count");
     if(bandCount && shopState.retailer){
@@ -2463,8 +2911,6 @@ function bindShop(){
     var el = document.getElementById("shop-results");
     if(el) el.innerHTML = shopResultsHTML();
     bindResultButtons();
-    paintTechChips();
-    paintBallsChips();
     observeSections();
   }
   function bindBrandSearch(){
@@ -2528,168 +2974,99 @@ function bindShop(){
       });
     });
   }
-  function paintTechChips(){
-    var wrap = document.getElementById("tech-chips");
-    if(!wrap) return;
-    if(!techInView()){
-      if(shopState.techSub !== "All") shopState.techSub = "All";
-      wrap.hidden = true;
-      return;
-    }
-    wrap.hidden = false;
-    wrap.innerHTML = techChipsHTML();
-    bindTechChips();
-  }
-  function bindTechChips(){
-    var chips = document.querySelectorAll("[data-tech-sub]");
-    Array.prototype.forEach.call(chips, function(btn){
-      btn.addEventListener("click", function(){
-        var name = btn.getAttribute("data-tech-sub");
-        shopState.techSub = (shopState.techSub === name) ? "All" : name;
-        shopState.page = 1;
-        paintTechChips();
-        refresh();
-      });
-    });
-  }
-  function paintBallsChips(){
-    var wrap = document.getElementById("balls-chips");
-    if(!wrap) return;
-    if(!ballsInView()){
-      if(shopState.ballsSub !== "All") shopState.ballsSub = "All";
-      wrap.hidden = true;
-      return;
-    }
-    wrap.hidden = false;
-    wrap.innerHTML = ballsChipsHTML();
-    bindBallsChips();
-  }
-  function bindBallsChips(){
-    var chips = document.querySelectorAll("[data-balls-sub]");
-    Array.prototype.forEach.call(chips, function(btn){
-      btn.addEventListener("click", function(){
-        var name = btn.getAttribute("data-balls-sub");
-        shopState.ballsSub = (shopState.ballsSub === name) ? "All" : name;
-        shopState.page = 1;
-        paintBallsChips();
-        refresh();
-      });
-    });
-  }
-  /* The build filter rows live only in the single Drivers category
-     view. Anywhere else the selections clear, so a build filter never
-     keeps filtering in silence behind another category. */
-  function paintBuildFilters(){
-    var wrap = document.getElementById("driver-build-filters");
-    if(!wrap) return;
-    if(!driversInView()){
-      if(driverBuildActive()){
-        shopState.buildHand = "All";
-        shopState.buildLoft = "All";
-        shopState.buildFlex = "All";
-      }
-      wrap.setAttribute("hidden", "");
-      return;
-    }
-    wrap.removeAttribute("hidden");
-    wrap.innerHTML = buildFiltersHTML();
-    bindBuildChips();
-  }
-  function bindBuildChips(){
-    var groups = [["data-build-hand", "buildHand"], ["data-build-loft", "buildLoft"], ["data-build-flex", "buildFlex"]];
-    groups.forEach(function(pair){
-      var chips = document.querySelectorAll("[" + pair[0] + "]");
-      Array.prototype.forEach.call(chips, function(btn){
-        btn.addEventListener("click", function(){
-          var name = btn.getAttribute(pair[0]);
-          shopState[pair[1]] = (shopState[pair[1]] === name) ? "All" : name;
-          shopState.page = 1;
-          refresh();
-        });
-      });
-    });
-  }
-  /* The iron build filter rows live only in the single Iron Sets
-     category view. Anywhere else the selections clear, so an iron
-     build filter never keeps filtering in silence behind another
-     category. */
-  function paintIronBuildFilters(){
-    var wrap = document.getElementById("iron-build-filters");
-    if(!wrap) return;
-    if(!ironsInView()){
-      if(ironBuildActive()){
-        shopState.ironHand = "All";
-        shopState.ironFlex = "All";
-        shopState.ironShaft = "All";
-        shopState.ironMakeup = "All";
-      }
-      wrap.setAttribute("hidden", "");
-      return;
-    }
-    wrap.removeAttribute("hidden");
-    wrap.innerHTML = ironBuildFiltersHTML();
-    bindIronBuildChips();
-  }
-  function bindIronBuildChips(){
-    var groups = [["data-iron-hand", "ironHand"], ["data-iron-flex", "ironFlex"], ["data-iron-shaft", "ironShaft"], ["data-iron-makeup", "ironMakeup"]];
-    groups.forEach(function(pair){
-      var chips = document.querySelectorAll("[" + pair[0] + "]");
-      Array.prototype.forEach.call(chips, function(btn){
-        btn.addEventListener("click", function(){
-          var name = btn.getAttribute(pair[0]);
-          shopState[pair[1]] = (shopState[pair[1]] === name) ? "All" : name;
-          shopState.page = 1;
-          refresh();
-        });
-      });
-    });
-  }
-  function paintAudienceChips(){
-    var wrap = document.getElementById("shop-audience-chips");
-    if(!wrap) return;
-    if(audienceChipsHidden()){
-      /* A hidden audience filter must not keep filtering the club
-         category in silence, so entering a club category clears it. */
-      if(shopState.audience !== "All") shopState.audience = "All";
-      wrap.setAttribute("hidden", "");
-      return;
-    }
-    wrap.removeAttribute("hidden");
-    wrap.innerHTML = audienceChipsHTML();
-    bindAudienceChips();
-  }
-  function bindAudienceChips(){
-    var chips = document.querySelectorAll("[data-audience]");
-    Array.prototype.forEach.call(chips, function(btn){
-      btn.addEventListener("click", function(){
-        shopState.audience = btn.getAttribute("data-audience");
-        shopState.page = 1;
-        refresh();
-      });
-    });
-  }
   function paintSortChips(){
     var wrap = document.getElementById("shop-sort-chips");
     if(!wrap) return;
     wrap.innerHTML = sortChipsHTML();
     bindSortChips();
   }
-  function paintFilterChips(){
-    var wrap = document.getElementById("shop-filter-chips");
+  /* The Filters panel repaints as one piece: every facet row for
+     the current view, with its default values, Show all toggle and
+     facet search. Selections belonging to another category were
+     already cleared by normalizeShopFilters, so a filter never
+     keeps filtering in silence behind another category. */
+  function paintFiltersPanel(){
+    var wrap = document.getElementById("shop-filters-panel");
     if(!wrap) return;
-    wrap.innerHTML = filterChipsHTML();
+    wrap.innerHTML = facetsPanelHTML();
+    bindFiltersPanel();
+  }
+  function bindFiltersPanel(){
+    var chips = document.querySelectorAll("[data-filter-key]");
+    Array.prototype.forEach.call(chips, function(btn){
+      btn.addEventListener("click", function(){
+        var key = btn.getAttribute("data-filter-key");
+        var value = btn.getAttribute("data-filter-value");
+        shopState[key] = (value === "All" || shopState[key] === value) ? "All" : value;
+        shopState.page = 1;
+        refresh();
+      });
+    });
+    var toggles = document.querySelectorAll("[data-facet-toggle]");
+    Array.prototype.forEach.call(toggles, function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-facet-toggle");
+        shopState.facetOpen[id] = !shopState.facetOpen[id];
+        if(!shopState.facetOpen[id]) shopState.facetSearch[id] = "";
+        paintFiltersPanel();
+        var next = document.querySelector('[data-facet-toggle="' + id + '"]');
+        if(next) next.focus();
+      });
+    });
+    var searches = document.querySelectorAll("[data-facet-search]");
+    Array.prototype.forEach.call(searches, function(input){
+      input.addEventListener("input", function(){
+        var id = input.getAttribute("data-facet-search");
+        shopState.facetSearch[id] = input.value;
+        var pos = null;
+        try{ pos = input.selectionStart; }catch(e){}
+        paintFiltersPanel();
+        /* The panel repaint replaces the box, so put the reader back
+           in the fresh one at the same caret spot and keep typing. */
+        var next = document.querySelector('[data-facet-search="' + id + '"]');
+        if(next){
+          next.focus();
+          if(pos != null){ try{ next.setSelectionRange(pos, pos); }catch(e){} }
+        }
+      });
+    });
     bindFilterChips();
   }
-  /* The Filters chip carries the active style whenever a generation
-     other than All is selected or the hide price toggle is on, so a
-     filter never hides silently behind the collapsed row. */
+  /* Active filter chips stand outside the panel and stay visible
+     while Filters is closed, each clearing its own filter. */
+  function paintActiveFilters(){
+    var wrap = document.getElementById("shop-active-filters");
+    if(!wrap) return;
+    var h = activeFilterChipsHTML();
+    wrap.innerHTML = h;
+    if(h) wrap.removeAttribute("hidden");
+    else wrap.setAttribute("hidden", "");
+    var clears = wrap.querySelectorAll("[data-clear-filter]");
+    Array.prototype.forEach.call(clears, function(btn){
+      btn.addEventListener("click", function(){
+        clearFilterKey(btn.getAttribute("data-clear-filter"));
+        shopState.page = 1;
+        refresh();
+      });
+    });
+    var clearAll = wrap.querySelector("[data-clear-all-filters]");
+    if(clearAll) clearAll.addEventListener("click", function(){
+      clearAllFilters();
+      shopState.page = 1;
+      refresh();
+    });
+  }
+  /* The Filters button carries the active count and the active
+     style whenever a filter is on, so no filter hides silently
+     behind the collapsed panel. */
   function paintFiltersChrome(){
     var toggle = document.getElementById("shop-filters-toggle");
-    var wrap = document.getElementById("shop-filter-chips");
-    var active = shopState.generation !== "All" || shopState.hideUnpriced;
+    var wrap = document.getElementById("shop-filters-panel");
+    var active = activeFilterList().length > 0;
     if(toggle){
       if(active) toggle.classList.add("active"); else toggle.classList.remove("active");
       toggle.setAttribute("aria-expanded", shopState.filtersOpen ? "true" : "false");
+      toggle.innerHTML = filtersButtonHTML();
     }
     if(wrap){
       if(shopState.filtersOpen) wrap.removeAttribute("hidden");
@@ -2736,16 +3113,18 @@ function bindShop(){
     });
     var cat = null;
     if(found) CATEGORY_ORDER.forEach(function(c){ if(catId(c) === found.id) cat = c; });
-    if(cat === shopState.activeCategory){ paintTechChips(); paintBallsChips(); return; }
+    if(cat === shopState.activeCategory) return;
+    var techWasOn = shopState.techSub !== "All";
     shopState.activeCategory = cat;
     paintJumpChips();
-    if(!techInView() && shopState.techSub !== "All"){
-      shopState.techSub = "All";
+    normalizeShopFilters();
+    paintFiltersPanel();
+    paintActiveFilters();
+    paintFiltersChrome();
+    if(techWasOn && shopState.techSub === "All"){
       var el = document.getElementById("shop-results");
-      if(el){ el.innerHTML = shopResultsHTML(); bindResultButtons(); observeSections(); return; }
+      if(el){ el.innerHTML = shopResultsHTML(); bindResultButtons(); observeSections(); }
     }
-    paintTechChips();
-    paintBallsChips();
   }
   function observeSections(){
     if(shopObserver){ shopObserver.disconnect(); shopObserver = null; }
@@ -2797,7 +3176,7 @@ function bindShop(){
     shopState.search = searchInput.value;
     var query = shopState.search.trim().toLowerCase();
     /* A catalogue wide search leaves the single category view, so the
-       in category brand search clears with it. */
+       in category search clears with it. */
     if(query !== "") shopState.brandSearch = "";
     var note = document.querySelector(".shop-search .match-note");
     if(query === ""){
@@ -2817,16 +3196,12 @@ function bindShop(){
     }
     refresh();
   });
-  bindAudienceChips();
   bindSortChips();
-  bindFilterChips();
   bindFiltersToggle();
+  paintFiltersPanel();
+  paintActiveFilters();
   paintFiltersChrome();
   bindResultButtons();
-  paintTechChips();
-  paintBallsChips();
-  paintBuildFilters();
-  paintIronBuildFilters();
   observeSections();
   var clearBtn = document.getElementById("clear-retailer-filter");
   if(clearBtn) clearBtn.addEventListener("click", function(){
@@ -3922,10 +4297,11 @@ function productHTML(skuId){
   if(anyRowSaleEnd){
     displayNote = displayNote.replace(/^Sale ends [^.]*\.\s*/i, "").trim();
   }
-  /* When the Features cards render for this product, they carry
-     the same build facts the note states, so the Notes section drops
-     and the facts print once, in the cards. A product with no Features
-     keeps its Notes section as recorded. */
+  /* A structured inventory note is the product feature record:
+     it merges with the Features card and the Build line item by
+     item (structuredNoteParts) instead of dropping whole when
+     either stands. A plain note keeps its existing form, and a
+     plain note beside a Features card still drops, as before. */
   /* Features stand only on real content: a details record carrying
      only None stated or None noted wording is no Features section,
      and it never suppresses the Notes section either. */
@@ -3933,7 +4309,63 @@ function productHTML(skuId){
     (p.details.included || []).some(featureHasContent) ||
     featureHasContent(p.details.notIncluded) ||
     featureHasContent(p.details.notStated)));
-  if(displayNote && !hasFeatures){
+  var displaySegments = displayNote ? splitNoteSegments(displayNote) : null;
+  var structuredParts = (displaySegments && displaySegments.some(function(seg){
+      return seg.indexOf("Included:") === 0;
+    }))
+    ? structuredNoteParts(p, displaySegments, buildLine, hasFeatures)
+    : null;
+  var notesHTML = "";
+  if(structuredParts){
+    var structuredBody = structuredParts.bodySegments.slice();
+    var structuredFoldItems = [];
+    var structuredDecision = "";
+    /* Not stated items the Features card does not already state
+       fold under Notes, beside the remainder they came with, so
+       the Features count line keeps counting exactly the card's
+       own stated source and no open not stated list prints. */
+    if(structuredParts.notStatedItems.length > 1){
+      structuredFoldItems = structuredParts.notStatedItems;
+      structuredDecision = membershipDecisionLine(
+        [structuredParts.includedText], structuredFoldItems);
+    } else if(structuredParts.notStatedItems.length === 1){
+      /* Rebuilt from the kept item alone, so an item the Features
+         card already states does not ride back in on the original
+         segment wording. */
+      structuredBody.push(
+        "Not stated: " + structuredParts.notStatedItems[0] + ".");
+    }
+    /* The remainder decides the form, as a plain note does: a
+       short remainder stays visible, a longer one folds behind
+       See product notes, and a remainder that is only a folded
+       not stated count still renders its section and summary. */
+    var structuredText = structuredBody.join(" ");
+    if(structuredBody.length || structuredFoldItems.length ||
+      structuredDecision){
+      /* Money in a note prints in the house money form, with the
+         thousands comma every other price on the page carries;
+         the recorded amount itself does not change. */
+      var structuredBodyHTML = structuredBody.map(function(seg){
+        var formatted = seg.replace(/\$(\d{4,})(\.\d{2})/g,
+          function(m, whole, cents){
+            return "$" + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + cents;
+          });
+        return '<p class="notes-text">' + esc(formatted) + '</p>';
+      }).join("");
+      notesHTML = '<section class="block" aria-label="Notes">' +
+        sectionHead("Notes") +
+        (structuredDecision
+          ? '<p class="fold-note decision-line">' +
+            esc(structuredDecision) + '</p>' : '') +
+        (structuredText
+          ? (structuredText.length < 160
+            ? structuredBodyHTML
+            : foldHTML("See product notes", structuredBodyHTML))
+          : '') +
+        notStatedFoldHTML(structuredFoldItems) +
+        '</section>';
+    }
+  } else if(displayNote && !hasFeatures){
     var noteSegments = splitNoteSegments(displayNote);
     var includedSeg = "";
     if(noteSegments){
@@ -3987,12 +4419,12 @@ function productHTML(skuId){
     var remainingNoteText = noteSegments
       ? noteSegments.join(" ") : displayNote;
     if((remainingNoteText && !isNoneWording(remainingNoteText)) ||
-      notesDecisionLine){
+      notesDecisionLine || notesNotStatedItems.length){
       var noteBody = noteSegments
         ? noteSegments.map(function(seg){ return '<p class="notes-text">' + esc(seg) + '</p>'; }).join("")
         : '<p class="notes-text">' + esc(displayNote) + '</p>';
       var shortNote = remainingNoteText.length < 160;
-      h += '<section class="block" aria-label="Notes">' +
+      notesHTML = '<section class="block" aria-label="Notes">' +
         sectionHead("Notes") +
         (notesDecisionLine
           ? '<p class="fold-note decision-line">' + esc(notesDecisionLine) + '</p>' : '') +
@@ -4002,6 +4434,8 @@ function productHTML(skuId){
         '</section>';
     }
   }
+
+  if(!hasFeatures) h += notesHTML;
 
   if(hasFeatures){
     /* Empty feature sections never render in any state, including
@@ -4054,7 +4488,11 @@ function productHTML(skuId){
       }
       h += '</section>';
     }
+    /* The structured note remainder stands after the Features
+       card it was deduped against. */
+    h += notesHTML;
   }
+
 
 
   h += '<section class="block" aria-label="Prices by store">' +

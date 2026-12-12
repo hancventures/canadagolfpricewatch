@@ -327,7 +327,7 @@
   .chips button{
     border:1px solid var(--green);background:var(--ivory);color:var(--green);padding:6px 10px;
     font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;min-height:32px;
-    text-transform:uppercase;text-align:left;
+    text-transform:uppercase;text-align:left;max-width:100%;
   }
   .chips button .cnt{color:var(--brass);text-transform:none}
   .chips button.active{background:var(--green);color:var(--ivory)}
@@ -343,6 +343,25 @@
   .build-filters .build-chips:first-child{margin-top:16px}
   .build-label{display:inline-flex;align-items:center;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
   .filter-toggle{margin-top:8px}
+  /* Filters panel: every facet behind the Filters button, closed by
+     default; active filter chips stand outside it, always visible. */
+  .filters-panel{margin-top:8px}
+  .filters-panel[hidden]{display:none}
+  .active-filter-chips{margin-top:8px}
+  .active-filter-chips[hidden]{display:none}
+  .active-filter-chips .clear-all{border-color:var(--dim);color:var(--dim)}
+  .facet-row{margin-top:8px}
+  .filters-panel .facet-row:first-child{margin-top:16px}
+  .chips button.facet-toggle{border-style:dashed;color:var(--dim)}
+  .facet-note{
+    flex-basis:100%;margin:2px 0 0;font-family:var(--sans);font-size:13px;
+    line-height:1.55;color:var(--dim);
+  }
+  .facet-search{flex-basis:100%}
+  .facet-search input{
+    width:100%;border:1px solid var(--border);background:#fff;padding:8px 12px;
+    font-family:var(--sans);font-size:16px;color:var(--text);min-height:44px;border-radius:0;
+  }
   .cat-section{padding-top:40px;scroll-margin-top:176px}
   .shop-search{margin-top:16px}
   .shop-search[hidden]{display:none}

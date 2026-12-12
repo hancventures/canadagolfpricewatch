@@ -85,7 +85,18 @@ const CHECKED_CLASSES = [
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
   "buy button word stacked","headline date prominence missing",
-  "photo frame mostly empty","store terms line long"
+  "photo frame mostly empty","store terms line long",
+  /* Facet sprawl pass (Dec 12, 2026): every facet sits in the
+     closed Filters panel, a facet shows by default only values
+     with a count of at least 3 capped at 8 (the rest behind
+     Show all values with search), Iron Sets carries Brand,
+     Gender, Price, Flex, Hand with no Shaft facet and no Set
+     makeup facet, and the first product stays inside its fold
+     budget (measured 928px at 390px wide, down from 2968px;
+     the lint holds the structural form of that budget). */
+  "facet chips unbounded","singleton chip default",
+  "first product below fold budget","exact shaft facet iron sets",
+  "set makeup facet iron sets"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -381,6 +392,142 @@ async function main() {
         fault("empty section", name, t.slice(0, 60));
     });
   }
+
+  /* ---------- shop facets (Dec 12, 2026 facet sprawl pass) ----------
+     Render the Shop view in Iron Sets, Drivers, Tech and Balls with
+     every filter at its default and the Filters panel untouched,
+     and hold the facet form: the panel closed by default with the
+     category chips and sort chips outside it (the structural form
+     of the first product fold budget, measured 928px at 390px
+     wide), no facet value chip rendered outside the panel, each
+     facet showing at most 8 default value buttons (All and the
+     Show all toggle excluded), no default value chip with a count
+     under 3, and no Shaft or Set makeup facet group in Iron Sets. */
+  for (const cat of ["Iron Sets", "Drivers", "Tech", "Balls"]) {
+    const page = "shop " + cat;
+    let h;
+    try {
+      h = w.eval(`(function(){
+        shopState.search = ""; shopState.brandSearch = "";
+        shopState.retailer = null; shopState.activeCategory = null;
+        shopState.catSort = null; shopState.page = 1;
+        shopState.filtersOpen = false;
+        shopState.facetOpen = {}; shopState.facetSearch = {};
+        shopState.generation = "All"; shopState.audience = "All";
+        shopState.hideUnpriced = false;
+        shopState.techSub = "All"; shopState.ballsSub = "All";
+        shopState.buildHand = "All"; shopState.buildLoft = "All";
+        shopState.buildFlex = "All";
+        shopState.ironBrand = "All"; shopState.ironGender = "All";
+        shopState.ironPrice = "All"; shopState.ironFlex = "All";
+        shopState.ironHand = "All";
+        shopState.category = ${JSON.stringify(cat)};
+        return shopHTML();
+      })()`);
+    } catch (e) {
+      fault("section render error", page, e.message.slice(0, 120));
+      continue;
+    }
+    const root = render(h);
+    const panel = root.querySelector("#shop-filters-panel");
+    const toggle = root.querySelector("#shop-filters-toggle");
+    const catChips = Array.from(root.querySelectorAll("[data-jump]"));
+    const sortChips = root.querySelector("#shop-sort-chips");
+    const firstTile = root.querySelector("article.tile");
+    /* First product fold budget, structural form: the panel starts
+       closed, category and sort stand outside it, no facet chip
+       renders outside it, and a first product renders. */
+    if (!panel)
+      fault("first product below fold budget", page, "no Filters panel rendered");
+    else if (!panel.hasAttribute("hidden"))
+      fault("first product below fold budget", page,
+        "Filters panel open by default");
+    if (!toggle || toggle.getAttribute("aria-expanded") !== "false")
+      fault("first product below fold budget", page,
+        "Filters toggle missing or not aria-expanded false by default");
+    if (!catChips.length)
+      fault("first product below fold budget", page, "no category chips rendered");
+    else if (panel && catChips.some(b => panel.contains(b)))
+      fault("first product below fold budget", page,
+        "category chips inside the Filters panel");
+    if (!sortChips)
+      fault("first product below fold budget", page, "no sort chips rendered");
+    else if (panel && panel.contains(sortChips))
+      fault("first product below fold budget", page,
+        "sort chips inside the Filters panel");
+    const outsideChips = Array.from(root.querySelectorAll(
+        "[data-filter-value], [data-iron-hand], [data-iron-flex], " +
+        "[data-iron-shaft], [data-iron-makeup], [data-driver-hand], " +
+        "[data-driver-loft], [data-driver-flex]"))
+      .filter(b => !panel || !panel.contains(b));
+    if (outsideChips.length)
+      fault("first product below fold budget", page,
+        outsideChips.length + " facet value chips outside the Filters panel");
+    if (!firstTile)
+      fault("first product below fold budget", page, "no first product rendered");
+    /* Per facet default bounds. Rows are scanned across the whole
+       shop view, not only inside the panel, so a facet row that
+       escapes the panel still faults on its own bounds. */
+    const rows = Array.from(root.querySelectorAll(".facet-row, .build-chips"));
+    if (!rows.length)
+      fault("facet chips unbounded", page, "no facet rows rendered");
+    for (const row of rows) {
+      const labelEl = row.querySelector(".build-label");
+      const label = labelEl ? labelEl.textContent.trim() : "(unlabelled)";
+      const valueBtns = Array.from(row.querySelectorAll("button"))
+        .filter(b => !b.classList.contains("facet-toggle") &&
+          b.getAttribute("data-filter-value") !== "All" &&
+          !Array.from(b.attributes).some(a =>
+            /^data-(iron|driver)-/.test(a.name) && a.value === "All") &&
+          !/^All(\s|·|$)/.test(b.textContent.trim()));
+      if (valueBtns.length > 8)
+        fault("facet chips unbounded", page,
+          label + " facet shows " + valueBtns.length +
+          " default values, cap is 8");
+      for (const b of valueBtns) {
+        const m = /·\s*([\d,]+)/.exec(b.textContent);
+        if (m && Number(m[1].replace(/,/g, "")) < 3)
+          fault("singleton chip default", page,
+            label + " facet default chip " +
+            norm(b.textContent).slice(0, 60) + " under the count 3 floor");
+      }
+    }
+    /* Iron Sets facet set: Brand, Gender, Price, Flex, Hand, and
+       no Shaft or Set makeup facet group. The words shaft and set
+       makeup in the search placeholder are search, not a facet,
+       and do not fault. */
+    if (cat === "Iron Sets") {
+      const labels = Array.from(root.querySelectorAll(".build-label"))
+        .map(el => el.textContent.trim());
+      const ironLabels = labels.filter(l => l !== "Generation");
+      if (JSON.stringify(ironLabels) !==
+          JSON.stringify(["Brand", "Gender", "Price", "Flex", "Hand"]))
+        fault("exact shaft facet iron sets", page,
+          "Iron Sets facet labels [" + labels.join(", ") +
+          "], expected Brand, Gender, Price, Flex, Hand");
+      for (const row of rows) {
+        const labelEl = row.querySelector(".build-label");
+        const label = labelEl ? labelEl.textContent.trim() : "";
+        const aria = row.getAttribute("aria-label") || "";
+        if (/^shaft$/i.test(label) || /filter[^.]*\bshaft\b/i.test(aria))
+          fault("exact shaft facet iron sets", page,
+            "Shaft facet group rendered: " + (label || aria));
+        if (/^set makeup$/i.test(label) || /filter[^.]*set makeup/i.test(aria))
+          fault("set makeup facet iron sets", page,
+            "Set makeup facet group rendered: " + (label || aria));
+      }
+      if (root.querySelector('[data-filter-key="ironShaft"], [data-iron-shaft]'))
+        fault("exact shaft facet iron sets", page, "shaft filter chips rendered");
+      if (root.querySelector('[data-filter-key="ironMakeup"], [data-iron-makeup]'))
+        fault("set makeup facet iron sets", page, "set makeup filter chips rendered");
+    }
+  }
+  /* Leave the shop state at its defaults for the product pages. */
+  w.eval(`shopState.category = "All"; shopState.activeCategory = null;
+    shopState.search = ""; shopState.brandSearch = "";
+    shopState.retailer = null; shopState.page = 1;
+    shopState.filtersOpen = false; shopState.facetOpen = {};
+    shopState.facetSearch = {};`);
 
   function checkTile(page, tileEl, p) {
     const t = textOf(tileEl);

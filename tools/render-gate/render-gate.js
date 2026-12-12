@@ -44,14 +44,17 @@
         pager: clicking page 2 renders the next 24 and the range
         line moves to Showing 25 onward. A search for the last
         product in catalogue order returns that product.
-     8. The Iron Sets build filters (added Dec 4, 2026 with the
-        Iron Sets build pass): the iron build filter rows render
-        in the Iron Sets view in the order Hand, Flex, Shaft, Set
-        makeup, the Hand chips carry the counts the candidate's
-        own PRODUCT_BUILD record proves, and clicking the Left
-        hand chip narrows the rendered set to exactly the Iron
-        Sets whose build rows carry Left. When the environment
-        variable GATE_BUILDS_CSV points at the record's
+     8. The Iron Sets filters (added Dec 4, 2026 with the Iron
+        Sets build pass; facet form changed Dec 12, 2026 with
+        the facet sprawl pass): the Iron Sets facet rows render
+        inside the closed Filters panel in the order Brand,
+        Gender, Price, Flex, Hand, with no Shaft facet and no
+        Set makeup facet, the Hand chips carry the counts the
+        candidate's own PRODUCT_BUILD record proves, and
+        clicking the Left hand chip narrows the rendered set to
+        exactly the Iron Sets whose build rows carry Left. When
+        the environment variable GATE_BUILDS_CSV points at the
+        record's
         builds.csv, the candidate's PRODUCT_BUILD is also cross
         checked against that file row for row (the staging proof
         sets it; the Codespace run does not, so a record edit
@@ -86,7 +89,9 @@
         Scorecard product carries the cross link line back to
         The Scorecard. This check raises the pass count by one
         in each invocation form: staging proof 58 to 59,
-        Codespace run 57 to 58.
+        Codespace run 57 to 58. The Dec 12, 2026 facet form of
+        check 8 changes no count: staging proof stays 59,
+        Codespace run stays 58.
 
    Usage:
      node render-gate.js [candidate]
@@ -710,14 +715,26 @@ async function main() {
     }
   }
 
-  /* 8b: the filter rows render in the Iron Sets view, in order,
-     with the Hand counts the build record proves. */
-  w.eval('shopState.search = ""; shopState.category = "Iron Sets"; shopState.page = 1; route();');
+  /* 8b: the facet rows render in the Iron Sets view inside the
+     closed Filters panel, in the Dec 12, 2026 order Brand,
+     Gender, Price, Flex, Hand, with no Shaft facet and no Set
+     makeup facet, and with the Hand counts the build record
+     proves. */
+  w.eval(`shopState.search = ""; shopState.brandSearch = "";
+    shopState.retailer = null; shopState.activeCategory = null;
+    shopState.generation = "All"; shopState.audience = "All";
+    shopState.hideUnpriced = false; shopState.filtersOpen = false;
+    shopState.facetOpen = {}; shopState.facetSearch = {};
+    shopState.ironBrand = "All"; shopState.ironGender = "All";
+    shopState.ironPrice = "All"; shopState.ironFlex = "All";
+    shopState.ironHand = "All";
+    shopState.category = "Iron Sets"; shopState.page = 1; route();`);
   await sleep(60);
-  const ironWrap = doc.querySelector("#iron-build-filters");
+  const ironWrap = doc.querySelector("#shop-filters-panel");
   const labels = ironWrap ? Array.from(ironWrap.querySelectorAll(".build-label")).map(el => el.textContent.trim()) : [];
-  const rightChip = doc.querySelector('[data-iron-hand="Right"]');
-  const leftChip = doc.querySelector('[data-iron-hand="Left"]');
+  const ironLabels = labels.filter(l => l !== "Generation");
+  const rightChip = doc.querySelector('[data-filter-key="ironHand"][data-filter-value="Right"]');
+  const leftChip = doc.querySelector('[data-filter-key="ironHand"][data-filter-value="Left"]');
   function chipCount(btn) {
     if (!btn) return null;
     const m = /·\s*([\d,]+)/.exec(btn.textContent);
@@ -725,13 +742,21 @@ async function main() {
   }
   const wantRight = ironCount("hands", "Right");
   const wantLeft = ironCount("hands", "Left");
-  const rowsOk = !!ironWrap && !ironWrap.hasAttribute("hidden") &&
-    JSON.stringify(labels) === JSON.stringify(["Hand", "Flex", "Shaft", "Set makeup"]) &&
+  const rowsOk = !!ironWrap && ironWrap.hasAttribute("hidden") &&
+    JSON.stringify(ironLabels) ===
+      JSON.stringify(["Brand", "Gender", "Price", "Flex", "Hand"]) &&
+    !labels.includes("Shaft") && !labels.includes("Set makeup") &&
+    !doc.querySelector('[data-filter-key="ironShaft"], [data-iron-shaft]') &&
+    !doc.querySelector('[data-filter-key="ironMakeup"], [data-iron-makeup]') &&
     chipCount(rightChip) === wantRight && chipCount(leftChip) === wantLeft &&
-    !!doc.querySelector("[data-iron-flex]") && !!doc.querySelector("[data-iron-shaft]") &&
-    !!doc.querySelector("[data-iron-makeup]");
+    !!doc.querySelector('[data-filter-key="ironBrand"]') &&
+    !!doc.querySelector('[data-filter-key="ironGender"]') &&
+    !!doc.querySelector('[data-filter-key="ironPrice"]') &&
+    !!doc.querySelector('[data-filter-key="ironFlex"]');
   report(rowsOk, "iron build filter rows",
-    "labels [" + labels.join(", ") + "], Right chip " + chipCount(rightChip) + " (record " + wantRight +
+    "labels [" + labels.join(", ") + "], panel " +
+    (ironWrap && ironWrap.hasAttribute("hidden") ? "closed" : "open or missing") +
+    ", Right chip " + chipCount(rightChip) + " (record " + wantRight +
     "), Left chip " + chipCount(leftChip) + " (record " + wantLeft + "), " +
     ironWithBuild.length + " of " + ironProducts.length + " iron sets carry a build row");
 
@@ -753,7 +778,7 @@ async function main() {
     narrowDetail = "after Left: range total " + shownTotal + " (record " + wantLeft + "), tiles " + tiles.length +
       ", tiles outside the Left set " + badTiles.length;
     /* Reset the filter so the gate leaves the page as it found it. */
-    const allChip = doc.querySelector('[data-iron-hand="All"]');
+    const allChip = doc.querySelector('[data-filter-key="ironHand"][data-filter-value="All"]');
     if (allChip) { allChip.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); await sleep(30); }
   } else {
     narrowDetail = "no Left chip rendered or the record holds no Left iron sets";
