@@ -108,7 +108,12 @@ const CHECKED_CLASSES = [
      proven Gender values always show by default, never behind
      Show all. */
   "facet range ladder inferred","brand facet casing split",
-  "gender proven value hidden"
+  "gender proven value hidden",
+  /* Biggest saving ranking pass (Dec 12, 2026): capped saving
+     with an ordinary price tier, so a luxury outlier priced over
+     $5,000 saving over $2,000 never sits in the first eight
+     default tiles ahead of mainstream products. */
+  "default first tile luxury outlier"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -500,7 +505,8 @@ async function main() {
   } catch (e) {
     fault("single club in set category", "shop membership", e.message.slice(0, 120));
   }
-  for (const cat of ["All", "Iron Sets", "Single Irons", "Drivers", "Tech", "Balls"]) {
+  const shopCats = ["All", ...new Set(products.map(p => p.category))];
+  for (const cat of shopCats) {
     const page = "shop " + cat;
     let h;
     try {
@@ -562,6 +568,14 @@ async function main() {
         outsideChips.length + " facet value chips outside the Filters panel");
     if (!firstTile)
       fault("first product below fold budget", page, "no first product rendered");
+    /* Biggest saving ranking: no luxury outlier in first eight. */
+    for (const tile of Array.from(root.querySelectorAll("article.tile")).slice(0, 8)) {
+      const p = bySku[tile.getAttribute("data-tile-sku")];
+      if (p && p.headlinePriceCad > 5000 && p.savingCad > 2000)
+        fault("default first tile luxury outlier", page,
+          p.skuId + " price " + p.headlinePriceCad +
+          " saving " + p.savingCad + " in first eight default tiles");
+    }
     const activeSort = root.querySelector("#shop-sort-chips button.active");
     if (!activeSort || !/Biggest saving/i.test(activeSort.textContent))
       fault("default sort not biggest saving", page,

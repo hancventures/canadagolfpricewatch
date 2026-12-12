@@ -2671,12 +2671,17 @@ function shopFiltered(){
    as one flat list, so the first screen carries the biggest
    savings on the site. Tapping the active sort chip keeps that
    sort; it never silently reverts to lowest price.
-   Biggest saving ranking gate: priced products with a photo and
-   not Prior generation first, by saving descending; then priced
-   with a photo and Prior; then priced without a photo; unpriced
-   last. Ties go to the larger percent saved, then the lower
-   price, then name. The Drops page order is unchanged. Products
-   with no price yet stay last under every sort. */
+   Biggest saving ranking: presentation tier first (priced with a
+   photo and not Prior generation, then priced with a photo and
+   Prior, then priced without a photo, unpriced last); then
+   ordinary price tier (headline price at or under $2,500 before
+   premium over $2,500); then ranking saving capped at $1,000;
+   then percent saved; then lower price; then name. The cap and
+   the price tier affect ranking only: the displayed saving stays
+   exact, and premium products remain in the catalogue in this
+   sort after ordinary priced products. The Drops page order is
+   unchanged. Products with no price yet stay last under every
+   sort. */
 function savingTierOf(p){
   if(p.headlinePriceCad == null) return 3;
   var hasPhoto = !!(p.photo && p.photo.imageUrl);
@@ -2695,7 +2700,12 @@ function sortByChip(list){
     if(shopState.catSort === "saving"){
       var tierDiff = savingTierOf(a) - savingTierOf(b);
       if(tierDiff !== 0) return tierDiff;
-      if(a.savingCad !== b.savingCad) return b.savingCad - a.savingCad;
+      var aPriceTier = (a.headlinePriceCad != null && a.headlinePriceCad <= 2500) ? 0 : 1;
+      var bPriceTier = (b.headlinePriceCad != null && b.headlinePriceCad <= 2500) ? 0 : 1;
+      if(aPriceTier !== bPriceTier) return aPriceTier - bPriceTier;
+      var aRankingSaving = Math.min(a.savingCad || 0, 1000);
+      var bRankingSaving = Math.min(b.savingCad || 0, 1000);
+      if(aRankingSaving !== bRankingSaving) return bRankingSaving - aRankingSaving;
       var pctDiff = savingPercentOf(b) - savingPercentOf(a);
       if(pctDiff !== 0) return pctDiff;
       if(priceOf(a) !== priceOf(b)) return priceOf(a) - priceOf(b);
