@@ -189,6 +189,15 @@ function photoIsClean(p){
     PHOTO_BADGE_URLS.indexOf(p.photo.imageUrl) === -1 &&
     !PHOTO_BADGE_WORDING.test(p.photo.imageUrl));
 }
+/* Tall photo subjects (Dec 12, 2026): a package set or a bag is a
+   tall subject in a wide frame and renders small, so its product
+   photo frame and its Keep comparing tiles narrow and grow taller
+   (app.css), contain, whole subject, no crop, and the subject
+   fills more of the frame. Every other category keeps the wide
+   frame it has. */
+function tallPhotoCategory(p){
+  return !!(p && (p.category === "Package Sets" || p.category === "Bags"));
+}
 /* Subject share lint (Dec 12, 2026): contain guarantees the
    whole image stands in the frame; this measures the subject.
    Each rendered photo is sampled off screen (a separate CORS
@@ -1233,8 +1242,15 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product, headlineStal
           'prices ending in .87 or .92 are excluded from price adjustment and returns.</p>';
       }
     } else if(terms.priceMatch){
+      /* One short line stating the usable fact plainly (Dec 12,
+         2026): the 30 day price adjustment and where the lower
+         price can be found. The exclusions stand in the shipping
+         and returns terms fold under the store table, and the
+         line repeats in no store row and no fold summary. */
       lines += '<p class="term-line"><strong>Price match:</strong> ' +
-        '30-day adjustment. Exclusions apply.</p>';
+        'one adjustment if it drops within 30 days at Golf Town ' +
+        'or an authorized Canadian retailer with physical stores; ' +
+        'exclusions below.</p>';
     }
   } else if(terms.priceMatch && PRICE_MATCH_SHORT[r.retailerId]){
     /* Short form only, never the full recorded paragraph: a
@@ -1416,6 +1432,13 @@ function fullTermsFoldHTML(storeRows){
     var returns = terms && terms.returns
       ? terms.returns : shortReturnsText(row.retailer).replace(/^Returns:\s*/, "");
     lines += '<p class="rship">Returns: ' + esc(returns) + '</p>';
+    /* Price match exclusions stand here in the terms fold
+       (Dec 12, 2026), in the retailer's recorded words, so the
+       one short price match line in the price box never has to
+       carry them and no store row or fold summary repeats it. */
+    if(terms && terms.priceMatch){
+      lines += '<p class="rship">Price match: ' + esc(terms.priceMatch) + '</p>';
+    }
     return '<div class="read-card"><p class="rname">' +
       esc(row.retailer.toUpperCase()) + '</p>' + lines + '</div>';
   }).join("");
@@ -4196,6 +4219,53 @@ function factItemHTML(entry){
   if(entry.kind === "notIncluded") text = "Not included: " + text;
   return "<li>" + esc(text) + "</li>";
 }
+/* Decision led top facts (Dec 12, 2026): on Package Sets and sets
+   generally the visible facts lead with what a shopper decides
+   on, in this order: piece count and set makeup, men's, women's
+   or junior, graphite or steel shaft, hand, cart bag or stand
+   bag, putter, headcovers, then the club composition facts.
+   Construction marketing facts, H.O.T. Face and its kin, carry
+   none of those keywords and fold after the decision facts.
+   Ranking is stable inside a tier, so recorded order stands
+   wherever the keywords do not separate facts, and it runs
+   inside each source group only: source splitting is unchanged,
+   no fact moves between sources. Other categories keep their
+   recorded order exactly. On the Cobra Air-X the visible facts
+   are the men's 12 piece graphite set, the cart bag, the premium
+   blade putter and the headcovers. */
+function decisionFactTier(text){
+  var t = String(text == null ? "" : text).toLowerCase();
+  if(/\b\d+\s*(piece|club|pc)\b/.test(t) ||
+     /\bset makeup[: ][^.]*\d/.test(t) ||
+     /\bmakeup[: ][^.]*\d/.test(t)) return 0;
+  if(/^\s*(men's|women's|ladies|junior|kids|boys|girls)\b/.test(t) ||
+     /\b(men's|women's|ladies|junior)\s+(set|package|model)\b/.test(t)) return 1;
+  if(/\b(graphite|steel)\b[^.]*\bshafts?\b/.test(t) ||
+     /\bshafts?\b[^.]*\b(graphite|steel)\b/.test(t)) return 2;
+  if(/\b(right|left)\s+hand\b/.test(t) || /\bhand\s*:/.test(t) ||
+     /\bboth hands\b/.test(t)) return 3;
+  if(/\b(cart|stand|carry)\s+bag\b/.test(t) ||
+     /\bbag\s+with\s+\d+\s+pockets?\b/.test(t)) return 4;
+  if(/\bheadcovers?\b/.test(t) &&
+     !/\bputter\s+(with|\d|length|blade|mallet)\b/.test(t) &&
+     !/\b(blade|mallet)\s+putter\b/.test(t)) return 6;
+  if(/\bputter\b/.test(t)) return 5;
+  if(/\bheadcovers?\b/.test(t)) return 6;
+  if(/^\s*(offset\s+)?(driver|fairway(\s+wood)?|hybrid|irons?|wedge)\b/.test(t) ||
+     /^\s*\d+\s*(fairway|hybrid|iron|wood)\b/.test(t) ||
+     /^\s*\d+\s+iron\s+through\b/.test(t)) return 7;
+  return 8;
+}
+function rankDecisionFacts(p, items, textOf){
+  var setLike = p && (p.category === "Package Sets" ||
+    p.category === "Iron Sets" || /\bset\b/i.test(p.subcategory || ""));
+  if(!setLike) return items;
+  return items.map(function(item, idx){
+    return { item:item, idx:idx, tier:decisionFactTier(textOf(item)) };
+  }).sort(function(a, b){
+    return a.tier !== b.tier ? a.tier - b.tier : a.idx - b.idx;
+  }).map(function(x){ return x.item; });
+}
 
 var LAST_PRODUCT_ANSWER = null;
 function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDeliveredCad, splitPending){
@@ -4257,7 +4327,15 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
     if(b.retailer === featuredRow.retailer) return 1;
     return 0;
   });
-  if(panelIsDelivered){
+  /* One store read (Dec 12, 2026): with a single store row the
+     price is the only Canadian price we have read, never the
+     lowest, even where that one store proves a delivered price.
+     The Cobra Air-X package set stands at Golf Town only; Golf
+     Vault's Air-X 2 is a different generation and record. */
+  if(storeRows.length === 1){
+    base = "The only Canadian price we have read for the " + title + " is " +
+      money(headline) + " at " + featuredRow.retailer + ", read " + featuredDate + ".";
+  } else if(panelIsDelivered){
     if(headTie.length >= 2){
       base = "The lowest delivered Canadian price we have read for the " + title +
         " is " + money(headline) + ", read " + readAtList(headTie) + ".";
@@ -4266,9 +4344,6 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
         " is " + money(headline) + " at " + featuredRow.retailer + ", read " +
         featuredDate + ".";
     }
-  } else if(storeRows.length === 1){
-    base = "The only Canadian price we have read for the " + title + " is " +
-      money(headline) + " at " + featuredRow.retailer + ", read " + featuredDate + ".";
   } else if(headTie.length >= 2){
     base = "The lowest Canadian price we have read for the " + title + " is " +
       money(headline) + ", read " + readAtList(headTie) + ".";
@@ -4446,21 +4521,27 @@ function relatedPicks(p){
     if(relatedGeneration(c) !== sourceGeneration) return false;
     return true;
   }
+  function inPriceBand(c){
+    var sourcePrice = p.headlinePriceCad;
+    if(sourcePrice == null || sourcePrice <= 0) return true;
+    var ratio = c.headlinePriceCad / sourcePrice;
+    return ratio >= 0.5 && ratio <= 2;
+  }
   function rank(a, b){
     var sourcePrice = p.headlinePriceCad;
     function band(c){
-      if(sourcePrice == null || sourcePrice <= 0) return 0;
-      var ratio = c.headlinePriceCad / sourcePrice;
-      return ratio >= 0.4 && ratio <= 2.5 ? 0 : 1;
+      return inPriceBand(c) ? 0 : 1;
     }
     function dist(c){
       if(sourcePrice == null || sourcePrice <= 0 || c.headlinePriceCad <= 0) return 0;
       return Math.abs(Math.log(c.headlinePriceCad / sourcePrice));
     }
-    /* The 0.4 to 2.5 price band ranks first; outside it only fills a
-       group that would otherwise run short. Inside the band, nearest
-       price by log ratio, same generation at equal distance, fresher
-       lowest read, then SKU order so the result is stable. */
+    /* The half to double price band ranks first (Dec 12, 2026);
+       outside it only fills when the strict pool inside the band
+       holds fewer than four, nearest ratio first. Inside the band,
+       nearest price by log ratio, same generation at equal
+       distance, fresher lowest read, then SKU order so the result
+       is stable. */
     var byBand = band(a) - band(b);
     if(byBand !== 0) return byBand;
     var byDist = dist(a) - dist(b);
@@ -4487,29 +4568,43 @@ function relatedPicks(p){
   var nearbyAll = pool.filter(function(c){
     return c.brand !== p.brand;
   }).sort(rank);
-  /* The block holds up to four tiles. Same brand tiles under More
-     Brand lead: three when at least three same brand candidates
-     in the strict pool sit inside the price band, so a current
-     same brand line never pushes another current same brand set
-     out of the block, and two otherwise. Nearby prices from other
-     brands in the strict pool fill the rest. The same brand cap
-     relaxes further only when the other brand pool cannot fill
-     the block, so the next same brand tiles in price rank fill
-     the remaining places instead of leaving the block short. The
-     block therefore fills four whenever the strict pool holds
-     four, and stands short only when the strict pool holds
-     fewer. Inside each group the price rank decides. */
-  var sameInBand = sameAll.filter(function(c){
-    if(sourcePrice == null || sourcePrice <= 0) return true;
-    var ratio = c.headlinePriceCad / sourcePrice;
-    return ratio >= 0.4 && ratio <= 2.5;
-  }).length;
-  var same = sameAll.slice(0, sameInBand >= 3 ? 3 : 2);
-  var nearby = nearbyAll.slice(0, 4 - same.length);
+  /* The block holds up to four tiles, drawn from inside the half
+     to double band first (Dec 12, 2026), same brand and nearby
+     alike. Same brand tiles under More Brand lead: three when at
+     least three same brand candidates in the strict pool sit
+     inside the band, so a current same brand line never pushes
+     another current same brand set out of the block, and two
+     otherwise. Nearby prices from other brands inside the band
+     fill the rest, and the same brand cap relaxes only when the
+     other brand inside band pool cannot fill the block. An
+     outside band tile, same brand or nearby, fills only when the
+     strict pool inside the band holds fewer than four, and then
+     nearest ratio first across both groups, so no outside tile
+     ever stands beside an inside tile the cap left out. The block
+     therefore fills four whenever the strict pool holds four, and
+     stands short only when the strict pool holds fewer. Inside
+     each group the price rank decides. The Cobra Fly-XL2 at
+     $1,049.99 beside the Air-X at $1,599.99 sits at ratio 0.66,
+     inside the band, and its generation and audience match the
+     host strictly, so it may stand. */
+  var sameIn = sameAll.filter(inPriceBand);
+  var nearbyIn = nearbyAll.filter(inPriceBand);
+  var same = sameIn.slice(0, sameIn.length >= 3 ? 3 : 2);
+  var nearby = nearbyIn.slice(0, 4 - same.length);
   var shortBy = 4 - same.length - nearby.length;
+  if(shortBy > 0 && sameIn.length > same.length){
+    var extraSame = sameIn.slice(same.length, same.length + shortBy);
+    same = same.concat(extraSame);
+    shortBy -= extraSame.length;
+  }
   if(shortBy > 0){
-    same = same.concat(sameAll.slice(same.length,
-      same.length + shortBy));
+    var outside = pool.filter(function(c){
+      return !inPriceBand(c);
+    }).sort(rank).slice(0, shortBy);
+    outside.forEach(function(c){
+      if(c.brand === p.brand) same.push(c);
+      else nearby.push(c);
+    });
   }
   return { same:same, nearby:nearby };
 }
@@ -4534,7 +4629,8 @@ function relatedTileHTML(source, target){
   return '<a class="related-tile" href="' + pathFor("product", target.skuId) +
     '" data-related-source="' + esc(source.skuId) +
     '" data-related-target="' + esc(target.skuId) + '">' +
-    '<span class="related-photo" data-photo-fill="contain"><img src="' + esc(target.photo.imageUrl) +
+    '<span class="related-photo' + (tallPhotoCategory(target) ? ' related-photo--tall' : '') +
+    '" data-photo-fill="contain"><img src="' + esc(target.photo.imageUrl) +
     '" alt="' + esc(productTitle(target.brand, target.model)) + '" loading="lazy"></span>' +
     '<span class="related-name">' + esc(relatedAnchorText(source, target)) + '</span>' +
     '<span class="related-meta">' + esc(meta) + '</span>' + saves + '</a>';
@@ -4579,12 +4675,15 @@ function productHTML(skuId){
     detailStatus = ensureDetailLoad(p);
     splitPending = detailStatus !== "complete";
   }
-  var h = '<div class="wrap"><div class="page product-page">' +
+  var tallPhoto = tallPhotoCategory(p);
+  var h = '<div class="wrap"><div class="page product-page' +
+    (tallPhoto ? ' product-page--tall' : '') + '">' +
     '<a class="back-link" href="' + pathFor("shop") + '">BACK TO SHOP</a>';
-  h += '<div class="product-photo-wrap">';
+  h += '<div class="product-photo-wrap' + (tallPhoto ? ' product-photo-wrap--tall' : '') + '">';
   if(p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
   if(photoIsClean(p)){
-    h += '<div class="product-photo" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
+    h += '<div class="product-photo' + (tallPhoto ? ' product-photo--tall' : '') +
+      '" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
       esc(productTitle(p.brand, p.model)) + '"><p class="cap">Photo: ' + esc(p.photo.retailer) +
       ', read ' + fmtDate(p.photo.photoDate) + '.</p></div>';
   }
@@ -4738,9 +4837,17 @@ function productHTML(skuId){
     return out;
   }
 
+  /* One store row (Dec 12, 2026): every lowest claim on the page
+     qualifies to only wording, kicker, answer, row tag, section
+     head and tie note alike. While a split detail load is pending
+     the summary store count stands in for the row count. */
+  var oneStoreRow = splitPending
+    ? p.storeCount === 1 : storeRows.length === 1;
   h += '<div class="price-box">';
   if(headlineFigure != null){
-    h += '<p class="kicker">' + (panelIsDelivered ? 'LOWEST DELIVERED PRICE WE HAVE READ' : 'LOWEST PRICE WE HAVE READ') + '</p>' +
+    h += '<p class="kicker">' + (oneStoreRow
+      ? (panelIsDelivered ? 'ONLY DELIVERED PRICE WE HAVE READ' : 'ONLY PRICE WE HAVE READ')
+      : (panelIsDelivered ? 'LOWEST DELIVERED PRICE WE HAVE READ' : 'LOWEST PRICE WE HAVE READ')) + '</p>' +
       '<p class="big">' + money(headlineFigure) + '</p>';
     if(lowestPerBall){
       h += '<p class="per-ball-line">' + lowestPerBall + '</p>';
@@ -4846,7 +4953,8 @@ function productHTML(skuId){
      holding the current lowest price (the featured store), shown
      only while that date is today in America/Toronto or later. No
      date on that read, or a date already past, and no line renders.
-     The store card keeps its own sale end line below. */
+     This is the one sale end stand for that store: its store row
+     below drops the same line (Dec 12, 2026). */
   if(featuredRow && featuredRow.saleEndDate && isRealDate(featuredRow.saleEndDate) &&
     featuredRow.saleEndDate >= TODAY_TORONTO){
     h += '<p class="sale-end-line">Sale ends ' + fmtFullDate(featuredRow.saleEndDate) + '.</p>';
@@ -5080,6 +5188,14 @@ function productHTML(skuId){
         primaryNotIncluded = p.details.notIncluded;
       }
     }
+    /* Decision facts lead the visible card on sets (Dec 12,
+       2026), ranked inside each source group only. */
+    primaryIncluded = rankDecisionFacts(p, primaryIncluded,
+      function(item){ return item; });
+    otherFactGroups.forEach(function(group){
+      group.items = rankDecisionFacts(p, group.items,
+        function(item){ return item.text; });
+    });
     var visibleCount = Math.min(4, primaryIncluded.length);
     if(!primaryNotIncluded && !otherFactGroups.length &&
       primaryIncluded.length >= 2 &&
@@ -5189,8 +5305,9 @@ function productHTML(skuId){
 
   var factsHTML = h.slice(hBeforeFacts.length);
   h = hBeforeFacts;
-  h += '<section class="block" aria-label="Prices by store">' +
-    sectionHead("Prices by store");
+  h += '<section class="block" aria-label="' +
+    (oneStoreRow ? 'Only store read' : 'Prices by store') + '">' +
+    sectionHead(oneStoreRow ? "Only store read" : "Prices by store");
   if(splitPending){
     h += '<p class="empty-note">' + esc(detailStatus === "failed" ? DETAIL_FAILED_LINE : DETAIL_LOADING_LINE) + '</p>';
     h += '</section>';
@@ -5280,7 +5397,16 @@ function productHTML(skuId){
          stands once above the table; folded rows always keep their
          own line. */
       if(!omitTermsLine) rh += dedupeHeadlineFigure(rowTermsLineHTML(row.retailer));
-      if(row.saleEndDate && isRealDate(row.saleEndDate) && row.saleEndDate >= TODAY_TORONTO){
+      /* Sale end stands in the price box only (Dec 12, 2026): the
+         featured store's row drops its sale ends line when that
+         same sale end already stands in the box for that store. A
+         different store row with its own sale end keeps its line. */
+      var saleEndInBox = featuredRow != null &&
+        row.retailer === featuredRow.retailer &&
+        row.saleEndDate && row.saleEndDate === featuredRow.saleEndDate &&
+        isRealDate(featuredRow.saleEndDate) &&
+        featuredRow.saleEndDate >= TODAY_TORONTO;
+      if(!saleEndInBox && row.saleEndDate && isRealDate(row.saleEndDate) && row.saleEndDate >= TODAY_TORONTO){
         rh += '<span class="snote">Sale ends ' + esc(fmtDay(row.saleEndDate)) + '</span>';
       }
       rh += '</div>';
@@ -5291,7 +5417,9 @@ function productHTML(skuId){
          at the same figure states Same price instead of printing
          the figure a fourth time; its read date, delivered line
          and Buy button stand as recorded. */
-      if(isLowest) rh += '<span class="cell-low">' + money(price) + '</span><span class="lowest-tag">LOWEST</span>';
+      if(isLowest) rh += '<span class="cell-low">' + money(price) +
+        '</span><span class="lowest-tag' + (oneStoreRow ? ' only-store-tag' : '') + '">' +
+        (oneStoreRow ? 'ONLY STORE READ' : 'LOWEST') + '</span>';
       else if(headlineFigure != null && cents(price) === cents(headlineFigure)){
         rh += '<span class="cell-price same-price">' +
           (panelIsDelivered && !tiedRetailers[row.retailer]
@@ -5456,7 +5584,10 @@ function productHTML(skuId){
   } else {
     h += '<p class="empty-note" style="margin-top:16px">No price reads recorded yet for this model.</p>';
   }
-  if(storeRows.length){
+  /* No tie note on a one store page (Dec 12, 2026): with a single
+     store row there is no tie to explain and no lowest to mark.
+     Multi store pages keep the note exactly as it was. */
+  if(storeRows.length > 1){
     h += '<p class="lowest-note">' + (panelIsDelivered
       ? 'Lowest is the lowest delivered price we have read. If stores tie, the most recent read is marked.'
       : 'No store here proves a delivered price, so the lowest listed price is marked.') + '</p>';
@@ -6995,8 +7126,10 @@ function updateHead(current){
         description = LAST_PRODUCT_ANSWER.base;
       } else if(p.headlinePriceCad != null && p.headlineRetailer &&
                 fmtDate(p.headlineReadDate || p.readDate)){
-        description = "The lowest " + (p.headlineProven ? "delivered " : "") +
-          "Canadian price we have read for the " + productName +
+        description = (p.storeCount === 1
+          ? "The only Canadian price we have read for the "
+          : "The lowest " + (p.headlineProven ? "delivered " : "") +
+            "Canadian price we have read for the ") + productName +
           " is " + money(p.headlinePriceCad) + " at " + p.headlineRetailer + ", read " +
           fmtDate(p.headlineReadDate || p.readDate) + ".";
       } else if(p.headlinePriceCad != null){
@@ -7059,6 +7192,25 @@ function updateHead(current){
   setHeadMeta('meta[name="twitter:description"]', { tag:"meta", name:"twitter:description" }, description);
   setHeadMeta('meta[name="twitter:url"]', { tag:"meta", name:"twitter:url" }, canonical);
 }
+/* Exactly one verify line per product page (Dec 12, 2026): the
+   product page closes with its own verify line, so the footer
+   site verify line leaves the document on product routes and
+   returns, in its original place, on section pages. */
+var FOOTER_VERIFY_EL = document.getElementById("footer-verify");
+var FOOTER_VERIFY_PARENT = FOOTER_VERIFY_EL ? FOOTER_VERIFY_EL.parentNode : null;
+function syncFooterVerify(name, app){
+  if(!FOOTER_VERIFY_EL || !FOOTER_VERIFY_PARENT) return;
+  var productVerify = name === "product" && app &&
+    app.querySelector && app.querySelector(".verify-line");
+  if(productVerify){
+    if(FOOTER_VERIFY_EL.parentNode){
+      FOOTER_VERIFY_EL.parentNode.removeChild(FOOTER_VERIFY_EL);
+    }
+  } else if(!FOOTER_VERIFY_EL.parentNode){
+    FOOTER_VERIFY_PARENT.insertBefore(FOOTER_VERIFY_EL,
+      FOOTER_VERIFY_PARENT.firstChild);
+  }
+}
 function route(){
   var current = currentRoute();
   var name = current.name;
@@ -7078,6 +7230,7 @@ function route(){
   else if(name === "golf-show"){ app.innerHTML = golfShowHTML(); }
   else if(name === "product"){ app.innerHTML = productHTML(current.sku || ""); navName = "shop"; }
   else { app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
+  syncFooterVerify(name, app);
   lintPhotoSubjectShare();
   updateHead(current);
   syncToTopButton(navName);

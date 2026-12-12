@@ -142,7 +142,14 @@ const CHECKED_CLASSES = [
      in the same pass to the strict symmetric form. */
   "process wording shopper visible",
   "mixed feature source",
-  "photo edge clip"
+  "photo edge clip",
+  /* Cobra Air-X package pass (Dec 12, 2026): one store pages
+     qualify lowest claims and carry no tie note, sale end
+     stands in the price box only, verify line once, related
+     tiles inside half to double host price unless the strict
+     in band pool cannot fill four, package photo frame tall. */
+  "one store tie note","one store lowest claim","sale end repeat",
+  "verify line repeat","related price band","photo subject share package"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -1801,6 +1808,32 @@ async function main() {
     }
     if (!root.querySelector(".verify-line"))
       fault("verify line missing", sku, "");
+    /* Cobra Air-X pass checks. */
+    {
+      const verifyCount = (norm(root.textContent).match(/Facts read from the retailer/g) || []).length;
+      if (verifyCount > 1)
+        fault("verify line repeat", sku, verifyCount + " verify lines");
+      const saleEnds = Array.from(root.querySelectorAll(".sale-end-line, .snote"))
+        .filter(e => /^Sale ends/.test(norm(e.textContent)));
+      const saleDates = saleEnds.map(e => { const d = parseDateText(e.textContent); return d != null ? String(d) : norm(e.textContent); });
+      const dupSale = saleDates.filter((d,i) => saleDates.indexOf(d) !== i);
+      if (dupSale.length)
+        fault("sale end repeat", sku, "Sale ends " + dupSale[0] + " stated " + saleEnds.length + " times");
+      if (rowInfo.length === 1) {
+        const note = textOf(root.querySelector(".lowest-note"));
+        if (/tie/i.test(note))
+          fault("one store tie note", sku, note.slice(0,90));
+        const kicker = textOf(root.querySelector(".price-box .kicker"));
+        if (/LOWEST/i.test(kicker) || /lowest (delivered )?Canadian price/i.test(answerText) || /LOWEST/.test(textOf(root.querySelector(".lowest-tag"))))
+          fault("one store lowest claim", sku, (kicker + " " + answerText).slice(0,120));
+      }
+      if ((p.category === "Package Sets" || p.category === "Bags") && p.photo) {
+        const frame = root.querySelector(".product-photo");
+        const cls = frame ? (frame.getAttribute("class") || "") : "";
+        if (!/tall|package|bag/.test(cls))
+          fault("photo subject share package", sku, "wide frame class " + cls);
+      }
+    }
 
     /* ZXi5 page principles (Dec 12, 2026). Visible copy is the
        page with every closed fold body removed, summaries kept,
@@ -1816,7 +1849,7 @@ async function main() {
       /* Section order: Prices by store before Features. */
       const secLabels = Array.from(root.querySelectorAll("section"))
         .map(s => s.getAttribute("aria-label") || "");
-      const pricesIdx = secLabels.findIndex(x => /^Prices by store$/i.test(x));
+      const pricesIdx = secLabels.findIndex(x => /^(Prices by store|Only store read)$/i.test(x));
       const featIdx = secLabels.findIndex(x => /^Features$/i.test(x));
       if (pricesIdx >= 0 && featIdx >= 0 && featIdx < pricesIdx)
         fault("section order prices before features", sku,
@@ -1961,6 +1994,21 @@ async function main() {
           !figs.some(f => cents(f) === cents(t.headlinePriceCad)))
         fault("related tile price vs page", sku,
           tSku + " tile " + figs.join(",") + " headline " + t.headlinePriceCad);
+      if (p.headlinePriceCad && t.headlinePriceCad) {
+        const ratio = t.headlinePriceCad / p.headlinePriceCad;
+        if (ratio < 0.5 || ratio > 2) {
+          const inBand = products.filter(q => q.skuId !== sku &&
+            q.category === p.category && q.headlinePriceCad && q.photo &&
+            relatedNormSub(q.subcategory) === relatedNormSub(p.subcategory) &&
+            (audienceMap[q.skuId] || null) === (audienceMap[sku] || null) &&
+            relatedGenerationOf(q) === relatedGenerationOf(p) &&
+            q.headlinePriceCad / p.headlinePriceCad >= 0.5 &&
+            q.headlinePriceCad / p.headlinePriceCad <= 2).length;
+          if (inBand >= 4)
+            fault("related price band", sku,
+              tSku + " ratio " + ratio.toFixed(2) + " in band pool " + inBand);
+        }
+      }
     });
     /* Subcategory guard: a cross subcategory tile is a fault only
        when an eligible same subcategory product was available and

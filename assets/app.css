@@ -748,3 +748,34 @@
     .price-box{margin-top:8px;padding:14px 20px}
     .price-box .buy-wrap{margin-top:12px}
   }
+
+  /* Tall photo subjects (Dec 12, 2026): Package Sets and Bags
+     narrow and grow taller so the tall subject fills the frame,
+     contain, whole subject, no crop. The phone frame stays
+     inside the first screen with the Buy button: 212px tall
+     against the wide frame's 180px, centred, with the title,
+     answer and price box spacing tightened on tall pages only
+     so the taller frame never pushes Buy off the first phone
+     screen. Keep comparing tiles in those categories grow
+     taller the same way. */
+  .product-photo--tall img{width:380px;height:460px;padding:8px}
+  .related-photo--tall{height:205px}
+  @media(max-width:1023px){
+    .product-photo--tall img{width:360px;height:440px}
+  }
+  @media(max-width:767px){
+    .product-photo-wrap--tall{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+    .product-photo--tall{margin-bottom:2px}
+    .product-photo--tall img{width:min(192px,58vw);height:212px;padding:6px}
+    .product-page--tall .product-title{margin-top:2px}
+    .product-page--tall .answer-line{margin-top:4px}
+    .product-page--tall .price-box{margin-top:6px;padding-top:12px;padding-bottom:12px}
+    .product-page--tall .price-box .kicker{letter-spacing:.14em}
+    .product-page--tall .price-box .buy-wrap{margin-top:8px}
+    .related-photo--tall{height:188px}
+  }
+  /* The one store row tag stands under its price, in full. */
+  .lowest-tag.only-store-tag{
+    display:block;margin:4px 0 0;letter-spacing:.12em;
+    white-space:normal;line-height:1.5;
+  }
