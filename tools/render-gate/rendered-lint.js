@@ -96,7 +96,19 @@ const CHECKED_CLASSES = [
      the lint holds the structural form of that budget). */
   "facet chips unbounded","singleton chip default",
   "first product below fold budget","exact shaft facet iron sets",
-  "set makeup facet iron sets"
+  "set makeup facet iron sets",
+  /* Iron Sets better pass (Dec 12, 2026): single clubs never sit
+     in a set category, the Shop default sort is Biggest saving
+     with the presentation gate ranking, and Gender counts are
+     proven only, untagged never inflated into Men. */
+  "single club in set category","default sort not biggest saving",
+  "gender untagged inflated",
+  /* Correction pass (Dec 12, 2026): loft ranges exact only, never
+     an inferred ladder; brand facet values merged across casing;
+     proven Gender values always show by default, never behind
+     Show all. */
+  "facet range ladder inferred","brand facet casing split",
+  "gender proven value hidden"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -403,14 +415,99 @@ async function main() {
      facet showing at most 8 default value buttons (All and the
      Show all toggle excluded), no default value chip with a count
      under 3, and no Shaft or Set makeup facet group in Iron Sets. */
-  for (const cat of ["Iron Sets", "Drivers", "Tech", "Balls"]) {
+
+  /* Correction pass facet checks, shared by the shop loop and the
+     extra category renders below. */
+  function checkCorrectionFacets(page, root, cat) {
+    const rows = Array.from(root.querySelectorAll(".facet-row, .build-chips"));
+    for (const row of rows) {
+      const labelEl = row.querySelector(".build-label");
+      const label = labelEl ? labelEl.textContent.trim() : "";
+      const chips = Array.from(row.querySelectorAll("button"))
+        .filter(b => !b.classList.contains("facet-toggle"))
+        .map(b => norm(b.textContent).replace(/\s*·\s*[\d,]+$/, "").trim())
+        .filter(t => t && !/^All(\s|·|$)/.test(t) && !/^Show all/i.test(t));
+      if (label === "Brand") {
+        const seen = {};
+        for (const name of chips) {
+          const k = name.toLowerCase();
+          if (seen[k] && seen[k] !== name)
+            fault("brand facet casing split", page,
+              "Brand facet shows both " + seen[k] + " and " + name);
+          seen[k] = name;
+        }
+      }
+      if (label === "Loft") {
+        const ranges = chips.map(t => {
+          const m = /(\d+(?:\.\d+)?)\s*°?\s*[-\u2013]\s*(\d+(?:\.\d+)?)\s*°?/.exec(t);
+          return m ? { lo: Number(m[1]), hi: Number(m[2]), t } : null;
+        }).filter(Boolean).sort((a, b) => a.lo - b.lo);
+        let ladder = 1;
+        for (let i = 1; i < ranges.length; i++) {
+          const span = ranges[i - 1].hi - ranges[i - 1].lo;
+          if (span > 0 && ranges[i].lo === ranges[i - 1].hi &&
+              ranges[i].hi - ranges[i].lo === span) ladder++;
+          else ladder = 1;
+          if (ladder >= 3)
+            fault("facet range ladder inferred", page,
+              "Loft facet range ladder " +
+              ranges.slice(i - 2, i + 1).map(r => r.t).join(", "));
+        }
+      }
+      if (label === "Gender" && cat !== "All") {
+        let proven = null;
+        try {
+          proven = JSON.parse(w.eval(`JSON.stringify((function(){
+            var c = {Men:0, Women:0, Junior:0, "Not stated":0};
+            PRODUCTS.filter(function(p){ return p.category === ${JSON.stringify(cat)}; })
+              .forEach(function(p){
+                if (p.audience && c[p.audience] != null) c[p.audience]++;
+                else c["Not stated"]++;
+              });
+            return c;
+          })())`));
+        } catch (e) { proven = null; }
+        if (proven) for (const name of ["Men", "Women", "Junior", "Not stated"]) {
+          if (proven[name] > 0 && !chips.some(t =>
+              new RegExp("^" + name + "\\b", "i").test(t)))
+            fault("gender proven value hidden", page,
+              name + " proven " + proven[name] +
+              " but no default Gender chip; chips [" + chips.join(", ") + "]");
+        }
+      }
+    }
+  }
+
+  const initialCatSort = w.eval("shopState.catSort");
+  if (initialCatSort !== "saving")
+    fault("default sort not biggest saving", "shop initial",
+      "initial catSort is " + JSON.stringify(initialCatSort) +
+      ", expected saving");
+  /* Category membership from the record the page carries. */
+  try {
+    const membership = JSON.parse(w.eval(`JSON.stringify(PRODUCTS.map(function(p){
+      return {sku:p.skuId, category:p.category, subcategory:p.subcategory};
+    }))`));
+    for (const p of membership) {
+      if (/Sets$/.test(p.category) &&
+          /^(Single|Individual)\b/.test(p.subcategory || ""))
+        fault("single club in set category", p.sku,
+          p.subcategory + " inside " + p.category);
+      if (p.category === "Iron Sets" && p.subcategory === "Iron")
+        fault("single club in set category", p.sku,
+          "single Iron subcategory inside Iron Sets");
+    }
+  } catch (e) {
+    fault("single club in set category", "shop membership", e.message.slice(0, 120));
+  }
+  for (const cat of ["All", "Iron Sets", "Single Irons", "Drivers", "Tech", "Balls"]) {
     const page = "shop " + cat;
     let h;
     try {
       h = w.eval(`(function(){
         shopState.search = ""; shopState.brandSearch = "";
         shopState.retailer = null; shopState.activeCategory = null;
-        shopState.catSort = null; shopState.page = 1;
+        shopState.catSort = "saving"; shopState.page = 1;
         shopState.filtersOpen = false;
         shopState.facetOpen = {}; shopState.facetSearch = {};
         shopState.generation = "All"; shopState.audience = "All";
@@ -465,6 +562,14 @@ async function main() {
         outsideChips.length + " facet value chips outside the Filters panel");
     if (!firstTile)
       fault("first product below fold budget", page, "no first product rendered");
+    const activeSort = root.querySelector("#shop-sort-chips button.active");
+    if (!activeSort || !/Biggest saving/i.test(activeSort.textContent))
+      fault("default sort not biggest saving", page,
+        "active sort chip is " +
+        (activeSort ? norm(activeSort.textContent) : "none"));
+    if (!/Sorted by biggest saving first\./.test(textOf(root)))
+      fault("default sort not biggest saving", page,
+        "sort subline does not state biggest saving first");
     /* Per facet default bounds. Rows are scanned across the whole
        shop view, not only inside the panel, so a facet row that
        escapes the panel still faults on its own bounds. */
@@ -484,7 +589,17 @@ async function main() {
         fault("facet chips unbounded", page,
           label + " facet shows " + valueBtns.length +
           " default values, cap is 8");
+      /* Correction pass exemptions to the count 3 floor: proven
+         Gender and Audience values always show by default, and a
+         category of 12 or fewer products (Single Irons, 4) shows
+         all facet values by default. Every other facet keeps the
+         floor. */
+      const catSize = cat === "All" ? Infinity :
+        Number(w.eval("PRODUCTS.filter(function(p){ return p.category === " +
+          JSON.stringify(cat) + "; }).length")) || Infinity;
       for (const b of valueBtns) {
+        if (label === "Gender" || label === "Audience" || catSize <= 12)
+          continue;
         const m = /·\s*([\d,]+)/.exec(b.textContent);
         if (m && Number(m[1].replace(/,/g, "")) < 3)
           fault("singleton chip default", page,
@@ -492,6 +607,7 @@ async function main() {
             norm(b.textContent).slice(0, 60) + " under the count 3 floor");
       }
     }
+    checkCorrectionFacets(page, root, cat);
     /* Iron Sets facet set: Brand, Gender, Price, Flex, Hand, and
        no Shaft or Set makeup facet group. The words shaft and set
        makeup in the search placeholder are search, not a facet,
@@ -499,7 +615,7 @@ async function main() {
     if (cat === "Iron Sets") {
       const labels = Array.from(root.querySelectorAll(".build-label"))
         .map(el => el.textContent.trim());
-      const ironLabels = labels.filter(l => l !== "Generation");
+      const ironLabels = labels.filter(l => l !== "Generation" && l !== "Current or prior model");
       if (JSON.stringify(ironLabels) !==
           JSON.stringify(["Brand", "Gender", "Price", "Flex", "Hand"]))
         fault("exact shaft facet iron sets", page,
@@ -520,6 +636,70 @@ async function main() {
         fault("exact shaft facet iron sets", page, "shaft filter chips rendered");
       if (root.querySelector('[data-filter-key="ironMakeup"], [data-iron-makeup]'))
         fault("set makeup facet iron sets", page, "set makeup filter chips rendered");
+      /* Gender counts proven only. */
+      const genderRow = rows.find(r => {
+        const el = r.querySelector(".build-label");
+        return el && el.textContent.trim() === "Gender";
+      });
+      const proven = JSON.parse(w.eval(`JSON.stringify((function(){
+        var c = {Men:0, Women:0, Junior:0, untagged:0};
+        PRODUCTS.filter(function(p){ return p.category === "Iron Sets"; })
+          .forEach(function(p){
+            if (p.audience && c[p.audience] != null) c[p.audience]++;
+            else c.untagged++;
+          });
+        return c;
+      })())`));
+      if (!genderRow)
+        fault("gender untagged inflated", page, "no Gender facet row");
+      else {
+        const chipCount = name => {
+          const b = Array.from(genderRow.querySelectorAll("button"))
+            .find(x => new RegExp("^" + name + "\\b", "i").test(x.textContent.trim()));
+          if (!b) return null;
+          const m = /·\s*([\d,]+)/.exec(b.textContent);
+          return m ? Number(m[1].replace(/,/g, "")) : null;
+        };
+        const men = chipCount("Men"), notStated = chipCount("Not stated");
+        if (men != null && men > proven.Men)
+          fault("gender untagged inflated", page,
+            "Men chip " + men + " over proven Men " + proven.Men +
+            " with " + proven.untagged + " untagged");
+        if (proven.untagged > 0 && notStated !== proven.untagged)
+          fault("gender untagged inflated", page,
+            "Not stated chip " + notStated + " against untagged " +
+            proven.untagged);
+        if (/Men includes/i.test(textOf(genderRow)))
+          fault("gender untagged inflated", page,
+            "Gender note still folds untagged into Men");
+      }
+      const singleTiles = Array.from(root.querySelectorAll("article.tile"))
+        .filter(t => /SINGLE IRON|IRON SETS · IRON\b/i.test(textOf(t)));
+      if (singleTiles.length)
+        fault("single club in set category", page,
+          singleTiles.length + " single iron tiles in Iron Sets view");
+    }
+  }
+  /* Correction checks also render the categories the faults were
+     found in: Shoes brand casing, Wedges and Fairways loft ranges. */
+  for (const cat of ["Shoes", "Wedges", "Fairways and Hybrids"]) {
+    const page = "shop " + cat;
+    try {
+      const h = w.eval(`(function(){
+        shopState.search = ""; shopState.brandSearch = "";
+        shopState.retailer = null; shopState.activeCategory = null;
+        shopState.catSort = "saving"; shopState.page = 1;
+        shopState.filtersOpen = false;
+        shopState.facetOpen = {}; shopState.facetSearch = {};
+        shopState.generation = "All"; shopState.audience = "All";
+        shopState.hideUnpriced = false;
+        if (shopState.facetSel) shopState.facetSel = {};
+        shopState.category = ${JSON.stringify(cat)};
+        return shopHTML();
+      })()`);
+      checkCorrectionFacets(page, render(h), cat);
+    } catch (e) {
+      fault("section render error", page, e.message.slice(0, 120));
     }
   }
   /* Leave the shop state at its defaults for the product pages. */

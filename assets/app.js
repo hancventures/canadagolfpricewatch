@@ -10,7 +10,7 @@ var DETAILS_BY_SKU = DETAILS;
 var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var VERIFY_LINE = "Facts read from the retailer's own page on the date shown. Prices and specs can change. The retailer page is the final word.";
-var CATEGORY_ORDER = ["Drivers","Fairways and Hybrids","Iron Sets","Wedges","Putters","Package Sets","Balls","Bags","Shoes","Gloves","Tech","Push Carts"];
+var CATEGORY_ORDER = ["Drivers","Fairways and Hybrids","Iron Sets","Single Irons","Wedges","Putters","Package Sets","Balls","Bags","Shoes","Gloves","Tech","Push Carts"];
 var SCORECARD_ORDER = ["Golf Town","GlobalGolf Canada","Canadian Pro Shop Online","Sporting Life","Niagara Golf Warehouse"];
 
 function isRealDate(iso){
@@ -189,6 +189,18 @@ function audienceOf(p){
   var notes = String(p.notes == null ? "" : p.notes).toLowerCase();
   if(/\bwomen's model\b/.test(notes)) return "Women";
   if(/\bmen's model\b/.test(notes)) return "Men";
+  /* Iron Sets only (Dec 12, 2026): proven audience phrases in the
+     notes tag the set. A men's set is Men; a women's iron set or a
+     ladies iron set is Women; ladies standing as audience wording
+     after the hand in the Mizuno combo note ("right hand, ladies")
+     is Women. Ladies flex alone is a shaft option and never tags,
+     and none of these phrases tags a product outside Iron Sets,
+     where the same words can name an option rather than the set. */
+  if(p.category === "Iron Sets" && p.subcategory !== "Single Iron"){
+    if(/\bwomen's iron set\b/.test(notes) || /\bladies iron set\b/.test(notes) ||
+      /\bright hand, ladies\b/.test(notes)) return "Women";
+    if(/\bmen's set\b/.test(notes)) return "Men";
+  }
   return null;
 }
 
@@ -609,7 +621,7 @@ function enrich(p){
   }
   var flag = computeFlag(p, latestByRetailer, wasMatched, oosByRetailer);
   return {
-    skuId:p.skuId, category:p.category, subcategory:p.subcategory, brand:p.brand,
+    skuId:p.skuId, category:(p.subcategory === "Single Iron" ? "Single Irons" : p.category), subcategory:p.subcategory, brand:p.brand,
     model:p.model, generation:p.generation, audience:audienceOf(p), anchorRetailer:p.anchorRetailer,
     priceCad:p.priceCad, wasPriceCad:p.wasPriceCad,
     readDate:(/^\d{4}-\d{2}-\d{2}$/.test(p.readDate || "") ? p.readDate : ""),
@@ -775,6 +787,9 @@ var PRODUCTS = IS_SPLIT
     })
   : DATA.products.map(enrich);
 PRODUCTS.forEach(function(p){
+  /* Category membership guard: a Single Iron subcategory can never
+     render under Iron Sets, whatever category a record carries. */
+  if(p.subcategory === "Single Iron") p.category = "Single Irons";
   if(p.headlinePriceCad === undefined){
     p.headlinePriceCad = p.lowestPriceCad;
     p.headlineListedPriceCad = p.lowestPriceCad;
@@ -1968,11 +1983,11 @@ function homeHTML(){
 /* Shop */
 var shopState = {
   category:"All", generation:"All", audience:"All",
-  catSort:null, hideUnpriced:false, filtersOpen:false, activeCategory:null,
-  search:"", techSub:"All", ballsSub:"All", brandSearch:"", retailer:null,
-  buildHand:"All", buildLoft:"All", buildFlex:"All",
-  ironBrand:"All", ironGender:"All", ironPrice:"All",
-  ironFlex:"All", ironHand:"All", page:1,
+  /* Biggest saving is the default sort across the Shop All view
+     and every category (Troy, Dec 12, 2026). */
+  catSort:"saving", hideUnpriced:false, filtersOpen:false, activeCategory:null,
+  search:"", brandSearch:"", retailer:null,
+  facetSel:{}, page:1,
   facetOpen:{}, facetSearch:{}
 };
 /* The category the shop results were last painted for. The in category
@@ -1986,10 +2001,19 @@ var lastShopCategory = "All";
    panel a facet shows by default only its values with a count of at
    least 3, capped at the 8 most covered values; the rest of the
    values, singletons included, sit behind a Show all values toggle
-   with a search box inside the expanded facet. A value the shopper
-   has selected always stays visible, even when it is not a default
+   with a search box inside the expanded facet. Two exceptions: the
+   proven Gender values (Men, Women, Junior and Not stated) always
+   show by default whatever their count, so a shopper never needs
+   Show all to find Men, and a category with 12 or fewer products
+   shows every facet value by default. A value the shopper has
+   selected always stays visible, even when it is not a default
    value. The All chip stands first in each row, as before. */
-function facetDefaultNameSet(values){
+function facetDefaultNameSet(values, alwaysShow, showAll){
+  var set = {};
+  if(showAll){
+    values.forEach(function(v){ set[v.name] = true; });
+    return set;
+  }
   var eligible = values.filter(function(v){ return v.count != null && v.count >= 3; })
     .slice()
     .sort(function(a, b){
@@ -1997,15 +2021,17 @@ function facetDefaultNameSet(values){
       return String(a.label || a.name).localeCompare(String(b.label || b.name));
     })
     .slice(0, 8);
-  var set = {};
   eligible.forEach(function(v){ set[v.name] = true; });
+  (alwaysShow || []).forEach(function(name){
+    if(values.some(function(v){ return v.name === name; })) set[name] = true;
+  });
   return set;
 }
 function facetRowHTML(cfg){
-  var current = shopState[cfg.stateKey];
+  var current = cfg.current != null ? cfg.current : shopState[cfg.stateKey];
   var expanded = !!shopState.facetOpen[cfg.id];
   var query = String(shopState.facetSearch[cfg.id] || "").trim().toLowerCase();
-  var defaults = facetDefaultNameSet(cfg.values);
+  var defaults = facetDefaultNameSet(cfg.values, cfg.alwaysShow, cfg.showAllDefault);
   var hasHidden = cfg.values.some(function(v){
     return !defaults[v.name] && v.name !== current;
   });
@@ -2070,217 +2096,433 @@ function facetRowHTML(cfg){
 var DRIVER_BUILD_INDEX = {"tm-qi4d-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff","Senior","Ladies"]},"tm-qi4d-max-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff"]},"tm-qi4d-ls-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["X-Stiff","Regular","Stiff"]},"cal-quantum-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff"]},"cal-quantum-td-driver":{"hands":["Left","Right"],"lofts":["8.0","9.0","10.5"],"flexes":["X-Stiff","Stiff"]},"cal-quantum-max-fast-driver":{"hands":["Right"],"lofts":["10.5","12.0"],"flexes":["Lite"]},"ping-g440-k-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff"]},"ping-g440-max-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["X-Stiff","Regular","Stiff"]},"tit-gts3-driver":{"hands":["Left","Right"],"lofts":["8.0","9.0","10.0"],"flexes":["X-Stiff","Stiff"]},"tit-gts2-driver":{"hands":["Left","Right"],"lofts":["8.0","9.0","10.0","11.0"],"flexes":["Lite","Regular","Stiff"]},"cobra-optm-x-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["X-Stiff","Lite","Regular","Stiff"]},"miz-jpx-one-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["X-Stiff","Regular","Stiff"]},"srixon-zxi-driver":{"hands":["Right"],"lofts":["9.0"],"flexes":["Stiff"]},"srixon-zxi-rkt-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"tm-qi35-driver":{"hands":["Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff"]},"tm-qi35-max-driver":{"hands":["Left","Right"],"lofts":["12.0"],"flexes":["Lite"]},"tm-qi10-driver":{"hands":["Left","Right"],"lofts":[],"flexes":[]},"cal-elyte-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff"]},"cal-paradym-ai-smoke-max-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"ping-g430-max-10k-driver":{"hands":["Left","Right"],"lofts":[],"flexes":[]},"ping-g430-max-driver":{"hands":["Left","Right"],"lofts":[],"flexes":[]},"tit-gt2-driver":{"hands":["Left","Right"],"lofts":["9.0","10.0","11.0"],"flexes":["Lite","Regular","Stiff"]},"tm-qi4d-max-lite-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Ladies","Senior","Regular"]},"cal-quantum-max-d-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff"]},"cobra-optm-ls-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Lite","Regular","Stiff","X-Stiff"]},"cobra-optm-max-k-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff","X-Stiff"]},"cobra-darkspeed-x-driver":{"hands":["Left","Right"],"lofts":["10.5"],"flexes":["Regular","Stiff"]},"pxg-lightning-max-10k-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Ladies","Senior","Regular","Stiff","X-Stiff"]},"ping-g-le4-driver":{"hands":["Left","Right"],"lofts":["11.5"],"flexes":["Ladies"]},"tit-gts4-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.0"],"flexes":["Ladies","Lite","Regular","Stiff","X-Stiff"]},"ping-g440-k-hl-driver":{"hands":["Left","Right"],"lofts":["10.5","12.0"],"flexes":["Lite"]},"srixon-zxi-rkt-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff","Senior"]},"srixon-zxi-rkt-ls-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"tit-gts300-mini-driver":{"hands":["Right","Left"],"lofts":["13.0"],"flexes":["Regular","Stiff","X-Stiff"]},"cal-quantum-td-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Stiff","X-Stiff"]},"cobra-king-tec-mini-driver":{"hands":["Right"],"lofts":["13.5"],"flexes":["Regular","Stiff","Lite","X-Stiff"]},"cobra-optm-max-d-driver":{"hands":["Left","Right"],"lofts":["10.5","12.0"],"flexes":["Lite","Regular"]},"pxg-lightning-tour-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Stiff"]},"pxg-lightning-tour-mid-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"cobra-ds-adapt-max-k-driver":{"hands":["Left","Right"],"lofts":["10.5"],"flexes":["Regular"]},"cobra-ds-adapt-x-driver":{"hands":["Left","Right"],"lofts":["10.5"],"flexes":["Regular","Stiff"]},"tm-sim2-max-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff"]},"tm-qi35-ls-driver":{"hands":["Left","Right"],"lofts":["8.0","9.0","10.5"],"flexes":["X-Stiff","Regular","Stiff"]},"tm-qi35-designer-gold-driver":{"hands":["Left","Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"ping-prodi-g-driver":{"hands":["Right","Left"],"lofts":["15.0"],"flexes":[]},"tit-gt3-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.0"],"flexes":["Regular","Stiff","X-Stiff"]},"ping-g440-sft-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Soft Regular","Regular","Stiff","X-Stiff"]},"ping-g440-lst-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"tm-r7-quad-mini-driver":{"hands":["Right","Left"],"lofts":["11.5","13.5"],"flexes":["Regular","Stiff","X-Stiff"]},"tit-tsr1-driver":{"hands":["Right","Left"],"lofts":["10.0"],"flexes":["Senior","Regular"]},"cobra-ds-adapt-ls-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Stiff"]},"ping-g440-max-hl-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Soft Regular"]},"srixon-zxi-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Senior","Regular","Stiff"]},"wilson-dynapwr-max-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Lite","Regular","Stiff"]},"cal-elyte-td-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"tit-gt1-driver":{"hands":["Right","Left"],"lofts":["9.0","10.0","12.0"],"flexes":["Regular"]},"wilson-dynapwr-max-plus-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"flexes":["Senior","Regular","Stiff"]},"wilson-dynapwr-ls-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"flexes":["Stiff","X-Stiff"]},"tit-gt1-womens-driver":{"hands":["Right","Left"],"lofts":["10.0","12.0"],"flexes":["Ladies"]},"xxio-14-driver":{"hands":["Right","Left"],"lofts":["10.5"],"flexes":["Regular"]},"ping-g440-sft-hl-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Soft Regular"]},"cal-reva-rise-driver":{"hands":["Right","Left"],"lofts":["10.5","12.5"],"flexes":["Ladies"]},"cal-quantum-max-fast-womens-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Ladies"]},"miz-st-g-440-driver":{"hands":["Right","Left"],"lofts":["9.5","10.5"],"flexes":["Stiff","X-Stiff"]},"miz-st-x-230-driver":{"hands":["Right","Left"],"lofts":["9.5","10.5","12.0"],"flexes":["Lite","Regular","Stiff","X-Stiff"]},"cal-quantum-mini-driver":{"hands":["Right","Left"],"lofts":["11.5","13.5"],"flexes":["Regular","Stiff","X-Stiff"]},"wilson-dynapwr-carbon-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"xxio-13-driver":{"hands":["Right","Left"],"lofts":["9.5","10.5","11.5"],"flexes":[]},"wilson-d7-xs-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular"]},"cal-quantum-max-d-womens-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Ladies"]},"tm-qi4d-max-womens-driver":{"hands":["Right"],"lofts":["12.0"],"flexes":["Ladies"]},"miz-jpx-one-select-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Stiff","X-Stiff"]},"xxio-prime-12-driver":{"hands":["Right"],"lofts":["11.5"],"flexes":["Regular"]},"miz-st-max-driver":{"hands":["Right"],"lofts":["9.5","10.5"],"flexes":["Regular","Stiff"]},"rife-rx7-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Senior"]},"tm-qi35-max-lite-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular","Senior"]},"tm-qi4d-max-lite-womens-driver":{"hands":["Right"],"lofts":["10.5","12.0"],"flexes":["Ladies"]},"tm-qi4d-shadowfall-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Stiff","Regular"]},"cal-elyte-x-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Stiff","Regular"]},"cal-elyte-max-fast-driver":{"hands":["Right"],"lofts":["12.0"],"flexes":["Regular"]},"honma-beres-black-driver":{"hands":["Right"],"lofts":["9.5","10.5"],"flexes":["Regular","Stiff"]},"honma-tw777-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Stiff","Regular"]},"honma-beres-5-star-ladies-driver":{"hands":["Right"],"lofts":["11.5"],"flexes":["Ladies"]},"honma-beres-aizu-5-star-mens-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular"]},"honma-beres-10-3-star-ladies-driver":{"hands":["Right"],"lofts":["11.5"],"flexes":["Ladies"]},"honma-beres-10-3-star-mens-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular"]},"clev-hibore-xl-lite-driver":{"hands":[],"lofts":[],"flexes":[]},"tour-edge-hot-launch-max-d-driver":{"hands":[],"lofts":["9.0","10.5","12.0"],"flexes":["Regular","Stiff","Senior"]},"cobra-air-x-offset-driver":{"hands":[],"lofts":[],"flexes":[]},"inesis-100-driver":{"hands":["Right"],"lofts":["10.5"],"flexes":["Regular"]},"inesis-max-500-driver":{"hands":["Right","Left"],"lofts":["12.0"],"flexes":["Regular","Stiff"]},"inesis-tour-900-driver":{"hands":["Right","Left"],"lofts":["10.5"],"flexes":["Regular","Stiff"]},"inesis-100-driver-lh":{"hands":["Left"],"lofts":["14.0"],"flexes":[]},"srixon-zxi-ls-driver":{"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"flexes":["Regular","Stiff","X-Stiff"]},"clev-hibore-xl-driver":{"hands":["Right"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]},"xxio-13-ladies-driver":{"hands":["Right"],"lofts":["10.5","11.5","12.5","13.5"],"flexes":["Ladies"]},"xxio-14-ladies-driver":{"hands":["Right"],"lofts":["10.5","11.5","12.5","13.5"],"flexes":["Ladies"]},"xxio-prime-driver":{"hands":["Right"],"lofts":["10.5","11.5"],"flexes":["Regular"]},"xxio-prime-royal-edition-driver":{"hands":["Right"],"lofts":["9.5","10.5"],"flexes":["Regular"]},"srixon-zxi-rkt-max-womens-driver":{"hands":["Right"],"lofts":["12.0"],"flexes":["Ladies"]},"tit-gt280-mini-driver":{"hands":["Right","Left"],"lofts":["13.0"],"flexes":["Regular","Stiff","X-Stiff"]},"cobra-ds-adapt-max-d-driver":{"hands":["Right","Left"],"lofts":["10.5","12.0"],"flexes":["Senior","Regular","Stiff"]},"cobra-aerojet-50th-driver":{"hands":["Right","Left"],"lofts":["9.0","10.5"],"flexes":["Regular","Stiff"]}};
 var PRODUCT_BUILD = {"cal-apex-ai200-copper-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Dynamic Gold MID 100"]},"cal-apex-ai200-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold MID 100"]},"cal-apex-ai300-copper-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Dynamic Gold MID 90"]},"cal-apex-ai300-irons":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-AW"],"shafts":[]},"cal-apex-cb-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["Nippon NS Pro Modus Tour 115"]},"cal-apex-mb-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold 120 Tour Issue"]},"cal-apex-pro-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["TRUE TEMPER DYNAMIC GOLD MID 115 STEEL"]},"cal-apex-ti-fusion-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold MID 115 Gunmetal"]},"cal-elyte-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["DENCHAR50"]},"cal-elyte-hl-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["KBS MAX 80"]},"cal-elyte-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Vector 80","True Temper Vector 90"]},"cal-elyte-max-fast-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["12.0"],"makeups":[],"shafts":["Vista Pro"]},"cal-elyte-td-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"cal-elyte-x-driver":{"flexes":["Stiff","Regular"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Vista Pro"]},"cal-elyte-x-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Vector 80","True Temper Vector 90"]},"cal-mavrik-max-22-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["6-PW,AW"],"shafts":["Project X Catalyst Graphite"]},"cal-paradym-ai-smoke-max-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["TENSEI CR BLU 50"]},"cal-paradym-star-irons":{"flexes":["Regular","Senior"],"hands":["Right"],"lofts":[],"makeups":["6-PW,AW"],"shafts":["UST MAMIYA ATTAS SPEED SERIES 50"]},"cal-quantum-max-d-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Project X Denali Frost Silver 50 graphite"]},"cal-quantum-max-d-womens-driver":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":[]},"cal-quantum-max-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Project X Denali Frost Silver 50 graphite"]},"cal-quantum-max-fast-driver":{"flexes":["Lite"],"hands":["Right"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["VANQ 40"]},"cal-quantum-max-fast-irons":{"flexes":["Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["6-PW,AW,GW"],"shafts":["Mitsubishi Vanquish 40"]},"cal-quantum-max-fast-womens-driver":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":[]},"cal-quantum-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["KBS MAX 90 (QTM)"]},"cal-quantum-max-os-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["True Temper Elevate 85 (PTIP)"]},"cal-quantum-mini-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["11.5","13.5"],"makeups":[],"shafts":[]},"cal-quantum-td-driver":{"flexes":["X-Stiff","Stiff"],"hands":["Left","Right"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":["DENALI FROST 50","VENTUS BLACK 6","VENTUS BLACK 7"]},"cal-quantum-td-max-driver":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Fujikura Ventus Black/Charcoal 60 graphite"]},"cal-reva-rise-driver":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":["10.5","12.5"],"makeups":[],"shafts":[]},"cal-x-forged-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold MID 115"]},"cal-x-forged-max-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW"],"shafts":["True Temper Dynamic Gold MID 100"]},"clev-halo-xl-full-face-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"clev-hibore-xl-driver":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"clev-hibore-xl-lite-driver":{"flexes":[],"hands":[],"lofts":[],"makeups":[],"shafts":["ALDILA ASCENT PL 40"]},"clev-launcher-max-irons":{"flexes":["Senior"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"clev-launcher-uhx-irons":{"flexes":["Regular","Stiff"],"hands":["Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"clev-launcher-xl-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"clev-zipcore-xl-irons":{"flexes":["Regular","Stiff","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["UST Mamiya Helium Nanocore 60","Helium Nanocore IP 60"]},"cobra-3dp-mb-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","4-PW,GW","5-PW","5-PW,GW","6-PW","6-PW,GW"],"shafts":[]},"cobra-3dp-tour-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","4-PW,GW","5-PW","5-PW,GW","6-PW","6-PW,GW"],"shafts":[]},"cobra-3dp-x-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","4-PW,GW","5-PW","5-PW,GW","6-PW","6-PW,GW"],"shafts":[]},"cobra-aerojet-50th-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["UST Mamiya LIN-Q M40X 6F4","UST Mamiya LIN-Q M40X 6F3 Blue"]},"cobra-air-x-2-combo-irons":{"flexes":["Senior"],"hands":["Right"],"lofts":[],"makeups":["5H,6H,7-PW,GW"],"shafts":["Cobra Ultralite 45g"]},"cobra-air-x-2-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-air-x-2-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["6-PW,SW"],"shafts":["Ultralite 45 Ladies"]},"cobra-air-x-combo-irons":{"flexes":["Regular","Stiff","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["4H,5H,6-PW"],"shafts":["COBRA ULTRALITE"]},"cobra-air-x-combo-set":{"flexes":["Regular","Stiff","Lite"],"hands":["Right","Left"],"lofts":[],"makeups":["4H,5H,6-PW","5H,6H,7-GW"],"shafts":[]},"cobra-air-x-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["Cobra Ultralite"]},"cobra-air-x-offset-driver":{"flexes":[],"hands":[],"lofts":[],"makeups":[],"shafts":[]},"cobra-baffler-combo-irons":{"flexes":["Regular","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["4H,5H,6-PW"],"shafts":["Cobra 2025 Ultralite 50g"]},"cobra-darkspeed-x-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["10.5"],"makeups":[],"shafts":["LINQ BLU"]},"cobra-ds-adapt-combo-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5H,6-PW,GW"],"shafts":[]},"cobra-ds-adapt-irons":{"flexes":["Regular","Stiff"],"hands":["Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-ds-adapt-ls-driver":{"flexes":["Stiff"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"cobra-ds-adapt-max-d-driver":{"flexes":["Senior","Regular","Stiff"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["Project X Denali Red 50","Project X Denali Blue 60","Project X Denali Black 60","UST LINQ Red 5F2","MCA Vanquish 40","MCA Bassara E42 x5ct Lite","Fujikura Pro Black 60g"]},"cobra-ds-adapt-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-ds-adapt-max-k-driver":{"flexes":["Regular"],"hands":["Left","Right"],"lofts":["10.5"],"makeups":[],"shafts":["DENBLU","DENRED"]},"cobra-ds-adapt-max-ladies-irons":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,SW"],"shafts":[]},"cobra-ds-adapt-x-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["10.5"],"makeups":[],"shafts":["DENBLU"]},"cobra-f-max-airspeed-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-king-cb-mb-irons":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS $-Taper 120","Project X 6.5"]},"cobra-king-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-king-max-combo-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5H,6-GW"],"shafts":["KBS PGI 75"]},"cobra-king-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-king-tec-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["4-PW"],"shafts":[]},"cobra-king-tec-mini-driver":{"flexes":["Regular","Stiff","Lite","X-Stiff"],"hands":["Right"],"lofts":["13.5"],"makeups":[],"shafts":["MCA Kai'li Dark Waves Blue 60"]},"cobra-king-tec-x-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-king-tour-black-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS $-Taper 120"]},"cobra-king-tour-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["4-PW"],"shafts":[]},"cobra-ltdx-combo-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5H,6-PW,GW"],"shafts":["KBS PGI 75"]},"cobra-ltdx-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"cobra-optm-ls-driver":{"flexes":["Lite","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"cobra-optm-max-d-driver":{"flexes":["Lite","Regular"],"hands":["Left","Right"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["Kaili Red","Vanquish"]},"cobra-optm-max-k-driver":{"flexes":["Lite","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"cobra-optm-x-driver":{"flexes":["X-Stiff","Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Denali Frost Black","Denali Frost Blue","Kaili Blue","Kaili Red","Kaili White"]},"cobra-radspeed-s-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["5-GW"],"shafts":[]},"epon-personal-premium-45th-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"honma-beres-09-3-star-ladies-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":["6-11,SW"],"shafts":[]},"honma-beres-09-4-star-ladies-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":["6-11,SW"],"shafts":[]},"honma-beres-09-4-star-mens-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-11,AS"],"shafts":[]},"honma-beres-10-3-star-ladies-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["11.5"],"makeups":[],"shafts":[]},"honma-beres-10-3-star-ladies-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":["7-10,SW"],"shafts":[]},"honma-beres-10-3-star-mens-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":[]},"honma-beres-10-3-star-mens-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-11,AS"],"shafts":[]},"honma-beres-5-star-ladies-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["11.5"],"makeups":[],"shafts":[]},"honma-beres-aizu-5-star-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["6-11,SW"],"shafts":[]},"honma-beres-aizu-5-star-mens-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":[]},"honma-beres-black-driver":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":["9.5","10.5"],"makeups":[],"shafts":[]},"honma-tw777-driver":{"flexes":["Stiff","Regular"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"honma-tw777-pcb-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["6-10"],"shafts":[]},"inesis-100-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":["graphite (carbon) shaft"]},"inesis-100-driver-lh":{"flexes":[],"hands":["Left"],"lofts":["14.0"],"makeups":[],"shafts":["carbon fiber shaft"]},"inesis-500-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"inesis-max-500-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["12.0"],"makeups":[],"shafts":["graphite shaft"]},"inesis-tour-900-driver":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":["10.5"],"makeups":[],"shafts":["graphite shaft"]},"miz-jpx-one-driver":{"flexes":["X-Stiff","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Tensei Black","Tensei Blue"]},"miz-jpx-one-select-driver":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"miz-jpx925-forged-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS C-Taper Lite"]},"miz-jpx925-hm-black-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-jpx925-hm-hl-combo-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-jpx925-hm-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"miz-jpx925-hm-pro-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["Mitsubishi MMT 85"]},"miz-mx-speed-metal-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["KBS MAX 80g"]},"miz-pro-241-irons":{"flexes":[],"hands":[],"lofts":[],"makeups":["4-PW"],"shafts":[]},"miz-pro-26-fli-hi":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-m13-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-m15-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-s1-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-s3-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-pro-s4-irons":{"flexes":[],"hands":["Right"],"lofts":[],"makeups":[],"shafts":[]},"miz-st-g-440-driver":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.5","10.5"],"makeups":[],"shafts":[]},"miz-st-max-driver":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":["9.5","10.5"],"makeups":[],"shafts":[]},"miz-st-x-230-driver":{"flexes":["Lite","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.5","10.5","12.0"],"makeups":[],"shafts":[]},"ping-blueprint-s-irons":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-PW"],"shafts":[]},"ping-blueprint-t-irons":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"ping-g-le4-combo-irons":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":[],"makeups":["5H,6H,7-9,PW,SW"],"shafts":["PING ALTA LE LADIES"]},"ping-g-le4-driver":{"flexes":["Ladies"],"hands":["Left","Right"],"lofts":["11.5"],"makeups":[],"shafts":["ALTA LE D LITE"]},"ping-g430-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,45"],"shafts":["PING ALTA CB Black (-0.5\" SHORT)"]},"ping-g430-max-10k-driver":{"flexes":[],"hands":["Left","Right"],"lofts":[],"makeups":[],"shafts":[]},"ping-g430-max-driver":{"flexes":[],"hands":["Left","Right"],"lofts":[],"makeups":[],"shafts":[]},"ping-g440-irons":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,UW"],"shafts":["AWT 3.0"]},"ping-g440-k-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["ALTA CB BLUE"]},"ping-g440-k-hl-driver":{"flexes":["Lite"],"hands":["Left","Right"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["ALTA QUICK 35 D"]},"ping-g440-lst-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"ping-g440-max-driver":{"flexes":["X-Stiff","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["CB 50 BLU","DEN RED 60","T2.0 CRM 65"]},"ping-g440-max-hl-driver":{"flexes":["Soft Regular"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"ping-g440-sft-driver":{"flexes":["Soft Regular","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"ping-g440-sft-hl-driver":{"flexes":["Soft Regular"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"ping-g730-irons":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,UW","6-PW,UW,50"],"shafts":[]},"ping-g740-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,UW"],"shafts":["PING AWT 3.0"]},"ping-g740-midnight-black-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,50"],"shafts":["PING AWT 3.0"]},"ping-i230-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"ping-i240-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":["Nippon NS PRO Modus3 Tour 115"]},"ping-i540-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,UW"],"shafts":["True Temper Dynamic Gold MID 100","True Temper Dynamic Gold MID S300"]},"ping-prodi-g-driver":{"flexes":[],"hands":["Right","Left"],"lofts":["15.0"],"makeups":[],"shafts":[]},"ping-prodi-g-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":[],"shafts":[]},"pxg-0311-p-gen6-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["Dynamic Gold MID 115"]},"pxg-gen8-0311xp-chrome-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-GW"],"shafts":["Dynamic Gold 95"]},"pxg-lightning-max-10k-driver":{"flexes":["Ladies","Senior","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Project X Cypher 2.0 40","Project X Denali Frost Blue"]},"pxg-lightning-tour-driver":{"flexes":["Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Denali Frost Blue 50"]},"pxg-lightning-tour-mid-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Denali Frost Blue 50"]},"rife-rx7-driver":{"flexes":["Senior"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["graphite shaft"]},"srixon-zxi-driver":{"flexes":["Stiff"],"hands":["Right"],"lofts":["9.0"],"makeups":[],"shafts":["Fujikura Ventus TR Blue 6 Graphite"]},"srixon-zxi-ls-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":[]},"srixon-zxi-max-driver":{"flexes":["Senior","Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"srixon-zxi-rkt-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Kaili Dark Waves Blue"]},"srixon-zxi-rkt-ls-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":[]},"srixon-zxi-rkt-max-driver":{"flexes":["Regular","Stiff","Senior"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Mitsubishi Kai'li Dark Waves Red CB 50"]},"srixon-zxi-rkt-max-womens-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["12.0"],"makeups":[],"shafts":[]},"srixon-zxi4-graphite-irons":{"flexes":["Regular","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-PW"],"shafts":[]},"srixon-zxi4-steel-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-PW","5-AW"],"shafts":[]},"srixon-zxi5-irons":{"flexes":["Regular","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"srixon-zxi5-plus-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-AW"],"shafts":[]},"srixon-zxi5-steel-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"srixon-zxi7-black-chrome-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"srixon-zxi7-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper Dynamic Gold Mid 115"]},"srixon-zxir-hl-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW","5-PW,AW","6-PW","6-PW,AW"],"shafts":[]},"srixon-zxir-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"tit-gt1-driver":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":["9.0","10.0","12.0"],"makeups":[],"shafts":[]},"tit-gt1-womens-driver":{"flexes":["Ladies"],"hands":["Right","Left"],"lofts":["10.0","12.0"],"makeups":[],"shafts":[]},"tit-gt2-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.0","11.0"],"makeups":[],"shafts":["Denali Red","Tensei Blue"]},"tit-gt280-mini-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["13.0"],"makeups":[],"shafts":["Mitsubishi Tensei 1K Blue 65g","Mitsubishi Tensei 1K Black 75g"]},"tit-gt3-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.0"],"makeups":[],"shafts":[]},"tit-gts2-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["8.0","9.0","10.0","11.0"],"makeups":[],"shafts":["Tensei 1K Blue 55","Tensei 1K Red 55","Tensei 1K White 65","Titan 60"]},"tit-gts3-driver":{"flexes":["X-Stiff","Stiff"],"hands":["Left","Right"],"lofts":["8.0","9.0","10.0"],"makeups":[],"shafts":["Tensei 1K Blue 55","Tensei 1K White 65","Titan 60"]},"tit-gts300-mini-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["13.0"],"makeups":[],"shafts":["Mitsubishi Tensei 1K Blue RIP 65","Tensei 1K White RIP 75"]},"tit-gts4-driver":{"flexes":["Ladies","Lite","Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.0"],"makeups":[],"shafts":["Mitsubishi Tensei 1K White, Blue and Red RIP"]},"tit-t100-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-P"],"shafts":["AMT White G2"]},"tit-t150-black-vapor-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper AMT Silver Onyx"]},"tit-t150-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper AMT Tour Silver S300"]},"tit-t150-oil-can-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper AMT Silver Onyx Gen 2"]},"tit-t200-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["Mitsubishi Tensei AV Red AM2"]},"tit-t250-black-vapor-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-P"],"shafts":["True Temper AMT Black Onyx"]},"tit-t250-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["True Temper AMT Black S300"]},"tit-t250-launch-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["NS Pro 750GH","NIP Modus 3 Tour 105"]},"tit-t350-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["True Temper AMT Red R300","True Temper AMT Red S300"]},"tit-t350-oil-can-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["True Temper AMT Red Onyx Gen 2"]},"tit-t400-irons":{"flexes":["Regular","Stiff","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["6-PW,W,W2"],"shafts":[]},"tit-tsr1-driver":{"flexes":["Senior","Regular"],"hands":["Right","Left"],"lofts":["10.0"],"makeups":[],"shafts":[]},"tm-p770-irons":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"tm-p790-2023-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS Tour Steel 120","MITSUBISHI MMT 65"]},"tm-p790-2025-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["KBS Tour Lite"]},"tm-p790-shadowfall-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"tm-p7cb-irons":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW","5-AW"],"shafts":[]},"tm-p7mb-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["3-PW","4-PW","5-PW","6-PW"],"shafts":[]},"tm-p7mc-2023-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["3-PW"],"shafts":["KBS Tour Steel 120"]},"tm-qi-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"tm-qi-max-combo-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["6-PW,AW,4H,5H"],"shafts":[]},"tm-qi-max-hl-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"tm-qi-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":["KBS Max 85 MT"]},"tm-qi10-driver":{"flexes":[],"hands":["Left","Right"],"lofts":[],"makeups":[],"shafts":[]},"tm-qi35-designer-gold-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Diamana 60"]},"tm-qi35-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Fujikura Ventus Blue"]},"tm-qi35-ls-driver":{"flexes":["X-Stiff","Regular","Stiff"],"hands":["Left","Right"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":["KAILI BLU","KAILI WHT"]},"tm-qi35-max-driver":{"flexes":["Lite"],"hands":["Left","Right"],"lofts":["12.0"],"makeups":[],"shafts":["AIRSPEED"]},"tm-qi35-max-lite-driver":{"flexes":["Regular","Senior"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":["Mitsubishi Vanquish 4","Fujikura Air Speeder 50","UST Mamiya 5"]},"tm-qi4d-driver":{"flexes":["Regular","Stiff","X-Stiff","Senior","Ladies"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":["Mitsubishi REAX"]},"tm-qi4d-ls-driver":{"flexes":["X-Stiff","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["LR60","MR60"]},"tm-qi4d-max-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["HR50","MR50"]},"tm-qi4d-max-lite-driver":{"flexes":["Ladies","Senior","Regular"],"hands":["Right","Left"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["Mitsubishi REAX 40 Mid Rotation Blue"]},"tm-qi4d-max-lite-womens-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["10.5","12.0"],"makeups":[],"shafts":["Mitsubishi Reax 40 Blue Ladies"]},"tm-qi4d-max-womens-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["12.0"],"makeups":[],"shafts":[]},"tm-qi4d-shadowfall-driver":{"flexes":["Stiff","Regular"],"hands":["Right"],"lofts":["9.0","10.5"],"makeups":[],"shafts":["Mitsubishi Reax 50"]},"tm-r7-quad-mini-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["11.5","13.5"],"makeups":[],"shafts":[]},"tm-rors-proto-irons":{"flexes":["Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-P"],"shafts":["Project X T","Modus Tour"]},"tm-sim2-max-driver":{"flexes":["Regular","Stiff"],"hands":["Left","Right"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":["Ventus Blue 5"]},"tm-sim2-max-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,AW"],"shafts":[]},"tour-edge-hot-launch-c522-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,SW"],"shafts":[]},"tour-edge-hot-launch-max-d-driver":{"flexes":["Regular","Stiff","Senior"],"hands":[],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"us-kids-rs2-yard-club":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":[],"shafts":[]},"wilson-d7-xs-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5"],"makeups":[],"shafts":[]},"wilson-d7-xs-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["UST Mamiya Helium"]},"wilson-dynapower-forged-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["KBS Tour Lite"]},"wilson-dynapwr-carbon-driver":{"flexes":["Regular","Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5"],"makeups":[],"shafts":[]},"wilson-dynapwr-graphite-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"wilson-dynapwr-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["KBS Max Ultralite"]},"wilson-dynapwr-ls-driver":{"flexes":["Stiff","X-Stiff"],"hands":["Right","Left"],"lofts":["8.0","9.0","10.5"],"makeups":[],"shafts":[]},"wilson-dynapwr-max-driver":{"flexes":["Lite","Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"wilson-dynapwr-max-irons":{"flexes":["Regular","Senior"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":[]},"wilson-dynapwr-max-plus-driver":{"flexes":["Senior","Regular","Stiff"],"hands":["Right","Left"],"lofts":["9.0","10.5","12.0"],"makeups":[],"shafts":[]},"wilson-dynapwr-max-steel-irons":{"flexes":["Regular","Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,GW"],"shafts":["KBS Max 80"]},"wilson-staff-model-cb-irons":{"flexes":["Regular","Stiff"],"hands":["Right"],"lofts":[],"makeups":["4-PW"],"shafts":[]},"wilson-staff-model-xb-irons":{"flexes":["Stiff"],"hands":["Right","Left"],"lofts":[],"makeups":["4-PW"],"shafts":["NIPPON MODUS TOUR 110"]},"xxio-13-driver":{"flexes":[],"hands":["Right","Left"],"lofts":["9.5","10.5","11.5"],"makeups":[],"shafts":[]},"xxio-13-irons":{"flexes":[],"hands":["Right","Left"],"lofts":[],"makeups":["6-PW"],"shafts":[]},"xxio-13-ladies-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["10.5","11.5","12.5","13.5"],"makeups":[],"shafts":[]},"xxio-14-combo-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5H,6H,7-PW,AW"],"shafts":["HYB (XXIO MP-1400 40g) / IR (XXIO MP-1400 48g)"]},"xxio-14-driver":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":["10.5"],"makeups":[],"shafts":[]},"xxio-14-irons":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["5-PW,SW","6-PW"],"shafts":[]},"xxio-14-irons-6pw":{"flexes":["Regular"],"hands":["Right","Left"],"lofts":[],"makeups":["6-PW"],"shafts":["XXIO MP-1400 48g"]},"xxio-14-ladies-driver":{"flexes":["Ladies"],"hands":["Right"],"lofts":["10.5","11.5","12.5","13.5"],"makeups":[],"shafts":[]},"xxio-14-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["7-PW,SW"],"shafts":[]},"xxio-prime-12-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["11.5"],"makeups":[],"shafts":[]},"xxio-prime-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["10.5","11.5"],"makeups":[],"shafts":[]},"xxio-prime-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["7-PW"],"shafts":[]},"xxio-prime-royal-edition-driver":{"flexes":["Regular"],"hands":["Right"],"lofts":["9.5","10.5"],"makeups":[],"shafts":[]},"xxio-prime-royal-edition-irons":{"flexes":["Regular"],"hands":["Right"],"lofts":[],"makeups":["5-PW,AW,SW","7-PW,AW,SW"],"shafts":[]},"xxio-prime-royal-edition-ladies-irons":{"flexes":["Ladies"],"hands":["Right"],"lofts":[],"makeups":["7-PW,SW","5-PW,SW"],"shafts":[]}};
 var NOTE_BUILD_SKUS = ["cal-elyte-hl-irons","cal-elyte-x-irons","miz-jpx925-forged-irons","tm-sim2-max-irons","clev-zipcore-xl-irons","srixon-zxi7-irons"];
-function driversInView(){
-  return shopState.category === "Drivers";
+/* Category filters (Dec 12, 2026), following the way Golf Town
+   filters each category, inside the Filters panel, closed by
+   default. Every category carries Brand and Price; Gender stands
+   wherever the target set names it, with proven counts plus Not
+   stated, so untagged products never inflate Men. Type is the
+   recorded subcategory. Hand, Loft and Flex read the recorded
+   build options where builds exist (Drivers, Iron Sets, Single
+   Irons) and otherwise only proven phrases in the product notes:
+   a value is never inferred from a model name alone beyond the
+   hand words the name itself states. Exact shaft models and set
+   makeups are never facets; both stay searchable and on the
+   product page. A facet whose values cover under 60 percent of
+   the category names that coverage in its note, so choosing a
+   value never silently hides the unrecorded rest. Counts narrow
+   inside the shopper's selections in the other facets. Leaving a
+   category clears its facet selections. */
+var CATEGORY_FACETS = {
+  "Drivers":["brand","gender","price","hand","loft","flex"],
+  "Fairways and Hybrids":["brand","gender","price","type","flex","hand","loft"],
+  "Iron Sets":["brand","gender","price","flex","hand"],
+  "Single Irons":["brand","gender","price","hand"],
+  "Wedges":["brand","gender","price","hand","loft"],
+  "Putters":["brand","gender","price","hand"],
+  "Package Sets":["brand","gender","price","type"],
+  "Balls":["brand","price","type"],
+  "Bags":["brand","price","type"],
+  "Shoes":["brand","gender","price"],
+  "Gloves":["brand","gender","price"],
+  "Tech":["brand","price","type"],
+  "Push Carts":["brand","price","type"]
+};
+var FACET_LABELS = { brand:"Brand", gender:"Gender", price:"Price",
+  type:"Type", hand:"Hand", loft:"Loft", flex:"Flex" };
+/* Price bands over the headline listed price, before tax, sized to
+   each category's recorded prices. A product with no price
+   recorded matches no band; the Price note names that count. */
+function priceBands(spec){
+  return spec.map(function(b){
+    return { name:b[0], label:b[1],
+      minCents:b[2] == null ? null : b[2] * 100,
+      maxCents:b[3] == null ? null : b[3] * 100 };
+  });
 }
-function driverBuildActive(){
-  return shopState.buildHand !== "All" || shopState.buildLoft !== "All" || shopState.buildFlex !== "All";
-}
-function driverMatchesSelection(p, skip){
-  var rec = DRIVER_BUILD_INDEX[p.skuId] || {};
-  if(skip !== "hand" && shopState.buildHand !== "All" &&
-    (rec.hands || []).indexOf(shopState.buildHand) === -1) return false;
-  if(skip !== "loft" && shopState.buildLoft !== "All" &&
-    (rec.lofts || []).indexOf(shopState.buildLoft) === -1) return false;
-  if(skip !== "flex" && shopState.buildFlex !== "All" &&
-    (rec.flexes || []).indexOf(shopState.buildFlex) === -1) return false;
-  return true;
-}
-function driverMatchesBuild(p){
-  return driverMatchesSelection(p, null);
-}
-/* Build filter values and counts narrow inside the shopper's current
-   selection: the count on a chip in one row is the number of covered
-   Drivers in the current base set whose recorded options include the
-   value and that also match the selections standing in the other two
-   rows. A value with no offering under the current selections
-   carries no count, so its chip is not rendered unless it is the
-   selected value; the ALL chips keep their plain behaviour. Hand
-   reads Right then Left, Loft reads in numeric order, and Flex reads
-   most covered first. Which of those values show by default follows
-   the facet rule in facetRowHTML. */
-function driverBuildOptions(){
-  var base = shopBaseProducts().filter(function(p){ return p.category === "Drivers"; });
-  function countsFor(field, skip){
-    var counts = {};
-    base.forEach(function(p){
-      if(!driverMatchesSelection(p, skip)) return;
-      var rec = DRIVER_BUILD_INDEX[p.skuId] || {};
-      (rec[field] || []).forEach(function(v){ counts[v] = (counts[v] || 0) + 1; });
-    });
-    return counts;
-  }
-  var handCounts = countsFor("hands", "hand");
-  var loftCounts = countsFor("lofts", "loft");
-  var flexCounts = countsFor("flexes", "flex");
-  var hands = ["Right", "Left"].filter(function(n){ return handCounts[n] > 0; })
-    .map(function(n){ return { name:n, count:handCounts[n] }; });
-  var lofts = Object.keys(loftCounts).sort(function(a, b){
-    var na = parseFloat(a), nb = parseFloat(b);
-    if(na !== nb) return na - nb;
-    if(a.length !== b.length) return a.length - b.length;
-    return a < b ? -1 : a > b ? 1 : 0;
-  }).map(function(n){ return { name:n, count:loftCounts[n] }; });
-  var flexes = Object.keys(flexCounts).map(function(n){ return { name:n, count:flexCounts[n] }; })
-    .sort(function(a, b){
-      if(a.count !== b.count) return b.count - a.count;
-      return a.name.localeCompare(b.name);
-    });
-  return { hands:hands, lofts:lofts, flexes:flexes };
-}
-function buildFiltersHTML(){
-  var opts = driverBuildOptions();
-  return facetRowHTML({ id:"driver-hand", label:"Hand", stateKey:"buildHand",
-      ariaLabel:"Filter Drivers by hand", values:opts.hands }) +
-    facetRowHTML({ id:"driver-loft", label:"Loft", stateKey:"buildLoft",
-      ariaLabel:"Filter Drivers by loft", values:opts.lofts }) +
-    facetRowHTML({ id:"driver-flex", label:"Flex", stateKey:"buildFlex",
-      ariaLabel:"Filter Drivers by flex", values:opts.flexes });
-}
-/* Iron Sets filters follow the way Golf Town filters iron sets
-   (Dec 12, 2026): Brand, Gender, Price, Flex and Hand, in that
-   order, inside the Filters panel. There is no Shaft facet and no
-   Set makeup facet: the exact shaft model and the set makeup are
-   product name and product page facts, and both stay findable in
-   catalogue search. Brand, Gender and Price read the product
-   record itself; Flex and Hand read the recorded build options in
-   PRODUCT_BUILD, and a set with no build record, or an empty list
-   for the group, matches no Flex or Hand value while that filter
-   is on, exactly as before. Counts narrow inside the shopper's
-   current selection across the other four facets. */
-function ironsInView(){
-  return shopState.category === "Iron Sets";
-}
-function ironFilterActive(){
-  return shopState.ironBrand !== "All" || shopState.ironGender !== "All" ||
-    shopState.ironPrice !== "All" || shopState.ironFlex !== "All" ||
-    shopState.ironHand !== "All";
-}
-/* Price bands over the headline listed price, before tax. A set
-   with no price recorded matches no band, so choosing a band
-   leaves it out; the Price facet note names that count whenever
-   the current selection holds such a set. */
-var IRON_PRICE_BANDS = [
-  { name:"under-500", label:"Under $500", minCents:null, maxCents:50000 },
-  { name:"500-1000", label:"$500 to $999.99", minCents:50000, maxCents:100000 },
-  { name:"1000-1500", label:"$1,000 to $1,499.99", minCents:100000, maxCents:150000 },
-  { name:"1500-2000", label:"$1,500 to $1,999.99", minCents:150000, maxCents:200000 },
-  { name:"2000-2500", label:"$2,000 to $2,499.99", minCents:200000, maxCents:250000 },
-  { name:"2500-plus", label:"$2,500 and over", minCents:250000, maxCents:null }
-];
-function ironPriceBandOf(p){
+var CATEGORY_PRICE_BANDS = {
+  "Drivers":priceBands([["under-300","Under $300",null,300],["300-500","$300 to $499.99",300,500],["500-700","$500 to $699.99",500,700],["700-900","$700 to $899.99",700,900],["900-plus","$900 and over",900,null]]),
+  "Fairways and Hybrids":priceBands([["under-200","Under $200",null,200],["200-350","$200 to $349.99",200,350],["350-450","$350 to $449.99",350,450],["450-600","$450 to $599.99",450,600],["600-plus","$600 and over",600,null]]),
+  "Iron Sets":priceBands([["under-500","Under $500",null,500],["500-1000","$500 to $999.99",500,1000],["1000-1500","$1,000 to $1,499.99",1000,1500],["1500-2000","$1,500 to $1,999.99",1500,2000],["2000-2500","$2,000 to $2,499.99",2000,2500],["2500-plus","$2,500 and over",2500,null]]),
+  "Single Irons":priceBands([["under-100","Under $100",null,100],["100-200","$100 to $199.99",100,200],["200-plus","$200 and over",200,null]]),
+  "Wedges":priceBands([["under-150","Under $150",null,150],["150-200","$150 to $199.99",150,200],["200-250","$200 to $249.99",200,250],["250-plus","$250 and over",250,null]]),
+  "Putters":priceBands([["under-200","Under $200",null,200],["200-350","$200 to $349.99",200,350],["350-500","$350 to $499.99",350,500],["500-plus","$500 and over",500,null]]),
+  "Package Sets":priceBands([["under-300","Under $300",null,300],["300-600","$300 to $599.99",300,600],["600-1000","$600 to $999.99",600,1000],["1000-plus","$1,000 and over",1000,null]]),
+  "Balls":priceBands([["under-25","Under $25",null,25],["25-50","$25 to $49.99",25,50],["50-75","$50 to $74.99",50,75],["75-100","$75 to $99.99",75,100],["100-plus","$100 and over",100,null]]),
+  "Bags":priceBands([["under-200","Under $200",null,200],["200-350","$200 to $349.99",200,350],["350-500","$350 to $499.99",350,500],["500-plus","$500 and over",500,null]]),
+  "Shoes":priceBands([["under-75","Under $75",null,75],["75-125","$75 to $124.99",75,125],["125-200","$125 to $199.99",125,200],["200-plus","$200 and over",200,null]]),
+  "Gloves":priceBands([["under-20","Under $20",null,20],["20-35","$20 to $34.99",20,35],["35-50","$35 to $49.99",35,50],["50-plus","$50 and over",50,null]]),
+  "Tech":priceBands([["under-250","Under $250",null,250],["250-500","$250 to $499.99",250,500],["500-1000","$500 to $999.99",500,1000],["1000-plus","$1,000 and over",1000,null]]),
+  "Push Carts":priceBands([["under-300","Under $300",null,300],["300-1000","$300 to $999.99",300,1000],["1000-2000","$1,000 to $1,999.99",1000,2000],["2000-plus","$2,000 and over",2000,null]])
+};
+function priceBandOf(p){
   if(p.headlineListedPriceCad == null) return null;
+  var bands = CATEGORY_PRICE_BANDS[p.category] || [];
   var c = cents(p.headlineListedPriceCad);
-  for(var i = 0; i < IRON_PRICE_BANDS.length; i++){
-    var b = IRON_PRICE_BANDS[i];
+  for(var i = 0; i < bands.length; i++){
+    var b = bands[i];
     if((b.minCents == null || c >= b.minCents) &&
       (b.maxCents == null || c < b.maxCents)) return b.name;
   }
   return null;
 }
-function ironPriceBandLabel(name){
-  for(var i = 0; i < IRON_PRICE_BANDS.length; i++){
-    if(IRON_PRICE_BANDS[i].name === name) return IRON_PRICE_BANDS[i].label;
+function priceBandLabel(cat, name){
+  var bands = CATEGORY_PRICE_BANDS[cat] || [];
+  for(var i = 0; i < bands.length; i++){
+    if(bands[i].name === name) return bands[i].label;
   }
   return name;
 }
-/* Gender reads the recorded audience tag. Women filters the sets
-   tagged Women. The record tags only a handful of sets Men and
-   leaves most sets with no gender stated, so Men filters the sets
-   tagged Men plus the sets with no gender stated, and the Gender
-   facet says so in plain words. Junior sets appear under neither
-   Men nor Women. */
-function ironGenderOf(p){
-  if(p.audience === "Women") return "Women";
-  if(p.audience === "Men" || !p.audience) return "Men";
-  return null;
+/* Gender reads the proven audience tag only. Untagged products
+   stand as Not stated, never inside Men. */
+function genderValueOf(p){
+  return p.audience ? p.audience : "Not stated";
 }
-function ironMatchesSelection(p, skip){
-  if(skip !== "brand" && shopState.ironBrand !== "All" &&
-    p.brand !== shopState.ironBrand) return false;
-  if(skip !== "gender" && shopState.ironGender !== "All" &&
-    ironGenderOf(p) !== shopState.ironGender) return false;
-  if(skip !== "price" && shopState.ironPrice !== "All" &&
-    ironPriceBandOf(p) !== shopState.ironPrice) return false;
-  var rec = PRODUCT_BUILD[p.skuId] || {};
-  if(skip !== "flex" && shopState.ironFlex !== "All" &&
-    (rec.flexes || []).indexOf(shopState.ironFlex) === -1) return false;
-  if(skip !== "hand" && shopState.ironHand !== "All" &&
-    (rec.hands || []).indexOf(shopState.ironHand) === -1) return false;
-  return true;
+/* Notes text with the Not stated and Not included segments cut, so
+   a fact the record says is missing can never tag a product. */
+function provenNotesText(p){
+  return String(p.notes == null ? "" : p.notes)
+    .split(/\bNot (?:stated|included)\s*:/i)[0].toLowerCase();
 }
-function ironMatches(p){
-  return ironMatchesSelection(p, null);
+function buildRecordOf(p){
+  if(p.category === "Drivers") return DRIVER_BUILD_INDEX[p.skuId] || {};
+  return PRODUCT_BUILD[p.skuId] || {};
 }
-function ironOptions(){
-  var base = shopBaseProducts().filter(function(p){ return p.category === "Iron Sets"; });
-  function countsFor(skip, valuesOf){
+function handValuesOf(p){
+  var rec = buildRecordOf(p);
+  if(rec.hands && rec.hands.length) return rec.hands.slice();
+  var t = (p.model + " " + provenNotesText(p)).toLowerCase();
+  var out = [];
+  if(/\bright[ -]hand/.test(t) || /\bright and left hand\b/.test(t)) out.push("Right");
+  if(/\bleft[ -]hand/.test(t) || /\bleft and right hand\b/.test(t)) out.push("Left");
+  return out;
+}
+var FLEX_TOKENS = [
+  ["X-Stiff", /\bx[ -]?stiff\b|\bextra stiff\b/],
+  ["Soft Regular", /\bsoft regular\b/],
+  ["Senior", /\bsenior\b/],
+  ["Regular", /\bregular\b/],
+  ["Stiff", /\bstiff\b/],
+  ["Ladies", /\bladies\b/],
+  ["Lite", /\blite\b/],
+  ["Light", /\blight\b/],
+  ["Junior", /\bjunior\b/]
+];
+function flexTokensIn(text){
+  var out = [];
+  FLEX_TOKENS.forEach(function(pair){
+    if(pair[1].test(text)) out.push(pair[0]);
+  });
+  if(out.indexOf("Soft Regular") !== -1 && !/(?<!soft )\bregular\b/.test(text)){
+    out = out.filter(function(v){ return v !== "Regular"; });
+  }
+  if(out.indexOf("X-Stiff") !== -1 && !/(?<!x[ -])(?<!extra )\bstiff\b/.test(text)){
+    out = out.filter(function(v){ return v !== "Stiff"; });
+  }
+  return out;
+}
+/* Fairway and hybrid flex from proven notes phrases only: a clause
+   naming flex, a flex list standing at the end of a clause about
+   the clubs on offer ("3, 5 and 7 woods, Senior, Regular and
+   Stiff"), a club and flex pair ("4 Regular and 5 Senior"), or a
+   hand and flex pair ("left hand / Regular"). A flex word in any
+   other setting, Ladies as audience wording included, never tags. */
+var FLEX_LIST_RE = /(?:x[ -]?stiff|extra stiff|soft regular|senior|regular|stiff|ladies|lite|light)(?:\s*,\s*(?:x[ -]?stiff|extra stiff|soft regular|senior|regular|stiff|ladies|lite|light))*(?:\s+and\s+(?:x[ -]?stiff|extra stiff|soft regular|senior|regular|stiff|ladies|lite|light))?$/;
+function fairwayFlexValuesOf(p){
+  var seen = {}, out = [];
+  function add(values){
+    values.forEach(function(v){
+      if(!seen[v]){ seen[v] = true; out.push(v); }
+    });
+  }
+  provenNotesText(p).split(/[;.]/).forEach(function(clause){
+    var cl = clause.trim();
+    if(!cl) return;
+    if(cl.indexOf("flex") !== -1){ add(flexTokensIn(cl)); return; }
+    var list = cl.match(FLEX_LIST_RE);
+    if(list && /(wood|hybrid|degree|head|rescue|utilit|variant)/.test(cl)){
+      add(flexTokensIn(list[0]));
+    }
+    var pair;
+    var pairRe = /\b\d\s+(regular|senior|stiff)\b/g;
+    while((pair = pairRe.exec(cl)) !== null) add(flexTokensIn(pair[1]));
+    var slash = cl.match(/\/\s*(regular|stiff|senior)\b/);
+    if(slash) add(flexTokensIn(slash[1]));
+    var speed = cl.match(/\bspeed (regular|stiff)\b/g);
+    if(speed) speed.forEach(function(m){ add(flexTokensIn(m)); });
+  });
+  return out;
+}
+function flexValuesOf(p){
+  var rec = buildRecordOf(p);
+  if(rec.flexes && rec.flexes.length) return rec.flexes.slice();
+  if(p.category === "Fairways and Hybrids") return fairwayFlexValuesOf(p);
+  return [];
+}
+/* Fairway and hybrid loft in club form, from proven notes phrases:
+   "3 wood", "5 hybrid", "3H", "3HL", club lists ("3, 5 and 7
+   woods", "4, 5 and 6 hybrids", "3, 4 and 5 rescues"), club
+   ranges and Heavenwood. A stated range stands only as that exact
+   range value ("3 to 7 Hybrids"); it is never expanded into the
+   club values between its ends, which the record does not state.
+   Degrees stay in search and on the product page. */
+function fairwayLoftValuesOf(p){
+  var t = provenNotesText(p);
+  var seen = {}, out = [];
+  function add(v){ if(!seen[v]){ seen[v] = true; out.push(v); } }
+  var m;
+  var re1 = /\b(\d{1,2})\s*wood\b/g;
+  while((m = re1.exec(t)) !== null) add(m[1] + " Wood");
+  var re2 = /\b(\d{1,2})\s*hybrid\b/g;
+  while((m = re2.exec(t)) !== null) add(m[1] + " Hybrid");
+  var re3 = /\b(\d)h\b/g;
+  while((m = re3.exec(t)) !== null) add(m[1] + " Hybrid");
+  var re4 = /\b(\d)hl\b/g;
+  while((m = re4.exec(t)) !== null) add(m[1] + "HL Wood");
+  var re5 = /((?:\d{1,2}\+?\s*,\s*)+\d{1,2}(?:\s+and\s+\d{1,2})?|\d{1,2}\s+and\s+\d{1,2})\s+(woods|hybrids|rescues|utilities)\b/g;
+  while((m = re5.exec(t)) !== null){
+    var kind = m[2] === "woods" ? " Wood" : m[2] === "utilities" ? " Utility" : " Hybrid";
+    (m[1].match(/\d{1,2}\+?/g) || []).forEach(function(n){ add(n + kind); });
+  }
+  var re6 = /\b(\d)\s+to\s+(\d)\s+(woods|hybrids|rescues)\b/g;
+  while((m = re6.exec(t)) !== null){
+    var kind2 = m[3] === "woods" ? " Woods" : " Hybrids";
+    add(m[1] + " to " + m[2] + kind2);
+  }
+  if(t.indexOf("heavenwood") !== -1) add("Heavenwood");
+  return out;
+}
+/* Wedge loft in degrees, from proven notes phrases: degree lists
+   ("52, 54, 56 and 60 degree"), a single stated degree, loft and
+   bounce combinations ("52.10 MID"), a lofts list, and a stated
+   loft range. A stated range stands only as that exact range
+   value ("48 to 60"); it is never expanded into a ladder of
+   degrees between its ends, which the record does not state.
+   Exact stated degrees stand as degree values. Bounce and lie
+   degrees never tag. */
+function wedgeLoftValuesOf(p){
+  var seen = {}, out = [];
+  function add(n){
+    n = Number(n);
+    if(n >= 37 && n <= 70 && !seen[n]){ seen[n] = true; out.push(String(n)); }
+  }
+  function addRange(a, b){
+    a = Number(a); b = Number(b);
+    var v = a + " to " + b;
+    if(a >= 37 && b <= 70 && a < b && !seen[v]){ seen[v] = true; out.push(v); }
+  }
+  provenNotesText(p).split(/[;.]/).forEach(function(clause){
+    var cl = clause.trim();
+    if(!cl || /\b(bounce|lie)\b/.test(cl)) return;
+    var m;
+    var comboRe = /\b(4[4-9]|5\d|6\d)\.\d{2}\b/g;
+    while((m = comboRe.exec(cl)) !== null) add(m[1]);
+    var range = cl.match(/\blofts?\s+(\d{2})\s+to\s+(\d{2})\b/) ||
+      cl.match(/\b(\d{2})\s+to\s+(\d{2})\s+degrees?\b/);
+    if(range){
+      addRange(range[1], range[2]);
+      return;
+    }
+    var list = cl.match(/((?:\d{2}\s*,\s*)+\d{2}(?:\s+and\s+\d{2})?|\d{2}\s+and\s+\d{2})\s+degrees?\b/);
+    if(list){
+      (list[1].match(/\d{2}/g) || []).forEach(add);
+      var also = cl.match(/\((\d{2}) degrees? also stated\)/);
+      if(also) add(also[1]);
+      return;
+    }
+    var loftsList = cl.match(/\blofts?\s+((?:\d{2}\s*,\s*)+\d{2}(?:\s+and\s+\d{2})?)/);
+    if(loftsList){
+      (loftsList[1].match(/\d{2}/g) || []).forEach(add);
+      return;
+    }
+    var single = cl.match(/\b(\d{2})\s+degrees?\b/);
+    if(single && /(loft|wedge|chipper|degree)/.test(cl)) add(single[1]);
+  });
+  return out.sort(function(a, b){ return parseFloat(a) - parseFloat(b); });
+}
+function loftValuesOf(p){
+  var rec = buildRecordOf(p);
+  if(rec.lofts && rec.lofts.length) return rec.lofts.slice();
+  if(p.category === "Fairways and Hybrids") return fairwayLoftValuesOf(p);
+  if(p.category === "Wedges") return wedgeLoftValuesOf(p);
+  return [];
+}
+/* Brand facet values merge case insensitively, site wide: a brand
+   the record spells two ways (Puma and PUMA in Shoes) stands as one
+   facet value under the casing the record uses most often across
+   the whole catalogue, with the counts combined, and choosing it
+   matches products under either casing. Product titles and brand
+   lines keep the record's own casing; only the facet value merges. */
+var BRAND_FACET_CANONICAL = null;
+function brandFacetName(brand){
+  var raw = String(brand == null ? "" : brand).trim();
+  if(!raw) return raw;
+  if(!BRAND_FACET_CANONICAL){
+    var groups = {};
+    PRODUCTS.forEach(function(prod){
+      var b = String(prod.brand == null ? "" : prod.brand).trim();
+      if(!b) return;
+      var key = b.toLowerCase();
+      if(!groups[key]) groups[key] = {};
+      groups[key][b] = (groups[key][b] || 0) + 1;
+    });
+    BRAND_FACET_CANONICAL = {};
+    Object.keys(groups).forEach(function(key){
+      var best = null, bestCount = -1;
+      Object.keys(groups[key]).sort().forEach(function(b){
+        if(groups[key][b] > bestCount){ best = b; bestCount = groups[key][b]; }
+      });
+      BRAND_FACET_CANONICAL[key] = best;
+    });
+  }
+  return BRAND_FACET_CANONICAL[raw.toLowerCase()] || raw;
+}
+var FACET_VALUE_CACHE = {};
+function facetValuesOf(p, facetId){
+  var key = p.skuId + "|" + facetId;
+  var cached = FACET_VALUE_CACHE[key];
+  if(cached) return cached;
+  var values;
+  switch(facetId){
+    case "brand": values = [brandFacetName(p.brand)]; break;
+    case "gender": values = [genderValueOf(p)]; break;
+    case "price": {
+      var band = priceBandOf(p);
+      values = band ? [band] : [];
+      break;
+    }
+    case "type": values = p.subcategory ? [p.subcategory] : []; break;
+    case "hand": values = handValuesOf(p); break;
+    case "loft": values = loftValuesOf(p); break;
+    case "flex": values = flexValuesOf(p); break;
+    default: values = [];
+  }
+  FACET_VALUE_CACHE[key] = values;
+  return values;
+}
+function facetSelectionKey(cat, facetId){ return cat + "|" + facetId; }
+function facetSelection(cat, facetId){
+  return shopState.facetSel[facetSelectionKey(cat, facetId)] || "All";
+}
+function categoryFacetActive(cat){
+  return (CATEGORY_FACETS[cat] || []).some(function(id){
+    return facetSelection(cat, id) !== "All";
+  });
+}
+function matchesCategoryFacets(p, cat, skipId){
+  return (CATEGORY_FACETS[cat] || []).every(function(id){
+    if(id === skipId) return true;
+    var sel = facetSelection(cat, id);
+    if(sel === "All") return true;
+    return facetValuesOf(p, id).indexOf(sel) !== -1;
+  });
+}
+var FACET_VALUE_ORDER = {
+  gender:["Men","Women","Junior","Not stated"],
+  hand:["Right","Left"]
+};
+function facetValueLabel(cat, facetId, name){
+  if(facetId === "price") return priceBandLabel(cat, name);
+  if(facetId === "loft" && cat === "Wedges"){
+    return name.split(" to ").join("\u00B0 to ") + "\u00B0";
+  }
+  return name;
+}
+function categoryFacetOptions(cat){
+  var base = shopBaseProducts().filter(function(p){ return p.category === cat; });
+  return (CATEGORY_FACETS[cat] || []).map(function(id){
     var counts = {};
     base.forEach(function(p){
-      if(!ironMatchesSelection(p, skip)) return;
-      valuesOf(p).forEach(function(v){ counts[v] = (counts[v] || 0) + 1; });
+      if(!matchesCategoryFacets(p, cat, id)) return;
+      facetValuesOf(p, id).forEach(function(v){
+        counts[v] = (counts[v] || 0) + 1;
+      });
     });
-    return counts;
-  }
-  function byCoverage(counts){
-    return Object.keys(counts).map(function(n){ return { name:n, count:counts[n] }; })
-      .sort(function(a, b){
+    var values = Object.keys(counts).map(function(n){
+      return { name:n, label:facetValueLabel(cat, id, n), count:counts[n] };
+    });
+    var order = FACET_VALUE_ORDER[id];
+    if(id === "price"){
+      var bands = CATEGORY_PRICE_BANDS[cat] || [];
+      values.sort(function(a, b){
+        return bands.map(function(x){ return x.name; }).indexOf(a.name) -
+          bands.map(function(x){ return x.name; }).indexOf(b.name);
+      });
+    } else if(id === "loft"){
+      values.sort(function(a, b){
+        var na = parseFloat(a.name), nb = parseFloat(b.name);
+        if(!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+        return a.name.localeCompare(b.name);
+      });
+    } else if(order){
+      values.sort(function(a, b){
+        var ia = order.indexOf(a.name), ib = order.indexOf(b.name);
+        if(ia === -1) ia = order.length;
+        if(ib === -1) ib = order.length;
+        if(ia !== ib) return ia - ib;
+        return a.name.localeCompare(b.name);
+      });
+    } else {
+      values.sort(function(a, b){
         if(a.count !== b.count) return b.count - a.count;
         return a.name.localeCompare(b.name);
       });
-  }
-  var brandCounts = countsFor("brand", function(p){ return [p.brand]; });
-  var genderCounts = countsFor("gender", function(p){
-    var g = ironGenderOf(p);
-    return g ? [g] : [];
+    }
+    var covered = base.filter(function(p){
+      if(id === "gender") return !!p.audience;
+      return facetValuesOf(p, id).length > 0;
+    }).length;
+    var note = "";
+    if(id === "price"){
+      var unpriced = base.length - covered;
+      note = "Headline listed price before tax." + (unpriced > 0
+        ? " " + unpriced + (unpriced === 1 ? " product has" : " products have") +
+          " no price recorded; choosing a price band leaves " +
+          (unpriced === 1 ? "it" : "them") + " out."
+        : "");
+    } else if(cat === "Iron Sets" && id === "gender"){
+      note = "Most sets carry no gender in the record.";
+    } else if(base.length && covered < base.length * 0.6){
+      note = FACET_LABELS[id] + " is stated in the record for " + covered +
+        " of " + base.length + (id === "gender"
+          ? "; the rest show as Not stated."
+          : "; choosing a value leaves the rest out.");
+    }
+    return { id:id, label:FACET_LABELS[id], values:values,
+      covered:covered, total:base.length, note:note };
   });
-  var priceCounts = countsFor("price", function(p){
-    var b = ironPriceBandOf(p);
-    return b ? [b] : [];
-  });
-  var flexCounts = countsFor("flex", function(p){
-    var rec = PRODUCT_BUILD[p.skuId] || {};
-    return rec.flexes || [];
-  });
-  var handCounts = countsFor("hand", function(p){
-    var rec = PRODUCT_BUILD[p.skuId] || {};
-    return rec.hands || [];
-  });
-  var unpriced = base.filter(function(p){
-    return ironMatchesSelection(p, "price") && p.headlineListedPriceCad == null;
-  }).length;
-  return {
-    brands:byCoverage(brandCounts),
-    genders:["Men", "Women"].filter(function(n){ return genderCounts[n] > 0; })
-      .map(function(n){ return { name:n, count:genderCounts[n] }; }),
-    prices:IRON_PRICE_BANDS.filter(function(b){ return priceCounts[b.name] > 0; })
-      .map(function(b){ return { name:b.name, label:b.label, count:priceCounts[b.name] }; }),
-    flexes:byCoverage(flexCounts),
-    hands:["Right", "Left"].filter(function(n){ return handCounts[n] > 0; })
-      .map(function(n){ return { name:n, count:handCounts[n] }; }),
-    unpriced:unpriced
-  };
 }
-function ironFiltersHTML(){
-  var opts = ironOptions();
-  var priceNote = "Headline listed price before tax." +
-    (opts.unpriced > 0
-      ? " " + opts.unpriced + (opts.unpriced === 1 ? " set has" : " sets have") +
-        " no price recorded; choosing a price band leaves " +
-        (opts.unpriced === 1 ? "it" : "them") + " out."
-      : "");
-  return facetRowHTML({ id:"iron-brand", label:"Brand", stateKey:"ironBrand",
-      ariaLabel:"Filter Iron Sets by brand", values:opts.brands }) +
-    facetRowHTML({ id:"iron-gender", label:"Gender", stateKey:"ironGender",
-      ariaLabel:"Filter Iron Sets by gender", values:opts.genders,
-      note:"Men includes sets with no gender stated in the record." }) +
-    facetRowHTML({ id:"iron-price", label:"Price", stateKey:"ironPrice",
-      ariaLabel:"Filter Iron Sets by price", values:opts.prices,
-      currentLabel:ironPriceBandLabel(shopState.ironPrice), note:priceNote }) +
-    facetRowHTML({ id:"iron-flex", label:"Flex", stateKey:"ironFlex",
-      ariaLabel:"Filter Iron Sets by flex", values:opts.flexes }) +
-    facetRowHTML({ id:"iron-hand", label:"Hand", stateKey:"ironHand",
-      ariaLabel:"Filter Iron Sets by hand", values:opts.hands });
+var GENDER_FACET_ALWAYS_SHOW = ["Men", "Women", "Junior", "Not stated"];
+function categoryFiltersHTML(cat){
+  return categoryFacetOptions(cat).map(function(facet){
+    var key = facetSelectionKey(cat, facet.id);
+    var sel = facetSelection(cat, facet.id);
+    return facetRowHTML({
+      id:cat.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + facet.id,
+      label:facet.label, stateKey:key, current:sel,
+      ariaLabel:"Filter " + cat + " by " + facet.label.toLowerCase(),
+      values:facet.values,
+      alwaysShow:facet.id === "gender" ? GENDER_FACET_ALWAYS_SHOW : undefined,
+      showAllDefault:facet.total <= 12,
+      currentLabel:facetValueLabel(cat, facet.id, sel),
+      note:facet.note || undefined
+    });
+  }).join("");
+}
+/* Category by category facet report: facets, value counts and
+   coverage, for audit and measurement. */
+function categoryFacetReport(){
+  var report = {};
+  CATEGORY_ORDER.forEach(function(cat){
+    report[cat] = categoryFacetOptions(cat).map(function(f){
+      return { facet:f.label, covered:f.covered, total:f.total,
+        coveragePct:f.total ? Math.round(f.covered * 1000 / f.total) / 10 : 0,
+        values:f.values.map(function(v){
+          return { name:v.label, count:v.count };
+        }),
+        note:f.note };
+    });
+  });
+  return report;
 }
 
 var SORT_CHIPS = [
@@ -2318,45 +2560,28 @@ function shopCounts(){
 function shopAudienceScoped(){
   var base = shopBaseProducts();
   if(shopState.audience === "All") return base;
-  return base.filter(function(p){ return p.audience === shopState.audience; });
+  return base.filter(function(p){ return genderValueOf(p) === shopState.audience; });
 }
-/* Audience counts over the same base set the category counts use, so
-   the chip row and the catalogue always agree. The Junior chip renders
-   only while junior tagged products are in the set. */
+/* Audience counts over the whole base set. The Audience row stands
+   only in the All view, inside the Filters panel, and only while
+   tagged products cover at least 60 percent of the set; every
+   single category view carries its own Gender facet instead, with
+   proven counts plus Not stated. The Junior chip renders only
+   while junior tagged products are in the set, and Not stated
+   stands beside the proven values so untagged products are never
+   folded into Men. */
 function audienceBaseProducts(){
-  var base = shopBaseProducts();
-  if(shopState.category !== "All"){
-    return base.filter(function(p){ return p.category === shopState.category; });
-  }
-  return base;
+  return shopBaseProducts();
 }
 function audienceCounts(){
-  var map = { Men:0, Women:0, Junior:0 };
-  audienceBaseProducts().forEach(function(p){ if(p.audience) map[p.audience] += 1; });
+  var map = { Men:0, Women:0, Junior:0, "Not stated":0 };
+  audienceBaseProducts().forEach(function(p){
+    map[p.audience ? p.audience : "Not stated"] += 1;
+  });
   return map;
 }
-/* Club categories carry no audience row: most clubs are sold under a
-   plain model name with no audience tag, so the chips would mislead.
-   Iron Sets carry their own Gender facet in the Filters panel,
-   worded for that record. The audience row stays on Shoes, Gloves
-   and every other category where it already stood, including the
-   All view, now inside the Filters panel. */
-var CLUB_CATEGORIES_WITHOUT_AUDIENCE = ["Drivers","Fairways and Hybrids","Iron Sets","Wedges","Putters","Package Sets"];
 function audienceChipsHidden(){
-  /* Balls carries no audience row either: the record holds no
-     audience field for Balls, so Men and Women chips there would
-     promise a split the record cannot back. Shoes and Gloves keep
-     their audience rows only while their tagged coverage clears the
-     bar below. */
-  if(CLUB_CATEGORIES_WITHOUT_AUDIENCE.indexOf(shopState.category) !== -1 ||
-    shopState.category === "Balls") return true;
-  /* The row must not imply completeness it does not have: when the
-     tagged products (Men plus Women plus Junior) are under 60 percent
-     of the current base set, most of the set carries no audience tag
-     and the chips would read as the whole range, so the row hides.
-     The base set is the same one the chip counts use: the retailer
-     set when a retailer filter is on, narrowed to the selected
-     category in a single category view. */
+  if(shopState.category !== "All") return true;
   var base = audienceBaseProducts();
   if(!base.length) return true;
   var counts = audienceCounts();
@@ -2365,63 +2590,16 @@ function audienceChipsHidden(){
 }
 function audienceChipsHTML(){
   var counts = audienceCounts();
-  var values = ["Men", "Women"].map(function(n){
+  var names = ["Men", "Women"];
+  if(counts.Junior > 0 || shopState.audience === "Junior") names.push("Junior");
+  names.push("Not stated");
+  var values = names.map(function(n){
     return { name:n, count:counts[n] };
   });
-  if(counts.Junior > 0 || shopState.audience === "Junior"){
-    values.push({ name:"Junior", count:counts.Junior });
-  }
   return facetRowHTML({ id:"audience", label:"Audience", stateKey:"audience",
     ariaLabel:"Filter by audience", values:values,
+    alwaysShow:GENDER_FACET_ALWAYS_SHOW,
     allCount:audienceBaseProducts().length });
-}
-/* Tech subcategories come from the subcategory values recorded on Tech
-   products, each with its count, sorted by name. */
-function techSubcategories(){
-  var map = {}, list = [];
-  shopAudienceScoped().forEach(function(p){
-    if(p.category !== "Tech") return;
-    map[p.subcategory] = (map[p.subcategory] || 0) + 1;
-  });
-  Object.keys(map).sort(function(a,b){ return a.localeCompare(b); }).forEach(function(name){
-    list.push({ name:name, count:map[name] });
-  });
-  return list;
-}
-/* Tech is in view in the single category view, and in the all view while
-   the reader is passing the Tech section. Anywhere else the subcategory
-   selection clears. */
-function techInView(){
-  return shopState.category === "Tech" ||
-    (shopState.category === "All" && shopState.activeCategory === "Tech");
-}
-function techChipsHTML(){
-  return facetRowHTML({ id:"tech-sub", label:"Subcategory", stateKey:"techSub",
-    ariaLabel:"Filter Tech by subcategory", values:techSubcategories(),
-    allLabel:"All subcategories" });
-}
-/* Balls subcategories come from the subcategory values recorded on
-   Balls products, each with its count, sorted by name. */
-function ballsSubcategories(){
-  var map = {}, list = [];
-  shopAudienceScoped().forEach(function(p){
-    if(p.category !== "Balls") return;
-    map[p.subcategory] = (map[p.subcategory] || 0) + 1;
-  });
-  Object.keys(map).sort(function(a,b){ return a.localeCompare(b); }).forEach(function(name){
-    list.push({ name:name, count:map[name] });
-  });
-  return list;
-}
-/* The Balls subcategory chips live only in the single Balls category
-   view. Anywhere else the subcategory selection clears. */
-function ballsInView(){
-  return shopState.category === "Balls";
-}
-function ballsChipsHTML(){
-  return facetRowHTML({ id:"balls-sub", label:"Subcategory", stateKey:"ballsSub",
-    ariaLabel:"Filter Balls by subcategory", values:ballsSubcategories(),
-    allLabel:"All subcategories" });
 }
 /* Catalogue search text: the product title, brand, model, category
    and subcategory, plus the recorded shaft models and set makeups
@@ -2444,6 +2622,20 @@ function productSearchText(p){
     (rec.shafts || []).forEach(function(v){ parts.push(v); });
     (rec.makeups || []).forEach(function(v){ parts.push(v); });
   }
+  /* Proven facet values stay searchable too: hand, flex and loft
+     in club form, wedge loft in degrees, and the degree figures
+     the notes state for fairways and hybrids. */
+  ["hand","flex","loft"].forEach(function(id){
+    facetValuesOf(p, id).forEach(function(v){
+      parts.push(v);
+      if(id === "loft" && p.category === "Wedges") parts.push(v + " degree");
+    });
+  });
+  if(p.category === "Fairways and Hybrids"){
+    var degRe = /\b(\d{1,2}(?:\.\d)?)\s*degrees?\b/g, dm;
+    var notes = provenNotesText(p);
+    while((dm = degRe.exec(notes)) !== null) parts.push(dm[1] + " degree");
+  }
   var text = normalizeSearchText(parts.join(" "));
   SEARCH_TEXT_CACHE[p.skuId] = text;
   return text;
@@ -2463,31 +2655,52 @@ function shopFiltered(){
   return shopBaseProducts().filter(function(p){
     if(query && !productSearchMatch(p, query)) return false;
     if(shopState.generation !== "All" && p.generation !== shopState.generation) return false;
-    if(shopState.audience !== "All" && p.audience !== shopState.audience) return false;
+    if(shopState.audience !== "All" && genderValueOf(p) !== shopState.audience) return false;
     if(shopState.hideUnpriced && p.headlinePriceCad == null) return false;
-    if(shopState.techSub !== "All" && p.category === "Tech" && p.subcategory !== shopState.techSub) return false;
-    if(shopState.ballsSub !== "All" && p.category === "Balls" && p.subcategory !== shopState.ballsSub) return false;
-    if(shopState.category === "Drivers" && driverBuildActive() && p.category === "Drivers" && !driverMatchesBuild(p)) return false;
-    if(shopState.category === "Iron Sets" && ironFilterActive() && p.category === "Iron Sets" && !ironMatches(p)) return false;
+    if(shopState.category !== "All" && p.category === shopState.category &&
+      !matchesCategoryFacets(p, shopState.category, null)) return false;
     return true;
   });
 }
-/* Sort chips shown above the product lists in both the all categories
-   view and a single category view: the choice lives in shopState.catSort,
-   so it is remembered as the reader moves between categories during the
-   same visit and applies to each one opened. No sort is chosen at first
-   (catSort null): the all categories view then shows its category bands
-   with each band in the default lowest first order, and a single category
-   view likewise. Picking a sort in the all categories view drops the
-   bands and sorts the whole filtered catalogue as one flat list; tapping
-   the active chip again clears the sort and the bands return. Products
-   with no recorded saving sort after those with one under Biggest
-   saving; products with no price yet stay last under every sort. */
+/* Sort chips shown above the product lists in both the all
+   categories view and a single category view: the choice lives in
+   shopState.catSort, so it is remembered as the reader moves
+   between categories during the same visit and applies to each one
+   opened. Biggest saving is the default in the Shop All view and
+   every category; the All view sorts the whole filtered catalogue
+   as one flat list, so the first screen carries the biggest
+   savings on the site. Tapping the active sort chip keeps that
+   sort; it never silently reverts to lowest price.
+   Biggest saving ranking gate: priced products with a photo and
+   not Prior generation first, by saving descending; then priced
+   with a photo and Prior; then priced without a photo; unpriced
+   last. Ties go to the larger percent saved, then the lower
+   price, then name. The Drops page order is unchanged. Products
+   with no price yet stay last under every sort. */
+function savingTierOf(p){
+  if(p.headlinePriceCad == null) return 3;
+  var hasPhoto = !!(p.photo && p.photo.imageUrl);
+  if(!hasPhoto) return 2;
+  return p.generation === "Prior" ? 1 : 0;
+}
+function savingPercentOf(p){
+  if(!(p.savingCad > 0) || !(p.highPriceCad > 0)) return 0;
+  return p.savingCad / p.highPriceCad;
+}
 function sortByChip(list){
   var copy = list.slice();
   function priceOf(p){ return p.headlinePriceCad == null ? Infinity : p.headlinePriceCad; }
   function fullName(p){ return productTitle(p.brand, p.model); }
   copy.sort(function(a,b){
+    if(shopState.catSort === "saving"){
+      var tierDiff = savingTierOf(a) - savingTierOf(b);
+      if(tierDiff !== 0) return tierDiff;
+      if(a.savingCad !== b.savingCad) return b.savingCad - a.savingCad;
+      var pctDiff = savingPercentOf(b) - savingPercentOf(a);
+      if(pctDiff !== 0) return pctDiff;
+      if(priceOf(a) !== priceOf(b)) return priceOf(a) - priceOf(b);
+      return fullName(a).localeCompare(fullName(b));
+    }
     var aMissing = a.headlinePriceCad == null;
     var bMissing = b.headlinePriceCad == null;
     if(aMissing !== bMissing) return aMissing ? 1 : -1;
@@ -2497,16 +2710,12 @@ function sortByChip(list){
         var bc = a.brand.localeCompare(b.brand);
         return bc !== 0 ? bc : a.model.localeCompare(b.model);
       }
-      return 0;
+      return fullName(a).localeCompare(fullName(b));
     }
     switch(shopState.catSort){
-      case "highest":
-        return priceOf(b) - priceOf(a);
-      case "saving": {
-        var aSave = a.savingCad > 0, bSave = b.savingCad > 0;
-        if(aSave !== bSave) return aSave ? -1 : 1;
-        if(aSave && a.savingCad !== b.savingCad) return b.savingCad - a.savingCad;
-        return priceOf(a) - priceOf(b);
+      case "highest": {
+        var hd = priceOf(b) - priceOf(a);
+        return hd !== 0 ? hd : fullName(a).localeCompare(fullName(b));
       }
       case "name": {
         var nc = fullName(a).localeCompare(fullName(b));
@@ -2516,8 +2725,10 @@ function sortByChip(list){
         var brc = a.brand.localeCompare(b.brand);
         return brc !== 0 ? brc : priceOf(a) - priceOf(b);
       }
-      default:
-        return priceOf(a) - priceOf(b);
+      default: {
+        var ld = priceOf(a) - priceOf(b);
+        return ld !== 0 ? ld : fullName(a).localeCompare(fullName(b));
+      }
     }
   });
   return copy;
@@ -2543,41 +2754,28 @@ function filterChipsHTML(){
 }
 
 /* A filter selection that belongs to another category never keeps
-   filtering in silence: leaving the category clears it. The Tech
-   subcategory selection also lives while the reader passes the Tech
-   section in the All view, as before. */
+   filtering in silence: leaving the category clears its facet
+   selections, and the All view carries none of them. */
 function normalizeShopFilters(){
-  if(shopState.category !== "Drivers"){
-    shopState.buildHand = "All";
-    shopState.buildLoft = "All";
-    shopState.buildFlex = "All";
-  }
-  if(shopState.category !== "Iron Sets"){
-    shopState.ironBrand = "All";
-    shopState.ironGender = "All";
-    shopState.ironPrice = "All";
-    shopState.ironFlex = "All";
-    shopState.ironHand = "All";
-  }
-  if(!techInView()) shopState.techSub = "All";
-  if(!ballsInView()) shopState.ballsSub = "All";
+  Object.keys(shopState.facetSel).forEach(function(key){
+    var cat = key.split("|")[0];
+    if(cat !== shopState.category) delete shopState.facetSel[key];
+  });
   if(audienceChipsHidden()) shopState.audience = "All";
 }
 /* The Filters panel holds every facet for the current view, in the
-   order the shopper meets them: the category facets first (Iron
-   Sets in Golf Town order), then audience where it stands, then
-   the generation and recorded price row that was always behind
-   the Filters button. */
+   order the shopper meets them: the category facets first, in Golf
+   Town order for that category, then audience in the All view
+   where it stands, then the Current or prior model row. Every
+   facet lives inside this panel, closed by default; nothing from
+   it renders while Filters is closed. */
 function facetsPanelHTML(){
   var h = "";
-  if(driversInView()) h += buildFiltersHTML();
-  if(ironsInView()) h += ironFiltersHTML();
-  if(techInView()) h += techChipsHTML();
-  if(ballsInView()) h += ballsChipsHTML();
+  if(shopState.category !== "All") h += categoryFiltersHTML(shopState.category);
   if(!audienceChipsHidden()) h += audienceChipsHTML();
   h += '<div class="chips facet-row" role="group" ' +
-    'aria-label="Filter by generation and recorded price">' +
-    '<span class="build-label">Generation</span>' +
+    'aria-label="Filter by current or prior model and recorded price">' +
+    '<span class="build-label">Current or prior model</span>' +
     filterChipsHTML() + '</div>';
   return h;
 }
@@ -2591,18 +2789,17 @@ function activeFilterList(){
   function add(key, label){
     list.push({ key:key, label:label });
   }
-  if(shopState.ironBrand !== "All") add("ironBrand", "Brand: " + shopState.ironBrand);
-  if(shopState.ironGender !== "All") add("ironGender", "Gender: " + shopState.ironGender);
-  if(shopState.ironPrice !== "All") add("ironPrice", "Price: " + ironPriceBandLabel(shopState.ironPrice));
-  if(shopState.ironFlex !== "All") add("ironFlex", "Flex: " + shopState.ironFlex);
-  if(shopState.ironHand !== "All") add("ironHand", "Hand: " + shopState.ironHand);
-  if(shopState.buildHand !== "All") add("buildHand", "Hand: " + shopState.buildHand);
-  if(shopState.buildLoft !== "All") add("buildLoft", "Loft: " + shopState.buildLoft);
-  if(shopState.buildFlex !== "All") add("buildFlex", "Flex: " + shopState.buildFlex);
-  if(shopState.techSub !== "All") add("techSub", "Subcategory: " + shopState.techSub);
-  if(shopState.ballsSub !== "All") add("ballsSub", "Subcategory: " + shopState.ballsSub);
+  if(shopState.category !== "All"){
+    (CATEGORY_FACETS[shopState.category] || []).forEach(function(id){
+      var sel = facetSelection(shopState.category, id);
+      if(sel !== "All"){
+        add(facetSelectionKey(shopState.category, id),
+          FACET_LABELS[id] + ": " + facetValueLabel(shopState.category, id, sel));
+      }
+    });
+  }
   if(shopState.audience !== "All") add("audience", "Audience: " + shopState.audience);
-  if(shopState.generation !== "All") add("generation", "Generation: " + shopState.generation);
+  if(shopState.generation !== "All") add("generation", "Current or prior model: " + shopState.generation);
   if(shopState.hideUnpriced) add("hideUnpriced", "Hide unpriced");
   return list;
 }
@@ -2621,37 +2818,30 @@ function filtersButtonHTML(){
   var n = activeFilterList().length;
   return "Filters" + (n ? ' <span class="cnt">\u00B7 ' + n + '</span>' : "");
 }
-var FILTER_STATE_KEYS = ["ironBrand", "ironGender", "ironPrice", "ironFlex",
-  "ironHand", "buildHand", "buildLoft", "buildFlex", "techSub", "ballsSub",
-  "audience", "generation", "hideUnpriced"];
 function clearFilterKey(key){
   if(key === "hideUnpriced") shopState.hideUnpriced = false;
+  else if(key.indexOf("|") !== -1) delete shopState.facetSel[key];
   else shopState[key] = "All";
 }
 function clearAllFilters(){
-  FILTER_STATE_KEYS.forEach(clearFilterKey);
+  shopState.facetSel = {};
+  shopState.audience = "All";
+  shopState.generation = "All";
+  shopState.hideUnpriced = false;
 }
 /* Shop paging: the full catalogue is searched, filtered and sorted
    first, exactly as before, and only the resulting list is paged, 24
-   products to a page. The order paged is the order the Shop rendered
-   before paging: in the all categories view with no sort chosen, each
-   category in catalogue order with its products in the default order;
-   with a sort chosen, the whole filtered set sorted as one flat list;
-   in a single category view, that category's filtered set, with the
-   in category brand search applied on top. */
+   products to a page. In the All view the whole filtered catalogue
+   sorts as one flat list under the chosen sort, biggest saving by
+   default; in a single category view, that category's filtered set,
+   with the in category search applied on top. */
 var SHOP_PAGE_SIZE = 24;
 function shopOrderedList(){
   var filtered = shopFiltered();
   if(shopState.category !== "All"){
     return sortByChip(filtered.filter(function(p){ return p.category === shopState.category; }));
   }
-  if(shopState.catSort != null) return sortByChip(filtered);
-  var ordered = [];
-  CATEGORY_ORDER.forEach(function(c){
-    sortByChip(filtered.filter(function(p){ return p.category === c; }))
-      .forEach(function(p){ ordered.push(p); });
-  });
-  return ordered;
+  return sortByChip(filtered);
 }
 function shopPageCount(total){
   return Math.max(1, Math.ceil(total / SHOP_PAGE_SIZE));
@@ -2688,6 +2878,8 @@ function shopPaginationHTML(total){
 function categorySearchPlaceholder(c){
   if(c === "Iron Sets") return "Search brand, model, shaft or set makeup";
   if(c === "Drivers") return "Search brand, model or shaft";
+  if(c === "Fairways and Hybrids") return "Search brand, model, loft or flex";
+  if(c === "Wedges") return "Search brand, model or loft";
   return "Search brand or model";
 }
 function categorySearchHTML(c){
@@ -2724,46 +2916,29 @@ function shopResultsHTML(){
   var startIdx = (shopState.page - 1) * SHOP_PAGE_SIZE;
   var pageList = displayList.slice(startIdx, startIdx + SHOP_PAGE_SIZE);
   var pagination = shopPaginationHTML(total);
-  /* All categories view with a sort chosen: the category bands drop
-     away and the whole filtered catalogue renders as one flat grid
-     sorted across every category, so Highest price puts the dearest
-     product on the site at the top. Clearing the sort (catSort null)
-     brings the bands back. */
-  if(shopState.category === "All" && shopState.catSort != null){
+  /* All view: the whole filtered catalogue renders as one flat
+     grid under the chosen sort, biggest saving by default, so the
+     first screen carries the biggest savings on the site. */
+  if(shopState.category === "All"){
     return '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div>' + pagination;
   }
   /* When a single category is selected, the search searches within
      that category only, so only its section can render. */
-  if(singleView){
-    var c = shopState.category;
-    var h = '<section class="cat-section" id="' + catId(c) + '" aria-label="' + esc(c) + '">';
-    h += '<div class="cat-head"><h3>' + esc(c) + '</h3>' +
-      '<span class="count">' + total + ' of ' + (counts[c] || 0) + '</span></div>';
-    h += categorySearchHTML(c);
-    h += '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
-    return h + pagination;
-  }
-  /* All categories view, no sort: the page's products render under
-     their category bands, each band keeping its true filtered count. */
-  return CATEGORY_ORDER.map(function(c){
-    var inPage = pageList.filter(function(p){ return p.category === c; });
-    if(!inPage.length) return "";
-    var catTotal = fullList.filter(function(p){ return p.category === c; }).length;
-    var h = '<section class="cat-section" id="' + catId(c) + '" aria-label="' + esc(c) + '">';
-    h += '<button type="button" class="cat-band" data-open-category="' + esc(c) + '" aria-label="Shop ' + esc(c) + ' on its own">' +
-      '<span class="bname">' + esc(c) + '</span>' +
-      '<span class="bcount">' + catTotal + ' of ' + (counts[c] || 0) + '</span></button>';
-    h += '<div class="tile-grid">' + inPage.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
-    return h;
-  }).join("") + pagination;
+  var c = shopState.category;
+  var h = '<section class="cat-section" id="' + catId(c) + '" aria-label="' + esc(c) + '">';
+  h += '<div class="cat-head"><h3>' + esc(c) + '</h3>' +
+    '<span class="count">' + total + ' of ' + (counts[c] || 0) + '</span></div>';
+  h += categorySearchHTML(c);
+  h += '<div class="tile-grid">' + pageList.map(function(p){ return tileHTML(p, true); }).join("") + '</div></section>';
+  return h + pagination;
 }
 var SORT_SUBLINE = {
   lowest:"lowest price first", highest:"highest price first", saving:"biggest saving first",
   name:"name A to Z", brand:"brand A to Z"
 };
 function sortSublineText(){
-  var key = shopState.catSort == null ? "lowest" : shopState.catSort;
-  return "Sorted by " + (SORT_SUBLINE[key] || "lowest price first") + ".";
+  var key = shopState.catSort == null ? "saving" : shopState.catSort;
+  return "Sorted by " + (SORT_SUBLINE[key] || "biggest saving first") + ".";
 }
 function shopHTML(){
   normalizeShopFilters();
@@ -2966,9 +3141,11 @@ function bindShop(){
     Array.prototype.forEach.call(chips, function(btn){
       btn.addEventListener("click", function(){
         var key = btn.getAttribute("data-sort-chip");
-        /* Tapping the active sort chip again clears the sort; in the
-           all categories view that brings the category bands back. */
-        shopState.catSort = (shopState.catSort === key) ? null : key;
+        /* Tapping the active sort chip keeps that sort. Biggest
+           saving is the default, and tapping it while it stands
+           active never silently reverts to lowest price. */
+        if(shopState.catSort === key) return;
+        shopState.catSort = key;
         shopState.page = 1;
         refresh();
       });
@@ -2997,7 +3174,15 @@ function bindShop(){
       btn.addEventListener("click", function(){
         var key = btn.getAttribute("data-filter-key");
         var value = btn.getAttribute("data-filter-value");
-        shopState[key] = (value === "All" || shopState[key] === value) ? "All" : value;
+        if(key.indexOf("|") !== -1){
+          if(value === "All" || shopState.facetSel[key] === value){
+            delete shopState.facetSel[key];
+          } else {
+            shopState.facetSel[key] = value;
+          }
+        } else {
+          shopState[key] = (value === "All" || shopState[key] === value) ? "All" : value;
+        }
         shopState.page = 1;
         refresh();
       });
@@ -3114,17 +3299,8 @@ function bindShop(){
     var cat = null;
     if(found) CATEGORY_ORDER.forEach(function(c){ if(catId(c) === found.id) cat = c; });
     if(cat === shopState.activeCategory) return;
-    var techWasOn = shopState.techSub !== "All";
     shopState.activeCategory = cat;
     paintJumpChips();
-    normalizeShopFilters();
-    paintFiltersPanel();
-    paintActiveFilters();
-    paintFiltersChrome();
-    if(techWasOn && shopState.techSub === "All"){
-      var el = document.getElementById("shop-results");
-      if(el){ el.innerHTML = shopResultsHTML(); bindResultButtons(); observeSections(); }
-    }
   }
   function observeSections(){
     if(shopObserver){ shopObserver.disconnect(); shopObserver = null; }

@@ -732,27 +732,38 @@ async function main() {
   await sleep(60);
   const ironWrap = doc.querySelector("#shop-filters-panel");
   const labels = ironWrap ? Array.from(ironWrap.querySelectorAll(".build-label")).map(el => el.textContent.trim()) : [];
-  const ironLabels = labels.filter(l => l !== "Generation");
-  const rightChip = doc.querySelector('[data-filter-key="ironHand"][data-filter-value="Right"]');
-  const leftChip = doc.querySelector('[data-filter-key="ironHand"][data-filter-value="Left"]');
+  const ironLabels = labels.filter(l => l !== "Generation" && l !== "Current or prior model");
+  const rightChip = doc.querySelector('[data-filter-key="Iron Sets|hand"][data-filter-value="Right"]');
+  const leftChip = doc.querySelector('[data-filter-key="Iron Sets|hand"][data-filter-value="Left"]');
   function chipCount(btn) {
     if (!btn) return null;
     const m = /·\s*([\d,]+)/.exec(btn.textContent);
     return m ? Number(m[1].replace(/,/g, "")) : null;
   }
-  const wantRight = ironCount("hands", "Right");
-  const wantLeft = ironCount("hands", "Left");
+  function provenHandCount(value) {
+    return ironProducts.filter(p => {
+      const rec = PB[p.skuId];
+      if (rec && Array.isArray(rec.hands) && rec.hands.length)
+        return rec.hands.indexOf(value) !== -1;
+      const t = ((p.model || "") + " " + (p.notes || "")).toLowerCase();
+      return value === "Right"
+        ? /\bright[ -]hand/.test(t) || /\bright and left hand\b/.test(t)
+        : /\bleft[ -]hand/.test(t) || /\bleft and right hand\b/.test(t);
+    }).length;
+  }
+  const wantRight = provenHandCount("Right");
+  const wantLeft = provenHandCount("Left");
   const rowsOk = !!ironWrap && ironWrap.hasAttribute("hidden") &&
     JSON.stringify(ironLabels) ===
       JSON.stringify(["Brand", "Gender", "Price", "Flex", "Hand"]) &&
     !labels.includes("Shaft") && !labels.includes("Set makeup") &&
-    !doc.querySelector('[data-filter-key="ironShaft"], [data-iron-shaft]') &&
-    !doc.querySelector('[data-filter-key="ironMakeup"], [data-iron-makeup]') &&
+    !doc.querySelector('[data-filter-key="Iron Sets|shaft"], [data-iron-shaft]') &&
+    !doc.querySelector('[data-filter-key="Iron Sets|makeup"], [data-iron-makeup]') &&
     chipCount(rightChip) === wantRight && chipCount(leftChip) === wantLeft &&
-    !!doc.querySelector('[data-filter-key="ironBrand"]') &&
-    !!doc.querySelector('[data-filter-key="ironGender"]') &&
-    !!doc.querySelector('[data-filter-key="ironPrice"]') &&
-    !!doc.querySelector('[data-filter-key="ironFlex"]');
+    !!doc.querySelector('[data-filter-key="Iron Sets|brand"]') &&
+    !!doc.querySelector('[data-filter-key="Iron Sets|gender"]') &&
+    !!doc.querySelector('[data-filter-key="Iron Sets|price"]') &&
+    !!doc.querySelector('[data-filter-key="Iron Sets|flex"]');
   report(rowsOk, "iron build filter rows",
     "labels [" + labels.join(", ") + "], panel " +
     (ironWrap && ironWrap.hasAttribute("hidden") ? "closed" : "open or missing") +
@@ -770,7 +781,10 @@ async function main() {
     const shownTotal = rangeM ? Number(rangeM[1].replace(/,/g, "")) : null;
     const leftSkus = new Set(ironProducts.filter(p => {
       const rec = PB[p.skuId];
-      return rec && Array.isArray(rec.hands) && rec.hands.indexOf("Left") !== -1;
+      if (rec && Array.isArray(rec.hands) && rec.hands.length)
+        return rec.hands.indexOf("Left") !== -1;
+      const t = ((p.model || "") + " " + (p.notes || "")).toLowerCase();
+      return /\bleft[ -]hand/.test(t) || /\bleft and right hand\b/.test(t);
     }).map(p => p.skuId));
     const tiles = Array.from(doc.querySelectorAll("#app article.tile"));
     const badTiles = tiles.filter(t => !leftSkus.has(t.getAttribute("data-tile-sku")));
@@ -778,7 +792,7 @@ async function main() {
     narrowDetail = "after Left: range total " + shownTotal + " (record " + wantLeft + "), tiles " + tiles.length +
       ", tiles outside the Left set " + badTiles.length;
     /* Reset the filter so the gate leaves the page as it found it. */
-    const allChip = doc.querySelector('[data-filter-key="ironHand"][data-filter-value="All"]');
+    const allChip = doc.querySelector('[data-filter-key="Iron Sets|hand"][data-filter-value="All"]');
     if (allChip) { allChip.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); await sleep(30); }
   } else {
     narrowDetail = "no Left chip rendered or the record holds no Left iron sets";
