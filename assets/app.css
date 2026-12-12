@@ -925,3 +925,116 @@
     .store-ruled .delivered-line{padding-left:12px;padding-right:12px}
     .store-ruled .r-note{padding:2px 12px 10px}
   }
+
+  /* Home phone corrections (Dec 12, 2026): nav scroll hint,
+     compact Scorecard rows with the read date clear of the red
+     pencil circle, and two column compact Flagged drops cards.
+     The approved pencil circle and hero dawn stand untouched;
+     desktop layout stands except the Scorecard read date, which
+     clears the circle at every width. */
+  .nav-wrap{position:relative;margin-left:auto;min-width:0}
+  .nav-scroll-hint{display:none}
+  .scorecard .sc-read-date{margin-top:10px}
+  @media(max-width:767px){
+    .nav-wrap{margin-left:0;width:100%}
+    /* The hint stands in its own 40px strip beside the nav row,
+       so no link ever sits under the arrow; the fade reaches
+       28px back over the row edge from that strip. */
+    nav.main{width:calc(100% - 40px);padding-right:44px}
+    .nav-wrap.nav-at-end nav.main{margin-left:40px}
+    .nav-scroll-hint{
+      position:absolute;top:0;right:0;bottom:2px;z-index:2;width:40px;
+      display:flex;align-items:center;justify-content:center;
+      padding:0;color:var(--brass-soft);background:var(--green);
+      opacity:0;visibility:hidden;pointer-events:none;
+      transition:opacity .18s ease,visibility .18s ease;
+    }
+    .nav-scroll-hint::before{
+      content:"";position:absolute;top:0;bottom:0;right:100%;width:28px;
+      background:linear-gradient(90deg,rgba(11,56,43,0) 0,rgba(11,56,43,.88) 55%,var(--green) 100%);
+      pointer-events:none;
+    }
+    .nav-scroll-hint span{
+      display:flex;align-items:center;justify-content:center;
+      width:26px;height:26px;border:1px solid var(--brass-soft);
+      border-radius:50%;background:var(--green);
+      font-family:var(--sans);font-size:19px;font-weight:600;line-height:1;
+      padding-bottom:2px;
+    }
+    .nav-wrap.nav-can-right .nav-scroll-hint,
+    .nav-wrap.nav-at-end .nav-scroll-hint{
+      opacity:1;visibility:visible;pointer-events:auto;
+    }
+    .nav-wrap.nav-at-end .nav-scroll-hint{right:auto;left:0}
+    .nav-wrap.nav-at-end .nav-scroll-hint::before{
+      right:auto;left:100%;
+      background:linear-gradient(270deg,rgba(11,56,43,0) 0,rgba(11,56,43,.88) 55%,var(--green) 100%);
+    }
+    .nav-scroll-hint:focus-visible{outline:2px solid #F3EFDF;outline-offset:-2px}
+
+    /* Scorecard rows: larger photo, one line per store with the
+       read date beside the price, clear of the pencil circle. */
+    .scorecard .r-first{padding:10px 14px 2px}
+    .scorecard .r-first.has-photo{gap:10px}
+    .scorecard .sc-thumb{width:64px;height:64px}
+    .scorecard .r-first .pname{font-size:16px;line-height:1.25}
+    .scorecard .r-first .psub{font-size:11px;margin-top:2px}
+    .scorecard .r-cells{padding-bottom:6px}
+    .scorecard .r-cell{
+      min-height:34px;padding:4px 16px 4px 14px;gap:10px;
+    }
+    .scorecard .r-cell .rlabel{font-size:10.5px;letter-spacing:.05em}
+    .scorecard .sc-price-wrap{
+      display:flex;align-items:baseline;gap:16px;text-align:right;
+    }
+    .scorecard .sc-read-date{margin-top:0;font-size:10.5px}
+    .scorecard .cell-price,.scorecard .cell-low{
+      min-width:84px;text-align:right;font-size:15px;
+    }
+    .scorecard .cell-price{padding-right:4px}
+    .scorecard .cell-low{padding:2px 4px}
+    .scorecard .r-cell.sc-saves{
+      padding:6px 16px 7px 14px;margin-top:2px;gap:12px;
+    }
+    .scorecard .r-cell.sc-saves .rlabel{
+      flex:1 1 auto;text-align:left;color:var(--dim);
+      font-size:11px;letter-spacing:0;
+    }
+    .scorecard .r-cell.sc-saves .cell-saves{
+      min-width:84px;text-align:right;padding-right:4px;
+    }
+
+    /* Flagged drops: two compact columns on phone. */
+    .flagged-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;
+    }
+    .flagged-grid .tile{min-width:0}
+    .flagged-grid .tile-photo{height:104px}
+    .flagged-grid .tile-photo img{padding:6px}
+    .flagged-grid .drop-flag{right:10px;width:34px;height:20px}
+    .flagged-grid .panel{min-height:0;padding:10px 10px 8px}
+    .flagged-grid .panel .pbrand{font-size:9px;letter-spacing:.18em}
+    .flagged-grid .panel .pmodel{
+      margin-top:4px;font-size:15px;line-height:1.25;overflow-wrap:break-word;
+    }
+    .flagged-grid .panel .psub{
+      margin-top:3px;font-size:9px;letter-spacing:.1em;line-height:1.45;
+    }
+    .flagged-grid .tile .body{padding:10px}
+    .flagged-grid .tile .price{margin-top:0;font-size:19px}
+    .flagged-grid .tile .pricenote{
+      margin-top:4px;font-size:11px;line-height:1.45;overflow-wrap:break-word;
+    }
+    .flagged-grid .tile .storecount,
+    .flagged-grid .tile .spread,
+    .flagged-grid .tile .tracked{font-size:11px;line-height:1.45}
+    .flagged-grid .tile .saves{
+      margin-top:4px;font-size:12px;line-height:1.45;overflow-wrap:break-word;
+    }
+    .flagged-grid .tile .see{
+      padding-top:10px;font-size:11px;letter-spacing:.08em;min-height:32px;
+    }
+  }
+  @media(prefers-reduced-motion:reduce){
+    .nav-scroll-hint{transition:none}
+  }

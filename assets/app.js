@@ -2117,7 +2117,7 @@ function scorecardHTML(){
       h += '<span class="sc-read-date">read ' + fmtDay(read.readDate) + '</span>';
       h += '</span></div>';
     });
-    h += '<div class="r-cell right sc-saves"><span class="rlabel">Saves</span>' +
+    h += '<div class="r-cell right sc-saves"><span class="rlabel">Saves vs highest store we read</span>' +
       '<span class="cell-saves">' + moneyWhole(e.spread) + '</span></div>';
     h += '</div></a>';
   });
@@ -2168,7 +2168,7 @@ function sortDropList(list, sortKey){
   });
   return copy;
 }
-function sortFlagList(list, sortKey){
+function sortFlagList(list, sortKey, ordinaryFirst){
   var copy = list.slice();
   function priceOf(p){ return p.headlinePriceCad == null ? Infinity : p.headlinePriceCad; }
   copy.sort(function(a,b){
@@ -2183,6 +2183,27 @@ function sortFlagList(list, sortKey){
     if(sortKey === "lowest"){
       var ld = priceOf(a) - priceOf(b);
       return ld !== 0 ? ld : b.savingCad - a.savingCad;
+    }
+    /* Home Flagged drops, biggest saving: the same ordinary
+       ranking rule as Shop biggest saving. Ordinary price (at or
+       under $2,500) first, then ranking saving capped at $1,000,
+       then percent saved, then lower price, then name. The cap
+       and the price tier affect ranking only; the displayed
+       saving stays exact, and premium drops stay in the list
+       after ordinary priced drops. The Drops page keeps its
+       recorded biggest saving order. */
+    if(ordinaryFirst){
+      var aTier = priceOf(a) <= 2500 ? 0 : 1;
+      var bTier = priceOf(b) <= 2500 ? 0 : 1;
+      if(aTier !== bTier) return aTier - bTier;
+      var aRank = Math.min(a.savingCad || 0, 1000);
+      var bRank = Math.min(b.savingCad || 0, 1000);
+      if(aRank !== bRank) return bRank - aRank;
+      var pctDiff = savingPercentOf(b) - savingPercentOf(a);
+      if(pctDiff !== 0) return pctDiff;
+      if(priceOf(a) !== priceOf(b)) return priceOf(a) - priceOf(b);
+      return productTitle(a.brand, a.model)
+        .localeCompare(productTitle(b.brand, b.model));
     }
     if(b.flagSavingCad !== a.flagSavingCad) return b.savingCad - a.savingCad;
     return priceOf(a) - priceOf(b);
@@ -2211,9 +2232,9 @@ function flaggedListHTML(){
   var base = flaggedState.category === "All"
     ? DROPS.slice()
     : DROPS.filter(function(p){ return p.category === flaggedState.category; });
-  var list = sortFlagList(base, flaggedState.sort);
+  var list = sortFlagList(base, flaggedState.sort, true);
   if(flaggedState.category === "All") list = list.slice(0,6);
-  return '<div class="tile-grid">' + list.map(function(p){ return tileHTML(p, true, true); }).join("") + '</div>';
+  return '<div class="tile-grid flagged-grid">' + list.map(function(p){ return tileHTML(p, true, true); }).join("") + '</div>';
 }
 function bindFlaggedCategoryChips(){
   var chips = document.querySelectorAll("[data-flagged-category]");
@@ -2263,11 +2284,10 @@ function homeHTML(){
     '</div></div>';
   h += '<div class="wrap">';
   var trackedStorefronts = RETAILERS.filter(function(r){ return r.status.indexOf("Tracked") === 0; }).length;
-  var multiStore = PRODUCTS.filter(function(p){ return p.storeCount >= 2; }).length;
   h += '<p class="coverage-line" style="color:var(--text);font-size:15px">For golfers who want the real price before they buy. We read Canadian golf stores daily, date every price, and we never sell the ranking.</p>';
-  h += '<p class="coverage-line" style="padding-top:8px">' + PRODUCTS.length + ' products tracked at ' + trackedStorefronts +
-    ' tracked storefronts. ' + multiStore + ' product' + (multiStore === 1 ? ' is' : 's are') +
-    ' read at more than one store.</p>';
+  h += '<p class="coverage-line" style="padding-top:8px">' + DROPS.length + ' drops flagged. ' +
+    PRODUCTS.length.toLocaleString("en-CA") + ' products at ' + trackedStorefronts +
+    ' Canadian storefronts, every price dated.</p>';
   h += '<section class="block" id="scorecard" aria-label="The Scorecard">' +
     '<div class="sc-card' + (scorecardDrawn ? ' drawn' : '') + '">' +
     '<div class="sc-card-head"><h2 class="sc-title">The Scorecard</h2>' +
@@ -7162,6 +7182,9 @@ function resetScrollToTop(){
   document.documentElement.scrollLeft = 0;
   if(document.body){ document.body.scrollTop = 0; document.body.scrollLeft = 0; }
   document.querySelectorAll("*").forEach(function(el){
+    /* The phone nav row keeps its scroll position: the router
+       sets it so the current section stands in view. */
+    if(el.id === "main-nav") return;
     if(el.scrollTop > 0) el.scrollTop = 0;
     if(el.scrollLeft > 0) el.scrollLeft = 0;
   });
@@ -7552,6 +7575,48 @@ function bindStickyBuy(app){
     if(document.body) document.body.classList.remove("sticky-buy-visible");
   };
 }
+/* Phone nav scroll affordance (Dec 12, 2026): the one row nav
+   clips at the right edge, so while more sections sit off screen
+   to the right a fade and arrow stand at that edge; at the scroll
+   end the fade and arrow reverse to the left edge; with nothing
+   left to scroll, or on wide screens where the whole nav fits,
+   the hint hides. Tapping the arrow scrolls the row. */
+function syncNavHint(){
+  var wrap = document.getElementById("main-nav-wrap");
+  var nav = document.getElementById("main-nav");
+  var hint = document.getElementById("nav-scroll-hint");
+  if(!wrap || !nav || !hint) return;
+  var maxScroll = nav.scrollWidth - nav.clientWidth;
+  var canRight = maxScroll > 4 && nav.scrollLeft < maxScroll - 4;
+  var canLeft = maxScroll > 4 && nav.scrollLeft > 4;
+  wrap.classList.toggle("nav-can-right", canRight);
+  wrap.classList.toggle("nav-at-end", !canRight && canLeft);
+  hint.querySelector("span").textContent = (!canRight && canLeft) ? "\u2039" : "\u203A";
+  hint.setAttribute("aria-label", (!canRight && canLeft)
+    ? "Scroll navigation back to the first sections"
+    : "Scroll navigation to see more sections");
+  if(canRight || canLeft) hint.removeAttribute("tabindex");
+  else hint.setAttribute("tabindex", "-1");
+}
+function bindNavHint(){
+  var nav = document.getElementById("main-nav");
+  var hint = document.getElementById("nav-scroll-hint");
+  if(!nav || !hint) return;
+  nav.addEventListener("scroll", syncNavHint, { passive:true });
+  window.addEventListener("resize", syncNavHint);
+  hint.addEventListener("click", function(){
+    var wrap = document.getElementById("main-nav-wrap");
+    var back = wrap && wrap.classList.contains("nav-at-end");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollBy({
+      left:(back ? -1 : 1) * Math.max(160, nav.clientWidth - 80),
+      behavior:reduced ? "auto" : "smooth"
+    });
+  });
+  syncNavHint();
+}
+bindNavHint();
 function route(){
   teardownStickyBuy();
   var current = currentRoute();
@@ -7582,13 +7647,23 @@ function route(){
     else a.removeAttribute("aria-current");
   });
   /* Phone nav is one scrollable row: bring the current section
-     into that row without moving the page. */
+     into that row without moving the page, clear of the scroll
+     hint fade at the right edge. A section already fully in view
+     leaves the row where it stands. */
   var mainNav = document.getElementById("main-nav");
   var currentNav = mainNav &&
     mainNav.querySelector('a[aria-current="page"]');
   if(mainNav && currentNav && window.innerWidth <= 767){
-    mainNav.scrollLeft = Math.max(0, currentNav.offsetLeft - 16);
+    var navRect = mainNav.getBoundingClientRect();
+    var curRect = currentNav.getBoundingClientRect();
+    if(curRect.left < navRect.left || curRect.right > navRect.right - 44){
+      var target = mainNav.scrollLeft +
+        (curRect.left - navRect.left) - 16;
+      mainNav.scrollLeft = Math.max(0, Math.min(target,
+        mainNav.scrollWidth - mainNav.clientWidth));
+    }
   }
+  syncNavHint();
   resetScrollToTop();
   requestAnimationFrame(function(){ resetScrollToTop(); });
   window.setTimeout(function(){ resetScrollToTop(); }, 50);

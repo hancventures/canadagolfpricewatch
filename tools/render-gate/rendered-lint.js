@@ -174,7 +174,19 @@ const CHECKED_CLASSES = [
      one row, store labels once with no empty labelled cells,
      back to top never overlaps the sticky Buy bar. */
   "nav wraps phone","store row labels repeated",
-  "back top sticky overlap"
+  "back top sticky overlap",
+  /* Home web app corrections (Dec 12, 2026): a clipped phone
+     nav carries a fade and arrow affordance that reverses at
+     the scroll end with the active section kept visible, the
+     Scorecard read date stands clear of the pencil circle
+     beside a 64px thumb, the Scorecard saves figure labels
+     its basis against the highest store read, home Flagged
+     drops rank ordinary priced drops first under the capped
+     saving rule, and home Flagged cards stand two compact
+     columns on phone. */
+  "nav clipped no affordance","scorecard date circle overlap",
+  "saves basis unlabelled","flagged luxury first",
+  "home card height"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -841,6 +853,253 @@ function savingsChipExpected(o) {
    another retailer is mixed source, cover faults photo edge
    clip on every surface while contain plus padding passes,
    and related generation holds its strict symmetric form. */
+
+/* Home web app corrections (Dec 12, 2026): pure recomputations
+   shared by the site checks, the home rendered checks and the
+   synthetic negative proofs. Each verifies the exact form the
+   builder landed, so a regression to the old home form faults. */
+function cssBodies(rules, sel, mediaKind) {
+  return rules.filter(r => r.sel === sel &&
+    (mediaKind === "phone"
+      ? (r.media && /max-width:\s*767px/.test(r.media))
+      : mediaKind === "base" ? !r.media : true))
+    .map(r => r.body);
+}
+function cssLastPx(bodies, prop) {
+  let value = null;
+  bodies.forEach(body => {
+    const re = new RegExp("(?:^|;)\\s*" + prop +
+      "\\s*:\\s*(-?[\\d.]+px|0(?=\\s*(?:;|$)))", "g");
+    let m; while ((m = re.exec(body))) value = parseFloat(m[1]);
+  });
+  return value;
+}
+function navAffordanceFaults(css, js, html) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  const phone = sel => cssBodies(rules, sel, "phone").join(";");
+  const base = sel => cssBodies(rules, sel, "base").join(";");
+  if (!/display\s*:\s*none/.test(base(".nav-scroll-hint")))
+    reasons.push("nav scroll hint has no display none base rule, " +
+      "wide screens would show it");
+  if (!/width\s*:\s*100%/.test(phone(".nav-wrap")))
+    reasons.push("phone nav wrap is not full width");
+  const navMain = phone("nav.main");
+  if (!/width\s*:\s*calc\(\s*100%\s*-\s*40px\s*\)/.test(navMain) ||
+      !(cssLastPx([navMain], "padding-right") >= 44))
+    reasons.push("phone nav does not reserve its own 40px hint " +
+      "strip with 44px right padding, a link could sit under " +
+      "the arrow");
+  if (cssLastPx([phone(".nav-wrap.nav-at-end nav.main")],
+        "margin-left") !== 40)
+    reasons.push("at the nav scroll end the row does not shift " +
+      "40px clear of the reversed hint");
+  const hint = phone(".nav-scroll-hint");
+  if (!/position\s*:\s*absolute/.test(hint) ||
+      !/right\s*:\s*0(\s|;|$)/.test(hint) ||
+      cssLastPx([hint], "width") !== 40 ||
+      !/display\s*:\s*flex/.test(hint) ||
+      !/opacity\s*:\s*0(\s|;|$)/.test(hint) ||
+      !/visibility\s*:\s*hidden/.test(hint) ||
+      !/pointer-events\s*:\s*none/.test(hint))
+    reasons.push("phone nav hint is not a hidden by default 40px " +
+      "absolute strip at the right edge");
+  const fade = phone(".nav-scroll-hint::before");
+  if (cssLastPx([fade], "width") !== 28 ||
+      !/right\s*:\s*100%/.test(fade) ||
+      !/linear-gradient\(\s*90deg/.test(fade))
+    reasons.push("phone nav hint carries no 28px right edge fade");
+  [".nav-wrap.nav-can-right .nav-scroll-hint",
+   ".nav-wrap.nav-at-end .nav-scroll-hint"].forEach(sel => {
+    const body = phone(sel);
+    if (!/opacity\s*:\s*1(\s|;|$)/.test(body) ||
+        !/visibility\s*:\s*visible/.test(body) ||
+        !/pointer-events\s*:\s*auto/.test(body))
+      reasons.push(sel + " does not make the hint visible and " +
+        "tappable while sections stand off screen");
+  });
+  const atEnd = phone(".nav-wrap.nav-at-end .nav-scroll-hint");
+  if (!/right\s*:\s*auto/.test(atEnd) ||
+      !/left\s*:\s*0(\s|;|$)/.test(atEnd))
+    reasons.push("nav hint does not reverse to the left edge at " +
+      "the scroll end");
+  const fadeBack = phone(".nav-wrap.nav-at-end .nav-scroll-hint::before");
+  if (!/left\s*:\s*100%/.test(fadeBack) ||
+      !/linear-gradient\(\s*270deg/.test(fadeBack))
+    reasons.push("nav fade does not reverse with the hint at the " +
+      "scroll end");
+  const jsTokens = [
+    ["function syncNavHint", "no syncNavHint behaviour"],
+    ['classList.toggle("nav-can-right", canRight)',
+      "hint does not track sections off screen to the right"],
+    ['classList.toggle("nav-at-end", !canRight && canLeft)',
+      "hint does not reverse only at the scroll end"],
+    ["\\u2039", "reversed arrow glyph missing"],
+    ["\\u203A", "forward arrow glyph missing"],
+    ["Scroll navigation back to the first sections",
+      "reversed hint aria label missing"],
+    ["Scroll navigation to see more sections",
+      "forward hint aria label missing"],
+    ['addEventListener("scroll", syncNavHint',
+      "hint does not follow nav scrolling"],
+    ['addEventListener("resize", syncNavHint)',
+      "hint does not follow resize"],
+    ["back ? -1 : 1", "tapping the hint does not scroll back " +
+      "at the end and forward otherwise"],
+    ["bindNavHint();", "nav hint is never bound"],
+    ["curRect.right > navRect.right - 44",
+      "active section is not kept visible clear of the fade"]
+  ];
+  jsTokens.forEach(([token, reason]) => {
+    if (!String(js || "").includes(token)) reasons.push(reason);
+  });
+  const wrapAt = String(html || "").indexOf('id="main-nav-wrap"');
+  const navAt = String(html || "").indexOf('id="main-nav"');
+  const hintAt = String(html || "").indexOf('id="nav-scroll-hint"');
+  if (wrapAt === -1 || navAt === -1 || hintAt === -1 ||
+      !(wrapAt < navAt && navAt < hintAt) ||
+      !/class="nav-wrap"/.test(html) ||
+      !/class="nav-scroll-hint"/.test(html) ||
+      !/aria-label="Scroll navigation to see more sections"/.test(html) ||
+      !/(&#8250;|\u203A)/.test(html))
+    reasons.push("index carries no nav wrap with the scroll hint " +
+      "button and forward arrow after the main nav");
+  return reasons;
+}
+function scorecardDateCircleCssFaults(css) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  const pencil = cssBodies(rules, ".pencil", "any").join(";");
+  const left = cssLastPx([pencil], "left");
+  const top = cssLastPx([pencil], "top");
+  const rightExt = left == null ? null : -left;
+  const bottomExt = top == null ? null : -top;
+  if (rightExt == null || bottomExt == null ||
+      !/width\s*:\s*calc\(\s*100%\s*\+\s*22px\s*\)/.test(pencil) ||
+      !/height\s*:\s*calc\(\s*100%\s*\+\s*16px\s*\)/.test(pencil))
+    reasons.push("pencil circle geometry is not the approved " +
+      "11px side and 8px top and bottom extension");
+  const baseDate = cssBodies(rules, ".scorecard .sc-read-date", "base");
+  const baseMargin = cssLastPx(baseDate, "margin-top");
+  if (baseMargin == null || (bottomExt != null &&
+        baseMargin <= bottomExt))
+    reasons.push("desktop Scorecard read date margin-top " +
+      baseMargin + "px does not clear the pencil circle " +
+      "extending " + bottomExt + "px below the price");
+  const phoneThumb = cssBodies(rules, ".scorecard .sc-thumb", "phone");
+  if (cssLastPx(phoneThumb, "width") !== 64 ||
+      cssLastPx(phoneThumb, "height") !== 64)
+    reasons.push("phone Scorecard thumb is not 64 by 64px");
+  const wrap = cssBodies(rules, ".scorecard .sc-price-wrap", "phone")
+    .join(";");
+  const gap = cssLastPx([wrap], "gap");
+  if (!/display\s*:\s*flex/.test(wrap) || gap == null ||
+      (rightExt != null && gap <= rightExt))
+    reasons.push("phone Scorecard price and read date do not stand " +
+      "side by side with a gap over the pencil circle " +
+      rightExt + "px side extension, gap is " + gap + "px");
+  const phoneDate = cssBodies(rules, ".scorecard .sc-read-date", "phone");
+  if (cssLastPx(phoneDate, "margin-top") !== 0)
+    reasons.push("phone Scorecard read date is not on the price " +
+      "line, margin-top is not 0");
+  return reasons;
+}
+function savesBasisLabelFaults(headLabels, rowLabels) {
+  const reasons = [];
+  if (!(headLabels || []).some(t =>
+        norm(t) === "SAVES VS THE HIGHEST STORE WE READ"))
+    reasons.push("Scorecard head does not label SAVES VS THE " +
+      "HIGHEST STORE WE READ, head is [" +
+      (headLabels || []).join(", ") + "]");
+  (rowLabels || []).forEach((t, i) => {
+    if (norm(t) !== "Saves vs highest store we read")
+      reasons.push("Scorecard row " + (i + 1) + " saves label is " +
+        JSON.stringify(norm(t)) + ", not Saves vs highest " +
+        "store we read");
+  });
+  if (!(rowLabels || []).length)
+    reasons.push("Scorecard carries no saves row labels");
+  return reasons;
+}
+function flaggedOrdinaryOrder(drops) {
+  const priceOf = p => p.headlinePriceCad == null
+    ? Infinity : p.headlinePriceCad;
+  const pctOf = p => p.savingCad > 0 && p.highPriceCad > 0
+    ? p.savingCad / p.highPriceCad : 0;
+  return (drops || []).slice().sort((a, b) => {
+    const aMissing = a.headlinePriceCad == null;
+    const bMissing = b.headlinePriceCad == null;
+    if (aMissing !== bMissing) return aMissing ? 1 : -1;
+    if (aMissing && bMissing) return b.savingCad - a.savingCad;
+    const tier = (priceOf(a) <= 2500 ? 0 : 1) -
+      (priceOf(b) <= 2500 ? 0 : 1);
+    if (tier) return tier;
+    const rank = Math.min(b.savingCad || 0, 1000) -
+      Math.min(a.savingCad || 0, 1000);
+    if (rank) return rank;
+    const pct = pctOf(b) - pctOf(a);
+    if (pct) return pct;
+    if (priceOf(a) !== priceOf(b)) return priceOf(a) - priceOf(b);
+    return ((a.brand || "") + " " + (a.model || ""))
+      .localeCompare((b.brand || "") + " " + (b.model || ""));
+  });
+}
+function flaggedLuxuryFirstFaults(rendered, drops) {
+  const reasons = [];
+  const list = rendered || [];
+  if (!list.length) {
+    if ((drops || []).length)
+      reasons.push("home Flagged drops renders no cards");
+    return reasons;
+  }
+  const ordinary = (drops || []).some(p =>
+    p.headlinePriceCad != null && p.headlinePriceCad <= 2500);
+  if (ordinary && list[0].headlinePriceCad > 2500)
+    reasons.push("home Flagged first card is luxury priced " +
+      list[0].skuId + " at " + list[0].headlinePriceCad +
+      " ahead of ordinary priced drops at or under 2500");
+  const expected = flaggedOrdinaryOrder(drops).slice(0, list.length);
+  const got = list.map(p => p.skuId).join(",");
+  const want = expected.map(p => p.skuId).join(",");
+  if (got !== want)
+    reasons.push("home Flagged order [" + got + "] is not the " +
+      "ordinary capped saving order [" + want + "]");
+  return reasons;
+}
+function homeCardHeightCssFaults(css) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  const grid = cssBodies(rules, ".flagged-grid", "phone").join(";");
+  if (!/grid-template-columns\s*:\s*repeat\(\s*2\s*,\s*minmax\(\s*0\s*,\s*1fr\s*\)\s*\)/.test(grid) ||
+      cssLastPx([grid], "gap") !== 12)
+    reasons.push("phone home Flagged cards are not two columns " +
+      "with a 12px gap");
+  const photo = cssBodies(rules, ".flagged-grid .tile-photo", "phone");
+  if (cssLastPx(photo, "height") !== 104)
+    reasons.push("phone home Flagged card photo height is " +
+      cssLastPx(photo, "height") + "px, not the compact 104px");
+  const panel = cssBodies(rules, ".flagged-grid .panel", "phone")
+    .join(";");
+  if (!/min-height\s*:\s*0(\s|;|$)/.test(panel))
+    reasons.push("phone home Flagged card panel keeps a minimum " +
+      "height, cards stand taller than the compact form");
+  const model = cssBodies(rules, ".flagged-grid .panel .pmodel",
+    "phone");
+  if (cssLastPx(model, "font-size") !== 15)
+    reasons.push("phone home Flagged card model size is not 15px");
+  const body = cssBodies(rules, ".flagged-grid .tile .body", "phone");
+  if (cssLastPx(body, "padding") !== 10)
+    reasons.push("phone home Flagged card body padding is not 10px");
+  const price = cssBodies(rules, ".flagged-grid .tile .price", "phone");
+  if (cssLastPx(price, "font-size") !== 19)
+    reasons.push("phone home Flagged card price size is not 19px");
+  const see = cssBodies(rules, ".flagged-grid .tile .see", "phone");
+  if (cssLastPx(see, "min-height") !== 32)
+    reasons.push("phone home Flagged card record link minimum " +
+      "height is not 32px");
+  return reasons;
+}
+
 function selfTest() {
   const cand = (skuId, over) => Object.assign({
     skuId, category: "Gloves", subcategory: "Golf Gloves",
@@ -893,6 +1152,68 @@ function selfTest() {
   const GOOD_NAV_CSS =
     "@media(max-width:767px){.slim{display:none!important}" +
     "nav.main{flex-wrap:nowrap;overflow-x:auto}}";
+  const GOOD_NAV_CSS_FULL =
+    ".nav-scroll-hint{display:none}" +
+    "@media(max-width:767px){.nav-wrap{width:100%}" +
+    "nav.main{width:calc(100% - 40px);padding-right:44px}" +
+    ".nav-wrap.nav-at-end nav.main{margin-left:40px}" +
+    ".nav-scroll-hint{position:absolute;right:0;width:40px;" +
+    "display:flex;opacity:0;visibility:hidden;pointer-events:none}" +
+    ".nav-scroll-hint::before{width:28px;right:100%;" +
+    "background:linear-gradient(90deg,transparent,#000)}" +
+    ".nav-wrap.nav-can-right .nav-scroll-hint," +
+    ".nav-wrap.nav-at-end .nav-scroll-hint{opacity:1;" +
+    "visibility:visible;pointer-events:auto}" +
+    ".nav-wrap.nav-at-end .nav-scroll-hint{right:auto;left:0}" +
+    ".nav-wrap.nav-at-end .nav-scroll-hint::before{left:100%;" +
+    "background:linear-gradient(270deg,transparent,#000)}}";
+  const GOOD_NAV_JS =
+    "function syncNavHint(){" +
+    'wrap.classList.toggle("nav-can-right", canRight);' +
+    'wrap.classList.toggle("nav-at-end", !canRight && canLeft);' +
+    'hint.textContent = back ? "\\u2039" : "\\u203A";' +
+    '"Scroll navigation back to the first sections";' +
+    '"Scroll navigation to see more sections";' +
+    'nav.addEventListener("scroll", syncNavHint);' +
+    'window.addEventListener("resize", syncNavHint);' +
+    "left:(back ? -1 : 1) * 160;" +
+    "if(curRect.right > navRect.right - 44) scroll();}" +
+    "bindNavHint();";
+  const GOOD_NAV_HTML =
+    '<div class="nav-wrap" id="main-nav-wrap">' +
+    '<nav id="main-nav"></nav>' +
+    '<button class="nav-scroll-hint" id="nav-scroll-hint" ' +
+    'aria-label="Scroll navigation to see more sections">' +
+    "<span>&#8250;</span></button></div>";
+  const GOOD_SCORECARD_CSS =
+    ".pencil{left:-11px;top:-8px;width:calc(100% + 22px);" +
+    "height:calc(100% + 16px)}" +
+    ".scorecard .sc-read-date{display:block;margin-top:2px}" +
+    ".scorecard .sc-read-date{margin-top:10px}" +
+    "@media(max-width:767px){" +
+    ".scorecard .sc-thumb{width:64px;height:64px}" +
+    ".scorecard .sc-price-wrap{display:flex;gap:16px}" +
+    ".scorecard .sc-read-date{margin-top:0}}";
+  const GOOD_HOME_CARD_CSS =
+    "@media(max-width:767px){" +
+    ".flagged-grid{grid-template-columns:repeat(2,minmax(0,1fr));" +
+    "gap:12px}" +
+    ".flagged-grid .tile-photo{height:104px}" +
+    ".flagged-grid .panel{min-height:0;padding:10px}" +
+    ".flagged-grid .panel .pmodel{font-size:15px}" +
+    ".flagged-grid .tile .body{padding:10px}" +
+    ".flagged-grid .tile .price{font-size:19px}" +
+    ".flagged-grid .tile .see{min-height:32px}}";
+  const flaggedDrops = [
+    { skuId:"luxury", brand:"Garmin", model:"R50",
+      headlinePriceCad:6299.95, savingCad:950, highPriceCad:7249.95 },
+    { skuId:"cobra", brand:"Cobra", model:"AIR-X Combo",
+      headlinePriceCad:449.95, savingCad:450, highPriceCad:899.95 },
+    { skuId:"capped", brand:"A", model:"Capped",
+      headlinePriceCad:2000, savingCad:1500, highPriceCad:3500 },
+    { skuId:"pct-low", brand:"B", model:"Pct",
+      headlinePriceCad:500, savingCad:400, highPriceCad:1000 }
+  ];
   const cases = [
     ["avoidable short faults",
       relatedShortPoolFault(host, 1, strictFour, audJunior) === 4],
@@ -1140,7 +1461,71 @@ function selfTest() {
         statedWas: 1000, featuredPrice: 996 }) === null],
     ["percent chip without drop gate renders none",
       savingsChipExpected({ isDrop: false, featuredSaving: 400,
-        statedWas: 1999.99, featuredPrice: 1599.99 }) === null]
+        statedWas: 1999.99, featuredPrice: 1599.99 }) === null],
+    /* Home web app negative proofs (Dec 12, 2026). */
+    ["nav fade arrow affordance reverses at end passes",
+      navAffordanceFaults(GOOD_NAV_CSS_FULL, GOOD_NAV_JS,
+        GOOD_NAV_HTML).length === 0],
+    ["nav clipped with no affordance faults",
+      navAffordanceFaults(GOOD_NAV_CSS, "", "<nav></nav>").length >= 10],
+    ["nav hint visible by default faults",
+      navAffordanceFaults(GOOD_NAV_CSS_FULL.replace(
+        "opacity:0;visibility:hidden", "opacity:1;visibility:visible"),
+        GOOD_NAV_JS, GOOD_NAV_HTML).length === 1],
+    ["nav hint not reversing at end faults",
+      navAffordanceFaults(GOOD_NAV_CSS_FULL.replace(
+        ".nav-wrap.nav-at-end .nav-scroll-hint{right:auto;left:0}",
+        ".nav-wrap.nav-at-end .nav-scroll-hint{right:0}"),
+        GOOD_NAV_JS, GOOD_NAV_HTML).length === 1],
+    ["nav active section under fade faults",
+      navAffordanceFaults(GOOD_NAV_CSS_FULL,
+        GOOD_NAV_JS.replace("navRect.right - 44", "navRect.right"),
+        GOOD_NAV_HTML).length === 1],
+    ["scorecard date clear of circle thumb 64 passes",
+      scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS).length === 0],
+    ["scorecard date under circle desktop faults",
+      scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS.replace(
+        "margin-top:10px", "margin-top:2px")).length === 1],
+    ["scorecard date gap inside circle extension faults",
+      scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS.replace(
+        "gap:16px", "gap:11px")).length === 1],
+    ["scorecard thumb under 64 faults",
+      scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS.replace(
+        "width:64px;height:64px", "width:48px;height:48px"))
+        .length === 1],
+    ["saves basis labelled head and rows passes",
+      savesBasisLabelFaults(
+        ["PRODUCT", "SAVES VS THE HIGHEST STORE WE READ"],
+        ["Saves vs highest store we read",
+         "Saves vs highest store we read"]).length === 0],
+    ["saves basis bare Saves row label faults",
+      savesBasisLabelFaults(
+        ["PRODUCT", "SAVES VS THE HIGHEST STORE WE READ"],
+        ["Saves"]).length === 1],
+    ["saves basis bare SAVES head faults",
+      savesBasisLabelFaults(["PRODUCT", "SAVES"],
+        ["Saves vs highest store we read"]).length === 1],
+    ["flagged ordinary capped percent order passes",
+      flaggedOrdinaryOrder(flaggedDrops).map(p => p.skuId).join(",") ===
+        "capped,cobra,pct-low,luxury" &&
+      flaggedLuxuryFirstFaults(
+        flaggedOrdinaryOrder(flaggedDrops).slice(0, 3),
+        flaggedDrops).length === 0],
+    ["flagged luxury first faults",
+      flaggedLuxuryFirstFaults(
+        [flaggedDrops[0], flaggedDrops[1]], flaggedDrops).length === 2],
+    ["flagged uncapped saving order faults",
+      flaggedLuxuryFirstFaults(
+        [flaggedDrops[2], flaggedDrops[0]], flaggedDrops).length === 1],
+    ["home flagged two column compact card passes",
+      homeCardHeightCssFaults(GOOD_HOME_CARD_CSS).length === 0],
+    ["home flagged one column tall card faults",
+      homeCardHeightCssFaults(
+        ".tile-photo{height:196px}.panel{min-height:96px}")
+        .length === 7],
+    ["home flagged photo over compact height faults",
+      homeCardHeightCssFaults(GOOD_HOME_CARD_CSS.replace(
+        "height:104px", "height:196px")).length === 1]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -1347,6 +1732,12 @@ async function main() {
     storeLabelsHiddenForm = storeLabelFaults.length === 0;
     storeLabelFaults.forEach(reason =>
       fault("store row labels repeated", "site css", reason));
+    navAffordanceFaults(css, appJs, html).forEach(reason =>
+      fault("nav clipped no affordance", "site", reason));
+    scorecardDateCircleCssFaults(css).forEach(reason =>
+      fault("scorecard date circle overlap", "site css", reason));
+    homeCardHeightCssFaults(css).forEach(reason =>
+      fault("home card height", "site css", reason));
     const stickyJsTokens = ["data-sticky-buy", "sticky-buy-visible",
       "footer.site", "form[data-signup-form]",
       'matchMedia("(max-width: 767px)")', "teardownStickyBuy"];
@@ -1489,6 +1880,101 @@ async function main() {
     if (name === "drops" && (m = /([\d,]+) drops/i.exec(text)) &&
         Number(m[1].replace(/,/g, "")) !== dropsCount)
       fault("count disagree", name, m[0] + " vs drops " + dropsCount);
+    if (name === "home") {
+      /* Coverage counts exact (Dec 12, 2026): drops flagged,
+         products at tracked Canadian storefronts, every price
+         dated, recomputed from the record. */
+      const tracked = w.eval(
+        "RETAILERS.filter(function(r){" +
+        "return r.status.indexOf('Tracked') === 0;}).length");
+      const coverage = dropsCount + " drops flagged. " +
+        products.length.toLocaleString("en-CA") + " products at " +
+        tracked + " Canadian storefronts, every price dated.";
+      if (!text.includes(coverage))
+        fault("count disagree", name,
+          "coverage line is not " + JSON.stringify(coverage));
+      /* Scorecard saves basis and spread, date beside the
+         circled price, thumb on every row. */
+      const headLabels = Array.from(root.querySelectorAll(
+        ".scorecard .r-head span")).map(e => e.textContent);
+      const rowLabels = Array.from(root.querySelectorAll(
+        ".scorecard .sc-saves .rlabel")).map(e => e.textContent);
+      savesBasisLabelFaults(headLabels, rowLabels).forEach(reason =>
+        fault("saves basis unlabelled", name, reason));
+      const scRows = Array.from(root.querySelectorAll(
+        ".scorecard .r-row"));
+      if (!scRows.length)
+        fault("saves basis unlabelled", name,
+          "Scorecard renders no rows");
+      scRows.forEach((row, idx) => {
+        if (!row.querySelector(".sc-thumb img"))
+          fault("scorecard date circle overlap", name,
+            "Scorecard row " + (idx + 1) + " carries no thumb");
+        row.querySelectorAll(".sc-price-wrap").forEach(wrapEl => {
+          const date = wrapEl.querySelector(".sc-read-date");
+          if (!date || !/^read [A-Z][a-z]{2} \d{1,2}$/
+                .test(norm(date.textContent)))
+            fault("scorecard date circle overlap", name,
+              "Scorecard row " + (idx + 1) + " price cell carries " +
+              "no read date beside its price");
+          else if (date.closest(".pencil-wrap"))
+            fault("scorecard date circle overlap", name,
+              "Scorecard row " + (idx + 1) + " read date stands " +
+              "inside the pencil circle");
+        });
+        const href = row.getAttribute("href") || "";
+        const sku = decodeURIComponent(
+          (href.match(/\/product\/([^/?#]+)/) || [])[1] || "");
+        const p = bySku[sku];
+        if (p) {
+          const byRetailer = {};
+          (p.reads || []).forEach(r => {
+            if (r.priceCad == null) return;
+            const cur = byRetailer[r.retailer];
+            if (!cur || r.readDate >= cur.readDate)
+              byRetailer[r.retailer] = r;
+          });
+          const prices = Object.values(byRetailer)
+            .map(r => r.priceCad);
+          const spread = Math.round(
+            (Math.max(...prices) - Math.min(...prices)) * 100) / 100;
+          const savesText = norm((row.querySelector(
+            ".sc-saves .cell-saves") || {}).textContent);
+          if (savesText !== moneyLint(Math.round(spread))
+                .replace(/\.00$/, ""))
+            fault("scorecard spread arithmetic", name,
+              sku + " saves " + savesText + " is not highest " +
+              "minus lowest " + spread);
+        }
+      });
+      /* Home Flagged ordinary ranking and compact grid form. */
+      let dropsRecord = [];
+      try {
+        dropsRecord = JSON.parse(w.eval(
+          "JSON.stringify(DROPS.map(function(p){return {" +
+          "skuId:p.skuId,brand:p.brand,model:p.model," +
+          "headlinePriceCad:p.headlinePriceCad," +
+          "savingCad:p.savingCad,highPriceCad:p.highPriceCad};}))"));
+      } catch (e) { dropsRecord = []; }
+      const flagTiles = Array.from(root.querySelectorAll(
+        "#flagged-results article.tile[data-tile-sku]"));
+      const renderedFlagged = flagTiles.map(t =>
+        dropsRecord.find(p =>
+          p.skuId === t.getAttribute("data-tile-sku")) ||
+        { skuId: t.getAttribute("data-tile-sku") });
+      flaggedLuxuryFirstFaults(renderedFlagged, dropsRecord)
+        .forEach(reason =>
+          fault("flagged luxury first", name, reason));
+      const flagGrid = root.querySelector("#flagged-results > div");
+      if (!flagGrid || !flagGrid.classList.contains("flagged-grid"))
+        fault("home card height", name,
+          "home Flagged grid carries no flagged-grid compact form");
+      const wantTiles = Math.min(6, dropsRecord.length);
+      if (flagTiles.length !== wantTiles)
+        fault("home card height", name,
+          "home Flagged renders " + flagTiles.length +
+          " cards, expected " + wantTiles);
+    }
     /* tiles on section pages: price vs page headline */
     root.querySelectorAll("article.tile[data-tile-sku]").forEach(t => {
       const sku = t.getAttribute("data-tile-sku");
