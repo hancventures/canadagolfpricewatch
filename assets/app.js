@@ -168,9 +168,10 @@ function catId(c){ return "cat-" + c.replace(/[^a-z0-9]+/gi,"-"); }
    render anywhere, tile, product page or Keep comparing, until a
    clean source photo replaces it in the record. The ZXi5 Graphite
    Hot List photo was replaced with the clean Just Golf Stuff ZXi5
-   photo the same day. Every rendered photo frame crop fills
-   (object-fit cover in app.css), so the subject fills the frame
-   with no empty sides and no distortion. */
+   photo the same day. Every rendered product photo frame shows
+   the whole subject (object-fit contain in app.css, with padding
+   on a white ground), so no club top or edge is ever clipped and
+   nothing distorts. The dawn hero keeps its approved cover. */
 var PHOTO_BADGE_WORDING = /hot[\s_-]*list|golf[\s_-]*digest|editors?[\s_-]*choice|mygolfspy|best[\s_-]*of[\s_-]*(the[\s_-]*)?(year|20\d\d)/i;
 /* Badge photos seen in the visible record, by exact photo address:
    the badge is baked into the pixels and the address carries no
@@ -188,14 +189,14 @@ function photoIsClean(p){
     PHOTO_BADGE_URLS.indexOf(p.photo.imageUrl) === -1 &&
     !PHOTO_BADGE_WORDING.test(p.photo.imageUrl));
 }
-/* Subject share lint (Dec 12, 2026): crop fill guarantees the
-   image fills the frame; this measures the subject inside it.
+/* Subject share lint (Dec 12, 2026): contain guarantees the
+   whole image stands in the frame; this measures the subject.
    Each rendered photo is sampled off screen (a separate CORS
    image, so the displayed photo never risks a failed load) and
    the non near white share is recorded on the frame as
    data-photo-subject-share. Below PHOTO_SUBJECT_MIN_SHARE the
    subject is a speck in a white field: the frame is suppressed
-   and the address joins PHOTO_SUBJECT_QUEUE for a replacement
+   and the address is recorded internally for a replacement
    photo. A photo the browser cannot sample (no CORS) records
    "unmeasured" and stands; it is never suppressed on a guess.
    The clean ZXi5 photo measures about 19 percent. */
@@ -311,30 +312,51 @@ function readIsOutOfStock(details, retailer, readDate){
    rests on proven delivered prices; shippingEntryFor and
    deliveredFor are defined with the product page code further down
    and hoist to here. */
+/* Delivered thresholds refreshed Dec 12, 2026 from each retailer's
+   own shipping pages. GlobalGolf Canada: its own free shipping
+   promo page states free shipping on orders over $99 with Economy
+   selected, and its shipping page states the flat Economy rate of
+   $9.99, so the delivered basis is price plus $9.99 under $99 and
+   the price alone over $99. Titleist Canada free standard
+   shipping on all orders is date limited to Nov 30 to Dec 31,
+   2026 and proves a delivered price only inside that window.
+   GreenTee thresholds depend on the product category and its under
+   threshold fee is a category range, so a delivered price proves
+   only at or over the category threshold. Golf Stuff states tiered
+   fees under its $100 free threshold. */
 var SHIPPING_TABLE = {
   "Golf Town": { freeOver:99 },
+  "Sport Chek": { freeOver:99 },
   "Sporting Life": { freeOver:99 },
   "Walmart Canada": { freeOver:35 },
   "Decathlon": { freeOver:70 },
   "Golf Avenue": { freeOver:199 },
-  "GlobalGolf Canada": { freeOver:149 },
+  "GlobalGolf Canada": { fee:9.99, freeOver:99 },
   "Canadian Pro Shop Online": { freeOver:99 },
   "Just Golf Stuff": { fee:14.99, freeOver:100 },
   "Niagara Golf Warehouse": { freeOver:99.99 },
   "Golf Vault": { freeOver:99 },
   "Golf Clearance Warehouse": { freeOver:99 },
   "Callaway Canada": { freeOver:100 },
-  "Cobra and Puma Golf Canada": { fee:10, freeOver:75 },
+  "Cobra and Puma Golf Canada": { fee:10, freeOver:50 },
   "Mizuno Canada": { freeOver:75 },
   "Dunlop Sports Canada": { freeOver:100 },
+  "Titleist Canada": { freeAllFrom:"2026-11-30", freeAllThrough:"2026-12-31" },
   "PXG Canada": { fee:45, freeOver:600 },
   "Coastal Golf Canada": { fee:11.99, freeOver:150 },
+  "GreenTee Golf Shop": { freeOverByCategory:{
+    "Drivers":399, "Fairways and Hybrids":399, "Iron Sets":399,
+    "Single Irons":399, "Wedges":399, "Putters":399,
+    "Package Sets":399, "Bags":699, "Shoes":299, "Gloves":299 } },
+  "Golf Stuff": { freeOver:100, feeTiers:[[60,9.99],[100,7.99]] },
   "Golf Traders": { freeOver:199 },
   "Capital Golf Exchange": { freeOver:150 },
   "GolfBalls.ca": { freeOver:99.99 },
   "Clicgear Canada": { freeOver:200 },
   "Ernie's Sports Experts": { freeOver:99 },
   "Bulzai Golf": { freeOver:199.99 },
+  "Under Armour Canada": { fee:7.99, freeOver:75 },
+  "ECCO Canada": { freeOver:200 },
   "Liquidagolf": { fee:20 },
   "Costco": { included:true }
 };
@@ -592,7 +614,7 @@ function enrich(p){
   }
   var headlinePick = null, headlineDelivered = null;
   headlineCandidates.forEach(function(r){
-    var d = deliveredFor({ details:details }, r.retailer, r.priceCad);
+    var d = deliveredFor({ details:details, category:p.category }, r.retailer, r.priceCad);
     if(!d) return;
     if(headlinePick == null || cents(d.amount) < cents(headlineDelivered.amount) ||
        (cents(d.amount) === cents(headlineDelivered.amount) &&
@@ -1095,16 +1117,17 @@ PRODUCTS.forEach(function(p){ BY_SKU[p.skuId] = p; });
 var RETAILER_BY_NAME = {};
 RETAILERS.forEach(function(r){ RETAILER_BY_NAME[r.name] = r; });
 
-/* Retailer terms as recorded in the Nov 30, 2026 terms pass, keyed by
-   retailer id. Golf Town was rechecked Dec 10, 2026 (holiday returns
-   extension added) and Golf Vault was rechecked Dec 10, 2026 (returns
-   terms added, read from golfvault.com/pages/returns); each checked
-   date rides in its terms object and every other retailer keeps the
-   Nov 30, 2026 date. Only the fields a retailer's own pages state are held;
-   a field the pass recorded as not stated is absent, so it renders
-   nothing. Golf Avenue and Bulzai Golf hold nothing at all: their
-   reads were blocked in the pass. */
-var RETAILER_TERMS = {"golf-avenue":{"guarantee":"A 6-Month Warranty is offered (named in the site's Support links; clubs are inspected and certified by Golf Avenue's team before resale). The warranty page itself could not be read in this pass.","tradeIn":"Sell or trade-in program: get a free instant quote for your clubs online; traded clubs are received, inspected and certified, cleaned and refurbished, then resold."},"golf-town":{"checked":"Dec 10, 2026","returns":"Returns and exchanges within 30 days of original purchase with original receipt; items unopened, unused and unworn in original packaging with tags. Holiday returns: purchases from Nov 9 to Dec 13, 2026 can be returned until Jan 12, 2027; no returns Dec 26 to 29. Online purchases may be returned at any store or shipped back to a Returns Processing Centre; shipping will not be provided and the original shipping charge will not be refunded. Custom orders, pre-owned clubs and personalized items are not eligible for exchange or return; products priced ending in .87 and .92 are final sale.","guarantee":"Warranty returns: an original receipt is required to initiate a warranty claim; warranties are valid only from the original date of purchase and do not restart when a replacement item is received; further conditions per the manufacturer's warranty, and some warranties are at the discretion of the vendor.","priceMatch":"One-time price adjustment if a lower price on an identical product is found up to 30 days after purchase, at Golf Town or an Authorized Canadian retailer with physical store locations; applies to online and in-store purchases. Excludes limited-time promotions (Black Friday, Cyber Monday, Boxing Day, grand opening), flash, liquidation and clearance sales, auction sites, e-commerce only retailers, marketplaces, membership pricing and advertising errors.","tradeIn":"Club trade-in available in store: any golf club, any make, model or condition, assessed in store with value given on the spot; trade-in credit must be used the same day toward an in-stock or special order purchase; gift cards excluded; iron sets must be complete with a minimum of 6 consecutive clubs.","fitting":"Custom club fitting in store and at StudioX fitting centres (8 locations); 230 Certified Master Club Fitters. Fees: irons $59.99, driver $59.99, fairways and hybrids $39.99, wedges $39.99, putter $39.99, full bag $99.99; fitting fees waived with a club purchase over $549.00, extended 30 days after the fitting."},"sport-chek":{"returns":"Unused/unworn items in original packaging with all paperwork, parts and accessories returned within 30 days of purchase receive a refund to the original method of payment; shipping charges are not included in the return amount. Returns between 31 and 60 days receive a merchandise credit card; returns over 60 days are not eligible for a refund. Photo ID and the order e-Receipt are required.","priceMatch":"Retail stores only; the policy is not applicable to SportChek.ca online ordering. Before purchase, or within 15 days of purchase, Sport Chek will match a lower advertised price from a competitor or its own store; the price must be in Canadian currency, sold by an authorized retailer located in Canada (Internet offers do not apply), and the item must be the same brand, model, size and colour and available for immediate purchase. Excludes demo products, rebates, coupons, combined offers, limited time offers, flash sales, special pricing events (VIP, Friends & Family, Black Friday, Cyber Monday, Boxing Day), closeout and liquidation items."},"sporting-life":{"returns":"Returns with a valid receipt within 30 days at any retail location, refunded to the original form of payment; items must be unworn, unused and unwashed with original tags and packaging intact. Online purchases may also be returned by mail within 30 days of the shipping date; customers are responsible for return shipping costs and the shipping fee is non-refundable; no restocking fee. Gift cards and undergarments are final sale; clearance items ending in .94 are final sale.","guarantee":"Defective merchandise under the manufacturer's warranty may be returned or exchanged within 30 days of purchase for a full refund at any store location with proof of purchase; after the 30-day window, customers deal with the manufacturer. Refunds for damaged items cannot be processed by mail.","priceMatch":"One-time price adjustment on request: for online purchases, contact Customer Care within 14 days of placing the order, item still in stock in the same colour and size; in-store adjustments are completed at a retail store. Price match against another authorized Canadian retailer requires a physical store location in the ship-to province (not e-commerce only), a verifiable price in Canadian currency, the same model, colour and size, new, and available for immediate purchase from both retailers; membership retailers (i.e. Costco, MEC) do not qualify. Excludes advertising errors, demo products, coupons and limited-time savings events (flash sales, Black Friday, Cyber Monday, Boxing Day, grand openings, closeouts)."},"canadian-tire":{"returns":"Unopened items in original packaging returned with a receipt within 90 days of purchase receive a refund to the original method of payment or an exchange, at any Canadian Tire store; items opened, damaged or not in resalable condition may not be eligible. Shorter windows: e-scooters and electronics 30 days; auto electronics 14 days; dehumidifiers and portable air conditioners 30 days. Clearance, final sale and AS-IS merchandise is non-refundable and non-exchangeable. For online orders, delivery fees are refunded only if the item received is damaged, defective or incorrect.","guarantee":"A defective item is subject to the manufacturer's warranty and will be repaired or replaced.","priceMatch":"No price match commitment is stated on canadiantire.ca. Its pricing policy states Canadian Tire attempts to match online prices to those in store, that dealers are under no obligation to make promotional products available or to match online prices until the sale begins in their region, and that Canadian Tire Associate Dealers may sell for less."},"costco":{"returns":"Under Costco's Product and Membership Guarantee, merchandise returns are refunded at the purchase price under the satisfaction guarantee, with exceptions: electronics (televisions, major appliances, projectors, computers, cameras, drones, camcorders, digital music players, tablets, smart watches, cellular phones) are accepted within 90 days from the date of purchase; custom products manufactured to a member's personal specifications cannot be returned or refunded except for warranty repair/replacement; gift cards, ticket items, e-certificates, gold and silver bars and bullion are non-refundable; cigarettes and alcohol are not accepted where prohibited by law. No general return deadline is stated for other merchandise.","guarantee":"Product and Membership Guarantee: on membership, Costco will cancel and refund the membership fee at any time if the member is dissatisfied; on merchandise, Costco guarantees satisfaction on every product it sells and will refund the purchase price, subject to the exceptions listed in the guarantee. Some products are also covered by Costco Technical & Warranty Service."},"decathlon":{"returns":"Members: 365 days from the date of purchase to return in store or by mail, with the purchase registered to the membership account at the time of the transaction. Non-members: 30 days, in store, with the original receipt. Items must be in like-new condition with original tags. Online purchases may be returned free at any Decathlon store in Canada or by mail; mail return fees are deducted from the refund: $8 plus taxes per order for standard items, $18 plus taxes for oversized items (over 30 kg or any dimension over 100 cm). Original shipping and delivery fees are non-refundable. Personalized products, opened or expired consumables and bear spray cannot be returned.","guarantee":"If a product is defective but no longer meets the return conditions due to wear and tear, the customer may be eligible for a claim under Decathlon's Warranty Policy.","priceMatch":"One-time price adjustment if an item is marked down within 14 days of the original purchase date, with the lower price still in effect at the time of the request and proof of purchase provided; the difference is credited to the original payment method. In-store purchases are adjusted in store; online purchases are adjusted by the customer service team only. Decathlon Pro purchases are excluded. No competitor price match is stated."},"globalgolf-ca":{"returns":"90-Day Return items are refunded via a GlobalGolf eGiftCard; other refunds are applied to the original form of payment (credited to an eGiftCard first where the order was paid partly by eGiftCard). Certified PreOwned clubs carry a 30-day 'Change Your Mind' return policy, and a 30-day Playability Guarantee applies on certain clubs: play the club for up to 30 days and return it in the same condition for a full refund.","guarantee":"Certified PreOwned clubs include a 12-month warranty (12-month limited warranty against manufacturing defects in materials and workmanship; GlobalGolf will repair the club, issue a credit for the full amount, or replace it), backed by a 6-point inspection, plus a 100 percent shipping damage guarantee.","tradeIn":"UTrade-In program: instant trade-in value online for clubs and tech items listed in the Golf PriceBook (values from The Golf Blue Book, in Canadian dollars); take credit toward a purchase, a gift certificate for later, or the cash option by cheque within 7-12 business days. Clubs must be in playable condition and free of defects or damage; iron sets must be consecutive (five to eight sequential irons, minimum 6 iron through PW). A shipping label is provided for most Canadian trades: pre-paid FedEx label on trade-ins valued at $149.00 or more; under $149.00 a $9.99 CAD shipping fee is deducted."},"canadian-pro-shop-online":{"returns":"Returns and exchanges within 90 days of the purchase date, on products unused and in the original packaging, for a full refund issued when the product is received (credit posts in 3 to 5 business days). Custom orders are final sale and cannot be exchanged or refunded; if a custom order has a defect, the team will work with the customer on a replacement. Demo and trade-in clubs are sold as-is and cannot be returned for a refund; a return for store credit may be accepted and must be started within 5 business days. Return shipping is paid by the customer unless Free Returns + Package Protection (Redo) was added at checkout, in which case the return label is free; original shipping charges are non-refundable. No restocking fee on most orders; custom orders that have moved into production carry a product-specific fee averaging 15% of the order value.","guarantee":"Every product sold carries a manufacturer's warranty, which Canadian Pro Shop Online honours: contact them with a defective product and they will take care of the warranty claim.","priceMatch":"Price match guarantee: will match or beat a competitor's advertised price on an identical item offered, with shipping rates taken into consideration; after an order is placed, the match is given as a gift card and is available until the item ships. Excludes clearance or end-of-season sales, competitor promo codes, custom products, demo or used products and discontinued lines; price matching on special events (grand openings, Black Friday, Boxing Day) is not guaranteed. 30-day price protection: if an item bought drops in price on their website within 30 days of the order, the difference is refunded as a gift card; excludes discontinued lines, demo clubs, limited-time promotions and promo codes."},"just-golf-stuff":{"returns":"Return within 30 days of the shipping date for a full refund; the cost to return products is the responsibility of the customer; the product must be unused and include all original packaging, and a used, damaged or defaced product is no longer suitable for a refund. All custom orders are final sale, with no refunds or exchanges (stated on the store's product pages).","guarantee":"Unless otherwise noted, products are covered by the manufacturer's warranty only; any grievance with the performance or quality of a product should be addressed with the manufacturer directly.","tradeIn":"JGS trade-in program: choose clubs in the trade-in tool, print the shipping label and drop the clubs at a carrier depot; the trade-in value is paid as a JGS gift certificate emailed once the trade-in is complete, processed within 5 business days of receipt. A $9.99 shipping fee is deducted from the trade-in amount for trade-ins under $150; trade-ins of $150 or more get a free shipping label. Clubs with severe damage, bent shafts, dents, rust, excessive wear, missing weights, cracked heads or ripped grips, and counterfeit clubs, are rejected. Under the trade-in terms, a customer unsatisfied with an updated valuation may request the return of their clubs within 7 business days."},"niagara-golf-warehouse":{"returns":"Product pages state a 30 Days Return Guarantee. Demo and used clubs cannot be returned for a refund; a qualifying demo or used club can be returned within 7 business days of delivery for store credit (stated in the store's own demo and used clubs guide). No dedicated returns policy page was found on the site in this pass, and return shipping cost is not stated on the pages read.","tradeIn":"Trade-in program: get an instant online quote for your clubs, ship them free with a prepaid label emailed to you, and receive store credit that can be spent right away across the store. On arrival the clubs are inspected; if the grading does not match, a revised value is offered and the customer can accept it, dispute the grade, or have the clubs returned. Junior sets bought at the store also earn 50% of the original price back as credit toward the next size up under the Junior Half-Back Program.","fitting":"TrackMan custom club fitting offered: $49.99 CAD per club section (driver, fairway wood, irons and hybrids, wedges, or putter; 45 to 60 minutes each) and $89.99 CAD for a full bag session of about 2 hours; the fitting quote is held for 14 days. The session fee buys the session and the data; outdoor fitting fees are not rebated with a purchase."},"golf-vault":{"checked":"Dec 10, 2026","returns":"New products within 30 days of delivery, unused in original condition; demo, used and custom within 7 days for exchange or store credit; refund return shipping deducted starting at $15 CAD; exchange return shipping covered.","fitting":"Custom golf club fittings are offered in the store's indoor fitting studio using TrackMan 4 with Titleist RCT premium golf balls; any product purchased following a fitting session is eligible for a discount. No fitting fee is stated on the page."},"par-tee-golf":{"returns":"All returns must be made within 7 days from the purchasing date, and all exchanges within 14 days from the purchasing date. Returns require the original invoice, original packaging, price tags and included items; products must be brand new with tags and not used or worn, and apparel refunds and exchanges are not accepted if the attached plastic tag is tampered with or altered. Returns and exchanges are subject to a restocking fee of 5% of the purchase price; payment is refunded to the original method of payment and a government-issued photo ID may be requested. Discounted product is not eligible for any refund unless it has quality defects. Sale and customized product orders are not eligible for cancellation. Return shipping cost is not stated."},"cobra-puma-ca":{"returns":"Returns must be requested within 30 days of receipt, and once a return request has been submitted, all returns must be received by COBRA PUMA Golf within 60 days of the original purchase to receive a refund. All products must be returned in new and unused condition: used product will not be accepted and will be returned to sender; golf clubs must be un-hit and custom-built golf clubs cannot be returned; apparel and accessories must be unworn with tags still on, and footwear returned in its original box. COBRA PUMA Golf emails a prepaid FedEx return label; shipping costs are not refunded. Allow a minimum of 15 days for the return to be received and processed; the refund is issued to the original payment method within 30 days of receipt. No exchanges are performed; returns are processed as a refund and a replacement order is placed separately. NOTE: the retailer's FAQ page states a different window (returns received within 120 days of the original purchase); the two pages disagree and both are recorded in the run log.","guarantee":"Limited One-Year Warranty on golf clubs: COBRA PUMA Golf warrants its products for one year from the date of purchase, and no more than two years from the manufacturer's release date of the product, against defects in materials or workmanship; warranty claims are only valid on products purchased new and unused from an authorized COBRA PUMA Golf retailer or distributor, and normal wear and tear and third-party alterations are not covered. Apparel, footwear and accessories carry a 1-year warranty with a purchase receipt; footwear carries a 1 or 2 year waterproof warranty depending on the style.","priceMatch":"No competitor price match is stated. Price protection on its own prices: if the price of an item bought on cobragolf.ca or ca.pumagolf.com is lowered within 7 days of purchase, COBRA PUMA Golf will honour the new price and refund the difference."},"taylormade-ca":{"returns":"Return an item within 30 days of receipt if not satisfied. All returned items must be in new and unused condition; returns are not accepted for custom-built golf clubs, final sale items, online exclusives, personalized golf balls, trade-in orders, or personalized accessories. Footwear and apparel returns are accepted unwashed, unworn and undamaged. Returns are inspected before credit is issued and must include the original packing slip; a refund can be expected within 30 days of the return being received, in the original form of payment. Shipping costs for returned orders are not refunded or credited. (Read from TaylorMade's published Purchase Terms and Conditions; the Canadian storefront's own terms page could not be opened separately in this pass.)","guarantee":"TaylorMade warrants to the original consumer that its golf clubs will be free from defects in materials and workmanship during normal and customary use for two (2) years from the original date of purchase, with proof of purchase. If a damaged or defective item is received from TaylorMade, it will be replaced at no additional cost.","tradeIn":"TaylorMade's published trade-in program terms state the Trade-In Program is not offered outside of the United States: trade-ins may only be made when purchasing on taylormadegolf.com and may only be sent from an address in the United States. No Canadian trade-in is offered in the terms read."},"mizuno-ca":{"returns":"A return merchandise authorization (RMA) is required for all returns, requested through the Mizuno Returns Portal. Returns may generally be initiated within 30 days of the product shipment date, and once initiated the item must be received within 2 weeks or the return is cancelled. Items must be new and unused, with the original packaging and tags. If Mizuno's shipping method is used, Mizuno provides a prepaid return label and deducts the $10 return label fee from the refund; shipping costs are non-refundable and restocking fees may apply. Refunds go to the original payment method and typically take up to 7 business days after the returned goods are received. Mizuno custom orders, including custom golf clubs, are not eligible for return or exchange; gift cards and special or limited release items are also non-returnable.","guarantee":"Certain Mizuno products identified by Mizuno Canada carry a limited warranty to the original purchaser: the product will be free from defects in workmanship and materials, under normal use, for the applicable warranty period beginning on the date of purchase; products not identified as carrying a limited warranty are sold as is. Mizuno's sole obligation is to replace the product with the same or a comparable product. Warranty service is obtained through the retailer or Mizuno Customer Support with dated proof of original purchase from Mizuno or an authorized retailer; repaired or replacement products are shipped to the customer at Mizuno's expense, with warranty work performed at Mizuno's Customer Support in Mississauga, Ontario."},"dunlop-sports-ca":{"returns":"New, unopened items can be returned within 30 days of delivery for a full refund of the returned items; shipping and handling fees will not be refunded. Returns are started in the returns portal with the order number and email; once the request is reviewed and approved, a prepaid return label is emailed, and items are returned in their original product packaging. If the return is the result of Dunlop's error, Dunlop Sports will compensate the return shipping. Custom-built and customized clubs are final sale and cannot be returned. Refunds are applied to the purchasing credit card within 5 to 10 business days of the return being accepted.","guarantee":"Cleveland Golf Canada Corp warrants its golf products to be free from defects in materials and workmanship for one year from the date of first retail sale if purchased from Cleveland Golf Canada Corp or a Cleveland Golf Canada Corp Authorized Reseller. The warranty does not apply to wear or damage from abnormal use, misuse, abuse, neglect or accident, or to products repaired or modified other than by Cleveland Golf Canada Corp; a club that has undergone normal modification such as re-shafting or re-gripping may be covered. At Cleveland Golf Canada Corp's option, defective products covered by the warranty will be repaired or replaced at no charge, returned through the authorized dealer from which they were purchased."},"titleist-ca":{"returns":"Return requests must be submitted within 30 days of the original purchase date. Golf balls are returned through the self-service returns portal; only special edition or stock golf balls are eligible, and personalized or customized golf balls are not eligible for return. For golf clubs, contact Customer Service within 30 days of receipt of the package; Titleist will not accept returns of custom spec clubs or stamped wedges. Golf gear and apparel are returned through the returns portal within 30 days, in new, unused and unaltered condition with all original labels and tags attached. All sales of personalized or custom products are final. Exchanges are not offered. Returned items are inspected; allow a minimum of 10 days for receipt and processing, and if approved, a refund within 60 days of Titleist's receipt of the returned products. Shipping and handling charges are not refundable.","guarantee":"Limited One-Year Warranty: Acushnet Company warrants its Titleist products for a period of one year from the date of purchase against defects in materials or workmanship; if a product fails for either reason, Acushnet will, at its option, repair it or replace it with an equivalent product at no charge. To claim, return the product to the place of purchase or any Titleist dealer with the original receipt and a written explanation of the defect, with a Return Authorization set up through a local golf shop; all parts of the product must be returned in original factory condition, and altering the club in any way voids the warranty. Tour-issued products are not covered under any warranty."},"greentee-golf-shop":{"returns":"Product pages state 14-day returns and a 100% Authentic Guarantee. No fuller returns policy page was read in this pass, and return shipping cost is not stated on the pages read."},"golf-stuff":{"tradeIn":"Trade-in guide: trade-ins usually earn a 25% bonus over Global Golf Guide valuations, assuming the clubs are evaluated in average or better condition. If you are not within driving distance of the store, email a list of what you would like to trade and Golf Stuff will email a prepaid shipping label; for trade-ins valued at less than $100, $10 is deducted to partially cover the cost of shipping. Only golf clubs and tech items listed in the Global Golf Guide or PGA Value Guide are accepted, all values in Canadian dollars; clubs must be in playable condition and free of defects or damage, and iron sets must be consecutively numbered. Once the clubs are received and inspected and approved, an e-gift card for the valued amount is emailed."},"capital-golf-exchange":{"tradeIn":"Trade-ins run through Capital Golf Exchange's own trade-in platform, SellMyClubs.com: enter your clubs, receive an offer, and choose cash or store credit toward your next club, shipping the clubs in or scheduling a local drop-off. Under the Risk-Free $20 Clubs program, a club bought from that program can be returned at any time for a $20 store credit toward a higher-value club, with no expiration on upgrades; the credit applies only to clubs originally purchased from the $20 Club program, and clubs must be returned within 30 days if exchanging for another $20 club."},"golfballs-ca":{"returns":"If you are not happy, return your order within 21 days for a full refund. Call or email first for a return authorization number. Balls must be unused and in their original packaging, and return shipping is paid by the customer. Defective or damaged items can be returned within 21 days of delivery for a full refund or replacement, and prepaid return labels are provided for defective items; shipping charges are refunded only when the return is due to GolfBalls.ca's error or a defective product. Returns for condition dissatisfaction on graded used balls are evaluated case by case."},"axglo":{"returns":"All electric golf push cart purchases are final sale and cannot be returned (stated on Axglo's electric golf push carts page). No return terms for manual push carts were stated on the pages read.","guarantee":"Axglo's electric push cart has a comprehensive 2-year warranty from the date of purchase covering manufacturing defects; it does not cover accidental damage or damage from abuse or misuse. Axglo lithium batteries are covered by a 2-year warranty. Warranty registration is available through the online warranty registration form after purchase."},"ernies-sports-experts":{"returns":"Product pages state hassle-free returns within 30 days of purchase. Per the store's FAQ: once the product is back in store the return is processed within 1 business day; if shipping a return back, in most cases a flat fee of $15 will be deducted from the return to cover the shipping costs of the return (oversized items determined case by case). Some items like underwear, socks, swimsuits and mouthguards are not returnable, and some items are final sale and not available for exchange. Online purchases can be returned in store.","priceMatch":"Product pages carry a Price Guarantee banner: \"The best price on the market, promised.\" No price match terms are stated on the pages read."},"skytrak-ca":{"guarantee":"Consumer Limited Warranty (authorized U.S. and Canada units): SkyTrak warrants the hardware will be free from defects in workmanship and materials, under normal consumer (non-commercial) use, for the lesser of six (6) months from the original purchase date or a total of 50,000 shots taken on the product. At registration, within thirty (30) days of original purchase, an extended warranty upgrade may optionally be purchased. At SkyTrak's sole discretion the remedy is repair or replacement with a comparable product or part, or a refund of the purchase price if neither is reasonably available. To obtain warranty service, contact the SkyTrak customer service center for a return authorization code and return the unit shipping prepaid, with proof of the date of original purchase and the return authorization code; shipments without the code will be refused and returned at the customer's expense. Opening the SkyTrak case voids the warranty."},"under-armour-ca":{"returns":"Returns and exchanges for items purchased from UnderArmour.ca, the UA app, or UA Brand House and Factory House stores are free within 60 days with proof of purchase. Items must be in their original condition: gear cannot be worn, used, washed, altered, or opened, must be returned with all original tags, and footwear must include the original shoe box in its original condition. A free shipping return label is printed at underarmour.ca/returnlabel and Canada returns ship via Purolator; online orders can also be returned or exchanged at any Brand House or Factory House location. Refunds are issued to the original method of payment; shipping is non-refundable. Returns take 10 to 14 business days to process. After 60 days, or without Under Armour proof of purchase, requests are reviewed case by case; without the original proof of purchase, an accepted return is valued at the last known selling price and refunded as an electronic UA Gift Card."},"ecco-ca":{"returns":"Online orders may be returned to ECCO Shoes Canada Inc. for a refund of the purchase price within 30 days, provided the item is unworn and all original packaging is intact; shipping and handling charges are not refundable. Items may be returned to any ECCO retail store in Canada for a refund if accompanied by a copy of the original invoice. ca.ecco.com can only accept returns of purchases made through its website; purchases made through a participating ECCO retailer or an ECCO retail store are returned to their original place of purchase.","guarantee":"ECCO's One-Year Limited Warranty applies solely to ECCO products purchased at ca.ecco.com or from authorized ECCO retailers, and is void if purchased from an unauthorized dealer. It covers stitching, all hardware (eyelets, hooks, buckles and ornaments), quality of leather (inconsistencies resulting in premature wear patterns), attachment of soles to the upper and of components of soles to one another, and durability of the outsole under normal wearing conditions. It does not cover material failure from excessive wear, unreasonable use, caustic chemicals, extreme heat or alterations, or leather not properly treated. ECCO evaluates the shoe (allow up to 2 weeks); if deemed defective, photos proving the shoes have been destroyed are required and a credit coupon is issued. ECCO does not offer repairs or refurbishment, and all ECCO warranty decisions are final."}};
+/* Retailer terms keyed by retailer id. Twenty three retailers were
+   verified on their own shipping and returns pages on Dec 12, 2026,
+   holiday return extensions and date limited shipping included;
+   each checked date rides in its terms object. Golf Town and Golf
+   Vault were checked Dec 10, 2026. Golf Avenue and TaylorMade
+   Canada could not be verified on their own Canadian pages, so
+   they keep the honest Nov 30, 2026 checked date and no fresher
+   date is stated for them. Only the fields a retailer's own pages
+   state are held; a field recorded as not stated is absent, so it
+   renders nothing. */
+var RETAILER_TERMS = {"golf-avenue":{"guarantee":"A 6-Month Warranty is offered (named in the site's Support links; clubs are inspected and certified by Golf Avenue's team before resale).","tradeIn":"Sell or trade-in program: get a free instant quote for your clubs online; traded clubs are received, inspected and certified, cleaned and refurbished, then resold."},"golf-town":{"checked":"Dec 10, 2026","returns":"Returns and exchanges within 30 days of original purchase with original receipt; items unopened, unused and unworn in original packaging with tags. Holiday returns: purchases from Nov 9 to Dec 13, 2026 can be returned until Jan 12, 2027; no returns Dec 26 to 29. Online purchases may be returned at any store or shipped back to a Returns Processing Centre; shipping will not be provided and the original shipping charge will not be refunded. Custom orders, pre-owned clubs and personalized items are not eligible for exchange or return; products priced ending in .87 and .92 are final sale.","guarantee":"Warranty returns: an original receipt is required to initiate a warranty claim; warranties are valid only from the original date of purchase and do not restart when a replacement item is received; further conditions per the manufacturer's warranty, and some warranties are at the discretion of the vendor.","priceMatch":"One-time price adjustment if a lower price on an identical product is found up to 30 days after purchase, at Golf Town or an Authorized Canadian retailer with physical store locations; applies to online and in-store purchases. Excludes limited-time promotions (Black Friday, Cyber Monday, Boxing Day, grand opening), flash, liquidation and clearance sales, auction sites, e-commerce only retailers, marketplaces, membership pricing and advertising errors.","tradeIn":"Club trade-in available in store: any golf club, any make, model or condition, assessed in store with value given on the spot; trade-in credit must be used the same day toward an in-stock or special order purchase; gift cards excluded; iron sets must be complete with a minimum of 6 consecutive clubs.","fitting":"Custom club fitting in store and at StudioX fitting centres (8 locations); 230 Certified Master Club Fitters. Fees: irons $59.99, driver $59.99, fairways and hybrids $39.99, wedges $39.99, putter $39.99, full bag $99.99; fitting fees waived with a club purchase over $549.00, extended 30 days after the fitting."},"sport-chek":{"checked":"Dec 12, 2026","returns":"Unused/unworn items in original packaging with all paperwork, parts and accessories returned within 30 days of purchase receive a refund to the original method of payment; shipping charges are not included in the return amount. Returns between 31 and 60 days receive a merchandise credit card; returns over 60 days are not eligible for a refund. Photo ID and the order e-Receipt are required. Mail returns are at the customer's cost.","priceMatch":"Retail stores only; the policy is not applicable to SportChek.ca online ordering. Before purchase, or within 15 days of purchase, Sport Chek will match a lower advertised price from a competitor or its own store; the price must be in Canadian currency, sold by an authorized retailer located in Canada (Internet offers do not apply), and the item must be the same brand, model, size and colour and available for immediate purchase. Excludes demo products, rebates, coupons, combined offers, limited time offers, flash sales, special pricing events (VIP, Friends & Family, Black Friday, Cyber Monday, Boxing Day), closeout and liquidation items."},"sporting-life":{"checked":"Dec 12, 2026","returns":"Returns with a valid receipt within 30 days at any retail location, refunded to the original form of payment; items must be unworn, unused and unwashed with original tags and packaging intact. Online purchases may also be returned by mail within 30 days of the shipping date; customers are responsible for return shipping costs and the shipping fee is non-refundable; no restocking fee. Gift cards, swimwear, undergarments and customized items are not eligible for return; clearance items ending in .94 are final sale. Holiday returns or exchanges are accepted until Jan 12.","guarantee":"Defective merchandise under the manufacturer's warranty may be returned or exchanged within 30 days of purchase for a full refund at any store location with proof of purchase; after the 30-day window, customers deal with the manufacturer. Refunds for damaged items cannot be processed by mail.","priceMatch":"One-time price adjustment on request: for online purchases, contact Customer Care within 14 days of placing the order, item still in stock in the same colour and size; in-store adjustments are completed at a retail store. Price match against another authorized Canadian retailer requires a physical store location in the ship-to province (not e-commerce only), a verifiable price in Canadian currency, the same model, colour and size, new, and available for immediate purchase from both retailers; membership retailers (i.e. Costco, MEC) do not qualify. Excludes advertising errors, demo products, coupons and limited-time savings events (flash sales, Black Friday, Cyber Monday, Boxing Day, grand openings, closeouts)."},"canadian-tire":{"checked":"Dec 12, 2026","returns":"Unopened items in original packaging returned with a receipt within 90 days of purchase receive a refund to the original method of payment or an exchange, at any Canadian Tire store; items opened, damaged or not in resalable condition may not be eligible. Shorter windows: e-scooters and electronics 30 days; auto electronics 14 days; dehumidifiers and portable air conditioners 30 days. Clearance, final sale and AS-IS merchandise is non-refundable and non-exchangeable. For online orders, delivery fees are refunded only if the item received is damaged, defective or incorrect.","guarantee":"A defective item is subject to the manufacturer's warranty and will be repaired or replaced.","priceMatch":"No price match commitment is stated on canadiantire.ca. Its pricing policy states Canadian Tire attempts to match online prices to those in store, that dealers are under no obligation to make promotional products available or to match online prices until the sale begins in their region, and that Canadian Tire Associate Dealers may sell for less."},"costco":{"checked":"Dec 12, 2026","returns":"Under Costco's Product and Membership Guarantee, merchandise returns are refunded at the purchase price under the satisfaction guarantee, with exceptions: electronics (televisions, major appliances, projectors, computers, cameras, drones, camcorders, digital music players, tablets, smart watches, cellular phones) are accepted within 90 days from the date of purchase; custom products manufactured to a member's personal specifications cannot be returned or refunded except for warranty repair/replacement; gift cards, ticket items, e-certificates, gold and silver bars and bullion are non-refundable; cigarettes and alcohol are not accepted where prohibited by law. No general return deadline is stated for other merchandise.","guarantee":"Product and Membership Guarantee: on membership, Costco will cancel and refund the membership fee at any time if the member is dissatisfied; on merchandise, Costco guarantees satisfaction on every product it sells and will refund the purchase price, subject to the exceptions listed in the guarantee. Some products are also covered by Costco Technical & Warranty Service."},"decathlon":{"checked":"Dec 12, 2026","returns":"Members: 365 days from the date of purchase to return in store or by mail, with the purchase registered to the membership account at the time of the transaction. Non-members: 30 days, in store, with the original receipt. Items must be in like-new condition with original tags. Online purchases may be returned free at any Decathlon store in Canada or by mail; mail return fees are deducted from the refund: $8 plus taxes per order for standard items, $18 plus taxes for oversized items (over 30 kg or any dimension over 100 cm). Original shipping and delivery fees are non-refundable. Personalized products, opened or expired consumables and bear spray cannot be returned.","guarantee":"If a product is defective but no longer meets the return conditions due to wear and tear, the customer may be eligible for a claim under Decathlon's Warranty Policy.","priceMatch":"One-time price adjustment if an item is marked down within 14 days of the original purchase date, with the lower price still in effect at the time of the request and proof of purchase provided; the difference is credited to the original payment method. In-store purchases are adjusted in store; online purchases are adjusted by the customer service team only. Decathlon Pro purchases are excluded. No competitor price match is stated."},"globalgolf-ca":{"checked":"Dec 12, 2026","returns":"Returns within 90 days: new, unused or unworn items with tags and packaging are eligible for a full refund to the original payment method; other 90 day returns are refunded as full GlobalGolf credit, minus original shipping and a $9.99 return shipping fee. Preowned and Second Chance items are not refunded to the original payment method; they return for credit only. Original shipping is non-refundable. A 30 day playability guarantee applies on certain clubs: play the club for up to 30 days and return it in the same condition for a full refund.","guarantee":"Certified PreOwned clubs include a 12-month warranty (12-month limited warranty against manufacturing defects in materials and workmanship; GlobalGolf will repair the club, issue a credit for the full amount, or replace it), backed by a 6-point inspection, plus a 100 percent shipping damage guarantee.","tradeIn":"UTrade-In program: instant trade-in value online for clubs and tech items listed in the Golf PriceBook (values from The Golf Blue Book, in Canadian dollars); take credit toward a purchase, a gift certificate for later, or the cash option by cheque within 7-12 business days. Clubs must be in playable condition and free of defects or damage; iron sets must be consecutive (five to eight sequential irons, minimum 6 iron through PW). A shipping label is provided for most Canadian trades: pre-paid FedEx label on trade-ins valued at $149.00 or more; under $149.00 a $9.99 CAD shipping fee is deducted."},"canadian-pro-shop-online":{"checked":"Dec 12, 2026","returns":"Returns and exchanges within 90 days of the purchase date, on products unused and in the original packaging, for a full refund issued when the product is received (credit posts in 3 to 5 business days). Custom orders are final sale and cannot be exchanged or refunded; if a custom order has a defect, the team will work with the customer on a replacement. Demo and trade-in clubs are sold as-is and cannot be returned for a refund; a return for store credit may be accepted and must be started within 5 business days. Return shipping is paid by the customer unless Free Returns + Package Protection (Redo) was added at checkout, in which case the return label is free; original shipping charges are non-refundable. No restocking fee on most orders; custom orders that have moved into production carry a product-specific fee averaging 15% of the order value.","guarantee":"Every product sold carries a manufacturer's warranty, which Canadian Pro Shop Online honours: contact them with a defective product and they will take care of the warranty claim.","priceMatch":"Price match guarantee: will match or beat a competitor's advertised price on an identical item offered, with shipping rates taken into consideration; after an order is placed, the match is given as a gift card and is available until the item ships. Excludes clearance or end-of-season sales, competitor promo codes, custom products, demo or used products and discontinued lines; price matching on special events (grand openings, Black Friday, Boxing Day) is not guaranteed. 30-day price protection: if an item bought drops in price on their website within 30 days of the order, the difference is refunded as a gift card; excludes discontinued lines, demo clubs, limited-time promotions and promo codes."},"just-golf-stuff":{"checked":"Dec 12, 2026","returns":"Return within 30 days of the shipping date for a full product refund; returns 31 to 60 days after the shipping date may be eligible for store credit. The product must be new, unused and include all original packaging and tags; a used, damaged or defaced product is no longer suitable for a refund. The cost to return products is the responsibility of the customer unless the item is not as advertised or defective, and initial shipping is not refunded. Holiday orders placed Nov 1 to Dec 25 can be returned for a refund to the original payment method until Jan 31, 2027, or for a gift certificate or site credit until Feb 28, 2027. All custom orders are final sale, with no refunds or exchanges.","guarantee":"Unless otherwise noted, products are covered by the manufacturer's warranty only; any grievance with the performance or quality of a product should be addressed with the manufacturer directly.","tradeIn":"JGS trade-in program: choose clubs in the trade-in tool, print the shipping label and drop the clubs at a carrier depot; the trade-in value is paid as a JGS gift certificate emailed once the trade-in is complete, processed within 5 business days of receipt. A $9.99 shipping fee is deducted from the trade-in amount for trade-ins under $150; trade-ins of $150 or more get a free shipping label. Clubs with severe damage, bent shafts, dents, rust, excessive wear, missing weights, cracked heads or ripped grips, and counterfeit clubs, are rejected. Under the trade-in terms, a customer unsatisfied with an updated valuation may request the return of their clubs within 7 business days."},"niagara-golf-warehouse":{"checked":"Dec 12, 2026","returns":"Standard returns are requested within 30 days of delivery, unused, unhit and in original condition and packaging. Holiday orders placed Nov 15 to Dec 15 are eligible for return within 60 days of delivery. Demo and used clubs can be returned within 7 days of delivery for store credit, with no refund. The customer pays return shipping unless the item is defective or the store made an error, and original shipping is non-refundable.","tradeIn":"Trade-in program: get an instant online quote for your clubs, ship them free with a prepaid label emailed to you, and receive store credit that can be spent right away across the store. On arrival the clubs are inspected; if the grading does not match, a revised value is offered and the customer can accept it, dispute the grade, or have the clubs returned. Junior sets bought at the store also earn 50% of the original price back as credit toward the next size up under the Junior Half-Back Program.","fitting":"TrackMan custom club fitting offered: $49.99 CAD per club section (driver, fairway wood, irons and hybrids, wedges, or putter; 45 to 60 minutes each) and $89.99 CAD for a full bag session of about 2 hours; the fitting quote is held for 14 days. The session fee buys the session and the data; outdoor fitting fees are not rebated with a purchase."},"golf-vault":{"checked":"Dec 10, 2026","returns":"New products within 30 days of delivery, unused in original condition; demo, used and custom within 7 days for exchange or store credit; refund return shipping deducted starting at $15 CAD; exchange return shipping covered.","fitting":"Custom golf club fittings are offered in the store's indoor fitting studio using TrackMan 4 with Titleist RCT premium golf balls; any product purchased following a fitting session is eligible for a discount. No fitting fee is stated on the page."},"par-tee-golf":{"checked":"Dec 12, 2026","returns":"Standard returns are requested within 7 calendar days of receiving the order, and exchanges within 14 calendar days of receiving it. Items must be brand new and unused, with original packaging, tags, accessories and receipt. Sale items at 40 percent off or more are final sale. A restocking fee of 5 percent applies in Canada and 15 percent internationally; the customer pays return shipping and shipping charges are non-refundable. Holiday orders placed before Dec 24, 2026 can be returned within 14 days of delivery and exchanged within 21 days of delivery."},"cobra-puma-ca":{"checked":"Dec 12, 2026","returns":"Returns must be requested within 30 days of receipt, and once a return request has been submitted, all returns must be received by COBRA PUMA Golf within 60 days of the original purchase to receive a refund. All products must be returned in new and unused condition: used product will not be accepted and will be returned to sender; golf clubs must be un-hit and custom-built golf clubs cannot be returned; apparel and accessories must be unworn with tags still on, and footwear returned in its original box. COBRA PUMA Golf emails a prepaid FedEx return label; shipping costs are not refunded. Allow a minimum of 15 days for the return to be received and processed; the refund is issued to the original payment method within 30 days of receipt. No exchanges are performed; returns are processed as a refund and a replacement order is placed separately. Its FAQ page states a different window, returns received within 120 days of the original purchase.","guarantee":"Limited One-Year Warranty on golf clubs: COBRA PUMA Golf warrants its products for one year from the date of purchase, and no more than two years from the manufacturer's release date of the product, against defects in materials or workmanship; warranty claims are only valid on products purchased new and unused from an authorized COBRA PUMA Golf retailer or distributor, and normal wear and tear and third-party alterations are not covered. Apparel, footwear and accessories carry a 1-year warranty with a purchase receipt; footwear carries a 1 or 2 year waterproof warranty depending on the style.","priceMatch":"No competitor price match is stated. Price protection on its own prices: if the price of an item bought on cobragolf.ca or ca.pumagolf.com is lowered within 7 days of purchase, COBRA PUMA Golf will honour the new price and refund the difference."},"taylormade-ca":{"returns":"Return an item within 30 days of receipt if not satisfied. All returned items must be in new and unused condition; returns are not accepted for custom-built golf clubs, final sale items, online exclusives, personalized golf balls, trade-in orders, or personalized accessories. Footwear and apparel returns are accepted unwashed, unworn and undamaged. Returns are inspected before credit is issued and must include the original packing slip; a refund can be expected within 30 days of the return being received, in the original form of payment. Shipping costs for returned orders are not refunded or credited.","guarantee":"TaylorMade warrants to the original consumer that its golf clubs will be free from defects in materials and workmanship during normal and customary use for two (2) years from the original date of purchase, with proof of purchase. If a damaged or defective item is received from TaylorMade, it will be replaced at no additional cost.","tradeIn":"TaylorMade's published trade-in program terms state the Trade-In Program is not offered outside of the United States: trade-ins may only be made when purchasing on taylormadegolf.com and may only be sent from an address in the United States. No Canadian trade-in is offered in the terms read."},"mizuno-ca":{"checked":"Dec 12, 2026","returns":"A return merchandise authorization (RMA) is required for all returns, requested through the Mizuno Returns Portal. Returns may generally be initiated within 30 days of the product shipment date, and once initiated the item must be received within 2 weeks or the return is cancelled. Items must be new and unused, with the original packaging and tags. If Mizuno's shipping method is used, Mizuno provides a prepaid return label and deducts the $10 return label fee from the refund; shipping costs are non-refundable and restocking fees may apply. Refunds go to the original payment method and typically take up to 7 business days after the returned goods are received. Mizuno custom orders, including custom golf clubs, are not eligible for return or exchange; gift cards and special or limited release items are also non-returnable.","guarantee":"Certain Mizuno products identified by Mizuno Canada carry a limited warranty to the original purchaser: the product will be free from defects in workmanship and materials, under normal use, for the applicable warranty period beginning on the date of purchase; products not identified as carrying a limited warranty are sold as is. Mizuno's sole obligation is to replace the product with the same or a comparable product. Warranty service is obtained through the retailer or Mizuno Customer Support with dated proof of original purchase from Mizuno or an authorized retailer; repaired or replacement products are shipped to the customer at Mizuno's expense, with warranty work performed at Mizuno's Customer Support in Mississauga, Ontario."},"dunlop-sports-ca":{"checked":"Dec 12, 2026","returns":"New, unopened items can be returned within 30 days of delivery for a full refund of the returned items; shipping and handling fees will not be refunded. Returns are started in the returns portal with the order number and email; once the request is reviewed and approved, a prepaid return label is emailed, and items are returned in their original product packaging. If the return is the result of Dunlop's error, Dunlop Sports will compensate the return shipping. Custom-built and customized clubs are final sale and cannot be returned. Refunds are applied to the purchasing credit card within 5 to 10 business days of the return being accepted.","guarantee":"Cleveland Golf Canada Corp warrants its golf products to be free from defects in materials and workmanship for one year from the date of first retail sale if purchased from Cleveland Golf Canada Corp or a Cleveland Golf Canada Corp Authorized Reseller. The warranty does not apply to wear or damage from abnormal use, misuse, abuse, neglect or accident, or to products repaired or modified other than by Cleveland Golf Canada Corp; a club that has undergone normal modification such as re-shafting or re-gripping may be covered. At Cleveland Golf Canada Corp's option, defective products covered by the warranty will be repaired or replaced at no charge, returned through the authorized dealer from which they were purchased."},"titleist-ca":{"checked":"Dec 12, 2026","returns":"Return requests must be submitted within 30 days of the original purchase date. Golf balls are returned through the self-service returns portal; only special edition or stock golf balls are eligible, and personalized or customized golf balls are not eligible for return. For golf clubs, contact Customer Service within 30 days of receipt of the package; Titleist will not accept returns of custom spec clubs or stamped wedges. Golf gear and apparel are returned through the returns portal within 30 days, in new, unused and unaltered condition with all original labels and tags attached. All sales of personalized or custom products are final. Exchanges are not offered. Returned items are inspected; allow a minimum of 10 days for receipt and processing, and if approved, a refund within 60 days of Titleist's receipt of the returned products. Shipping and handling charges are not refundable.","guarantee":"Limited One-Year Warranty: Acushnet Company warrants its Titleist products for a period of one year from the date of purchase against defects in materials or workmanship; if a product fails for either reason, Acushnet will, at its option, repair it or replace it with an equivalent product at no charge. To claim, return the product to the place of purchase or any Titleist dealer with the original receipt and a written explanation of the defect, with a Return Authorization set up through a local golf shop; all parts of the product must be returned in original factory condition, and altering the club in any way voids the warranty. Tour-issued products are not covered under any warranty."},"greentee-golf-shop":{"checked":"Dec 12, 2026","returns":"Returns within 14 calendar days of receipt, brand new, unused and unwashed, with tags and packaging. A return label fee is deducted from the refund: $15 standard or $30 oversized; exchange labels are $30 standard or $60 oversized. Items at 40 percent off or more, demo items, custom items, technology and hygiene items are final sale. Product pages also state a 100% Authentic Guarantee."},"golf-stuff":{"checked":"Dec 12, 2026","tradeIn":"Trade-in guide: trade-ins usually earn a 25% bonus over Global Golf Guide valuations, assuming the clubs are evaluated in average or better condition. If you are not within driving distance of the store, email a list of what you would like to trade and Golf Stuff will email a prepaid shipping label; for trade-ins valued at less than $100, $10 is deducted to partially cover the cost of shipping. Only golf clubs and tech items listed in the Global Golf Guide or PGA Value Guide are accepted, all values in Canadian dollars; clubs must be in playable condition and free of defects or damage, and iron sets must be consecutively numbered. Once the clubs are received and inspected and approved, an e-gift card for the valued amount is emailed.","returns":"Return within 20 days in the same condition, with a copy of the receipt, for a refund of the original purchase price and shipping cost once the item is received; return shipping is paid by the store, to a maximum of one prepaid label per order. New items must be new, unopened and unused; custom clubs and shafts and personalized or logo balls are not returnable. Returns at 60 days or more are refunded to a gift card, and returns after more than 120 days are not accepted. Holiday purchases from Oct 1 to Dec 24 are returnable until Jan 24."},"capital-golf-exchange":{"checked":"Dec 12, 2026","tradeIn":"Trade-ins run through Capital Golf Exchange's own trade-in platform, SellMyClubs.com: enter your clubs, receive an offer, and choose cash or store credit toward your next club, shipping the clubs in or scheduling a local drop-off. Under the Risk-Free $20 Clubs program, a club bought from that program can be returned at any time for a $20 store credit toward a higher-value club, with no expiration on upgrades; the credit applies only to clubs originally purchased from the $20 Club program, and clubs must be returned within 30 days if exchanging for another $20 club.","returns":"Returns within 30 days for exchange or a full refund under the satisfaction guarantee. The customer is responsible for return shipping unless the store made an error. An item shown not to be authentic is refunded regardless of date, with evidence."},"golfballs-ca":{"checked":"Dec 12, 2026","returns":"If you are not happy, return your order within 21 days for a full refund. Call or email first for a return authorization number. Balls must be unused and in their original packaging, and return shipping is paid by the customer. Defective or damaged items can be returned within 21 days of delivery for a full refund or replacement, and prepaid return labels are provided for defective items; shipping charges are refunded only when the return is due to GolfBalls.ca's error or a defective product. Returns for condition dissatisfaction on graded used balls are evaluated case by case."},"axglo":{"checked":"Dec 12, 2026","returns":"Electric golf push carts are final sale and cannot be returned. Other items can be returned or exchanged within 30 days of the original purchase, unopened in the original packaging and new and unused, with the original receipt and a return authorization number; the customer pays the return cost unless the item is not as advertised or defective.","guarantee":"Axglo's electric push cart has a comprehensive 2-year warranty from the date of purchase covering manufacturing defects; it does not cover accidental damage or damage from abuse or misuse. Axglo lithium batteries are covered by a 2-year warranty. Warranty registration is available through the online warranty registration form after purchase."},"ernies-sports-experts":{"checked":"Dec 12, 2026","returns":"Product pages state hassle-free returns within 30 days of purchase. Per the store's FAQ: once the product is back in store the return is processed within 1 business day; if shipping a return back, in most cases a flat fee of $15 will be deducted from the return to cover the shipping costs of the return (oversized items determined case by case). Some items like underwear, socks, swimsuits and mouthguards are not returnable, and some items are final sale and not available for exchange. Online purchases can be returned in store.","priceMatch":"Product pages carry a Price Guarantee banner: \"The best price on the market, promised.\" No price match terms are stated."},"skytrak-ca":{"checked":"Dec 12, 2026","guarantee":"Consumer Limited Warranty (authorized U.S. and Canada units): SkyTrak warrants the hardware will be free from defects in workmanship and materials, under normal consumer (non-commercial) use, for the lesser of six (6) months from the original purchase date or a total of 50,000 shots taken on the product. At registration, within thirty (30) days of original purchase, an extended warranty upgrade may optionally be purchased. At SkyTrak's sole discretion the remedy is repair or replacement with a comparable product or part, or a refund of the purchase price if neither is reasonably available. To obtain warranty service, contact the SkyTrak customer service center for a return authorization code and return the unit shipping prepaid, with proof of the date of original purchase and the return authorization code; shipments without the code will be refused and returned at the customer's expense. Opening the SkyTrak case voids the warranty.","returns":"Hardware returns within 30 days of the original purchase, in the original packaging with all parts and no wear or damage. Returns not meeting those standards are subject to a 40 percent restocking fee, and a damaged launch monitor or projector is subject to a fee of up to 40 percent. The customer pays return shipping. Software and subscriptions are non-refundable; laptops and tablets are non-returnable; accessories and simulation services are not eligible for return."},"under-armour-ca":{"checked":"Dec 12, 2026","returns":"Returns and exchanges for items purchased from UnderArmour.ca, the UA app, or UA Brand House and Factory House stores are free within 60 days with proof of purchase. Items must be in their original condition: gear cannot be worn, used, washed, altered, or opened, must be returned with all original tags, and footwear must include the original shoe box in its original condition. A free shipping return label is printed at underarmour.ca/returnlabel and Canada returns ship via Purolator; online orders can also be returned or exchanged at any Brand House or Factory House location. Refunds are issued to the original method of payment; shipping is non-refundable. Holiday purchases from Nov 1 to Dec 31 are extended to 90 days. Returns take 10 to 14 business days to process. After 60 days, or without Under Armour proof of purchase, requests are reviewed case by case; without the original proof of purchase, an accepted return is valued at the last known selling price and refunded as an electronic UA Gift Card."},"ecco-ca":{"checked":"Dec 12, 2026","returns":"Online orders may be returned to ECCO Shoes Canada Inc. for a refund of the purchase price within 30 days, provided the item is unworn and all original packaging is intact; shipping and handling charges are not refundable. Items may be returned to any ECCO retail store in Canada for a refund if accompanied by a copy of the original invoice. ca.ecco.com can only accept returns of purchases made through its website; purchases made through a participating ECCO retailer or an ECCO retail store are returned to their original place of purchase. Holiday purchases from Oct 5 to Dec 31, 2026 are returnable through Jan 31, 2027. ECCO CLUB members who were signed in when ordering return free; other customers have a $10 return shipping fee plus tax deducted. In store returns are free within the return window.","guarantee":"ECCO's One-Year Limited Warranty applies solely to ECCO products purchased at ca.ecco.com or from authorized ECCO retailers, and is void if purchased from an unauthorized dealer. It covers stitching, all hardware (eyelets, hooks, buckles and ornaments), quality of leather (inconsistencies resulting in premature wear patterns), attachment of soles to the upper and of components of soles to one another, and durability of the outsole under normal wearing conditions. It does not cover material failure from excessive wear, unreasonable use, caustic chemicals, extreme heat or alterations, or leather not properly treated. ECCO evaluates the shoe (allow up to 2 weeks); if deemed defective, photos proving the shoes have been destroyed are required and a credit coupon is issued. ECCO does not offer repairs or refurbishment, and all ECCO warranty decisions are final."}};
 var TERM_FIELD_ORDER = [
   ["returns", "Returns:"],
   ["guarantee", "Guarantee:"],
@@ -1115,9 +1138,10 @@ var TERM_FIELD_ORDER = [
 var TERM_CARD_KEYS = ["returns", "guarantee", "priceMatch", "tradeIn", "fitting"];
 var TERM_FEATURED_KEYS = ["returns", "priceMatch"];
 /* Terms freshness (Dec 12, 2026): terms checked more than seven
-   days ago are stale. A stale checked date never prints unmarked:
-   the line carries the refresh queued mark and the retailer joins
-   TERMS_REFRESH_QUEUE for the next terms pass. */
+   days ago are recorded internally for the next terms check. That
+   internal record never renders: no process wording, queue wording
+   or stale mark reaches shopper text, aria, alt or title. The
+   checked date itself prints exactly as recorded. */
 var TERMS_REFRESH_QUEUE = [];
 function termsCheckedAgeDays(checked){
   var m = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}), (\d{4})$/
@@ -1133,7 +1157,7 @@ function termsStaleMark(checked, retailerName){
   if(retailerName && TERMS_REFRESH_QUEUE.indexOf(retailerName) === -1){
     TERMS_REFRESH_QUEUE.push(retailerName);
   }
-  return ' <span class="terms-stale" data-terms-stale="true">Terms refresh queued.</span>';
+  return "";
 }
 function termsBlockHTML(terms, keys, retailerName){
   if(!terms) return "";
@@ -1144,8 +1168,7 @@ function termsBlockHTML(terms, keys, retailerName){
   });
   if(!lines) return "";
   /* A retailer with no checked date of its own keeps the defaulted
-     Nov 30, 2026 date, marked stale and queued for the next terms
-     pass; no fresher date is invented for it. */
+     Nov 30, 2026 date; no fresher date is invented for it. */
   var checked = terms.checked || "Nov 30, 2026";
   return '<div class="terms">' + lines + '<p class="term-checked">Terms checked ' +
     esc(checked) + '.' + termsStaleMark(checked, retailerName) + '</p></div>';
@@ -1223,10 +1246,9 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product, headlineStal
   }
   /* Headline store terms in one line (Dec 12, 2026): shipping,
      returns and the checked date together, so the Buy box answers
-     delivered cost and returns without a scroll to the table. A
-     checked date over seven days old carries the refresh queued
-     mark; a store with no terms record states no checked date and
-     queues for its first terms read instead. */
+     delivered cost and returns without a scroll to the table. The
+     checked date prints as recorded, with no process wording; a
+     store with no terms record states no checked date. */
   var checked = terms.checked || (terms.returns || terms.priceMatch
     ? "Nov 30, 2026" : null);
   var shipLine = shortShippingText(retailerName);
@@ -1264,10 +1286,14 @@ var RETAILER_RETURNS_SHORT = {
   "ernies-sports-experts": "Returns: 30 days.",
   "ecco-ca": "Returns: 30 days.",
   "niagara-golf-warehouse": "Returns: 30 days.",
-  "par-tee-golf": "Returns: 7 days.",
+  "par-tee-golf": "Returns: 7 days from delivery.",
+  "globalgolf-ca": "Returns: 90 days, credit for preowned items and refund for new unused items.",
+  "golf-stuff": "Returns: 20 days. Return shipping paid by the store.",
+  "capital-golf-exchange": "Returns: 30 days.",
+  "skytrak-ca": "Returns: 30 days.",
   "greentee-golf-shop": "Returns: 14 days.",
   "costco": "Returns: no time limit stated.",
-  "axglo": "Returns: electric push carts are final sale."
+  "axglo": "Returns: electric push carts final sale, other items 30 days unopened."
 };
 function shortReturnsText(retailerName){
   var r = RETAILER_BY_NAME[retailerName];
@@ -1310,13 +1336,16 @@ function shortShippingText(retailer){
   if(clubFee && freeOver){
     return "Shipping " + clubFee[1] + ", free over " + freeOver[1];
   }
-  return first
+  var short = first
     .replace(/^Own pages state free shipping/i, "Free shipping")
     .replace(/^Free standard shipping/i, "Free shipping")
+    .replace(/^Free standard delivery/i, "Free delivery")
     .replace(/^Free shipping across Canada/i, "Free shipping")
     .replace(/, Canada (only|wide)$/i, "")
     .replace(/ in Canada and US$/i, "")
     .replace(/ with oversize limits$/i, "")
+    .replace(/^Free shipping on eligible Ship to Home orders over (\$[\d.]+)$/i,
+      "Free shipping over $1")
     .replace(/^Free shipping on orders of (\$[\d.]+) plus$/i,
       "Free shipping on $1+ orders")
     .replace(/^Free shipping on orders over (\$[\d.]+), .* or (\$[\d.]+) depending on product category$/i,
@@ -1327,6 +1356,38 @@ function shortShippingText(retailer){
       "Flat $1 home delivery")
     .replace(/^FedEx free at (\$[\d.]+) or more$/i,
       "Free shipping at $1+");
+  if(short.length <= 48) return short;
+  /* Over-length short lines (Dec 12, 2026): every rendered store row
+     line is 48 characters or fewer. Generic filler and qualifier
+     clauses come out, figures stay exactly as recorded, and the
+     full wording stays in the terms record and the fold under the
+     table. Lines already within the limit return above unchanged. */
+  short = short
+    .replace(/^Shipping calculated at checkout by .*$/i,
+      "Shipping calculated at checkout")
+    .replace(/^Free shipping on apparel and accessories over (\$[\d.]+), golf clubs over (\$[\d.]+) and golf bags over (\$[\d.]+)$/i,
+      "Free ship: $1 apparel, $2 clubs, $3 bags")
+    .replace(/\bon orders of (\$[\d.]+) or more\b/i, "on $1+ orders")
+    .replace(/\bon orders (\$[\d.]+) and over\b/i, "on $1+ orders")
+    .replace(/\bon orders over (\$[\d.]+)\b/i, "over $1")
+    .replace(/\bon all orders ([A-Z][a-z]{2} \d+) to ([A-Z][a-z]{2} \d+, \d{4})$/i,
+      "all orders $1-$2")
+    .replace(/\s+with [A-Za-z]+ selected$/i, "")
+    .replace(/, some exclusions$/i, "")
+    .replace(/\s+for account holders$/i, ", account holders")
+    .replace(/\s+after (?:coupons|discounts)\b.*$/i, "")
+    .replace(/\s+before taxes?(?: in Canada)?$/i, "");
+  if(short.length <= 48) return short;
+  /* Last resort for a future wording none of the forms above catch:
+     trailing clauses come off until the row line fits. The fold
+     still carries the full recorded wording. */
+  while(short.length > 48 && short.indexOf(",") !== -1){
+    short = short.replace(/,[^,]*$/, "");
+  }
+  if(short.length > 48){
+    short = short.replace(/\s+(?:with|for|after|before|in|on)\s+.*$/i, "");
+  }
+  return short;
 }
 function rowTermsLineText(retailer){
   return shortShippingText(retailer);
@@ -1427,7 +1488,7 @@ function tileHTML(p, roundSaves, useFlag){
   h += '<a class="panel-link" href="' + pathFor("product", p.skuId) + '" aria-label="View ' +
     esc(productTitle(p.brand, p.model)) + '">';
   if(photoIsClean(p)){
-    h += '<span class="tile-photo" data-photo-fill="cover"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
+    h += '<span class="tile-photo" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
       esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>';
   }
   h += panelHTML(p) + '</a>';
@@ -1893,7 +1954,7 @@ function scorecardHTML(){
     var p = e.product;
     h += '<a class="r-row' + (idx > 0 ? ' bt' : '') + '" ' + grid + ' href="' + pathFor("product", p.skuId) + '" aria-label="View ' + esc(productTitle(p.brand, p.model)) + '">';
     if(photoIsClean(p)){
-      h += '<div class="r-first has-photo"><span class="sc-thumb" data-photo-fill="cover"><img src="' + esc(p.photo.imageUrl) + '" alt="' + esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>' +
+      h += '<div class="r-first has-photo"><span class="sc-thumb" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' + esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>' +
         '<span class="r-text"><span class="pname">' + esc(productTitle(p.brand, p.model)) + '</span>' +
         '<span class="psub">' + esc(p.subcategory) + ' · ' + esc(p.generation) + '</span></span></div>';
     } else {
@@ -3569,12 +3630,42 @@ function shippingEntryFor(p, retailer){
   }
   return SHIPPING_TABLE[retailer] || null;
 }
+var DELIVERED_TODAY = null;
+function deliveredToday(){
+  if(DELIVERED_TODAY == null) DELIVERED_TODAY = torontoDateDaysAgo(0);
+  return DELIVERED_TODAY;
+}
+function shippingThresholdFor(entry, p){
+  if(!entry) return null;
+  if(entry.freeOver != null) return entry.freeOver;
+  if(entry.freeOverByCategory && p && p.category &&
+     entry.freeOverByCategory[p.category] != null){
+    return entry.freeOverByCategory[p.category];
+  }
+  return null;
+}
 function deliveredFor(p, retailer, price){
   if(price == null || !retailer) return null;
   var entry = shippingEntryFor(p, retailer);
   if(!entry) return null;
   if(entry.included) return { amount:price, free:true };
-  if(entry.freeOver != null && price >= entry.freeOver) return { amount:price, free:true };
+  if(entry.freeAllFrom && entry.freeAllThrough){
+    var today = deliveredToday();
+    if(today >= entry.freeAllFrom && today <= entry.freeAllThrough){
+      return { amount:price, free:true };
+    }
+    return null;
+  }
+  var threshold = shippingThresholdFor(entry, p);
+  if(threshold != null && price >= threshold) return { amount:price, free:true };
+  if(entry.feeTiers){
+    for(var i = 0; i < entry.feeTiers.length; i++){
+      if(price < entry.feeTiers[i][0]){
+        return { amount:Math.round((price + entry.feeTiers[i][1]) * 100) / 100, free:false };
+      }
+    }
+    return null;
+  }
   if(entry.fee != null) return { amount:Math.round((price + entry.fee) * 100) / 100, free:false };
   return null;
 }
@@ -3591,8 +3682,9 @@ function deliveredText(d){
    category) cannot be worked out from the terms stated. */
 function deliveredReasonText(p, retailer, price){
   var entry = shippingEntryFor(p, retailer);
-  if(entry && entry.freeOver != null && price != null &&
-     price < entry.freeOver && entry.fee == null){
+  var threshold = shippingThresholdFor(entry, p);
+  if(entry && threshold != null && price != null &&
+     price < threshold && entry.fee == null && !entry.feeTiers){
     return 'Delivered: fee under the free shipping threshold is not stated';
   }
   var m = RETAILER_BY_NAME[retailer];
@@ -3865,22 +3957,30 @@ function priceHistoryHTML(p, storeRows){
      store and its date; a tie goes to the earliest read in the record. */
   var lowest = priced[0];
   priced.forEach(function(r){ if(cents(r.priceCad) < cents(lowest.priceCad)) lowest = r; });
-  /* Summary states only the low's first and latest read dates
-     (Dec 12, 2026): its price and store already stand in the
-     answer, the price box and Prices by store above, and never
+  /* Summary states dates only (Dec 12, 2026): the recorded low's
+     first and latest read dates, then the price history's first
+     and latest check dates. Its price and store already stand in
+     the answer, the price box and Prices by store above, and never
      repeat here. The full form stays in the chart description. */
   var lowDates = (byStore[lowest.retailer] || []).filter(function(r){
     return cents(r.priceCad) === cents(lowest.priceCad);
   }).map(function(r){ return r.readDate; }).sort();
   var lowFirst = lowDates[0] || lowest.readDate;
   var lowLatest = lowDates[lowDates.length - 1] || lowest.readDate;
+  var checkDates = p.reads.map(function(r){ return r.readDate; })
+    .filter(isRealDate).sort();
+  var historyFirst = checkDates[0] || lowFirst;
+  var historyLatest = checkDates[checkDates.length - 1] || lowLatest;
   var h = '<h3 class="history-head">Summary</h3><ul class="ph-list">';
-  h += '<li><span class="ph-k">Lowest price we have ever recorded</span>' +
-    '<span class="ph-v ph-summary-dates">' +
+  h += '<li><span class="ph-v ph-summary-dates">' +
     (lowFirst === lowLatest
-      ? "Read " + fmtDate(lowFirst) + "."
-      : "First read " + fmtDate(lowFirst) +
-        ", latest read " + fmtDate(lowLatest) + ".") +
+      ? "Recorded low read " + fmtDate(lowFirst) + ". "
+      : "Recorded low first read " + fmtDate(lowFirst) +
+        ", latest read " + fmtDate(lowLatest) + ". ") +
+    (historyFirst === historyLatest
+      ? "Price history " + fmtDate(historyFirst) + "."
+      : "Price history " + fmtDate(historyFirst) + " to " +
+        fmtDate(historyLatest) + ".") +
     "</span></li>";
   h += "</ul>";
   var detail = '<h3 class="history-head">Recorded prices</h3>' +
@@ -4012,6 +4112,91 @@ function featureSourceLine(p){
   }
   return line + " " + joined + " lines are as stated by those stores.";
 }
+/* Clean labelled facts (Dec 12, 2026): every rendered feature fact
+   reads as a complete labelled fact, never a lowercase fragment.
+   The recorded wording keeps its meaning; rendering capitalizes
+   and punctuates it and adds a plain label where the fact form
+   supports one, Set makeup, Variants, Forging, Face channels and
+   their kin. Sources never mix in one facts block: a fact naming
+   a retailer other than the stated facts source stands in its own
+   block labelled with every retailer it names, and the count line
+   splits the counts by source honestly. */
+function factRetailersNamed(text){
+  var lower = String(text || "").toLowerCase();
+  var hits = [];
+  RETAILERS.forEach(function(r){
+    var name = r.name.toLowerCase();
+    var at = lower.indexOf(name);
+    while(at !== -1){
+      hits.push({ name:r.name, at:at, end:at + name.length });
+      at = lower.indexOf(name, at + name.length);
+    }
+  });
+  hits.sort(function(a, b){
+    return a.at !== b.at ? a.at - b.at : b.end - a.end;
+  });
+  var kept = [];
+  hits.forEach(function(hit){
+    var overlaps = kept.some(function(k){
+      return hit.at < k.end && k.at < hit.end;
+    });
+    if(!overlaps && kept.every(function(k){ return k.name !== hit.name; })){
+      kept.push(hit);
+    }
+  });
+  return kept.map(function(k){ return k.name; });
+}
+function cleanFactText(item){
+  var t = String(item == null ? "" : item).trim()
+    .replace(/\s+/g, " ").replace(/,([A-Za-z])/g, ", $1");
+  var m;
+  if((m = t.match(/^(.*?), set makeup (.+)$/i))){
+    t = m[1] + ". Set makeup: " + m[2];
+  } else if((m = t.match(/^set makeup (.+)$/i))){
+    t = "Set makeup: " + m[1];
+  } else if((m = t.match(/^variants listed at (.+?) are (.+)$/i))){
+    t = "Variants at " + m[1] + ": " + m[2];
+  } else if((m = t.match(/^(.+?) variants listed available at (.+)$/i))){
+    t = "Variants at " + m[2] + ": " + m[1];
+  } else if((m = t.match(/^colours listed available at (.+?) are (.+)$/i))){
+    t = "Colours at " + m[1] + ": " + m[2];
+  } else if((m = t.match(/^colour stated as (.+)$/i))){
+    t = "Colour: " + m[1];
+  } else if((m = t.match(/^tour variant listed available at (.+)$/i))){
+    t = "Variant at " + m[1] + ": Tour";
+  } else if((m = t.match(/^brand page only, (.+?): (.+)$/i))){
+    t = "Brand page (" + m[1] + "): " + m[2];
+  } else if((m = t.match(/^in the box are (.+)$/i))){
+    t = "In the box: " + m[1];
+  } else if(/condensed forging/i.test(t)){
+    t = "Forging: " + t;
+  } else if(/milled channels on the back of the face/i.test(t)){
+    t = "Face channels: " + t;
+  } else if(/^tour v\.t\. sole$/i.test(t)){
+    t = "Sole: Tour V.T. Sole";
+  } else if((m = t.match(/^(lofts|lengths|weight|body weight|strap weight|top dimensions) (.+)$/i))){
+    t = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() +
+      ": " + m[2];
+  } else if((m = t.match(/^(palm|back) (\d.*)$/i))){
+    t = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() +
+      ": " + m[2];
+  } else if(/^(right hand and left hand|left hand and right hand)$/i.test(t)){
+    t = "Hand: " + t.toLowerCase();
+  } else if((m = t.match(/^(.+?) compatibility$/i))){
+    t = "Compatibility: " + m[1];
+  }
+  if(/^[a-z]/.test(t) && !/^i[-A-Z]/.test(t)){
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  if(t && !/[.!?]$/.test(t)) t += ".";
+  return t;
+}
+function factItemHTML(entry){
+  var text = cleanFactText(entry.text);
+  if(entry.kind === "notIncluded") text = "Not included: " + text;
+  return "<li>" + esc(text) + "</li>";
+}
+
 var LAST_PRODUCT_ANSWER = null;
 function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDeliveredCad, splitPending){
   /* Plain text, fixed forms. The sentence names the same headline
@@ -4294,6 +4479,7 @@ function relatedPicks(p){
      strict pool itself holds fewer than four, and no cross
      category or genuinely different subcategory fill ever stands
      in its place. */
+  var sourcePrice = p.headlinePriceCad;
   var pool = (RELATED_BY_CATEGORY[p.category] || []).filter(eligible);
   var sameAll = pool.filter(function(c){
     return c.brand === p.brand;
@@ -4301,18 +4487,24 @@ function relatedPicks(p){
   var nearbyAll = pool.filter(function(c){
     return c.brand !== p.brand;
   }).sort(rank);
-  /* The block holds up to four tiles: two same brand tiles under
-     More Brand are preferred, then nearby prices from other
-     brands in the strict pool fill the rest of the block. The
-     two tile same brand cap relaxes only when the other brand
-     pool cannot fill the block: nearby has already taken every
-     other brand candidate it can when the block still runs
-     short, so the next same brand tiles in price rank fill the
-     remaining places instead of leaving the block short. The
+  /* The block holds up to four tiles. Same brand tiles under More
+     Brand lead: three when at least three same brand candidates
+     in the strict pool sit inside the price band, so a current
+     same brand line never pushes another current same brand set
+     out of the block, and two otherwise. Nearby prices from other
+     brands in the strict pool fill the rest. The same brand cap
+     relaxes further only when the other brand pool cannot fill
+     the block, so the next same brand tiles in price rank fill
+     the remaining places instead of leaving the block short. The
      block therefore fills four whenever the strict pool holds
      four, and stands short only when the strict pool holds
      fewer. Inside each group the price rank decides. */
-  var same = sameAll.slice(0, 2);
+  var sameInBand = sameAll.filter(function(c){
+    if(sourcePrice == null || sourcePrice <= 0) return true;
+    var ratio = c.headlinePriceCad / sourcePrice;
+    return ratio >= 0.4 && ratio <= 2.5;
+  }).length;
+  var same = sameAll.slice(0, sameInBand >= 3 ? 3 : 2);
   var nearby = nearbyAll.slice(0, 4 - same.length);
   var shortBy = 4 - same.length - nearby.length;
   if(shortBy > 0){
@@ -4342,7 +4534,7 @@ function relatedTileHTML(source, target){
   return '<a class="related-tile" href="' + pathFor("product", target.skuId) +
     '" data-related-source="' + esc(source.skuId) +
     '" data-related-target="' + esc(target.skuId) + '">' +
-    '<span class="related-photo" data-photo-fill="cover"><img src="' + esc(target.photo.imageUrl) +
+    '<span class="related-photo" data-photo-fill="contain"><img src="' + esc(target.photo.imageUrl) +
     '" alt="' + esc(productTitle(target.brand, target.model)) + '" loading="lazy"></span>' +
     '<span class="related-name">' + esc(relatedAnchorText(source, target)) + '</span>' +
     '<span class="related-meta">' + esc(meta) + '</span>' + saves + '</a>';
@@ -4371,7 +4563,8 @@ function scorecardLineHTML(p){
   });
   if(!entry) return "";
   return '<p class="scorecard-line">This product is on <a href="' +
-    pathFor("home") + '#scorecard">The Scorecard</a>.</p>';
+    pathFor("home") + '#scorecard">The Scorecard</a>, where the gap ' +
+    'between stores is ' + moneyWhole(entry.spread) + '.</p>';
 }
 function productHTML(skuId){
   var p = BY_SKU[skuId];
@@ -4391,7 +4584,7 @@ function productHTML(skuId){
   h += '<div class="product-photo-wrap">';
   if(p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
   if(photoIsClean(p)){
-    h += '<div class="product-photo" data-photo-fill="cover"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
+    h += '<div class="product-photo" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
       esc(productTitle(p.brand, p.model)) + '"><p class="cap">Photo: ' + esc(p.photo.retailer) +
       ', read ' + fmtDate(p.photo.photoDate) + '.</p></div>';
   }
@@ -4840,60 +5033,141 @@ function productHTML(skuId){
     var includedItems = (p.details.included || []).filter(featureHasContent);
     var notStatedItems = splitNotStatedItems(p.details.notStated, false);
     var decisionLine = membershipDecisionLine(includedItems, notStatedItems);
-    /* Top stated facts stand visible (Dec 12, 2026), up to four;
-       the count line alone never stands in for the facts. The
-       rest, and any not included card, fold behind full
-       specifications. A short fact list still leaves its last
-       fact in the fold, so the specifications fold stands
-       whenever two or more facts are stated and no not included
-       card already fills it. */
-    var visibleCount = Math.min(4, includedItems.length);
-    if(!featureHasContent(p.details.notIncluded) &&
-      includedItems.length >= 2 && visibleCount >= includedItems.length){
-      visibleCount = includedItems.length - 1;
+    /* Top stated facts stand visible (Dec 12, 2026), up to four
+       in their own card outside any fold; the count line alone
+       never stands in for the facts, so a page with stated facts
+       always shows at least its top facts without a tap. The
+       visible card draws on one source only: the stated source
+       when it holds facts, otherwise the first other source
+       group under its own label, capped at four with its
+       remainder folded under that same label. Facts naming
+       another retailer otherwise stand in their own labelled
+       source block inside full specifications, never mixed
+       under the stated source. The rest, and any not included
+       card, fold behind full specifications. A short fact list
+       still leaves its last fact in the fold, so the
+       specifications fold stands whenever two or more facts are
+       stated and no other card already fills it. */
+    var primaryIncluded = [];
+    var otherFactGroups = [];
+    function addOtherFact(names, text, kind){
+      var key = names.join("|");
+      var group = null;
+      otherFactGroups.forEach(function(g){ if(g.key === key) group = g; });
+      if(!group){
+        group = { key:key, names:names, items:[] };
+        otherFactGroups.push(group);
+      }
+      group.items.push({ text:text, kind:kind });
     }
-    var visibleFacts = includedItems.slice(0, visibleCount);
-    var restFacts = includedItems.slice(visibleCount);
+    includedItems.forEach(function(item){
+      var named = factRetailersNamed(item);
+      var others = named.filter(function(n){
+        return n !== p.details.sourceRetailer;
+      });
+      if(others.length) addOtherFact(named, item, "included");
+      else primaryIncluded.push(item);
+    });
+    var primaryNotIncluded = "";
+    if(featureHasContent(p.details.notIncluded)){
+      var niNamed = factRetailersNamed(p.details.notIncluded);
+      var niOthers = niNamed.filter(function(n){
+        return n !== p.details.sourceRetailer;
+      });
+      if(niOthers.length){
+        addOtherFact(niNamed, p.details.notIncluded, "notIncluded");
+      } else {
+        primaryNotIncluded = p.details.notIncluded;
+      }
+    }
+    var visibleCount = Math.min(4, primaryIncluded.length);
+    if(!primaryNotIncluded && !otherFactGroups.length &&
+      primaryIncluded.length >= 2 &&
+      visibleCount >= primaryIncluded.length){
+      visibleCount = primaryIncluded.length - 1;
+    }
+    var visibleFacts = primaryIncluded.slice(0, visibleCount);
+    var restFacts = primaryIncluded.slice(visibleCount);
+    var visibleNotIncluded = !visibleFacts.length && !!primaryNotIncluded;
+    var visibleOtherGroup = (!visibleFacts.length &&
+      !visibleNotIncluded && otherFactGroups.length)
+      ? otherFactGroups[0] : null;
+    var visibleOtherItems = visibleOtherGroup
+      ? visibleOtherGroup.items.slice(0, 4) : [];
     var featureCards = "";
     if(restFacts.length){
       featureCards += '<div class="read-card"><p class="rname">INCLUDED</p><ul class="feat-list">' +
-        restFacts.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
+        restFacts.map(function(item){
+          return factItemHTML({ text:item, kind:"included" });
+        }).join("") +
         '</ul></div>';
     }
-    var visibleNotIncluded = !visibleFacts.length &&
-      featureHasContent(p.details.notIncluded);
-    if(featureHasContent(p.details.notIncluded) && !visibleNotIncluded){
+    if(primaryNotIncluded && !visibleNotIncluded){
       featureCards += '<div class="read-card"><p class="rname">NOT INCLUDED</p>' +
-        '<p class="feat-text">' + esc(p.details.notIncluded) + '</p></div>';
+        '<p class="feat-text">' + esc(cleanFactText(primaryNotIncluded)) + '</p></div>';
     }
+    otherFactGroups.forEach(function(group){
+      var cardItems = group === visibleOtherGroup
+        ? group.items.slice(visibleOtherItems.length) : group.items;
+      if(!cardItems.length) return;
+      featureCards += '<div class="read-card"><p class="rname">STATED BY ' +
+        esc(group.names.join(" and ").toUpperCase()) +
+        '</p><ul class="feat-list">' +
+        cardItems.map(factItemHTML).join("") + '</ul></div>';
+    });
     if(featureCards || notStatedItems.length || visibleFacts.length ||
-      visibleNotIncluded){
+      visibleNotIncluded || visibleOtherGroup){
       var dsrc = esc(featureSourceLine(p));
-      /* The visible line counts the stated facts, the included lines
-         plus a stated not included card, and names the source. The
-         cards and the full source line sit inside the fold. */
-      var factCount = includedItems.length +
-        (featureHasContent(p.details.notIncluded) ? 1 : 0);
+      /* The visible line counts the stated facts split by source:
+         the stated source count with its read date, then each
+         other source block count under its own retailer names. */
+      var primaryCount = primaryIncluded.length +
+        (primaryNotIncluded ? 1 : 0);
+      var countParts = [];
+      if(primaryCount > 0){
+        countParts.push(primaryCount +
+          (primaryCount === 1 ? " stated fact from " : " stated facts from ") +
+          p.details.sourceRetailer +
+          (fmtDate(p.details.sourceDate)
+            ? ", read " + fmtDate(p.details.sourceDate) : ""));
+      }
+      otherFactGroups.forEach(function(group){
+        countParts.push(group.items.length +
+          (group.items.length === 1
+            ? " stated fact from " : " stated facts from ") +
+          group.names.join(" and "));
+      });
       h += '<section class="block" aria-label="Features">' +
         sectionHead("Features", "As stated on the retailer page.");
-      if(factCount > 0){
-        var factLine = factCount + (factCount === 1 ? " stated fact from " : " stated facts from ") +
-          p.details.sourceRetailer +
-          (fmtDate(p.details.sourceDate) ? ", read " + fmtDate(p.details.sourceDate) : "") + ".";
+      if(countParts.length){
+        var factLine = countParts[0] +
+          (countParts.length > 1
+            ? ", plus " + countParts.slice(1).join(" and ") : "") + ".";
         h += '<p class="fold-note">' + esc(factLine) + '</p>';
       }
       if(decisionLine){
         h += '<p class="fold-note decision-line">' + esc(decisionLine) + '</p>';
       }
       if(visibleFacts.length){
-        h += '<ul class="feat-list feat-visible" data-visible-facts="' +
+        h += '<div class="read-card feat-visible-card">' +
+          '<p class="rname">INCLUDED</p>' +
+          '<ul class="feat-list feat-visible" data-visible-facts="' +
           visibleFacts.length + '">' +
           visibleFacts.map(function(item){
-            return '<li>' + esc(item) + '</li>';
-          }).join("") + '</ul>';
+            return factItemHTML({ text:item, kind:"included" });
+          }).join("") + '</ul></div>';
       } else if(visibleNotIncluded){
-        h += '<ul class="feat-list feat-visible" data-visible-facts="1">' +
-          '<li>Not included: ' + esc(p.details.notIncluded) + '</li></ul>';
+        h += '<div class="read-card feat-visible-card">' +
+          '<ul class="feat-list feat-visible" data-visible-facts="1">' +
+          factItemHTML({ text:primaryNotIncluded, kind:"notIncluded" }) +
+          '</ul></div>';
+      } else if(visibleOtherGroup){
+        h += '<div class="read-card feat-visible-card">' +
+          '<p class="rname">STATED BY ' +
+          esc(visibleOtherGroup.names.join(" and ").toUpperCase()) +
+          '</p><ul class="feat-list feat-visible" data-visible-facts="' +
+          visibleOtherItems.length + '">' +
+          visibleOtherItems.map(factItemHTML).join("") + '</ul></div>';
       }
       if(featureCards){
         h += foldHTML("See full specifications",
@@ -5418,7 +5692,7 @@ function comingSoonHTML(){
   if(!COMING_SOON || !COMING_SOON.length) return "";
   var cards = COMING_SOON.map(function(r){
     var photo = (r.photoUrl && !PHOTO_BADGE_WORDING.test(r.photoUrl))
-      ? '<div class="cs-photo" data-photo-fill="cover"><img src="' + esc(r.photoUrl) + '" alt="' +
+      ? '<div class="cs-photo" data-photo-fill="contain"><img src="' + esc(r.photoUrl) + '" alt="' +
         esc(r.name) + '" loading="lazy"></div>' +
         '<p class="cs-photo-cap">Photo: ' + esc(r.photoRetailer) + ', read ' +
         fmtDate(r.photoDate) + '.</p>'

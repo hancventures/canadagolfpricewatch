@@ -132,7 +132,17 @@ const CHECKED_CLASSES = [
   "related generation unproven",
   "terms stale unmarked",
   "terms checked date defaulted",
-  "photo badge wording"
+  "photo badge wording",
+  /* Process, mixed source and photo edge pass (Dec 12, 2026):
+     internal queue wording never stands in shopper visible
+     copy, a visible feature fact never names a retailer other
+     than the stated facts source, and product photos never
+     clip their edges under object-fit cover. Related
+     generation mismatch and unproven above are strengthened
+     in the same pass to the strict symmetric form. */
+  "process wording shopper visible",
+  "mixed feature source",
+  "photo edge clip"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -297,13 +307,164 @@ function photoFrameFaultReason(css) {
   return null;
 }
 
+/* Process wording shopper visible (Dec 12, 2026): internal
+   queue language is process, not shopper copy. "Terms refresh
+   queued.", any refresh queued or queued wording, and any
+   other queue wording (recheck queue, in the queue, queued
+   for refresh) faults wherever a shopper can see it without
+   opening a fold, summaries and accessible labels included.
+   The honest stale marker the page may print is stale wording
+   with its checked date, never the queue behind it. Returns
+   the matched phrases in order, longest form first so the
+   example names the full wording. */
+function processWordingMatches(text) {
+  const t = String(text || "");
+  const patterns = [
+    /\bterms refresh queued\b/i,
+    /\brefresh queued\b/i,
+    /\bqueued\b/i,
+    /\bqueueing\b/i,
+    /\bqueue\b/i
+  ];
+  const spans = [];
+  patterns.forEach(re => {
+    const g = new RegExp(re.source, "gi");
+    let m;
+    while ((m = g.exec(t))) {
+      const span = [m.index, m.index + m[0].length, m[0]];
+      if (!spans.some(x => span[0] < x[1] && x[0] < span[1]))
+        spans.push(span);
+    }
+  });
+  return spans.sort((a, b) => a[0] - b[0]).map(x => x[2]);
+}
+
+/* Mixed feature source (Dec 12, 2026): the visible stated
+   facts line attributes every visible fact to one retailer,
+   so a visible fact naming a different retailer is mixed
+   source however fully the folded source line discloses it,
+   and the facts block sources must agree with each other and
+   with the record. Retailer names match longest first with
+   the matched span masked, so Just Golf Stuff is never also
+   read as a second store inside its own name. */
+function retailerNamesInText(text, retailerNames) {
+  let hay = String(text || "").toLowerCase();
+  const found = [];
+  (retailerNames || []).slice()
+    .sort((a, b) => b.length - a.length).forEach(name => {
+      const needle = String(name || "").toLowerCase();
+      if (!needle) return;
+      let at = hay.indexOf(needle);
+      while (at !== -1) {
+        const before = at === 0 ? "" : hay[at - 1];
+        const after = hay[at + needle.length] || "";
+        if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) {
+          found.push(name);
+          hay = hay.slice(0, at) +
+            " ".repeat(needle.length) + hay.slice(at + needle.length);
+          break;
+        }
+        at = hay.indexOf(needle, at + 1);
+      }
+    });
+  return found;
+}
+function statedFactsSourceOf(text) {
+  const m = /\bstated facts? from (.+?)(?:, read\b|\.\s*$|\.$)/i
+    .exec(String(text || "").trim());
+  return m ? m[1].trim() : null;
+}
+function featureSourceLeadOf(text, retailerNames) {
+  const t = String(text || "").trim();
+  return (retailerNames || []).slice()
+    .sort((a, b) => b.length - a.length)
+    .find(name => t.toLowerCase().startsWith(String(name).toLowerCase())) || null;
+}
+
+/* Photo edge clip (Dec 12, 2026): object-fit cover crops the
+   photo edges to fill its frame, so a club head or shoe toe
+   at the edge of the retailer photo is cut off on the page.
+   Every product photo surface, the product page photo, the
+   related tile photo, the shop tile photo, the Scorecard
+   thumb and the Coming Soon photo, must stand object-fit
+   contain with padding on the frame or the image, so the
+   whole photo shows with breathing room. Cover faults even
+   with padding, contain without padding faults, and a
+   surface present in the CSS with no contain sizing faults.
+   A surface absent from the CSS entirely is not rendered
+   and does not fault. The hero image is not a product photo
+   and is not held here. Padding on the product photo frame
+   stays inside the tight bound the photo frame mostly empty
+   class already holds. */
+const PHOTO_EDGE_SURFACES = [
+  ["product-photo", ".product-photo", ".product-photo img"],
+  ["related-photo", ".related-photo", ".related-photo img"],
+  ["tile-photo", ".tile-photo", ".tile-photo img"],
+  ["scorecard thumb", ".scorecard .sc-thumb", ".scorecard .sc-thumb img"],
+  ["cs-photo", ".cs-photo", ".cs-photo img"]
+];
+function photoEdgeClipFaults(css) {
+  const clean = String(css || "").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = [];
+  for (const m of clean.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+    rules.push([m[1].split(",").map(x => x.trim()), m[2]]);
+  const reasons = [];
+  for (const [label, frameSel, imgSel] of PHOTO_EDGE_SURFACES) {
+    const frameRules = rules.filter(r => r[0].includes(frameSel))
+      .map(r => r[1]);
+    const imgRules = rules.filter(r => r[0].includes(imgSel))
+      .map(r => r[1]);
+    if (!frameRules.length && !imgRules.length) continue;
+    const fits = imgRules.flatMap(rule =>
+      [...rule.matchAll(/(?:^|;)\s*object-fit\s*:\s*([a-z-]+)/g)]
+        .map(m => m[1]));
+    const padValues = frameRules.concat(imgRules).flatMap(rule =>
+      [...rule.matchAll(/(?:^|;)\s*padding(?:-(?:top|right|bottom|left))?\s*:\s*([^;]+)/g)]
+        .flatMap(m => m[1].trim().split(/\s+/)));
+    const hasPadding = padValues.some(v => {
+      const vm = /^([\d.]+)(px|rem|em|%)?$/.exec(v);
+      return vm && Number(vm[1]) > 0;
+    });
+    if (fits.includes("cover"))
+      reasons.push(label + " img object-fit cover clips the photo " +
+        "edges, require object-fit contain plus padding");
+    else if (!fits.includes("contain"))
+      reasons.push(label + " img has no object-fit contain sizing, " +
+        "require object-fit contain plus padding");
+    else if (!hasPadding)
+      reasons.push(label + " img object-fit contain with no frame " +
+        "or image padding, require contain plus padding");
+  }
+  return reasons;
+}
+
+/* Related generation, strict symmetric form (Dec 12, 2026):
+   generation proof is exact. Both sides stated Current or
+   Prior and different is a mismatch. Exactly one side stated
+   is unproven whichever side carries the tag, and a year or
+   other generation wording is unstated, never proof. Both
+   unstated may pair. A Current tile beside a Current host,
+   the ZXiR HL beside the ZXi5 form, passes and stays. */
+function relatedGenerationFault(host, tile) {
+  const hostGen = relatedGenerationOf(host);
+  const tileGen = relatedGenerationOf(tile);
+  if (hostGen && tileGen)
+    return hostGen === tileGen ? null : "mismatch";
+  if (hostGen || tileGen) return "unproven";
+  return null;
+}
+
 /* Synthetic negative proofs for the classes above, run with
    node rendered-lint.js --self-test. Each case states the
    verdict it must produce: an avoidable short faults, a strict
    short passes, an empty contain frame faults, the approved
    cover crop fill in a tight frame passes, Complete Set beside
    Package Set is not cross subcategory, and a genuinely
-   different subcategory still faults when avoidable. */
+   different subcategory still faults when avoidable, queue
+   wording faults in shopper copy, a visible fact naming
+   another retailer is mixed source, cover faults photo edge
+   clip on every surface while contain plus padding passes,
+   and related generation holds its strict symmetric form. */
 function selfTest() {
   const cand = (skuId, over) => Object.assign({
     skuId, category: "Gloves", subcategory: "Golf Gloves",
@@ -363,7 +524,65 @@ function selfTest() {
       crossSubcategoryTileFault("Complete Set", "Iron Set", true) &&
       crossSubcategoryTileFault("Golf Gloves", "Shoes", true)],
     ["different subcategory unavoidable passes",
-      !crossSubcategoryTileFault("Complete Set", "Iron Set", false)]
+      !crossSubcategoryTileFault("Complete Set", "Iron Set", false)],
+    ["terms refresh queued faults as process wording",
+      processWordingMatches("Golf Town terms checked Nov 30, 2026. " +
+        "Terms refresh queued.").join("|") === "Terms refresh queued"],
+    ["refresh queued and queued fault as process wording",
+      processWordingMatches("Refresh queued").length === 1 &&
+      processWordingMatches("recheck queued for the next run").length === 1],
+    ["internal queue wording faults",
+      processWordingMatches("in the recheck queue").length === 1 &&
+      processWordingMatches("queued for refresh").length === 1],
+    ["stale checked date without queue wording passes",
+      processWordingMatches("Golf Town terms checked Nov 30, 2026. " +
+        "Stale.").length === 0],
+    ["visible fact naming another retailer is mixed source",
+      retailerNamesInText(
+        "variants listed at Just Golf Stuff are right hand Regular",
+        ["Golf Town", "Just Golf Stuff", "Golf Stuff"])
+        .join("|") === "Just Golf Stuff"],
+    ["facts block source lines parse to their retailers",
+      statedFactsSourceOf("9 stated facts from Golf Town, read Dec 10, 2026.") ===
+        "Golf Town" &&
+      featureSourceLeadOf("Golf Town, read Dec 10, 2026.",
+        ["Golf Town", "Just Golf Stuff"]) === "Golf Town"],
+    ["cover on every photo surface faults edge clip",
+      photoEdgeClipFaults(
+        ".product-photo img{object-fit:cover}" +
+        ".related-photo img{object-fit:cover}" +
+        ".tile-photo img{object-fit:cover}" +
+        ".scorecard .sc-thumb img{object-fit:cover}" +
+        ".cs-photo img{object-fit:cover}").length === 5],
+    ["contain plus padding passes edge clip",
+      photoEdgeClipFaults(
+        ".product-photo{padding:8px}" +
+        ".product-photo img{object-fit:contain}").length === 0],
+    ["contain without padding faults edge clip",
+      photoEdgeClipFaults(
+        ".tile-photo img{object-fit:contain}").length === 1],
+    ["cover with padding still faults edge clip",
+      photoEdgeClipFaults(
+        ".cs-photo{padding:8px}.cs-photo img{object-fit:cover}")
+        .length === 1],
+    ["absent photo surface does not fault edge clip",
+      photoEdgeClipFaults(".hero img{object-fit:cover}").length === 0],
+    ["Current tile beside Current host stays",
+      relatedGenerationFault({ generation: "Current" },
+        { generation: "Current" }) === null],
+    ["Current beside Prior is generation mismatch",
+      relatedGenerationFault({ generation: "Current" },
+        { generation: "Prior" }) === "mismatch"],
+    ["stated beside unstated generation is unproven both ways",
+      relatedGenerationFault({ generation: "Current" },
+        { generation: "" }) === "unproven" &&
+      relatedGenerationFault({ generation: "" },
+        { generation: "Current" }) === "unproven" &&
+      relatedGenerationFault({ generation: "Current" },
+        { generation: "2024" }) === "unproven"],
+    ["both unstated generation may pair",
+      relatedGenerationFault({ generation: "" },
+        { generation: "2024" }) === null]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -532,6 +751,11 @@ async function main() {
     const photoFrameReason = photoFrameFaultReason(css);
     if (photoFrameReason)
       fault("photo frame mostly empty", "site css", photoFrameReason);
+    /* Photo edge clip (Dec 12, 2026): cover on any product
+       photo surface clips the edges; contain plus padding is
+       the only passing form. See photoEdgeClipFaults. */
+    photoEdgeClipFaults(css).forEach(reason =>
+      fault("photo edge clip", "site css", reason));
     if (!/\.ruled\{[^}]*overflow:\s*hidden/.test(css) ||
         !/\.r-row\{[^}]*min-width:\s*0/.test(css) ||
         /width:\s*1[0-9]{2}vw/.test(css))
@@ -575,6 +799,47 @@ async function main() {
     walk(el);
     return norm(parts.join(" "));
   };
+  /* Shopper visible form: closed fold bodies removed with
+     summaries kept, hidden elements removed, the same form
+     the ZXi5 visible copy checks below use. */
+  function visibleClone(root) {
+    const clone = root.cloneNode(true);
+    clone.querySelectorAll("details:not([open])").forEach(d => {
+      Array.from(d.children).forEach(ch => {
+        if (ch.tagName !== "SUMMARY") ch.remove();
+      });
+    });
+    clone.querySelectorAll("[hidden], script, style")
+      .forEach(e => e.remove());
+    return clone;
+  }
+  /* Process wording shopper visible (Dec 12, 2026): queue
+     language in visible text or in an accessible label, alt
+     or title a shopper or screen reader meets. One fault per
+     visible occurrence. Folded detail is not shopper visible
+     and does not fault here; the summary line does. */
+  function checkProcessWording(page, root) {
+    const vis = visibleClone(root);
+    const walk = n => {
+      if (n.nodeType === 3) {
+        const host = n.parentElement &&
+          n.parentElement.closest("p, li, td, summary, h2, h3");
+        const context = norm(host ? host.textContent : n.textContent);
+        processWordingMatches(n.textContent).forEach(m =>
+          fault("process wording shopper visible", page,
+            m + " in: " + context.slice(0, 110)));
+      } else Array.from(n.childNodes || []).forEach(walk);
+    };
+    walk(vis);
+    vis.querySelectorAll("[aria-label], [alt], [title]").forEach(el => {
+      ["aria-label", "alt", "title"].forEach(attr => {
+        const v = el.getAttribute(attr);
+        if (v) processWordingMatches(v).forEach(m =>
+          fault("process wording shopper visible", page,
+            m + " in " + attr + ": " + norm(v).slice(0, 90)));
+      });
+    });
+  }
 
   /* ---------- section pages ---------- */
   const sections = [
@@ -594,6 +859,7 @@ async function main() {
     const root = render(h);
     const text = textOf(root);
     checkCopy(name, root);
+    checkProcessWording(name, root);
     /* zero count chips */
     root.querySelectorAll("button, .chip, a").forEach(el => {
       if (/·\s*0\b/.test(el.textContent) && el.textContent.trim().length < 60)
@@ -1027,6 +1293,7 @@ async function main() {
     const root = render(h);
     const text = textOf(root);
     checkCopy(sku, root);
+    checkProcessWording(sku, root);
     const box = root.querySelector(".price-box");
     const big = root.querySelector(".price-box .big");
     const bigFig = big ? figures(big.textContent)[0] : null;
@@ -1416,6 +1683,59 @@ async function main() {
       if (p.details.sourceRetailer && !featSrc.includes(p.details.sourceRetailer))
         fault("feature source unnamed", sku, featSrc);
     }
+    /* Mixed feature source (Dec 12, 2026): a visible fact
+       naming a retailer other than the stated facts source
+       faults even when the folded source line discloses the
+       second store, because the visible line attributes the
+       fact to the stated source alone. The visible stated
+       facts line, the folded source line lead and the record
+       source must all name the same retailer; any disagreement
+       among them is one facts block source mismatch fault. */
+    if (p.details) {
+      const statedSource = p.details.sourceRetailer || null;
+      const seenMixed = new Set();
+      root.querySelectorAll(".feat-visible li").forEach(li => {
+        const fold = li.closest("details:not([open])");
+        if (fold) return;
+        const factText = textOf(li);
+        retailerNamesInText(factText, retailerNames)
+          .filter(n => n !== statedSource)
+          .forEach(n => {
+            const key = n + "|" + factText;
+            if (seenMixed.has(key)) return;
+            seenMixed.add(key);
+            fault("mixed feature source", sku,
+              "visible fact names " + n + ", stated facts source " +
+              (statedSource || "none") + ": " + factText.slice(0, 90));
+          });
+      });
+      const featSection = root.querySelector(
+        'section[aria-label="Features"]');
+      let visibleSource = null;
+      if (featSection) {
+        for (const el of featSection.querySelectorAll(".fold-note")) {
+          const fold = el.closest("details:not([open])");
+          if (fold) continue;
+          visibleSource = statedFactsSourceOf(textOf(el));
+          if (visibleSource) break;
+        }
+      }
+      const leadSource = featSrc
+        ? featureSourceLeadOf(featSrc, retailerNames) : null;
+      const mismatch = [];
+      if (visibleSource && statedSource &&
+          visibleSource !== statedSource)
+        mismatch.push("visible stated facts from " + visibleSource +
+          ", record source " + statedSource);
+      if (leadSource && statedSource && leadSource !== statedSource)
+        mismatch.push("facts block source line leads " + leadSource +
+          ", record source " + statedSource);
+      if (visibleSource && leadSource && visibleSource !== leadSource)
+        mismatch.push("visible stated facts from " + visibleSource +
+          ", facts block source line leads " + leadSource);
+      if (mismatch.length)
+        fault("mixed feature source", sku, mismatch.join("; "));
+    }
     /* notes process wording */
     root.querySelectorAll(".notes-text").forEach(n => {
       if (/\b(Added|anchor|as listed|verify)\b/.test(n.textContent))
@@ -1512,6 +1832,9 @@ async function main() {
         const visText = norm(visClone.textContent);
         const visibleFacts = statedFacts.filter(f =>
           visText.includes(f.slice(0, 60)));
+        const visibleFactItems = visClone.querySelectorAll(
+          ".feat-visible li").length;
+        if (visibleFactItems > 0) visibleFacts.push("visible fact item");
         if (!visibleFacts.length)
           fault("visible feature facts zero", sku,
             statedFacts.length + " stated facts, 0 visible without a tap");
@@ -1604,22 +1927,28 @@ async function main() {
         fault("cross audience tile", sku, tSku + " " + t.audience + " vs " + p.audience);
       /* Related proof (Dec 12, 2026): a proven audience host
          never tiles an unproven audience product, a Current
-         host never tiles a Prior product or the reverse, and a
-         proven generation host never tiles an unknown
-         generation product. Both sides unproven is a record
-         gap counted in the audit, not a tile fault here, or
-         every untagged host would fault on every tile. */
+         host never tiles a Prior product or the reverse, and
+         generation proof is strict both ways, a proven side
+         never tiles an unproven side. Both sides unproven
+         generation may pair, the strict pool form. */
       if (audienceMap[sku] && !audienceMap[tSku])
         fault("related audience unproven", sku,
           tSku + " audience not stated vs host " + audienceMap[sku]);
-      const genOf = q => /^(Current|Prior)$/.test(q.generation || "")
-        ? q.generation : null;
-      if (genOf(p) && genOf(t) && genOf(p) !== genOf(t))
+      /* Strict symmetric form (Dec 12, 2026): exactly one
+         side stated Current or Prior is unproven whichever
+         side carries it, and a year or other generation
+         wording counts unstated. Current beside Current
+         passes. See relatedGenerationFault. */
+      const genFault = relatedGenerationFault(p, t);
+      if (genFault === "mismatch")
         fault("related generation mismatch", sku,
-          tSku + " " + genOf(t) + " vs host " + genOf(p));
-      else if (genOf(p) && !t.generation)
+          tSku + " " + relatedGenerationOf(t) +
+          " vs host " + relatedGenerationOf(p));
+      else if (genFault === "unproven")
         fault("related generation unproven", sku,
-          tSku + " generation not stated vs host " + genOf(p));
+          tSku + " generation " +
+          (relatedGenerationOf(t) || "not stated") +
+          " vs host " + (relatedGenerationOf(p) || "not stated"));
       if (t.headlineRetailer && !a.textContent.includes(t.headlineRetailer))
         fault("related tile store unnamed", sku, tSku);
       const relImg = a.querySelector("img");

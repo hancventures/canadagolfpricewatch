@@ -619,7 +619,7 @@ async function main() {
       histOk = !panel && !loadingShown;
       histDetail = "record holds no priced read; history block correctly absent";
     } else {
-      const hasSummary = /Lowest price we have ever recorded/.test(appText);
+      const hasSummary = /Recorded low (first )?read .*Price history/.test(appText);
       let changesOk = false, changeRows = 0;
       const heads = Array.from(doc.querySelectorAll("h3.history-head"));
       const chHead = heads.find(h => h.textContent.trim() === "Price changes");
