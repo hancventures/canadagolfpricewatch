@@ -78,20 +78,29 @@
         Codespace run (which skips the builds cross check)
         goes 56 to 57.
     10. Related links and answer sentence (added Dec 10, 2026
-        with the internal linking pass): sampled product pages
-        render the Keep comparing block with the expected pick
-        count (8, or fewer only when the eligible pool is
-        smaller), every href resolves to a product in the
-        record, no self link, no duplicate target, every anchor
-        carries visible text, the answer paragraph figures match
-        the price box headline, the per route title, meta
+        with the internal linking pass; pool aligned Dec 12,
+        2026, zxi5 pool pass): sampled product pages render the
+        Keep comparing block with the expected pick count from
+        the strict pool (same category, same subcategory
+        normalized for synonyms, audience and generation exact
+        with both unstated the only unstated pairing, headline
+        price, store and photo present), capped at 4 with the
+        same brand cap of two relaxed when the block would
+        otherwise run short, so a short block faults only when
+        the shortfall was avoidable. Every href resolves to a
+        product in the record and inside that strict pool, no
+        self link, no duplicate target, every anchor carries
+        visible text, the answer paragraph figures match the
+        price box headline, the per route title, meta
         description and canonical name the product, and a
         Scorecard product carries the cross link line back to
         The Scorecard. This check raises the pass count by one
         in each invocation form: staging proof 58 to 59,
         Codespace run 57 to 58. The Dec 12, 2026 facet form of
         check 8 changes no count: staging proof stays 59,
-        Codespace run stays 58.
+        Codespace run stays 58, and the pool alignment changes
+        no count either. Synthetic proofs for the pool run with
+        node render-gate.js --self-test.
 
    Usage:
      node render-gate.js [candidate]
@@ -162,6 +171,136 @@ function parseCsv(text) {
 function splitField(v) {
   return (v || "").split(";").map(s => s.trim()).filter(Boolean);
 }
+
+/* Related pool, strict form (Dec 12, 2026, zxi5 pool pass),
+   aligned with the rendered lint strict pool: same category,
+   same subcategory normalized for synonyms (a leading Golf
+   word and a trailing plural s ignored, Complete Set beside
+   Package Set the same type, so Glove beside Golf Gloves and
+   Shoes beside Golf Shoes pair), and audience and generation
+   exact. A stated audience or generation takes only that same
+   stated value, never an unstated candidate and never a stated
+   mismatch; both sides unstated may pair, and only both
+   unstated, so an unstated host takes no stated candidate
+   either. Generation stated means the Current or Prior tag
+   only; any other generation wording is unstated. An
+   unrecorded subcategory proves nothing and never pairs.
+   Candidates also carry a headline price, a headline store
+   and a photo, the same terms the lint pool holds. */
+function relatedNormSub(x) {
+  let s = String(x || "").toLowerCase().replace(/\s+/g, " ").trim();
+  s = s.replace(/^golf /, "").replace(/s$/, "");
+  if (s === "complete set" || s === "package set") s = "set";
+  return s;
+}
+function relatedGenerationOf(p) {
+  return /^(Current|Prior)$/.test((p && p.generation) || "")
+    ? p.generation : null;
+}
+function strictRelatedPool(host, products, audienceOf) {
+  const hostAudience = audienceOf(host) || null;
+  const hostGeneration = relatedGenerationOf(host);
+  const hostSub = relatedNormSub(host.subcategory);
+  if (!host.category || !hostSub) return [];
+  return products.filter(q =>
+    q.skuId !== host.skuId &&
+    q.category === host.category &&
+    relatedNormSub(q.subcategory) === hostSub &&
+    q.headlinePriceCad != null && q.headlineRetailer && q.photo &&
+    (audienceOf(q) || null) === hostAudience &&
+    relatedGenerationOf(q) === hostGeneration);
+}
+/* Expected tile count from a strict pool: at most four, at
+   most two same brand while other brands can fill the block,
+   and the same brand cap relaxed past two only when the block
+   would otherwise run short. A short block therefore faults
+   only when avoidable: fewer tiles than this count, which the
+   strict pool itself could have filled. */
+function relatedWantCount(host, pool) {
+  const same = pool.filter(q => q.brand === host.brand).length;
+  const other = pool.length - same;
+  let want = Math.min(2, same) + Math.min(other, 4 - Math.min(2, same));
+  if (want < 4) want += Math.min(same - Math.min(2, same), 4 - want);
+  return want;
+}
+function relatedShortFault(host, tileCount, products, audienceOf) {
+  const pool = strictRelatedPool(host, products, audienceOf);
+  const want = relatedWantCount(host, pool);
+  return tileCount < want ? want : 0;
+}
+
+/* Synthetic proofs for the pool above, run with
+   node render-gate.js --self-test. */
+function selfTest() {
+  const cand = (skuId, over) => Object.assign({
+    skuId, brand: "Acme", category: "Gloves",
+    subcategory: "Golf Gloves", generation: "Current",
+    headlinePriceCad: 20, headlineRetailer: "Store",
+    photo: { imageUrl: "x.jpg" }, audience: "Junior"
+  }, over || {});
+  const aud = p => p.audience || null;
+  const host = cand("host");
+  const synonyms = [host,
+    cand("a", { subcategory: "Glove" }),
+    cand("b", { subcategory: "gloves" }),
+    cand("c", { subcategory: "Golf Glove" }),
+    cand("d", { category: "Shoes", subcategory: "Golf Gloves" })];
+  const setHost = cand("host", { category: "Package Sets",
+    subcategory: "Package Set" });
+  const sets = [setHost,
+    cand("a", { category: "Package Sets", subcategory: "Complete Set" }),
+    cand("b", { category: "Package Sets", subcategory: "Package Sets" })];
+  const strict = [host, cand("a"), cand("b"),
+    cand("e", { subcategory: "Shoes" }),
+    cand("f", { audience: "Men" }),
+    cand("g", { audience: null }),
+    cand("h", { generation: "Prior" }),
+    cand("i", { generation: "" })];
+  const unstatedHost = cand("host", { audience: null, generation: "2024" });
+  const unstated = [unstatedHost,
+    cand("a", { audience: null, generation: "" }),
+    cand("b", { audience: null, generation: "2025" }),
+    cand("c", { audience: "Men", generation: "" }),
+    cand("d", { audience: null, generation: "Current" })];
+  const sameBrand = [host, cand("a"), cand("b"), cand("c"), cand("d"),
+    cand("e", { brand: "Other" })];
+  const sameOnly = [host, cand("a"), cand("b"), cand("c")];
+  const cases = [
+    ["subcategory synonyms pair, cross category excluded",
+      strictRelatedPool(host, synonyms, aud).length === 3],
+    ["Complete Set beside Package Set pairs",
+      strictRelatedPool(setHost, sets, aud).length === 2],
+    ["stated audience and generation exact, unstated excluded",
+      strictRelatedPool(host, strict, aud).length === 2],
+    ["both unstated allowed, stated beside unstated excluded",
+      strictRelatedPool(unstatedHost, unstated, aud).length === 2],
+    ["brand cap holds at two while other brands fill",
+      relatedWantCount(host, strictRelatedPool(host,
+        [host, cand("a"), cand("b"), cand("c"),
+         cand("d", { brand: "Other" }), cand("e", { brand: "Other" })],
+        aud)) === 4],
+    ["brand cap relaxes when the block would run short",
+      relatedWantCount(host, strictRelatedPool(host, sameBrand, aud)) === 4 &&
+      relatedWantCount(host, strictRelatedPool(host, sameOnly, aud)) === 3],
+    ["avoidable short faults",
+      relatedShortFault(host, 2, sameBrand, aud) === 4],
+    ["unavoidable short passes",
+      relatedShortFault(host, 2, strict, aud) === 0 &&
+      relatedShortFault(host, 3, sameOnly, aud) === 0]
+  ];
+  let failed = 0;
+  cases.forEach(([name, ok]) => {
+    console.log((ok ? "PASS " : "FAIL ") + name);
+    if (!ok) failed++;
+  });
+  console.log(failed
+    ? "render gate self-test: BLOCKED, " + failed + " of " +
+      cases.length + " synthetic proofs failed"
+    : "render gate self-test: clean, " + cases.length +
+      " synthetic proofs passed");
+  process.exit(failed ? 1 : 0);
+}
+if (process.argv.includes("--self-test")) selfTest();
 
 async function main() {
   const arg = process.argv[2] || path.join(process.env.HOME, "workspace/golf-price-watch/public");
@@ -552,10 +691,18 @@ async function main() {
   }
 
   /* ---- Check 10: related links, answer sentence, route head
-     (Dec 10, 2026 internal linking pass) ---- */
+     (Dec 10, 2026 internal linking pass; strict pool aligned
+     Dec 12, 2026, zxi5 pool pass) ---- */
   {
     const problems = [];
     let checkedPages = 0;
+    /* Audience the way the page itself proves it for related
+       matching, the same map the rendered lint builds. */
+    const audienceMap = (typeof w.relatedAudience === "function")
+      ? w.eval("Object.fromEntries(PRODUCTS.map(function(p){" +
+          "return [p.skuId, relatedAudience(p)];}))")
+      : {};
+    const audienceOf = q => audienceMap[q.skuId] || q.audience || null;
     for (const p of sample) {
       if (p.lowestPriceCad == null) continue;
       const sku = p.skuId;
@@ -570,7 +717,15 @@ async function main() {
       checkedPages++;
       const app = doc.querySelector("#app");
       const appText = app ? app.textContent : "";
-      if (!/Keep comparing/.test(appText)) { problems.push(sku + ": no Keep comparing block"); continue; }
+      const pool = strictRelatedPool(p, products, audienceOf);
+      const poolSkus = new Set(pool.map(q => q.skuId));
+      /* Keep comparing cap 4 (Dec 11, 2026 shorter pages pass),
+         same brand cap relaxed when short (Dec 12, 2026). */
+      const wantCount = relatedWantCount(p, pool);
+      if (!/Keep comparing/.test(appText) && wantCount > 0) {
+        problems.push(sku + ": no Keep comparing block, avoidable short" +
+          " (strict pool " + pool.length + ", expected " + wantCount + ")");
+      }
       const relAnchors = Array.from(app.querySelectorAll('a.related-tile[href*="/product/"]'))
         .filter(a => {
           const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
@@ -578,19 +733,22 @@ async function main() {
         });
       const targets = relAnchors.map(a => decodeURIComponent(/\/product\/([^/?#]+)/.exec(a.getAttribute("href"))[1]));
       const unique = Array.from(new Set(targets));
-      const eligible = products.filter(q =>
-        q.skuId !== sku && q.category === p.category &&
-        q.lowestPriceCad != null && q.photo &&
-        (p.category !== "Balls" || q.subcategory === p.subcategory) &&
-        !(p.audience && q.audience && p.audience !== q.audience)).length;
-      /* Keep comparing cap 4 (Dec 11, 2026 shorter pages pass). */
-      const wantCount = Math.min(4, eligible);
-      if (unique.length !== wantCount) {
+      /* A short block faults only when avoidable: the strict
+         pool, brand cap relaxed, could have filled it. */
+      if (unique.length < wantCount) {
         problems.push(sku + ": " + unique.length + " related targets, expected " + wantCount +
-          " (eligible pool " + eligible + ")");
+          " (avoidable short, strict pool " + pool.length + ")");
+      } else if (unique.length > 4) {
+        problems.push(sku + ": " + unique.length + " related targets, cap 4 exceeded" +
+          " (strict pool " + pool.length + ")");
       }
       if (targets.length !== unique.length) problems.push(sku + ": duplicate related target");
-      for (const t of unique) if (!bySku[t]) problems.push(sku + ": related href to unknown product " + t);
+      for (const t of unique) {
+        if (!bySku[t]) problems.push(sku + ": related href to unknown product " + t);
+        else if (!poolSkus.has(t)) {
+          problems.push(sku + ": related target outside strict pool " + t);
+        }
+      }
       for (const a of relAnchors) {
         if (!a.textContent.trim()) problems.push(sku + ": related anchor with no visible text");
       }

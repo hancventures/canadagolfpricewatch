@@ -9,7 +9,6 @@ var DETAILS_BY_SKU = DETAILS;
 
 var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-var VERIFY_LINE = "Facts read from the retailer's own page on the date shown. Prices and specs can change. The retailer page is the final word.";
 var CATEGORY_ORDER = ["Drivers","Fairways and Hybrids","Iron Sets","Single Irons","Wedges","Putters","Package Sets","Balls","Bags","Shoes","Gloves","Tech","Push Carts"];
 var SCORECARD_ORDER = ["Golf Town","GlobalGolf Canada","Canadian Pro Shop Online","Sporting Life","Niagara Golf Warehouse"];
 
@@ -163,6 +162,94 @@ function esc(s){
     .replace(/"/g,"&quot;");
 }
 function catId(c){ return "cat-" + c.replace(/[^a-z0-9]+/gi,"-"); }
+/* Third party award badges never ride in a product photo (Dec 12,
+   2026): a photo whose recorded address carries award wording
+   (Hot List, Golf Digest, Editors' Choice and their kin) does not
+   render anywhere, tile, product page or Keep comparing, until a
+   clean source photo replaces it in the record. The ZXi5 Graphite
+   Hot List photo was replaced with the clean Just Golf Stuff ZXi5
+   photo the same day. Every rendered photo frame crop fills
+   (object-fit cover in app.css), so the subject fills the frame
+   with no empty sides and no distortion. */
+var PHOTO_BADGE_WORDING = /hot[\s_-]*list|golf[\s_-]*digest|editors?[\s_-]*choice|mygolfspy|best[\s_-]*of[\s_-]*(the[\s_-]*)?(year|20\d\d)/i;
+/* Badge photos seen in the visible record, by exact photo address:
+   the badge is baked into the pixels and the address carries no
+   badge wording, so wording alone never catches it. A listed
+   address never renders again, whatever the record reverts to;
+   new badge sightings join this list with their replacement. */
+var PHOTO_BADGE_URLS = [
+  /* Srixon ZXi5 Graphite, Just Golf Stuff, Golf Digest Hot List
+     Gold 2025 badge bottom left. Replaced Dec 12, 2026 with the
+     clean Just Golf Stuff ZXi5 photo. */
+  "https://cdn.shopify.com/s/files/1/1530/9909/files/imgi_14_SX25-Clubs-Irons-ZX5-1_e2170f9b-2211-40b9-b427-6c4479f50fe2.jpg?v=1787259307"
+];
+function photoIsClean(p){
+  return !!(p && p.photo && p.photo.imageUrl &&
+    PHOTO_BADGE_URLS.indexOf(p.photo.imageUrl) === -1 &&
+    !PHOTO_BADGE_WORDING.test(p.photo.imageUrl));
+}
+/* Subject share lint (Dec 12, 2026): crop fill guarantees the
+   image fills the frame; this measures the subject inside it.
+   Each rendered photo is sampled off screen (a separate CORS
+   image, so the displayed photo never risks a failed load) and
+   the non near white share is recorded on the frame as
+   data-photo-subject-share. Below PHOTO_SUBJECT_MIN_SHARE the
+   subject is a speck in a white field: the frame is suppressed
+   and the address joins PHOTO_SUBJECT_QUEUE for a replacement
+   photo. A photo the browser cannot sample (no CORS) records
+   "unmeasured" and stands; it is never suppressed on a guess.
+   The clean ZXi5 photo measures about 19 percent. */
+var PHOTO_SUBJECT_MIN_SHARE = 0.03;
+var PHOTO_SUBJECT_QUEUE = [];
+var PHOTO_SUBJECT_CACHE = {};
+function lintPhotoSubjectShare(){
+  var frames = document.querySelectorAll("[data-photo-fill]");
+  Array.prototype.forEach.call(frames, function(frame){
+    var img = frame.querySelector("img");
+    if(!img || frame.getAttribute("data-photo-subject-share")) return;
+    var src = img.getAttribute("src") || "";
+    function apply(share){
+      if(share == null){
+        frame.setAttribute("data-photo-subject-share", "unmeasured");
+        return;
+      }
+      frame.setAttribute("data-photo-subject-share", share.toFixed(3));
+      if(share < PHOTO_SUBJECT_MIN_SHARE){
+        frame.setAttribute("data-photo-lint", "subject-share");
+        frame.style.display = "none";
+        if(PHOTO_SUBJECT_QUEUE.indexOf(src) === -1){
+          PHOTO_SUBJECT_QUEUE.push(src);
+        }
+      }
+    }
+    if(src in PHOTO_SUBJECT_CACHE){ apply(PHOTO_SUBJECT_CACHE[src]); return; }
+    var probe = new Image();
+    probe.crossOrigin = "anonymous";
+    probe.onload = function(){
+      var share = null;
+      try {
+        var canvas = document.createElement("canvas");
+        canvas.width = 96; canvas.height = 96;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(probe, 0, 0, 96, 96);
+        var data = ctx.getImageData(0, 0, 96, 96).data;
+        var subject = 0, total = 0;
+        for(var i = 0; i < data.length; i += 16){
+          total++;
+          if(data[i] < 242 || data[i + 1] < 242 || data[i + 2] < 242) subject++;
+        }
+        share = total ? subject / total : null;
+      } catch(e){ share = null; }
+      PHOTO_SUBJECT_CACHE[src] = share;
+      apply(share);
+    };
+    probe.onerror = function(){
+      PHOTO_SUBJECT_CACHE[src] = null;
+      apply(null);
+    };
+    probe.src = src;
+  });
+}
 function cents(n){ return Math.round(n * 100); }
 
 /* Audience tag, taken only from what the retailer listing states: the
@@ -1027,7 +1114,28 @@ var TERM_FIELD_ORDER = [
 ];
 var TERM_CARD_KEYS = ["returns", "guarantee", "priceMatch", "tradeIn", "fitting"];
 var TERM_FEATURED_KEYS = ["returns", "priceMatch"];
-function termsBlockHTML(terms, keys){
+/* Terms freshness (Dec 12, 2026): terms checked more than seven
+   days ago are stale. A stale checked date never prints unmarked:
+   the line carries the refresh queued mark and the retailer joins
+   TERMS_REFRESH_QUEUE for the next terms pass. */
+var TERMS_REFRESH_QUEUE = [];
+function termsCheckedAgeDays(checked){
+  var m = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}), (\d{4})$/
+    .exec(String(checked || ""));
+  if(!m) return null;
+  var iso = m[3] + "-" + String(MONTHS.indexOf(m[1]) + 1).padStart(2, "0") +
+    "-" + String(m[2]).padStart(2, "0");
+  return isRealDate(iso) ? dayNum(TODAY_TORONTO) - dayNum(iso) : null;
+}
+function termsStaleMark(checked, retailerName){
+  var age = termsCheckedAgeDays(checked);
+  if(age == null || age <= 7) return "";
+  if(retailerName && TERMS_REFRESH_QUEUE.indexOf(retailerName) === -1){
+    TERMS_REFRESH_QUEUE.push(retailerName);
+  }
+  return ' <span class="terms-stale" data-terms-stale="true">Terms refresh queued.</span>';
+}
+function termsBlockHTML(terms, keys, retailerName){
   if(!terms) return "";
   var lines = "";
   TERM_FIELD_ORDER.forEach(function(f){
@@ -1035,10 +1143,15 @@ function termsBlockHTML(terms, keys){
     lines += '<p class="term-line"><strong>' + f[1] + '</strong> ' + esc(terms[f[0]]) + '</p>';
   });
   if(!lines) return "";
-  return '<div class="terms">' + lines + '<p class="term-checked">Terms checked ' + esc(terms.checked || "Nov 30, 2026") + '.</p></div>';
+  /* A retailer with no checked date of its own keeps the defaulted
+     Nov 30, 2026 date, marked stale and queued for the next terms
+     pass; no fresher date is invented for it. */
+  var checked = terms.checked || "Nov 30, 2026";
+  return '<div class="terms">' + lines + '<p class="term-checked">Terms checked ' +
+    esc(checked) + '.' + termsStaleMark(checked, retailerName) + '</p></div>';
 }
 function retailerTermsHTML(r){
-  return termsBlockHTML(RETAILER_TERMS[r.retailerId], TERM_CARD_KEYS);
+  return termsBlockHTML(RETAILER_TERMS[r.retailerId], TERM_CARD_KEYS, r.name);
 }
 /* The headline block's terms: one short price match line for the
    featured store when it carries one, and the Terms checked line.
@@ -1075,10 +1188,7 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product, headlineStal
   /* A stale headline with no terms line to carry it stands on its
      own stale-line, never on a term-checked line naming no store. */
   if(!r) return headlineStale ? '<div class="terms"><p class="stale-line">Stale read</p></div>' : "";
-  var terms = RETAILER_TERMS[r.retailerId];
-  if(!terms || (!terms.returns && !terms.priceMatch)){
-    return headlineStale ? '<div class="terms"><p class="stale-line">Stale read</p></div>' : "";
-  }
+  var terms = RETAILER_TERMS[r.retailerId] || {};
   var lines = "";
   if(r.retailerId === "golf-town"){
     var ending = featuredPriceCad != null ? cents(featuredPriceCad) % 100 : null;
@@ -1111,7 +1221,23 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product, headlineStal
     lines += '<p class="term-line"><strong>Price match:</strong> ' +
       esc(PRICE_MATCH_SHORT[r.retailerId]) + '</p>';
   }
-  return '<div class="terms">' + lines + '<p class="term-checked">' + esc(retailerName) + ' terms checked ' + esc(terms.checked || "Nov 30, 2026") + '.' + staleMark + '</p></div>';
+  /* Headline store terms in one line (Dec 12, 2026): shipping,
+     returns and the checked date together, so the Buy box answers
+     delivered cost and returns without a scroll to the table. A
+     checked date over seven days old carries the refresh queued
+     mark; a store with no terms record states no checked date and
+     queues for its first terms read instead. */
+  var checked = terms.checked || (terms.returns || terms.priceMatch
+    ? "Nov 30, 2026" : null);
+  var shipLine = shortShippingText(retailerName);
+  var termsLine = esc(retailerName) + ": " +
+    (shipLine ? esc(shipLine) + " · " : "") +
+    esc(shortReturnsText(retailerName)) +
+    (checked ? " Terms checked " + esc(checked) + "." : "") +
+    termsStaleMark(checked || "Nov 30, 2026", retailerName);
+  return '<div class="terms">' + lines +
+    '<p class="term-checked headline-terms" data-terms-checked="' +
+    esc(checked || "") + '">' + termsLine + staleMark + '</p></div>';
 }
 /* Short returns lines for the price table, keyed by retailer id and
    derived from the recorded terms. Every store row renders its own
@@ -1300,8 +1426,8 @@ function tileHTML(p, roundSaves, useFlag){
   if(useFlag ? !!p.flagRetailer : p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
   h += '<a class="panel-link" href="' + pathFor("product", p.skuId) + '" aria-label="View ' +
     esc(productTitle(p.brand, p.model)) + '">';
-  if(p.photo){
-    h += '<span class="tile-photo"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
+  if(photoIsClean(p)){
+    h += '<span class="tile-photo" data-photo-fill="cover"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
       esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>';
   }
   h += panelHTML(p) + '</a>';
@@ -1766,8 +1892,8 @@ function scorecardHTML(){
   rows.forEach(function(e, idx){
     var p = e.product;
     h += '<a class="r-row' + (idx > 0 ? ' bt' : '') + '" ' + grid + ' href="' + pathFor("product", p.skuId) + '" aria-label="View ' + esc(productTitle(p.brand, p.model)) + '">';
-    if(p.photo){
-      h += '<div class="r-first has-photo"><span class="sc-thumb"><img src="' + esc(p.photo.imageUrl) + '" alt="' + esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>' +
+    if(photoIsClean(p)){
+      h += '<div class="r-first has-photo"><span class="sc-thumb" data-photo-fill="cover"><img src="' + esc(p.photo.imageUrl) + '" alt="' + esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>' +
         '<span class="r-text"><span class="pname">' + esc(productTitle(p.brand, p.model)) + '</span>' +
         '<span class="psub">' + esc(p.subcategory) + ' · ' + esc(p.generation) + '</span></span></div>';
     } else {
@@ -3739,9 +3865,23 @@ function priceHistoryHTML(p, storeRows){
      store and its date; a tie goes to the earliest read in the record. */
   var lowest = priced[0];
   priced.forEach(function(r){ if(cents(r.priceCad) < cents(lowest.priceCad)) lowest = r; });
+  /* Summary states only the low's first and latest read dates
+     (Dec 12, 2026): its price and store already stand in the
+     answer, the price box and Prices by store above, and never
+     repeat here. The full form stays in the chart description. */
+  var lowDates = (byStore[lowest.retailer] || []).filter(function(r){
+    return cents(r.priceCad) === cents(lowest.priceCad);
+  }).map(function(r){ return r.readDate; }).sort();
+  var lowFirst = lowDates[0] || lowest.readDate;
+  var lowLatest = lowDates[lowDates.length - 1] || lowest.readDate;
   var h = '<h3 class="history-head">Summary</h3><ul class="ph-list">';
-  h += '<li><span class="ph-k">Lowest price we have ever recorded:</span><span class="ph-v">' +
-    esc(lowestEverText(lowest, byStore[lowest.retailer])) + "</span></li>";
+  h += '<li><span class="ph-k">Lowest price we have ever recorded</span>' +
+    '<span class="ph-v ph-summary-dates">' +
+    (lowFirst === lowLatest
+      ? "Read " + fmtDate(lowFirst) + "."
+      : "First read " + fmtDate(lowFirst) +
+        ", latest read " + fmtDate(lowLatest) + ".") +
+    "</span></li>";
   h += "</ul>";
   var detail = '<h3 class="history-head">Recorded prices</h3>' +
     '<ul class="ph-legend">' + storeOrder.map(function(name, i){
@@ -3999,37 +4139,30 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
       return cents(x.amount) === cents(nextAmount);
     });
     var gapCents = cents(nextAmount) - cents(headline);
+    /* No gap figure here (Dec 12, 2026): the saving stands once in
+       the price box and once in Prices by store, never a third
+       time in the answer. */
     if(nextTie.length >= 2){
       text += " The next price is " + money(nextAmount) + ", read " +
-        readAtList(nextTie) + ", " +
-        (gapCents < 100 ? "effectively tied."
-          : money(gapCents / 100) + " more.");
+        readAtList(nextTie) +
+        (gapCents < 100 ? ", effectively tied." : ".");
     } else if(gapCents < 100){
       text += " " + nextTie[0].retailer + " is effectively tied at " +
         money(nextAmount) + ", read " + fmtDate(nextTie[0].readDate) + ".";
     } else {
       text += " The next store we read is " + nextTie[0].retailer + " at " +
-        money(nextAmount) + ", " + money(gapCents / 100) + " more.";
+        money(nextAmount) + ".";
     }
   }
   if(p.cheaperOosRetailer && p.cheaperOosPriceCad != null){
     text += " A lower price of " + money(p.cheaperOosPriceCad) + " at " +
       p.cheaperOosRetailer + " is recorded out of stock.";
   }
-  var lowestEver = null;
-  var distinctPrices = {};
-  p.reads.forEach(function(r){
-    if(r.priceCad == null) return;
-    distinctPrices[cents(r.priceCad)] = true;
-    if(lowestEver == null || cents(r.priceCad) < cents(lowestEver)) lowestEver = r.priceCad;
-  });
-  /* The lowest ever tail renders only when the record holds more
-     than one distinct price and the headline figure itself is that
-     lowest recorded price. */
-  if(Object.keys(distinctPrices).length > 1 &&
-     lowestEver != null && cents(lowestEver) === cents(headline)){
-    text += " That is the lowest price we have ever recorded for it.";
-  }
+  /* No lowest ever tail (Dec 12, 2026): the answer states the
+     lowest price once for search, the box states price, Buy and
+     saving once, and the history summary states only the low's
+     first and latest read dates. The lowest figure and its saving
+     never repeat a third time down the page. */
   return { text:text, base:baseWithReason };
 }
 var RELATED_BY_CATEGORY = null;
@@ -4038,6 +4171,49 @@ function relatedAudience(p){
      an enriched host with no audience tag is inferred from its own
      listing wording here, never left unmatched by default. */
   return p.audience || audienceOf(p);
+}
+function relatedGeneration(p){
+  /* Generation for related matching is the Current or Prior tag
+     only. A year or Gen 2 wording in the record is a model year,
+     not a stated Current or Prior generation, so it counts as
+     unstated here, the same values the Shop generation filter
+     carries. */
+  return (p.generation === "Current" || p.generation === "Prior")
+    ? p.generation : null;
+}
+/* Subcategory synonyms for related matching (Dec 12, 2026): labels
+   that mean the same thing inside one recorded category pair as
+   one subcategory, so Glove pairs with Golf Gloves, Shoes with
+   Golf Shoes, and Complete Set with Package Set. The map is keyed
+   by category and subcategory together, so a label never pairs
+   across a category, and every subcategory outside the map stands
+   exactly as recorded: a genuinely different subcategory never
+   fills, so a GPS Watch in Tech never pairs with a Handheld GPS
+   or a Rangefinder, a Mini Driver never pairs with a Driver, a
+   Hybrid never pairs with a Fairway Wood, and a Combo Set, a
+   Wedge Set, an Electric Cart and a Carry Bag each stand apart
+   from the Iron Set, Wedge, Push Cart and Stand Bag beside them. */
+var RELATED_SUBCATEGORY_SYNONYMS = {
+  "Gloves|Glove":"Glove",
+  "Gloves|Gloves":"Glove",
+  "Gloves|Golf Glove":"Glove",
+  "Gloves|Golf Gloves":"Glove",
+  "Shoes|Shoe":"Shoes",
+  "Shoes|Shoes":"Shoes",
+  "Shoes|Golf Shoe":"Shoes",
+  "Shoes|Golf Shoes":"Shoes",
+  "Package Sets|Complete Set":"Package Set",
+  "Package Sets|Complete Sets":"Package Set",
+  "Package Sets|Complete Package Set":"Package Set",
+  "Package Sets|Package Set":"Package Set",
+  "Package Sets|Package Sets":"Package Set"
+};
+function relatedSubcategory(p){
+  if(!p.category || !p.subcategory) return null;
+  var key = p.category + "|" + p.subcategory;
+  return Object.prototype.hasOwnProperty.call(
+    RELATED_SUBCATEGORY_SYNONYMS, key)
+    ? RELATED_SUBCATEGORY_SYNONYMS[key] : p.subcategory;
 }
 function relatedPicks(p){
   if(RELATED_BY_CATEGORY == null){
@@ -4048,19 +4224,41 @@ function relatedPicks(p){
     });
   }
   var sourceAudience = relatedAudience(p);
+  var sourceGeneration = relatedGeneration(p);
+  var sourceSubcategory = relatedSubcategory(p);
+  var audienceCache = {};
+  function candAudience(c){
+    if(!(c.skuId in audienceCache)){
+      audienceCache[c.skuId] = relatedAudience(c);
+    }
+    return audienceCache[c.skuId];
+  }
   function eligible(c){
     if(c.skuId === p.skuId) return false;
     if(c.headlinePriceCad == null || !c.headlineRetailer) return false;
-    if(!c.photo || !c.photo.imageUrl) return false;
-    /* Balls never cross the subcategory line: a recycled pack is not
-       a comparison for a new dozen. */
-    if(p.category === "Balls" && c.subcategory !== p.subcategory) return false;
-    var ca = relatedAudience(c);
-    if(sourceAudience && ca && ca !== sourceAudience) return false;
-    /* A host whose audience still cannot be inferred is an adult
-       listing by default: Junior and Women tiles never sit beside
-       it in either Keep comparing group. */
-    if(!sourceAudience && (ca === "Junior" || ca === "Women")) return false;
+    if(!photoIsClean(c)) return false;
+    /* Same category and same normalized subcategory (Dec 12,
+       2026): Keep comparing never crosses a category or a
+       genuinely different subcategory to fill four tiles. Same
+       meaning labels inside the category pair through
+       relatedSubcategory (Glove with Golf Gloves, Shoes with Golf
+       Shoes, Complete Set with Package Set); every other
+       subcategory must match exactly as recorded. An unrecorded
+       subcategory proves nothing and never pairs. */
+    if(!p.category || !sourceSubcategory) return false;
+    if(c.category !== p.category ||
+       relatedSubcategory(c) !== sourceSubcategory) return false;
+    /* Audience and generation are strict (Dec 12, 2026): the
+       candidate must state the same value as the host. When the
+       host states an audience or a generation, an unstated
+       candidate is excluded and a stated mismatch never fills at
+       any tier, so a junior or women's glove never stands beside
+       an unstated glove and a prior generation glove never stands
+       beside an unstated generation. Both unstated may pair, and
+       only both unstated: an unstated host takes no stated
+       candidate either. */
+    if(candAudience(c) !== sourceAudience) return false;
+    if(relatedGeneration(c) !== sourceGeneration) return false;
     return true;
   }
   function rank(a, b){
@@ -4089,76 +4287,65 @@ function relatedPicks(p){
     if(byFresh !== 0) return byFresh;
     return a.skuId.localeCompare(b.skuId);
   }
+  /* The pool is the strict pool only: same category, same
+     normalized subcategory, and the strict audience and
+     generation match above. It never widens past that pool,
+     whatever its size: a short block is correct only when the
+     strict pool itself holds fewer than four, and no cross
+     category or genuinely different subcategory fill ever stands
+     in its place. */
   var pool = (RELATED_BY_CATEGORY[p.category] || []).filter(eligible);
-  /* Subcategory comparison is normalized: a leading Golf word and a
-     trailing plural s are ignored, and Complete Set and Package Set
-     are the same type, so Golf Shoes beside Shoes, Golf Gloves
-     beside Glove and a package set beside a complete set count as
-     the same product type, never as a cross type fill. The exact
-     record subcategory still leads inside the same type. */
-  function normSub(x){
-    var s = String(x || "").toLowerCase().trim().replace(/\s+/g, " ");
-    s = s.replace(/^golf /, "").replace(/s$/, "");
-    if(s === "complete set" || s === "package set") s = "set";
-    return s;
-  }
-  var hostSub = normSub(p.subcategory);
-  function subTier(c){
-    if(!p.subcategory || !c.subcategory) return 2;
-    if(c.subcategory === p.subcategory) return 0;
-    return normSub(c.subcategory) === hostSub ? 1 : 2;
-  }
-  /* The same brand group prefers the same product type within the
-     category, by the normalized subcategory, before it falls back
-     to the brand's other types: more Garmin Tech beside a launch
-     monitor leads with Garmin launch monitors, not GPS watches.
-     Inside each type the price rank above decides, and every
-     eligibility rule (priced, photo, audience, the Balls
-     subcategory line) stands exactly as before. */
-  var sameAll = pool.filter(function(c){ return c.brand === p.brand; }).sort(function(a, b){
-    var subA = subTier(a), subB = subTier(b);
-    if(subA !== subB) return subA - subB;
-    return rank(a, b);
-  });
-  /* The block holds four tiles, two same brand and two nearby
-     prices. When one group runs short, the other fills the block
-     to four. The nearby group prefers the
-     same normalized subcategory within the category, in every
-     category, so a launch monitor page leads with launch monitors
-     and never puts a rangefinder or a GPS watch ahead of an
-     available launch monitor. Cross type tiles only fill the group
-     when the same type pool runs short. Inside each type tier the
-     price rank above decides, and every eligibility rule (priced,
-     photo, audience, the Balls subcategory line) stands exactly as
-     before. */
+  var sameAll = pool.filter(function(c){
+    return c.brand === p.brand;
+  }).sort(rank);
   var nearbyAll = pool.filter(function(c){
     return c.brand !== p.brand;
-  }).sort(function(a, b){
-    var subA = subTier(a), subB = subTier(b);
-    if(subA !== subB) return subA - subB;
-    return rank(a, b);
-  });
+  }).sort(rank);
+  /* The block holds up to four tiles: two same brand tiles under
+     More Brand are preferred, then nearby prices from other
+     brands in the strict pool fill the rest of the block. The
+     two tile same brand cap relaxes only when the other brand
+     pool cannot fill the block: nearby has already taken every
+     other brand candidate it can when the block still runs
+     short, so the next same brand tiles in price rank fill the
+     remaining places instead of leaving the block short. The
+     block therefore fills four whenever the strict pool holds
+     four, and stands short only when the strict pool holds
+     fewer. Inside each group the price rank decides. */
   var same = sameAll.slice(0, 2);
-  var nearby = nearbyAll.slice(0, 2);
-  if(same.length < 2) nearby = nearbyAll.slice(0, 4 - same.length);
-  else if(nearby.length < 2) same = sameAll.slice(0, 4 - nearby.length);
+  var nearby = nearbyAll.slice(0, 4 - same.length);
+  var shortBy = 4 - same.length - nearby.length;
+  if(shortBy > 0){
+    same = same.concat(sameAll.slice(same.length,
+      same.length + shortBy));
+  }
   return { same:same, nearby:nearby };
 }
 function relatedAnchorText(source, target){
-  /* One fixed form on every related tile (Dec 11, 2026):
-     "Brand Model, $X at Store", always naming the headline store.
-     No subcategory or generation parenthetical tag rides in the
-     tile name. */
+  /* One fixed form on every related tile: "Brand Model, $X at
+     Store", always naming the headline store. */
   return productTitle(target.brand, target.model) + ", " +
     money(target.headlinePriceCad) + " at " + target.headlineRetailer;
 }
 function relatedTileHTML(source, target){
+  /* Tile carries price, store, read date and saving if any
+     (Dec 12, 2026), in the shop tile's own forms: the headline
+     store and figure, its read date, and the saving only where
+     the drop claim stands. */
+  /* Every tile stands in the host category and normalized
+     subcategory, so the meta line is the read date only. */
+  var meta = "Read " + fmtDate(target.headlineReadDate || target.readDate);
+  var saves = (target.isDrop && target.savingCad > 0)
+    ? '<span class="related-saves">Saves ' + moneyWhole(target.savingCad) +
+      (target.savingBasis === "recorded" ? ' vs recorded high' : ' vs was price') +
+      '</span>' : "";
   return '<a class="related-tile" href="' + pathFor("product", target.skuId) +
     '" data-related-source="' + esc(source.skuId) +
     '" data-related-target="' + esc(target.skuId) + '">' +
-    '<span class="related-photo"><img src="' + esc(target.photo.imageUrl) +
+    '<span class="related-photo" data-photo-fill="cover"><img src="' + esc(target.photo.imageUrl) +
     '" alt="' + esc(productTitle(target.brand, target.model)) + '" loading="lazy"></span>' +
-    '<span class="related-name">' + esc(relatedAnchorText(source, target)) + '</span></a>';
+    '<span class="related-name">' + esc(relatedAnchorText(source, target)) + '</span>' +
+    '<span class="related-meta">' + esc(meta) + '</span>' + saves + '</a>';
 }
 function relatedHTML(p){
   var picks = relatedPicks(p);
@@ -4169,6 +4356,8 @@ function relatedHTML(p){
       '<div class="related-grid">' +
       list.map(function(c){ return relatedTileHTML(p, c); }).join("") + '</div>';
   }
+  /* Every tile stands in the host category, so both group heads
+     name it. */
   return '<section class="block related-block" aria-label="Keep comparing">' +
     sectionHead("Keep comparing") +
     group("More " + p.brand + " " + p.category, picks.same) +
@@ -4182,8 +4371,7 @@ function scorecardLineHTML(p){
   });
   if(!entry) return "";
   return '<p class="scorecard-line">This product is on <a href="' +
-    pathFor("home") + '#scorecard">The Scorecard</a>, where the gap between stores is ' +
-    moneyWhole(entry.spread) + '.</p>';
+    pathFor("home") + '#scorecard">The Scorecard</a>.</p>';
 }
 function productHTML(skuId){
   var p = BY_SKU[skuId];
@@ -4202,8 +4390,8 @@ function productHTML(skuId){
     '<a class="back-link" href="' + pathFor("shop") + '">BACK TO SHOP</a>';
   h += '<div class="product-photo-wrap">';
   if(p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
-  if(p.photo){
-    h += '<div class="product-photo"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
+  if(photoIsClean(p)){
+    h += '<div class="product-photo" data-photo-fill="cover"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
       esc(productTitle(p.brand, p.model)) + '"><p class="cap">Photo: ' + esc(p.photo.retailer) +
       ', read ' + fmtDate(p.photo.photoDate) + '.</p></div>';
   }
@@ -4342,6 +4530,21 @@ function productHTML(skuId){
     ? { skuId:p.skuId, text:answer.text, base:answer.base } : null;
   if(answer) h += '<p class="answer-line">' + esc(answer.text) + '</p>';
 
+  /* The headline figure stands three times on the page: the
+     answer, the price box, and the featured store row. Any other
+     visible text naming that exact figure, a note, an offer, a
+     shipping threshold, reads as this price instead. */
+  function dedupeHeadlineFigure(text){
+    if(headlineFigure == null || !text) return text;
+    var out = String(text);
+    [money(headlineFigure), "$" + headlineFigure.toFixed(2)].forEach(function(fig){
+      var pattern = new RegExp("(^|[^0-9])" +
+        fig.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![0-9])", "g");
+      out = out.replace(pattern, "$1this price");
+    });
+    return out;
+  }
+
   h += '<div class="price-box">';
   if(headlineFigure != null){
     h += '<p class="kicker">' + (panelIsDelivered ? 'LOWEST DELIVERED PRICE WE HAVE READ' : 'LOWEST PRICE WE HAVE READ') + '</p>' +
@@ -4401,7 +4604,7 @@ function productHTML(skuId){
        store rows carry. */
     var headlineStale = headlineAgeDays > 7;
     if(featuredRow){
-      h += featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p, headlineStale);
+      h += dedupeHeadlineFigure(featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p, headlineStale));
     } else if(headlineStale){
       h += '<div class="terms"><p class="stale-line">Stale read</p></div>';
     }
@@ -4425,12 +4628,11 @@ function productHTML(skuId){
       var statedWas = featuredRow.current.wasPriceCad;
       if(statedWas != null && cents(statedWas) > cents(featuredRow.current.priceCad)){
         h += '<p class="saves">Saves ' + moneyWhole(featuredRow.savingCad) +
-          ' against the was price of ' + money(statedWas) + ' at ' +
-          esc(featuredRow.retailer) + '.</p>';
+          ' against the was price.</p>';
       }
     }
     if(p.details && p.details.offer){
-      h += '<p class="offer-line">Offer as stated: ' + esc(p.details.offer) + '</p>';
+      h += '<p class="offer-line">Offer as stated: ' + esc(dedupeHeadlineFigure(p.details.offer)) + '</p>';
     }
     /* The stock note stands in this block only when the headline
        read is itself the recorded out of stock read (every read out of
@@ -4459,15 +4661,17 @@ function productHTML(skuId){
   var watchName = productTitle(p.brand, p.model);
   var watchSubject = "Product watch: " + watchName + " (" + p.skuId + ")";
   var buildLine = buildLineHTML(p);
-  h += buildLine;
+  h += dedupeHeadlineFigure(buildLine);
   h += '<div class="watch-box">' +
     signupFormHtml({ subject:watchSubject, success:"Your watch on " + watchName + " will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"Watch this product", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":watchName, "SKU":p.skuId }, foldLabel:"Get an email when this product records a new low.", foldAfter:'<p class="watch-privacy">Your address is used only for these alerts.</p>' }) +
     '</div>';
   h += '</div>';
 
-  /* Notes and Features render with the product facts, above the
-     Prices by store section: what this product is comes before the
-     store table and the price history chart. */
+  /* Section order (Dec 12, 2026): price box, Prices by store,
+     Features or Notes, Price history, Keep comparing. Compare
+     comes before facts, so the facts HTML built below is held and
+     printed after the store table, never before it. */
+  var hBeforeFacts = h;
   /* Notes as rendered: when a comparison row on this page already
      shows a live sale end (today in America/Toronto or later, the
      same guard as the store card line), a leading "Sale ends
@@ -4483,6 +4687,7 @@ function productHTML(skuId){
   if(anyRowSaleEnd){
     displayNote = displayNote.replace(/^Sale ends [^.]*\.\s*/i, "").trim();
   }
+  displayNote = dedupeHeadlineFigure(displayNote);
   /* A structured inventory note is the product feature record:
      it merges with the Features card and the Build line item by
      item (structuredNoteParts) instead of dropping whole when
@@ -4635,17 +4840,34 @@ function productHTML(skuId){
     var includedItems = (p.details.included || []).filter(featureHasContent);
     var notStatedItems = splitNotStatedItems(p.details.notStated, false);
     var decisionLine = membershipDecisionLine(includedItems, notStatedItems);
+    /* Top stated facts stand visible (Dec 12, 2026), up to four;
+       the count line alone never stands in for the facts. The
+       rest, and any not included card, fold behind full
+       specifications. A short fact list still leaves its last
+       fact in the fold, so the specifications fold stands
+       whenever two or more facts are stated and no not included
+       card already fills it. */
+    var visibleCount = Math.min(4, includedItems.length);
+    if(!featureHasContent(p.details.notIncluded) &&
+      includedItems.length >= 2 && visibleCount >= includedItems.length){
+      visibleCount = includedItems.length - 1;
+    }
+    var visibleFacts = includedItems.slice(0, visibleCount);
+    var restFacts = includedItems.slice(visibleCount);
     var featureCards = "";
-    if(includedItems.length){
+    if(restFacts.length){
       featureCards += '<div class="read-card"><p class="rname">INCLUDED</p><ul class="feat-list">' +
-        includedItems.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
+        restFacts.map(function(item){ return '<li>' + esc(item) + '</li>'; }).join("") +
         '</ul></div>';
     }
-    if(featureHasContent(p.details.notIncluded)){
+    var visibleNotIncluded = !visibleFacts.length &&
+      featureHasContent(p.details.notIncluded);
+    if(featureHasContent(p.details.notIncluded) && !visibleNotIncluded){
       featureCards += '<div class="read-card"><p class="rname">NOT INCLUDED</p>' +
         '<p class="feat-text">' + esc(p.details.notIncluded) + '</p></div>';
     }
-    if(featureCards || notStatedItems.length){
+    if(featureCards || notStatedItems.length || visibleFacts.length ||
+      visibleNotIncluded){
       var dsrc = esc(featureSourceLine(p));
       /* The visible line counts the stated facts, the included lines
          plus a stated not included card, and names the source. The
@@ -4662,6 +4884,16 @@ function productHTML(skuId){
       }
       if(decisionLine){
         h += '<p class="fold-note decision-line">' + esc(decisionLine) + '</p>';
+      }
+      if(visibleFacts.length){
+        h += '<ul class="feat-list feat-visible" data-visible-facts="' +
+          visibleFacts.length + '">' +
+          visibleFacts.map(function(item){
+            return '<li>' + esc(item) + '</li>';
+          }).join("") + '</ul>';
+      } else if(visibleNotIncluded){
+        h += '<ul class="feat-list feat-visible" data-visible-facts="1">' +
+          '<li>Not included: ' + esc(p.details.notIncluded) + '</li></ul>';
       }
       if(featureCards){
         h += foldHTML("See full specifications",
@@ -4681,11 +4913,14 @@ function productHTML(skuId){
 
 
 
+  var factsHTML = h.slice(hBeforeFacts.length);
+  h = hBeforeFacts;
   h += '<section class="block" aria-label="Prices by store">' +
     sectionHead("Prices by store");
   if(splitPending){
     h += '<p class="empty-note">' + esc(detailStatus === "failed" ? DETAIL_FAILED_LINE : DETAIL_LOADING_LINE) + '</p>';
     h += '</section>';
+    h += factsHTML;
   } else {
   if(storeRows.length){
     /* Prices by store order (Dec 11, 2026): proven delivered rows
@@ -4732,15 +4967,22 @@ function productHTML(skuId){
         tiedRows.forEach(function(row){ tiedRetailers[row.retailer] = true; });
       }
     }
-    /* Empty columns never render: when no row has a was price above
-       its price, WAS and SAVES cells and headers do not render;
-       when no row saves, SAVES does not render. */
+    /* Empty columns never render. WAS stands only when a was
+       value will actually print: a was price equal to the
+       headline figure is suppressed below as a repeat of it, so
+       when every was is suppressed that way, or no row has a was
+       above its price, the WAS header and cells do not render at
+       all instead of standing as an empty column. SAVES stands
+       on its own arithmetic whenever a row saves, was column or
+       not. */
     var hasAnyWas = orderedRows.some(function(row){
       return row.wasPriceCad != null &&
-        cents(row.wasPriceCad) > cents(row.current.priceCad);
+        cents(row.wasPriceCad) > cents(row.current.priceCad) &&
+        !(headlineFigure != null &&
+          cents(row.wasPriceCad) === cents(headlineFigure));
     });
     var showWas = hasAnyWas;
-    var showSaves = hasAnySaving && hasAnyWas;
+    var showSaves = hasAnySaving;
     var middleCols = 1 + (showWas ? 1 : 0) + (showSaves ? 1 : 0);
     /* The store column carries the name and its one short shipping
        line; the buy column only ever holds the short Buy label, so
@@ -4763,20 +5005,37 @@ function productHTML(skuId){
          A visible row omits its line only when that identical line
          stands once above the table; folded rows always keep their
          own line. */
-      if(!omitTermsLine) rh += rowTermsLineHTML(row.retailer);
+      if(!omitTermsLine) rh += dedupeHeadlineFigure(rowTermsLineHTML(row.retailer));
       if(row.saleEndDate && isRealDate(row.saleEndDate) && row.saleEndDate >= TODAY_TORONTO){
         rh += '<span class="snote">Sale ends ' + esc(fmtDay(row.saleEndDate)) + '</span>';
       }
       rh += '</div>';
       rh += '<div class="r-cells" ' + mobileGrid + '>';
       rh += '<div class="r-cell"><span class="rlabel">PRICE</span>';
+      /* The headline figure stands three times on the page: the
+         answer, the price box, and the featured row. A second row
+         at the same figure states Same price instead of printing
+         the figure a fourth time; its read date, delivered line
+         and Buy button stand as recorded. */
       if(isLowest) rh += '<span class="cell-low">' + money(price) + '</span><span class="lowest-tag">LOWEST</span>';
+      else if(headlineFigure != null && cents(price) === cents(headlineFigure)){
+        rh += '<span class="cell-price same-price">' +
+          (panelIsDelivered && !tiedRetailers[row.retailer]
+            ? 'Same listed price' : 'Same price') + '</span>';
+      }
       else rh += '<span class="cell-price">' + money(price) + '</span>';
       if(tiedRetailers[row.retailer]) rh += '<span class="tied-tag">Tied</span>';
       rh += '</div>';
       if(showWas){
         rh += '<div class="r-cell"><span class="rlabel">WAS</span>';
-        if(row.wasPriceCad != null && cents(row.wasPriceCad) > cents(price)) rh += '<span class="cell-price">' + money(row.wasPriceCad) + '</span>';
+        /* A was price equal to the headline figure likewise does
+           not print a fourth stand of it; the SAVES figure beside
+           it still states the difference. */
+        if(row.wasPriceCad != null && cents(row.wasPriceCad) > cents(price) &&
+          !(headlineFigure != null &&
+            cents(row.wasPriceCad) === cents(headlineFigure))){
+          rh += '<span class="cell-price">' + money(row.wasPriceCad) + '</span>';
+        }
         rh += '</div>';
       }
       if(showSaves){
@@ -4849,8 +5108,16 @@ function productHTML(skuId){
        figure that differs from the listed price stays on its row
        either way. */
     var visibleRows = orderedRows.slice(0, 3);
+    /* The price box already states the featured store's shipping,
+       returns and checked date, and its delivered reason where no
+       delivered price is proven, so the featured row repeats
+       neither line; the hoisting below reads the remaining rows. */
+    function isFeaturedRow(row){
+      return featuredRow != null && row.retailer === featuredRow.retailer &&
+        !!RETAILER_BY_NAME[featuredRow.retailer];
+    }
     var visibleTerms = visibleRows.map(function(row){
-      return rowTermsLineText(row.retailer);
+      return isFeaturedRow(row) ? null : rowTermsLineText(row.retailer);
     });
     var sharedTermsLine = null;
     visibleTerms.forEach(function(line){
@@ -4867,11 +5134,12 @@ function productHTML(skuId){
         ? "All stores shown"
         : sharedRows.map(function(row){ return row.retailer; }).join(" and ");
       h += '<p class="all-stores-terms">' + esc(sharedLabel) + ': ' +
-        esc(sharedTermsLine) + '</p>';
+        esc(dedupeHeadlineFigure(sharedTermsLine)) + '</p>';
     }
     var visibleDeliveredReasons = visibleRows.map(function(row){
-      return rowDelivered(row) ? null
-        : deliveredReasonText(p, row.retailer, row.current.priceCad);
+      if(rowDelivered(row)) return null;
+      if(isFeaturedRow(row) && !panelIsDelivered) return null;
+      return deliveredReasonText(p, row.retailer, row.current.priceCad);
     });
     var hoistedDeliveredReasons = {};
     visibleDeliveredReasons.forEach(function(reason){
@@ -4895,9 +5163,11 @@ function productHTML(skuId){
       '<span class="r">READ</span><span class="r">BUY</span></div>';
     visibleRows.forEach(function(row, idx){
       h += storeRowHTML(row, idx,
-        !!sharedTermsLine && visibleTerms[idx] === sharedTermsLine,
-        !!visibleDeliveredReasons[idx] &&
-          !!hoistedDeliveredReasons[visibleDeliveredReasons[idx]]);
+        isFeaturedRow(row) ||
+          (!!sharedTermsLine && visibleTerms[idx] === sharedTermsLine),
+        (isFeaturedRow(row) && !panelIsDelivered) ||
+          (!!visibleDeliveredReasons[idx] &&
+            !!hoistedDeliveredReasons[visibleDeliveredReasons[idx]]));
     });
     if(orderedRows.length > 3){
       var moreCount = orderedRows.length - 3;
@@ -4918,13 +5188,13 @@ function productHTML(skuId){
       : 'No store here proves a delivered price, so the lowest listed price is marked.') + '</p>';
   }
   h += '</section>';
+  h += factsHTML;
   var priceHistory = priceHistoryHTML(p, storeRows);
   if(priceHistory){
     h += '<section class="block" aria-label="Price history">' +
       sectionHead("Price history") + priceHistory + '</section>';
   }
   }
-  h += '<p class="verify-line">' + VERIFY_LINE + '</p>';
   h += scorecardLineHTML(p);
 
   h += relatedHTML(p);
@@ -4967,6 +5237,9 @@ function productHTML(skuId){
         '</div>') +
       '</section>';
   }
+
+  /* Exactly one verify line closes every product page. */
+  h += "<p class=\"verify-line\">Facts read from the retailer's own page on the date shown. Prices and specs can change. The retailer page is the final word.</p>";
 
   h += '</div></div>';
   return h;
@@ -5144,8 +5417,8 @@ function justLandedHTML(){
 function comingSoonHTML(){
   if(!COMING_SOON || !COMING_SOON.length) return "";
   var cards = COMING_SOON.map(function(r){
-    var photo = r.photoUrl
-      ? '<div class="cs-photo"><img src="' + esc(r.photoUrl) + '" alt="' +
+    var photo = (r.photoUrl && !PHOTO_BADGE_WORDING.test(r.photoUrl))
+      ? '<div class="cs-photo" data-photo-fill="cover"><img src="' + esc(r.photoUrl) + '" alt="' +
         esc(r.name) + '" loading="lazy"></div>' +
         '<p class="cs-photo-cap">Photo: ' + esc(r.photoRetailer) + ', read ' +
         fmtDate(r.photoDate) + '.</p>'
@@ -6531,6 +6804,7 @@ function route(){
   else if(name === "golf-show"){ app.innerHTML = golfShowHTML(); }
   else if(name === "product"){ app.innerHTML = productHTML(current.sku || ""); navName = "shop"; }
   else { app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
+  lintPhotoSubjectShare();
   updateHead(current);
   syncToTopButton(navName);
   var links = document.querySelectorAll("#main-nav a, #slim-nav a");

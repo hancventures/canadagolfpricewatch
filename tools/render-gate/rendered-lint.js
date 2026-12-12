@@ -113,7 +113,26 @@ const CHECKED_CLASSES = [
      with an ordinary price tier, so a luxury outlier priced over
      $5,000 saving over $2,000 never sits in the first eight
      default tiles ahead of mainstream products. */
-  "default first tile luxury outlier"
+  "default first tile luxury outlier",
+  /* ZXi5 page principles audit (Dec 12, 2026): Prices by store
+     before Features, at least one stated feature fact visible
+     without a tap, the lowest price stated at most three times
+     in visible own claim copy (answer, price box, store row;
+     folded copy and Keep comparing tiles excluded), related
+     tiles proven on audience and generation, terms checked
+     dates explicit per retailer and marked stale past 14 days,
+     and no award badge wording riding on the photo record.
+     Photo subject share is not measurable from the rendered
+     page or the record and stays a named manual check. */
+  "section order prices before features",
+  "visible feature facts zero",
+  "lowest price repeat count",
+  "related audience unproven",
+  "related generation mismatch",
+  "related generation unproven",
+  "terms stale unmarked",
+  "terms checked date defaulted",
+  "photo badge wording"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -157,6 +176,208 @@ function parseDateText(t) {
   return null;
 }
 const norm = s => String(s || "").replace(/\s+/g, " ").trim();
+
+/* Related short block, strict pool (Dec 12, 2026, zxi5 related
+   pool pass): a short Keep comparing block faults only when the
+   shortfall was avoidable. The pool that could have filled it is
+   strict: same category, same subcategory (normalized the way
+   the page itself tiers it, a leading Golf word and a trailing
+   plural s ignored and Complete Set beside Package Set the same
+   type), and audience and generation exact. A stated audience or
+   generation takes only that same stated value, never an unstated
+   candidate and never a stated mismatch; both sides unstated may
+   pair, and only both unstated, so an unstated host takes no
+   stated candidate either. Generation stated means the Current
+   or Prior tag only, the same values the page matches on; any
+   other generation wording is unstated. When that strict pool
+   holds fewer than four, a block under four tiles is correct,
+   however wide a looser pool would run, and no fault is raised.
+   Findings on the zxi5c candidate before this pass: the two
+   related short faults rested on loose pools of 49 and 150 same
+   category products, and the one photo frame fault rested on
+   the approved cover crop fill the old check did not recognize.
+   Both short hosts are Junior and Prior, one Golf Gloves and
+   one Golf Shoes, and each strict pool is 0, so one tile each
+   is correct, not avoidable. After this pass the zxi5c lint
+   reads 1975 product pages and 9 section pages, related short
+   block 2 to 0 and photo frame mostly empty 1 to 0, total
+   faults 412 to 409 across 5 to 3 classes, the remaining cross
+   category and cross subcategory tile classes unchanged. */
+function relatedNormSub(x) {
+  let s = String(x || "").toLowerCase().replace(/\s+/g, " ").trim();
+  s = s.replace(/^golf /, "").replace(/s$/, "");
+  if (s === "complete set" || s === "package set") s = "set";
+  return s;
+}
+/* Cross subcategory tile guard (Dec 12, 2026, zxi5f normSub
+   alignment): the guard judges subcategory with the same
+   normalization as the strict pool above, relatedNormSub, so
+   Complete Set beside Package Set (and Package Sets) is the
+   same type here exactly as in the pool, the gate and the app.
+   A genuinely different subcategory still faults, but only in
+   the avoidable form: a same subcategory product was available
+   and not picked. The zxi5e lint raised 64 faults in the two
+   cross subcategory classes, every one the Complete Set beside
+   Package Set pairing, because the guard carried its own
+   normSub without that synonym. */
+function crossSubcategoryTileFault(hostSub, tileSub, sameSubAvailable) {
+  return !!(hostSub && tileSub && sameSubAvailable &&
+    relatedNormSub(tileSub) !== relatedNormSub(hostSub));
+}
+function relatedGenerationOf(p) {
+  return /^(Current|Prior)$/.test((p && p.generation) || "")
+    ? p.generation : null;
+}
+function strictRelatedPool(host, products, audienceOfSku) {
+  const hostAudience = audienceOfSku(host.skuId) || null;
+  const hostGeneration = relatedGenerationOf(host);
+  const hostSub = relatedNormSub(host.subcategory);
+  return products.filter(q =>
+    q.skuId !== host.skuId &&
+    q.category === host.category &&
+    relatedNormSub(q.subcategory) === hostSub &&
+    q.headlinePriceCad != null && q.headlineRetailer && q.photo &&
+    (audienceOfSku(q.skuId) || null) === hostAudience &&
+    relatedGenerationOf(q) === hostGeneration);
+}
+/* Returns the strict pool size when the short block is an
+   avoidable fault, else 0: four or more strict candidates could
+   have filled the block and fewer than four tiles rendered. */
+function relatedShortPoolFault(host, tileCount, products, audienceOfSku) {
+  if (tileCount >= 4) return 0;
+  const poolSize = strictRelatedPool(host, products, audienceOfSku).length;
+  return poolSize >= 4 ? poolSize : 0;
+}
+
+/* Photo frame mostly empty (Dec 12, 2026, zxi5 related pool
+   pass): the approved crop fill is a pass. Object fit cover in a
+   tight frame fills the frame edge to edge with no empty sides,
+   so it is recognized here, not faulted for failing the older
+   contain form. Contain in a tight frame still passes. The
+   fault is only an empty frame form: contain (or cover) sitting
+   in large frame padding, or no cover or contain sizing at all
+   (no object fit cover or contain, or no frame height for the
+   image to fill). Subject share stays unmeasurable in this
+   harness and the photo badge wording class below is untouched;
+   both remain as they were. Tight padding is at most 12px on
+   any side, the bound the earlier form held; no padding stated
+   is a tight frame. */
+function photoFrameFaultReason(css) {
+  const clean = String(css || "").replace(/\/\*[\s\S]*?\*\//g, "");
+  const frameRules = [], imgRules = [];
+  for (const m of clean.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const selectors = m[1].split(",").map(s => s.trim());
+    if (selectors.includes(".product-photo")) frameRules.push(m[2]);
+    if (selectors.includes(".product-photo img")) imgRules.push(m[2]);
+  }
+  let maxPadPx = 0;
+  frameRules.forEach(rule => {
+    for (const d of rule.matchAll(/(?:^|;)\s*padding(?:-(?:top|right|bottom|left))?\s*:\s*([^;]+)/g)) {
+      d[1].trim().split(/\s+/).forEach(v => {
+        const vm = /^([\d.]+)(px|rem|em)?$/.exec(v);
+        if (vm) maxPadPx = Math.max(maxPadPx,
+          Number(vm[1]) * (vm[2] === "rem" || vm[2] === "em" ? 16 : 1));
+        else if (v !== "0") maxPadPx = Math.max(maxPadPx, 13);
+      });
+    }
+  });
+  const fits = imgRules.flatMap(rule =>
+    [...rule.matchAll(/(?:^|;)\s*object-fit\s*:\s*([a-z-]+)/g)].map(m => m[1]));
+  const fit = fits.length ? fits[fits.length - 1] : null;
+  const sized = imgRules.some(rule =>
+    /(?:^|;)\s*(?:height|aspect-ratio)\s*:/.test(rule));
+  if (fit !== "cover" && fit !== "contain")
+    return "product photo img has no object-fit cover or contain sizing";
+  if (!sized)
+    return "product photo img object-fit " + fit +
+      " with no frame height sizing";
+  if (maxPadPx > 12)
+    return "product photo frame padding " + maxPadPx +
+      "px around object-fit " + fit + " leaves the frame mostly empty";
+  return null;
+}
+
+/* Synthetic negative proofs for the classes above, run with
+   node rendered-lint.js --self-test. Each case states the
+   verdict it must produce: an avoidable short faults, a strict
+   short passes, an empty contain frame faults, the approved
+   cover crop fill in a tight frame passes, Complete Set beside
+   Package Set is not cross subcategory, and a genuinely
+   different subcategory still faults when avoidable. */
+function selfTest() {
+  const cand = (skuId, over) => Object.assign({
+    skuId, category: "Gloves", subcategory: "Golf Gloves",
+    generation: "Current", headlinePriceCad: 20,
+    headlineRetailer: "Store", photo: { imageUrl: "x.jpg" }
+  }, over || {});
+  const host = cand("host");
+  const strictFour = [host, cand("a"), cand("b"), cand("c"), cand("d")];
+  const audJunior = sku => sku === "host" || "abcd".includes(sku)
+    ? "Junior" : null;
+  /* Strict short: two strict candidates, the rest of the loose
+     pool cross subcategory, stated audience mismatch, stated
+     generation mismatch, or unstated beside the stated host. */
+  const strictTwo = [host, cand("a"), cand("b"),
+    cand("e", { subcategory: "Shoes" }),
+    cand("f", { generation: "Prior" }),
+    cand("g"), cand("h", { category: "Shoes" })];
+  const audMixed = sku =>
+    ({ host: "Junior", a: "Junior", b: "Junior", e: "Junior",
+       f: "Junior", g: null, h: "Junior" })[sku] || null;
+  /* Both unstated pair, a stated candidate beside an unstated
+     host does not enter the pool. */
+  const unstatedHost = cand("host", { generation: "" });
+  const unstatedPool = [unstatedHost,
+    cand("a", { generation: "" }), cand("b", { generation: "2024" }),
+    cand("c", { generation: "" }), cand("d", { generation: "Current" })];
+  const audUnstated = sku => sku === "d" ? "Men" : null;
+  const cases = [
+    ["avoidable short faults",
+      relatedShortPoolFault(host, 1, strictFour, audJunior) === 4],
+    ["strict short passes",
+      relatedShortPoolFault(host, 2, strictTwo, audMixed) === 0 &&
+      strictRelatedPool(host, strictTwo, audMixed).length === 2],
+    ["both unstated allowed, stated beside unstated excluded",
+      strictRelatedPool(unstatedHost, unstatedPool, audUnstated).length === 3],
+    ["empty contain frame faults",
+      photoFrameFaultReason(
+        ".product-photo{padding:48px}" +
+        ".product-photo img{height:300px;object-fit:contain}") !== null],
+    ["cover crop fill tight frame passes",
+      photoFrameFaultReason(
+        ".product-photo{overflow:hidden}" +
+        ".product-photo img{height:300px;object-fit:cover}") === null],
+    ["contain tight frame passes",
+      photoFrameFaultReason(
+        ".product-photo{padding:8px}" +
+        ".product-photo img{height:300px;object-fit:contain}") === null],
+    ["no cover or contain sizing faults",
+      photoFrameFaultReason(
+        ".product-photo{padding:0}" +
+        ".product-photo img{height:300px}") !== null],
+    ["Complete Set beside Package Set not cross subcategory",
+      !crossSubcategoryTileFault("Complete Set", "Package Set", true) &&
+      !crossSubcategoryTileFault("Package Set", "Complete Set", true) &&
+      !crossSubcategoryTileFault("Package Sets", "Complete Set", true)],
+    ["genuinely different subcategory still faults when avoidable",
+      crossSubcategoryTileFault("Complete Set", "Iron Set", true) &&
+      crossSubcategoryTileFault("Golf Gloves", "Shoes", true)],
+    ["different subcategory unavoidable passes",
+      !crossSubcategoryTileFault("Complete Set", "Iron Set", false)]
+  ];
+  let failed = 0;
+  cases.forEach(([name, ok]) => {
+    console.log((ok ? "PASS " : "FAIL ") + name);
+    if (!ok) failed++;
+  });
+  console.log(failed
+    ? "rendered lint self-test: BLOCKED, " + failed + " of " +
+      cases.length + " synthetic proofs failed"
+    : "rendered lint self-test: clean, " + cases.length +
+      " synthetic proofs passed");
+  process.exit(failed ? 1 : 0);
+}
+if (args.includes("--self-test")) selfTest();
 
 async function main() {
   const stat = fs.statSync(candArg);
@@ -228,6 +449,33 @@ async function main() {
   const retailerNames = w.eval("RETAILERS.map(function(r){return r.name;})");
   const audienceMap = w.eval(
     "Object.fromEntries(PRODUCTS.map(function(p){return [p.skuId, relatedAudience(p)];}))");
+  /* Terms checked dates explicit per retailer (Dec 12, 2026):
+     a retailer with a terms record but no checked date of its
+     own prints the Nov 30, 2026 terms pass date, marked
+     "Terms refresh queued." in shopper visible copy, with no
+     fresher date invented. That honest flag is a warning, not
+     a publish blocking fault: one warning per retailer so the
+     recheck queue, its count and examples read straight off
+     the lint, and the class stays in CHECKED_CLASSES. The
+     separate 45 day terms checked stale fault below remains
+     the hard backstop if the refresh never lands. Only a
+     failure to read the retailer terms record at all faults
+     under this class. */
+  try {
+    const termsByRetailer = JSON.parse(w.eval(
+      "JSON.stringify(RETAILERS.map(function(r){" +
+      "var t = (typeof RETAILER_TERMS !== 'undefined') ? RETAILER_TERMS[r.retailerId] : null;" +
+      "return {name:r.name, status:r.status, hasTerms:!!t," +
+      "checked:t ? (t.checked || null) : null};}))"));
+    termsByRetailer.forEach(r => {
+      if (r.hasTerms && !r.checked && r.status !== "Not tracked")
+        warn("terms checked date defaulted", "retailer " + r.name,
+          "terms record carries no checked date of its own, page prints " +
+          "the Nov 30, 2026 terms pass date marked Terms refresh queued");
+    });
+  } catch (e) {
+    fault("terms checked date defaulted", "retailers", e.message.slice(0, 120));
+  }
   const appJs = fs.existsSync(path.join(baseDir, "assets", "app.js"))
     ? fs.readFileSync(path.join(baseDir, "assets", "app.js"), "utf8") : "";
   /* Disclosure vs record: an affiliate claim needs a tracked link. */
@@ -276,12 +524,14 @@ async function main() {
         !/\.buy-pill\{[^}]*white-space:\s*nowrap/.test(css))
       fault("buy button word stacked", "site css",
         "buy pill must be one line nowrap with no anywhere wrap");
-    /* Photo fills frame (Quantum): tight padding, img height set,
-       object-fit contain so nothing crops. */
-    if (!/\.product-photo\{margin-bottom:16px;border:[^}]*padding:\s*(?:[0-9]|1[0-2])px/.test(css) ||
-        !/\.product-photo img\{[^}]*object-fit:\s*contain/.test(css))
-      fault("photo frame mostly empty", "site css",
-        "product photo frame padding must be tight, img contain");
+    /* Photo fills frame (Quantum, cover form Dec 12, 2026):
+       the approved crop fill, object-fit cover in a tight frame,
+       passes; contain in a tight frame passes; only large
+       padding around the image or no cover or contain sizing
+       faults. See photoFrameFaultReason. */
+    const photoFrameReason = photoFrameFaultReason(css);
+    if (photoFrameReason)
+      fault("photo frame mostly empty", "site css", photoFrameReason);
     if (!/\.ruled\{[^}]*overflow:\s*hidden/.test(css) ||
         !/\.r-row\{[^}]*min-width:\s*0/.test(css) ||
         /width:\s*1[0-9]{2}vw/.test(css))
@@ -1232,6 +1482,84 @@ async function main() {
     if (!root.querySelector(".verify-line"))
       fault("verify line missing", sku, "");
 
+    /* ZXi5 page principles (Dec 12, 2026). Visible copy is the
+       page with every closed fold body removed, summaries kept,
+       the same form the repeated text share check uses. */
+    {
+      const visClone = root.cloneNode(true);
+      visClone.querySelectorAll("details:not([open])").forEach(d => {
+        Array.from(d.children).forEach(ch => {
+          if (ch.tagName !== "SUMMARY") ch.remove();
+        });
+      });
+      visClone.querySelectorAll("[hidden]").forEach(e => e.remove());
+      /* Section order: Prices by store before Features. */
+      const secLabels = Array.from(root.querySelectorAll("section"))
+        .map(s => s.getAttribute("aria-label") || "");
+      const pricesIdx = secLabels.findIndex(x => /^Prices by store$/i.test(x));
+      const featIdx = secLabels.findIndex(x => /^Features$/i.test(x));
+      if (pricesIdx >= 0 && featIdx >= 0 && featIdx < pricesIdx)
+        fault("section order prices before features", sku,
+          "Features section " + (featIdx + 1) +
+          " before Prices by store section " + (pricesIdx + 1));
+      /* Visible feature facts: stated facts exist, none visible
+         without a tap. A visible fact is an included fact whose
+         text, or a read card carrying it, sits outside a closed
+         fold. The count line alone is not a fact. */
+      const statedFacts = (p.details && p.details.included || [])
+        .map(x => norm(x)).filter(x => x && !/^(none|not stated)\b/i.test(x));
+      if (statedFacts.length) {
+        const visText = norm(visClone.textContent);
+        const visibleFacts = statedFacts.filter(f =>
+          visText.includes(f.slice(0, 60)));
+        if (!visibleFacts.length)
+          fault("visible feature facts zero", sku,
+            statedFacts.length + " stated facts, 0 visible without a tap");
+      }
+      /* Lowest price repeat count: visible own claim copy only,
+         Keep comparing tiles removed because another product at
+         the same price is not a repeat of this claim. Allowed
+         three: answer sentence, price box, lowest store row. */
+      if (p.headlinePriceCad != null) {
+        const own = visClone.cloneNode(true);
+        own.querySelectorAll(".related-block, a.related-tile")
+          .forEach(e => e.remove());
+        const fmt = "$" + Number(p.headlinePriceCad).toLocaleString("en-CA",
+          { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const repeats = norm(own.textContent).split(fmt).length - 1;
+        if (repeats > 3)
+          fault("lowest price repeat count", sku,
+            fmt + " stated " + repeats + " times in visible copy, allowed 3");
+      }
+      /* Terms stale unmarked: a terms checked date over 14 days
+         old prints with no stale marker on its line. The
+         shopper visible "Terms refresh queued." line is that
+         marker, as is any stale wording. The older 45 day
+         terms checked stale class above stays as is. */
+      root.querySelectorAll(".term-checked").forEach(tc => {
+        const t = textOf(tc);
+        const d = parseDateText(t);
+        if (d != null && todayN - d > 14 &&
+            !/(stale|terms refresh queued)/i.test(t))
+          fault("terms stale unmarked", sku,
+            t + " age " + (todayN - d) + " days, no stale marker");
+      });
+      /* Photo badge wording: award or badge words in the photo
+         record or the rendered caption and alt. Baked in badge
+         pixels carry no wording here and stay a manual image
+         check; subject share is not measurable in this harness. */
+      if (p.photo) {
+        const img = root.querySelector(".product-photo img");
+        const hay = [p.photo.imageUrl, p.photo.retailer,
+          img ? img.getAttribute("alt") : "",
+          textOf(root.querySelector(".product-photo .cap"))].join(" ");
+        const badge = /\b(hot list|golf digest|editor'?s choice|best new|gold medal|silver medal|award winner)\b/i
+          .exec(hay);
+        if (badge)
+          fault("photo badge wording", sku, badge[0] + " in photo record or caption");
+      }
+    }
+
     const badMoney = /\$\d{4,}\.\d{2}/.exec(text);
     if (badMoney) fault("money format", sku, badMoney[0] + " missing comma");
     if (answer && /lowest price we have ever recorded/i.test(answerText)) {
@@ -1274,6 +1602,24 @@ async function main() {
       if (audienceMap[sku] && audienceMap[tSku] &&
           audienceMap[sku] !== audienceMap[tSku])
         fault("cross audience tile", sku, tSku + " " + t.audience + " vs " + p.audience);
+      /* Related proof (Dec 12, 2026): a proven audience host
+         never tiles an unproven audience product, a Current
+         host never tiles a Prior product or the reverse, and a
+         proven generation host never tiles an unknown
+         generation product. Both sides unproven is a record
+         gap counted in the audit, not a tile fault here, or
+         every untagged host would fault on every tile. */
+      if (audienceMap[sku] && !audienceMap[tSku])
+        fault("related audience unproven", sku,
+          tSku + " audience not stated vs host " + audienceMap[sku]);
+      const genOf = q => /^(Current|Prior)$/.test(q.generation || "")
+        ? q.generation : null;
+      if (genOf(p) && genOf(t) && genOf(p) !== genOf(t))
+        fault("related generation mismatch", sku,
+          tSku + " " + genOf(t) + " vs host " + genOf(p));
+      else if (genOf(p) && !t.generation)
+        fault("related generation unproven", sku,
+          tSku + " generation not stated vs host " + genOf(p));
       if (t.headlineRetailer && !a.textContent.includes(t.headlineRetailer))
         fault("related tile store unnamed", sku, tSku);
       const relImg = a.querySelector("img");
@@ -1302,9 +1648,10 @@ async function main() {
         !(!audienceMap[sku] &&
           (audienceMap[q.skuId] === "Junior" || audienceMap[q.skuId] === "Women"));
     }
-    const normSub = x => String(x || "").toLowerCase()
-      .replace(/\bgolf\b/g, "").replace(/\s+/g, " ").trim()
-      .replace(/s$/, "");
+    /* normSub is relatedNormSub (Dec 12, 2026, zxi5f): one
+       normalization for pool and guard, Complete Set beside
+       Package Set the same type in both. */
+    const normSub = relatedNormSub;
     const sameSubAvailable = products.some(q =>
       eligibleFor(q) && q.brand !== p.brand && p.subcategory &&
       normSub(q.subcategory) === normSub(p.subcategory) &&
@@ -1322,17 +1669,25 @@ async function main() {
         const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
         if (!m) return;
         const t = bySku[decodeURIComponent(m[1])];
-        if (t && p.subcategory && t.subcategory &&
-            normSub(t.subcategory) !== normSub(p.subcategory) &&
-            (isNearby ? sameSubAvailable : sameBrandSubAvailable))
+        if (t && crossSubcategoryTileFault(p.subcategory,
+            t.subcategory,
+            isNearby ? sameSubAvailable : sameBrandSubAvailable))
           fault(isNearby ? "cross subcategory nearby tile"
                          : "cross subcategory same brand tile", sku,
             t.skuId + " " + t.subcategory + " vs " + p.subcategory);
       });
     });
-    const poolSize = products.filter(eligibleFor).length;
-    if (poolSize >= 4 && rel.length < 4)
-      fault("related short block", sku, rel.length + " tiles, pool " + poolSize);
+    /* Related short block faults only when avoidable: the strict
+       pool (same category and subcategory, audience and
+       generation exact with both unstated allowed) held four or
+       more and the block still rendered under four. A strict
+       pool under four makes the short block correct. See
+       relatedShortPoolFault. */
+    const strictPoolSize = relatedShortPoolFault(p, rel.length, products,
+      qSku => audienceMap[qSku] || null);
+    if (strictPoolSize)
+      fault("related short block", sku,
+        rel.length + " tiles, strict pool " + strictPoolSize);
     /* Keep comparing cap 4 (Dec 11, 2026 shorter pages pass). */
     if (rel.length > 4)
       fault("related tile cap exceeded", sku, rel.length + " tiles");
