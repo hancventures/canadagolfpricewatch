@@ -149,7 +149,21 @@ const CHECKED_CLASSES = [
      tiles inside half to double host price unless the strict
      in band pool cannot fill four, package photo frame tall. */
   "one store tie note","one store lowest claim","sale end repeat",
-  "verify line repeat","related price band","photo subject share package"
+  "verify line repeat","related price band","photo subject share package",
+  /* Cobra Air-X remaining pass (Dec 12, 2026): the price match
+     box line is one short line with exclusions in the terms fold
+     only, the store section heading is Prices by store with the
+     Only store read tag standing once, and Keep comparing tiles
+     label Current or Prior where the record proves it. */
+  "price match line long","only store repeat",
+  "related generation label missing",
+  /* Visual additions pass (Dec 12, 2026): phone sticky Buy
+     bar, savings percent chip on the stated was basis only,
+     and the recorded low sparkline where the cumulative low
+     actually moved. Each check recomputes its expectation
+     from the record, never from the rendered element. */
+  "sticky bar overlap safe area","sparkline data exact",
+  "savings percent chip arithmetic"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -461,6 +475,207 @@ function relatedGenerationFault(host, tile) {
   return null;
 }
 
+
+/* Visual additions (Dec 12, 2026): pure recomputations shared
+   by the product checks and the synthetic negative proofs.
+   The sticky bar CSS must keep the bar phone only, hidden by
+   default, clear of the safe area, with page bottom padding
+   while it stands. The sparkline series is the cumulative
+   lowest recorded price by read date, one point per date.
+   The percent chip rests on the featured store stated was
+   price only, never a recorded high. */
+function cssRuleList(css) {
+  const clean = String(css || "").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = [];
+  function parse(text, media) {
+    let i = 0;
+    while (i < text.length) {
+      const open = text.indexOf("{", i);
+      if (open === -1) break;
+      const prelude = text.slice(i, open).trim();
+      let depth = 1, j = open + 1;
+      while (j < text.length && depth > 0) {
+        if (text[j] === "{") depth++;
+        else if (text[j] === "}") depth--;
+        j++;
+      }
+      const body = text.slice(open + 1, j - 1);
+      if (/^@media\b/.test(prelude)) parse(body, prelude);
+      else if (prelude && !prelude.startsWith("@"))
+        prelude.split(",").map(x => x.trim()).filter(Boolean)
+          .forEach(sel => rules.push({ sel, body, media }));
+      i = j;
+    }
+  }
+  parse(clean, null);
+  return rules;
+}
+/* Unguarded matchMedia in bindStickyBuy (Dec 12, 2026 visual
+   gate): the render gate DOM has no window.matchMedia, so a
+   bare call throws inside route and the detail load is marked
+   failed. The guard the builder landed is an early return,
+   if(!window.matchMedia) return; ahead of the call, the same
+   form the Scorecard pencil bind uses; an inline
+   window.matchMedia && window.matchMedia(...) form is also
+   guarded. Only a call with neither guard ahead of it in
+   bindStickyBuy faults. */
+function stickyMatchMediaUnguarded(appJs) {
+  const src = String(appJs || "");
+  const bindAt = src.indexOf("function bindStickyBuy");
+  const scope = bindAt === -1 ? src : src.slice(bindAt);
+  const call = /var phone = window\.matchMedia\(/.exec(scope);
+  if (!call) return false;
+  const before = scope.slice(0, call.index);
+  if (/if\s*\(\s*!\s*window\.matchMedia\s*\)\s*return\s*;/.test(before))
+    return false;
+  if (/typeof\s+window\.matchMedia\s*===?\s*["']function["']/.test(before))
+    return false;
+  return true;
+}
+function stickyBarCssFaults(css) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  const isPhone = r => r.media && /max-width:\s*767px/.test(r.media);
+  const base = rules.filter(r => !r.media && r.sel === ".sticky-buy");
+  if (!base.some(r => /display\s*:\s*none/.test(r.body)))
+    reasons.push("sticky bar has no display none base rule, " +
+      "desktop widths would show it");
+  rules.filter(r => !isPhone(r) &&
+      (r.sel === ".sticky-buy" || r.sel === ".sticky-buy.show") &&
+      !(r.media && /prefers-reduced-motion/.test(r.media)))
+    .forEach(r => {
+      if (/display\s*:\s*(block|flex)/.test(r.body) ||
+          /position\s*:\s*fixed/.test(r.body) ||
+          /opacity\s*:\s*1(\s|;|$)/.test(r.body))
+        reasons.push("sticky bar rule outside the phone media " +
+          "shows the bar: " + r.sel + " in " + (r.media || "base css"));
+    });
+  const phoneBar = rules.filter(r => isPhone(r) && r.sel === ".sticky-buy")
+    .map(r => r.body).join(";");
+  if (!phoneBar)
+    reasons.push("no sticky bar rule inside the phone media query");
+  else {
+    if (!/position\s*:\s*fixed/.test(phoneBar) ||
+        !/bottom\s*:\s*0(\s|;|$)/.test(phoneBar))
+      reasons.push("phone sticky bar is not fixed to the bottom");
+    if (!/opacity\s*:\s*0(\s|;|$)/.test(phoneBar) ||
+        !/visibility\s*:\s*hidden/.test(phoneBar))
+      reasons.push("phone sticky bar is not hidden by default");
+    if (!/env\(\s*safe-area-inset-bottom/.test(phoneBar))
+      reasons.push("phone sticky bar padding carries no " +
+        "safe-area-inset-bottom");
+  }
+  const phoneShow = rules.filter(r => isPhone(r) &&
+    r.sel === ".sticky-buy.show").map(r => r.body).join(";");
+  if (!/opacity\s*:\s*1(\s|;|$)/.test(phoneShow) ||
+      !/visibility\s*:\s*visible/.test(phoneShow))
+    reasons.push("phone sticky bar has no visible show state");
+  const bodyPad = rules.filter(r => isPhone(r) &&
+    r.sel === "body.sticky-buy-visible").map(r => r.body).join(";");
+  const padPx = /padding-bottom\s*:\s*calc\(\s*([\d.]+)px/.exec(bodyPad);
+  if (!padPx || Number(padPx[1]) < 58 ||
+      !/env\(\s*safe-area-inset-bottom/.test(bodyPad))
+    reasons.push("no page bottom padding rule of at least the " +
+      "58px bar height plus the safe area while the bar stands");
+  const reduced = rules.filter(r => r.media &&
+    /prefers-reduced-motion:\s*reduce/.test(r.media) &&
+    r.sel === ".sticky-buy").map(r => r.body).join(";");
+  if (!/transition\s*:\s*none/.test(reduced))
+    reasons.push("sticky bar motion is not removed under " +
+      "prefers-reduced-motion");
+  return reasons;
+}
+function savingsChipCssFaults(css) {
+  const rules = cssRuleList(css);
+  const chip = rules.filter(r => r.sel === ".price-box .saves-pct")
+    .map(r => r.body).join(";");
+  return /display\s*:\s*inline-block/.test(chip) ? [] :
+    ["savings percent chip has no .price-box .saves-pct rule"];
+}
+function sparklineCssFaults(css) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  if (!rules.some(r => r.sel === ".ph-spark"))
+    reasons.push("sparkline has no .ph-spark rule");
+  const svg = rules.filter(r => r.sel === ".ph-spark-svg")
+    .map(r => r.body).join(";");
+  if (!/height\s*:\s*[\d.]+px/.test(svg))
+    reasons.push("sparkline svg has no fixed height rule");
+  if (!rules.some(r => r.sel === ".ph-spark-label"))
+    reasons.push("sparkline has no .ph-spark-label rule");
+  return reasons;
+}
+const LINT_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun",
+  "Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDateLint(iso) {
+  const p = String(iso || "").split("-");
+  return LINT_MONTHS[Number(p[1]) - 1] + " " + Number(p[2]) +
+    ", " + p[0];
+}
+function moneyLint(n) {
+  return new Intl.NumberFormat("en-CA",
+    { style: "currency", currency: "CAD" }).format(n);
+}
+function cumulativeLowSeries(reads) {
+  const priced = (reads || [])
+    .map((r, idx) => ({ r, idx }))
+    .filter(x => x.r.priceCad != null)
+    .sort((a, b) => a.r.readDate === b.r.readDate
+      ? a.idx - b.idx
+      : (a.r.readDate < b.r.readDate ? -1 : 1));
+  const series = [];
+  let cumLow = null;
+  priced.forEach(x => {
+    if (cumLow == null || cents(x.r.priceCad) < cents(cumLow))
+      cumLow = x.r.priceCad;
+    if (series.length &&
+        series[series.length - 1].readDate === x.r.readDate)
+      series[series.length - 1].low = cumLow;
+    else series.push({ readDate: x.r.readDate, low: cumLow });
+  });
+  return series;
+}
+function sparklineExpected(reads) {
+  const series = cumulativeLowSeries(reads);
+  if (series.length < 2 ||
+      cents(series[0].low) === cents(series[series.length - 1].low))
+    return { eligible: false, series };
+  const first = series[0], last = series[series.length - 1];
+  const lowFirstDate = series.find(x =>
+    cents(x.low) === cents(last.low)).readDate;
+  const label = "Recorded low, lowest read by date: " +
+    moneyLint(first.low) + " on " + fmtDateLint(first.readDate) +
+    " to " + moneyLint(last.low) + ", first read " +
+    fmtDateLint(lowFirstDate) + ", latest read " +
+    fmtDateLint(last.readDate) + ".";
+  const W = 680, H = 64, L = 4, R = 4, T = 10, B = 10;
+  const iw = W - L - R, ih = H - T - B;
+  const minD = dayNum(first.readDate), maxD = dayNum(last.readDate);
+  const spanD = maxD - minD;
+  const X = iso => spanD === 0 ? L + iw / 2
+    : L + (dayNum(iso) - minD) / spanD * iw;
+  const Y = v => T + (first.low - v) / (first.low - last.low) * ih;
+  const pt = (x, y) => x.toFixed(1) + "," + y.toFixed(1);
+  let path = "M " + pt(X(first.readDate), Y(first.low));
+  for (let j = 1; j < series.length; j++)
+    path += " L " + pt(X(series[j].readDate), Y(series[j - 1].low)) +
+      " L " + pt(X(series[j].readDate), Y(series[j].low));
+  const markers = [];
+  for (let k = 1; k < series.length; k++)
+    if (cents(series[k].low) !== cents(series[k - 1].low))
+      markers.push(X(series[k].readDate).toFixed(1));
+  markers.push(X(last.readDate).toFixed(1));
+  return { eligible: true, series, first, last, lowFirstDate,
+    label, path, markers };
+}
+function savingsChipExpected(o) {
+  if (!o.isDrop || !(o.featuredSaving > 0) ||
+      o.statedWas == null || o.featuredPrice == null ||
+      cents(o.statedWas) <= cents(o.featuredPrice)) return null;
+  const pct = Math.round(o.featuredSaving / o.statedWas * 100);
+  return pct >= 1 ? pct : null;
+}
+
 /* Synthetic negative proofs for the classes above, run with
    node rendered-lint.js --self-test. Each case states the
    verdict it must produce: an avoidable short faults, a strict
@@ -499,6 +714,17 @@ function selfTest() {
     cand("a", { generation: "" }), cand("b", { generation: "2024" }),
     cand("c", { generation: "" }), cand("d", { generation: "Current" })];
   const audUnstated = sku => sku === "d" ? "Men" : null;
+  const GOOD_STICKY_CSS =
+    ".sticky-buy{display:none}" +
+    "@media(max-width:767px){" +
+    ".sticky-buy{display:block;position:fixed;bottom:0;" +
+    "padding:6px 16px calc(6px + env(safe-area-inset-bottom, 0px));" +
+    "opacity:0;visibility:hidden}" +
+    ".sticky-buy.show{opacity:1;visibility:visible}" +
+    "body.sticky-buy-visible{padding-bottom:" +
+    "calc(72px + env(safe-area-inset-bottom, 0px))}}" +
+    "@media(prefers-reduced-motion:reduce){" +
+    ".sticky-buy{transition:none}}";
   const cases = [
     ["avoidable short faults",
       relatedShortPoolFault(host, 1, strictFour, audJunior) === 4],
@@ -589,7 +815,76 @@ function selfTest() {
         { generation: "2024" }) === "unproven"],
     ["both unstated generation may pair",
       relatedGenerationFault({ generation: "" },
-        { generation: "2024" }) === null]
+        { generation: "2024" }) === null],
+    /* Visual additions negative proofs (Dec 12, 2026). */
+    ["sticky bar phone safe area css passes",
+      stickyBarCssFaults(GOOD_STICKY_CSS).length === 0],
+    ["sticky bar without safe area faults",
+      stickyBarCssFaults(GOOD_STICKY_CSS
+        .replace(/env\(safe-area-inset-bottom, 0px\)/g, "0px"))
+        .some(r => /safe-area/.test(r))],
+    ["sticky bar shown on desktop faults",
+      stickyBarCssFaults(GOOD_STICKY_CSS +
+        ".sticky-buy{display:block;position:fixed;bottom:0}")
+        .some(r => /outside the phone media/.test(r))],
+    ["sticky bar without page bottom padding faults",
+      stickyBarCssFaults(GOOD_STICKY_CSS.replace(
+        /body\.sticky-buy-visible\{[^}]*\}/, ""))
+        .some(r => /bottom padding/.test(r))],
+    ["sticky bar visible by default faults",
+      stickyBarCssFaults(GOOD_STICKY_CSS.replace(
+        "opacity:0;visibility:hidden", "opacity:1;visibility:visible"))
+        .some(r => /hidden by default/.test(r))],
+    ["sticky matchMedia bare call faults",
+      stickyMatchMediaUnguarded(
+        "function bindStickyBuy(app){ var phone = " +
+        "window.matchMedia(\"(max-width: 767px)\"); }")],
+    ["sticky matchMedia early return guard passes",
+      !stickyMatchMediaUnguarded(
+        "function bindStickyBuy(app){ if(!window.matchMedia) " +
+        "return; var phone = " +
+        "window.matchMedia(\"(max-width: 767px)\"); }")],
+    ["sparkline changed low exact label and points",
+      (() => { const e = sparklineExpected([
+          { priceCad: 1999.99, readDate: "2026-11-21" },
+          { priceCad: 1999.99, readDate: "2026-12-01" },
+          { priceCad: 1599.99, readDate: "2026-12-08" },
+          { priceCad: 1599.99, readDate: "2026-12-12" }]);
+        return e.eligible && e.series.length === 4 &&
+          e.label === "Recorded low, lowest read by date: " +
+            "$1,999.99 on Nov 21, 2026 to $1,599.99, first read " +
+            "Dec 8, 2026, latest read Dec 12, 2026."; })()],
+    ["sparkline flat history renders none",
+      !sparklineExpected([
+        { priceCad: 100, readDate: "2026-11-21" },
+        { priceCad: 120, readDate: "2026-12-01" },
+        { priceCad: 100, readDate: "2026-12-12" }]).eligible],
+    ["sparkline same date reads collapse to one point",
+      (() => { const e = sparklineExpected([
+          { priceCad: 200, readDate: "2026-11-21" },
+          { priceCad: 150, readDate: "2026-11-21" },
+          { priceCad: 150, readDate: "2026-12-12" }]);
+        return !e.eligible && e.series.length === 2 &&
+          e.series[0].low === 150; })()],
+    ["sparkline single date renders none",
+      !sparklineExpected([
+        { priceCad: 100, readDate: "2026-12-12" }]).eligible],
+    ["percent chip stated was arithmetic",
+      savingsChipExpected({ isDrop: true, featuredSaving: 400,
+        statedWas: 1999.99, featuredPrice: 1599.99 }) === 20 &&
+      savingsChipExpected({ isDrop: true, featuredSaving: 550,
+        statedWas: 2199.99, featuredPrice: 1649.99 }) === 25],
+    ["percent chip recorded high basis renders none",
+      savingsChipExpected({ isDrop: true, featuredSaving: 400,
+        statedWas: null, featuredPrice: 1599.99 }) === null &&
+      savingsChipExpected({ isDrop: true, featuredSaving: 400,
+        statedWas: 1599.99, featuredPrice: 1599.99 }) === null],
+    ["percent chip under one percent renders none",
+      savingsChipExpected({ isDrop: true, featuredSaving: 4,
+        statedWas: 1000, featuredPrice: 996 }) === null],
+    ["percent chip without drop gate renders none",
+      savingsChipExpected({ isDrop: false, featuredSaving: 400,
+        statedWas: 1999.99, featuredPrice: 1599.99 }) === null]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -768,6 +1063,32 @@ async function main() {
         /width:\s*1[0-9]{2}vw/.test(css))
       fault("horizontal overflow", "site css",
         "ruled table must clip overflow, rows min-width 0, no over 100vw widths");
+    /* Visual additions site form (Dec 12, 2026): sticky bar
+       phone only with safe area and page bottom padding, chip
+       and sparkline rules present, and the bar behaviour wired
+       to hide at the footer and signup forms on phone widths
+       only, with route teardown removing its body class. */
+    stickyBarCssFaults(css).forEach(reason =>
+      fault("sticky bar overlap safe area", "site css", reason));
+    savingsChipCssFaults(css).forEach(reason =>
+      fault("savings percent chip arithmetic", "site css", reason));
+    sparklineCssFaults(css).forEach(reason =>
+      fault("sparkline data exact", "site css", reason));
+    const stickyJsTokens = ["data-sticky-buy", "sticky-buy-visible",
+      "footer.site", "form[data-signup-form]",
+      'matchMedia("(max-width: 767px)")', "teardownStickyBuy"];
+    const missingStickyJs = stickyJsTokens.filter(t => !appJs.includes(t));
+    if (missingStickyJs.length)
+      fault("sticky bar overlap safe area", "site js",
+        "sticky bar behaviour missing " + missingStickyJs.join(", "));
+    /* Unguarded matchMedia (Dec 12, 2026 visual gate): see
+       stickyMatchMediaUnguarded. The early return guard the
+       builder landed clears this; a bare call still faults. */
+    if (stickyMatchMediaUnguarded(appJs))
+      fault("sticky bar overlap safe area", "site js",
+        "bindStickyBuy calls window.matchMedia unguarded, " +
+        "route throws where matchMedia is absent and the " +
+        "detail load is marked failed");
   }
   const titleSeen = {};
   products.forEach(p => {
@@ -867,6 +1188,15 @@ async function main() {
     const text = textOf(root);
     checkCopy(name, root);
     checkProcessWording(name, root);
+    if (root.querySelector(".sticky-buy, [data-sticky-buy]"))
+      fault("sticky bar overlap safe area", name,
+        "sticky Buy bar rendered on a section page");
+    if (root.querySelector(".saves-pct"))
+      fault("savings percent chip arithmetic", name,
+        "percent chip rendered on a section page");
+    if (root.querySelector(".ph-spark"))
+      fault("sparkline data exact", name,
+        "sparkline rendered on a section page");
     /* zero count chips */
     root.querySelectorAll("button, .chip, a").forEach(el => {
       if (/·\s*0\b/.test(el.textContent) && el.textContent.trim().length < 60)
@@ -1292,6 +1622,8 @@ async function main() {
   }
 
   /* ---------- product pages ---------- */
+  const visualCounts = { sticky: 0, chip: 0, sparkline: 0 };
+  const visualExpected = { sticky: 0, chip: 0, sparkline: 0 };
   for (const p of products) {
     const sku = p.skuId;
     let h;
@@ -1586,6 +1918,15 @@ async function main() {
       const boxText = textOf(box);
       if (/one-time price adjustment within 30 days if/i.test(boxText))
         fault("price match paragraph form", sku, boxText.slice(0, 120));
+      /* Price match box line length (Dec 12, 2026): one short
+         line, exclusions in the terms fold only, never a
+         dangling exclusions below or exclusions apply tail. */
+      box.querySelectorAll(".term-line").forEach(e => {
+        const t = norm(e.textContent);
+        if (/^Price match:/i.test(t) &&
+            (t.length > 110 || /exclusions (below|apply)/i.test(t)))
+          fault("price match line long", sku, t.slice(0, 140));
+      });
       const feat = p.headlineRetailer ? current[p.headlineRetailer] : null;
       if (feat && p.headlineRetailer === "Golf Town") {
         const ending = Math.round((feat.priceCad % 1) * 100);
@@ -1630,6 +1971,211 @@ async function main() {
       if (!el.closest(".price-box"))
         fault("orphaned saves line", sku, norm(el.textContent).slice(0, 80));
     });
+
+
+    /* Visual additions (Dec 12, 2026): sticky Buy bar, savings
+       percent chip and recorded low sparkline, each recomputed
+       from the record. The featured store is recomputed here on
+       the headline rule, lowest proven delivered among eligible
+       current reads, ties to the most recent read then store
+       name, otherwise lowest listed on the same tie rule. */
+    {
+      let featuredName = null, featuredDelivered = null;
+      const featuredTie = name => {
+        const cur = current[name], feat = current[featuredName];
+        return cur.readDate > feat.readDate ||
+          (cur.readDate === feat.readDate &&
+            name.localeCompare(featuredName) < 0);
+      };
+      eligible.forEach(name => {
+        const d = delivered[name];
+        if (d == null) return;
+        if (!featuredName || cents(d) < cents(featuredDelivered) ||
+            (cents(d) === cents(featuredDelivered) && featuredTie(name))) {
+          featuredName = name; featuredDelivered = d;
+        }
+      });
+      if (!featuredName) eligible.forEach(name => {
+        if (!featuredName ||
+            cents(current[name].priceCad) <
+              cents(current[featuredName].priceCad) ||
+            (cents(current[name].priceCad) ===
+              cents(current[featuredName].priceCad) &&
+              featuredTie(name)))
+          featuredName = name;
+      });
+      const featuredCur = featuredName ? current[featuredName] : null;
+      let featuredUrl = "";
+      if (featuredName) {
+        const storeReads = (p.reads || [])
+          .map((r, idx) => ({ r, idx }))
+          .filter(x => x.r.retailer === featuredName)
+          .sort((a, b) => a.r.readDate === b.r.readDate
+            ? b.idx - a.idx
+            : (a.r.readDate < b.r.readDate ? 1 : -1));
+        const withUrl = storeReads.find(x => x.r.productUrl);
+        featuredUrl = (featuredCur && featuredCur.productUrl) ||
+          (withUrl ? withUrl.r.productUrl : "");
+      }
+      /* Sticky bar: exactly once where priced with a featured
+         Buy link, never elsewhere, hidden by default, price,
+         retailer and href matching the price box exactly. */
+      const stickyEligible = !!(p.headlinePriceCad != null &&
+        featuredName && featuredUrl);
+      const bars = Array.from(new Set([
+        ...root.querySelectorAll(".sticky-buy"),
+        ...root.querySelectorAll("[data-sticky-buy]")]));
+      visualCounts.sticky += bars.length;
+      if (stickyEligible) visualExpected.sticky++;
+      if (bars.length !== (stickyEligible ? 1 : 0))
+        fault("sticky bar overlap safe area", sku,
+          bars.length + " sticky bars, eligible " + stickyEligible +
+          " featured " + (featuredName || "none"));
+      else if (bars.length === 1) {
+        const bar = bars[0];
+        if (!bar.hasAttribute("hidden") ||
+            bar.classList.contains("show"))
+          fault("sticky bar overlap safe area", sku,
+            "sticky bar not hidden by default");
+        const barBtn = bar.querySelector(".sticky-buy-btn");
+        const boxBtn = root.querySelector(".price-box .buy-btn");
+        if (!barBtn || !boxBtn ||
+            barBtn.getAttribute("href") !== boxBtn.getAttribute("href"))
+          fault("sticky bar overlap safe area", sku,
+            "sticky Buy href " +
+            (barBtn ? barBtn.getAttribute("href") : "none") +
+            " vs price box " +
+            (boxBtn ? boxBtn.getAttribute("href") : "none"));
+        if (barBtn && norm(barBtn.textContent) !==
+            "Buy at " + featuredName)
+          fault("sticky bar overlap safe area", sku,
+            "sticky Buy label " + norm(barBtn.textContent) +
+            " vs featured " + featuredName);
+        const barStore = textOf(bar.querySelector(".sticky-buy-store"));
+        if (barStore !== featuredName)
+          fault("sticky bar overlap safe area", sku,
+            "sticky store " + barStore + " vs featured " + featuredName);
+        const barFig = figures(
+          textOf(bar.querySelector(".sticky-buy-price")))[0];
+        if (barFig == null || bigFig == null ||
+            cents(barFig) !== cents(bigFig))
+          fault("sticky bar overlap safe area", sku,
+            "sticky price " + barFig + " vs price box " + bigFig);
+        if (!norm(bar.getAttribute("aria-label")))
+          fault("sticky bar overlap safe area", sku,
+            "sticky bar carries no aria label");
+      }
+      /* Percent chip: only beside the saves line, one per page,
+         percent round saving over stated was times 100, stated
+         was basis only. The featured saving mirrors the store
+         card basis, stated was above price else recorded high,
+         and the chip expectation refuses the recorded basis. */
+      let featuredSaving = 0;
+      const statedWas = featuredCur ? featuredCur.wasPriceCad : null;
+      if (featuredCur) {
+        let basis = (statedWas != null &&
+          cents(statedWas) > cents(featuredCur.priceCad))
+          ? statedWas : null;
+        if (basis == null) (p.reads || []).forEach(r => {
+          if (r.retailer === featuredName && r !== featuredCur &&
+              r.priceCad != null && (basis == null || r.priceCad > basis))
+            basis = r.priceCad;
+        });
+        featuredSaving = (basis != null &&
+          basis > featuredCur.priceCad)
+          ? Math.round((basis - featuredCur.priceCad) * 100) / 100 : 0;
+      }
+      const expectedPct = savingsChipExpected({
+        isDrop: p.isDrop, featuredSaving, statedWas,
+        featuredPrice: featuredCur ? featuredCur.priceCad : null });
+      const chips = Array.from(root.querySelectorAll(".saves-pct"));
+      visualCounts.chip += chips.length;
+      if (expectedPct != null) visualExpected.chip++;
+      if (chips.length !== (expectedPct != null ? 1 : 0))
+        fault("savings percent chip arithmetic", sku,
+          chips.length + " percent chips, expected " +
+          (expectedPct == null ? "none" : expectedPct + "% off") +
+          " saving " + featuredSaving + " stated was " + statedWas +
+          " isDrop " + !!p.isDrop);
+      else if (chips.length === 1) {
+        const chip = chips[0];
+        if (norm(chip.textContent) !== expectedPct + "% off")
+          fault("savings percent chip arithmetic", sku,
+            "chip " + norm(chip.textContent) + " expected " +
+            expectedPct + "% off from saving " + featuredSaving +
+            " over stated was " + statedWas);
+        const savesLine = chip.closest(".saves");
+        if (!savesLine || !box || !box.contains(chip) ||
+            !/^Saves \$[\d,]+ against the was price\./
+              .test(norm(savesLine.textContent)))
+          fault("savings percent chip arithmetic", sku,
+            "chip not beside the price box saves line: " +
+            norm(savesLine ? savesLine.textContent : "no saves line"));
+      }
+      const pctOffCount = (norm(root.textContent)
+        .match(/\d+% off/g) || []).length;
+      if (pctOffCount !== chips.length)
+        fault("savings percent chip arithmetic", sku,
+          pctOffCount + " percent off claims vs " + chips.length +
+          " chips");
+      /* Sparkline: renders exactly where the cumulative lowest
+         by date changed across at least two dates, visible in
+         the Summary without a tap, points, path, markers,
+         label and aria figures exact against the record. */
+      const sparkExp = sparklineExpected(p.reads || []);
+      const sparks = Array.from(root.querySelectorAll(".ph-spark"));
+      visualCounts.sparkline += sparks.length;
+      if (sparkExp.eligible) visualExpected.sparkline++;
+      if (sparks.length !== (sparkExp.eligible ? 1 : 0))
+        fault("sparkline data exact", sku,
+          sparks.length + " sparklines, cumulative low " +
+          (sparkExp.eligible ? "changed" : "unchanged") +
+          " across " + sparkExp.series.length + " dates");
+      else if (sparks.length === 1) {
+        const spark = sparks[0];
+        if (spark.closest("details"))
+          fault("sparkline data exact", sku,
+            "sparkline sits inside a fold, not visible in Summary");
+        const label = norm(textOf(
+          spark.querySelector(".ph-spark-label")));
+        if (label !== sparkExp.label)
+          fault("sparkline data exact", sku,
+            "label " + label + " expected " + sparkExp.label);
+        if (/price drop/i.test(label))
+          fault("sparkline data exact", sku,
+            "sparkline label claims a price drop: " + label);
+        const svg = spark.querySelector("svg.ph-spark-svg");
+        if (!svg)
+          fault("sparkline data exact", sku, "no sparkline svg");
+        else {
+          if (Number(svg.getAttribute("data-points")) !==
+              sparkExp.series.length)
+            fault("sparkline data exact", sku,
+              "data-points " + svg.getAttribute("data-points") +
+              " expected " + sparkExp.series.length);
+          const aria = norm(svg.getAttribute("aria-label"));
+          const expectedAria = sparkExp.label +
+            " Step line of the cumulative lowest recorded price" +
+            " by read date.";
+          if (aria !== expectedAria)
+            fault("sparkline data exact", sku,
+              "aria label " + aria + " expected " + expectedAria);
+          const pathEl = svg.querySelector("path");
+          if (!pathEl || pathEl.getAttribute("d") !== sparkExp.path)
+            fault("sparkline data exact", sku,
+              "path " + (pathEl ? pathEl.getAttribute("d") : "none") +
+              " expected " + sparkExp.path);
+          const markerXs = Array.from(
+            svg.querySelectorAll('line[stroke="#C8102E"]'))
+            .map(l => Number(l.getAttribute("x1")).toFixed(1));
+          if (JSON.stringify(markerXs) !==
+              JSON.stringify(sparkExp.markers))
+            fault("sparkline data exact", sku,
+              "markers " + markerXs.join(",") + " expected " +
+              sparkExp.markers.join(","));
+        }
+      }
+    }
 
     /* Empty sections never render in any state (Dec 11, 2026):
        an empty or none wording card faults inside a fold too, and
@@ -1819,6 +2365,23 @@ async function main() {
       const dupSale = saleDates.filter((d,i) => saleDates.indexOf(d) !== i);
       if (dupSale.length)
         fault("sale end repeat", sku, "Sale ends " + dupSale[0] + " stated " + saleEnds.length + " times");
+      /* Only store repeat (Dec 12, 2026): heading is Prices by
+         store on every page, the Only store read tag stands
+         once on one store pages and never on multi store. */
+      {
+        const secHeads = Array.from(root.querySelectorAll("section"))
+          .map(s => s.getAttribute("aria-label") || "");
+        const headOnly = secHeads.some(x => /^Only store read$/i.test(x)) ||
+          Array.from(root.querySelectorAll("h2"))
+            .some(h => /^Only store read$/i.test(norm(h.textContent)));
+        const tagCount = Array.from(root.querySelectorAll(".only-store-tag"))
+          .filter(e => /only store read/i.test(norm(e.textContent))).length;
+        if (headOnly || (rowInfo.length === 1 && tagCount !== 1) ||
+            (rowInfo.length > 1 && tagCount > 0))
+          fault("only store repeat", sku,
+            "heading only " + headOnly + " tag count " + tagCount +
+            " rows " + rowInfo.length);
+      }
       if (rowInfo.length === 1) {
         const note = textOf(root.querySelector(".lowest-note"));
         if (/tie/i.test(note))
@@ -1878,7 +2441,13 @@ async function main() {
          three: answer sentence, price box, lowest store row. */
       if (p.headlinePriceCad != null) {
         const own = visClone.cloneNode(true);
-        own.querySelectorAll(".related-block, a.related-tile")
+        /* Visual additions (Dec 12, 2026): the sparkline label
+           is a dated chart annotation and the sticky bar shows
+           only once the price box has scrolled away, so neither
+           is a simultaneous repeat of the headline claim. Both
+           are held exact by their own classes below. */
+        own.querySelectorAll(".related-block, a.related-tile, " +
+          ".ph-spark, .sticky-buy")
           .forEach(e => e.remove());
         const fmt = "$" + Number(p.headlinePriceCad).toLocaleString("en-CA",
           { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1984,6 +2553,19 @@ async function main() {
           " vs host " + (relatedGenerationOf(p) || "not stated"));
       if (t.headlineRetailer && !a.textContent.includes(t.headlineRetailer))
         fault("related tile store unnamed", sku, tSku);
+      /* Related generation label (Dec 12, 2026): a tile whose
+         record proves Current or Prior labels it in the meta
+         line, an unstated generation prints no label. */
+      {
+        const provenGen = relatedGenerationOf(t);
+        const metaText = norm((a.querySelector(".related-meta") || {}).textContent || "");
+        const labelGen = /\b(Current|Prior)\b/.exec(metaText);
+        if ((provenGen && (!labelGen || labelGen[1] !== provenGen)) ||
+            (!provenGen && labelGen))
+          fault("related generation label missing", sku,
+            tSku + " record " + (provenGen || "not stated") +
+            " meta " + metaText.slice(0, 60));
+      }
       const relImg = a.querySelector("img");
       if (relImg && !norm(relImg.getAttribute("alt")))
         fault("thumbnail alt missing", sku, tSku);
@@ -2080,6 +2662,7 @@ async function main() {
       warnings: Object.fromEntries(Object.keys(warnings).sort().map(c => [c, {
         count: warnings[c].count, pages: warnings[c].pages.size,
         examples: warnings[c].examples }])),
+      visualCounts, visualExpected,
       checkedClasses: CHECKED_CLASSES,
       cleanClasses: CHECKED_CLASSES.filter(c => !faults[c]),
       faults: Object.fromEntries(classes.map(c => [c, {
@@ -2089,6 +2672,11 @@ async function main() {
   } else {
     console.log("rendered lint: " + products.length + " product pages, " +
       sectionPages + " section pages, today " + TODAY);
+    console.log("visual additions: sticky bar " + visualCounts.sticky +
+      " (expected " + visualExpected.sticky + "), savings percent chip " +
+      visualCounts.chip + " (expected " + visualExpected.chip +
+      "), sparkline " + visualCounts.sparkline + " (expected " +
+      visualExpected.sparkline + ")");
     classes.forEach(c => {
       const f = faults[c];
       console.log("FAULT " + c + ": " + f.count + " on " + f.pages.size + " pages");

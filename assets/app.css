@@ -452,6 +452,12 @@
   .ruled .per-ball-line{display:block;padding:2px 16px 12px}
   @media(min-width:768px){.ruled .per-ball-line{grid-column:1/-1;padding-top:0}}
   .price-box .saves{margin:8px 0 0;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--red)}
+  /* Savings percent chip (Dec 12, 2026): beside the price box
+     saves line only, the same red as the saving it quantifies. */
+  .price-box .saves-pct{
+    display:inline-block;margin-left:4px;padding:2px 8px;background:var(--red);
+    color:#fff;font-size:12px;font-weight:700;line-height:1.5;vertical-align:1px;
+  }
   .watch-box{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
   .watch-box .watch-line{margin:0;font-family:var(--sans);font-size:14px;line-height:1.65}
   .watch-box .watch-cta{margin-top:12px}
@@ -494,6 +500,11 @@
   .ph-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0;list-style:none;padding:0;font-family:var(--sans);font-size:13px}
   .ph-legend li{display:flex;align-items:center;gap:8px}
   .ph-swatch{width:18px;height:4px;flex:none}
+  /* Recorded low sparkline (Dec 12, 2026): visible in the Summary
+     without a tap, full width of the summary, 64px tall. */
+  .ph-spark{margin-top:12px;border:1px solid var(--border);background:#fff;padding:10px 12px}
+  .ph-spark-label{margin:0;font-family:var(--sans);font-size:13px;line-height:1.55}
+  .ph-spark-svg{display:block;width:100%;height:64px;margin-top:6px}
   .ph-chart{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--border);background:#fff}
   .ph-chart text{font-family:var(--sans);font-size:11px;fill:var(--dim)}
   .ph-chart .ph-chart-big{font-size:14px;fill:var(--text)}
@@ -757,9 +768,11 @@
      answer and price box spacing tightened on tall pages only
      so the taller frame never pushes Buy off the first phone
      screen. Keep comparing tiles in those categories grow
-     taller the same way. */
+     taller the same way, and the measured subject zoom in
+     app.js scales the white field out of both frames so the
+     subject itself fills them, whole, with padding. */
   .product-photo--tall img{width:380px;height:460px;padding:8px}
-  .related-photo--tall{height:205px}
+  .related-photo--tall{height:236px}
   @media(max-width:1023px){
     .product-photo--tall img{width:360px;height:440px}
   }
@@ -772,10 +785,59 @@
     .product-page--tall .price-box{margin-top:6px;padding-top:12px;padding-bottom:12px}
     .product-page--tall .price-box .kicker{letter-spacing:.14em}
     .product-page--tall .price-box .buy-wrap{margin-top:8px}
-    .related-photo--tall{height:188px}
+    .related-photo--tall{height:224px}
   }
   /* The one store row tag stands under its price, in full. */
+  /* The caption stands above a zoomed tall photo (Dec 12, 2026)
+     on its own white ground, never covered by the scaled image. */
+  .product-photo--tall .cap{position:relative;z-index:1;background:#fff}
   .lowest-tag.only-store-tag{
     display:block;margin:4px 0 0;letter-spacing:.12em;
     white-space:normal;line-height:1.5;
+  }
+
+  /* Phone sticky Buy bar (Dec 12, 2026): product pages only,
+     phone widths only, hidden until the price box Buy button
+     has scrolled above the viewport. Compact bar, about 58px
+     plus the safe area; opacity is the only motion. While it
+     stands, the page carries bottom padding at least the bar
+     height and the back to top button lifts clear of it. */
+  .sticky-buy{display:none}
+  @media(max-width:767px){
+    .sticky-buy{
+      display:block;position:fixed;left:0;right:0;bottom:0;z-index:45;
+      background:var(--green-deep);color:#F3EFDF;
+      border-top:2px solid var(--brass);
+      padding:6px 16px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      opacity:0;visibility:hidden;pointer-events:none;
+      transition:opacity .18s ease;
+    }
+    .sticky-buy.show{opacity:1;visibility:visible;pointer-events:auto}
+    .sticky-buy-in{display:flex;align-items:center;gap:12px;max-width:1152px;margin:0 auto}
+    .sticky-buy-price{
+      display:flex;flex-direction:column;flex:1 1 auto;min-width:0;overflow:hidden;
+      font-size:20px;line-height:1.15;white-space:nowrap;
+    }
+    .sticky-buy-store{
+      font-family:var(--sans);font-size:11px;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--brass-soft);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .sticky-buy-btn{
+      margin-left:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:10px 14px;background:var(--red);color:#fff;
+      text-decoration:none;font-family:var(--sans);font-size:13px;font-weight:600;
+      line-height:1.2;text-align:center;
+    }
+    .sticky-buy-btn:hover{background:#A50D26}
+    .sticky-buy-btn:focus-visible{outline:2px solid #F3EFDF;outline-offset:2px}
+    body.sticky-buy-visible{
+      padding-bottom:calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    body.sticky-buy-visible .to-top{
+      bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + var(--vvb, 0px));
+    }
+  }
+  @media(prefers-reduced-motion:reduce){
+    .sticky-buy{transition:none}
   }

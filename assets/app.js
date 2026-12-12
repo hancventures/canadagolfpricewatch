@@ -208,50 +208,142 @@ function tallPhotoCategory(p){
    and the address is recorded internally for a replacement
    photo. A photo the browser cannot sample (no CORS) records
    "unmeasured" and stands; it is never suppressed on a guess.
-   The clean ZXi5 photo measures about 19 percent. */
+   The clean ZXi5 photo measures about 19 percent.
+
+   Tall subject zoom (Dec 12, 2026): a package set or bag photo
+   is usually a tall subject centred in a square white field, so
+   contain alone leaves it small in its tall frame. Where the
+   sampled subject box proves white margin around it, the tall
+   product photo and tall Keep comparing tiles scale the whole
+   image up about the subject centre until the subject box,
+   widened by a safety margin so a pale edge is never clipped,
+   fills the frame with padding. No distortion: one uniform
+   scale. A photo whose subject already fills its field, or one
+   that cannot be sampled, stands at contain exactly as before. */
 var PHOTO_SUBJECT_MIN_SHARE = 0.03;
 var PHOTO_SUBJECT_QUEUE = [];
 var PHOTO_SUBJECT_CACHE = {};
+function isTallPhotoFrame(frame){
+  return !!(frame.classList &&
+    (frame.classList.contains("product-photo--tall") ||
+     frame.classList.contains("related-photo--tall")));
+}
+function applyTallPhotoZoom(frame, img, measured){
+  if(!isTallPhotoFrame(frame) || !measured || !measured.bbox) return;
+  var boxW = img.clientWidth, boxH = img.clientHeight;
+  if(!boxW || !boxH) return;
+  var style = window.getComputedStyle(img);
+  var padL = parseFloat(style.paddingLeft) || 0;
+  var padR = parseFloat(style.paddingRight) || 0;
+  var padT = parseFloat(style.paddingTop) || 0;
+  var padB = parseFloat(style.paddingBottom) || 0;
+  var contentW = boxW - padL - padR;
+  var contentH = boxH - padT - padB;
+  if(contentW <= 0 || contentH <= 0) return;
+  var aspect = measured.aspect || 1;
+  var renderedW = Math.min(contentW, contentH * aspect);
+  var renderedH = renderedW / aspect;
+  var offsetX = padL + (contentW - renderedW) / 2;
+  var offsetY = padT + (contentH - renderedH) / 2;
+  var b = measured.bbox;
+  var subjX = offsetX + b.x0 * renderedW;
+  var subjY = offsetY + b.y0 * renderedH;
+  var subjW = (b.x1 - b.x0) * renderedW;
+  var subjH = (b.y1 - b.y0) * renderedH;
+  if(subjW <= 0 || subjH <= 0) return;
+  frame.setAttribute("data-photo-subject-frame-share-before",
+    ((subjW * subjH) / (boxW * boxH)).toFixed(3));
+  /* Safety margin: fit a box widened by 3 percent of the
+     rendered image on every side, so a pale subject edge the
+     near white sample missed still stands whole. */
+  var fitW = subjW + renderedW * 0.06;
+  var fitH = subjH + renderedH * 0.06;
+  var scale = Math.min((boxW - 16) / fitW, (boxH - 16) / fitH, 1.8);
+  if(!(scale > 1.05)){
+    img.style.transform = "";
+    frame.setAttribute("data-photo-zoom", "1");
+    frame.setAttribute("data-photo-subject-frame-share",
+      ((subjW * subjH) / (boxW * boxH)).toFixed(3));
+    return;
+  }
+  var cx = subjX + subjW / 2;
+  var cy = subjY + subjH / 2;
+  img.style.transformOrigin = "0 0";
+  img.style.transform = "translate(" + (boxW / 2 - scale * cx).toFixed(1) +
+    "px," + (boxH / 2 - scale * cy).toFixed(1) + "px) scale(" +
+    scale.toFixed(3) + ")";
+  frame.setAttribute("data-photo-zoom", scale.toFixed(3));
+  frame.setAttribute("data-photo-subject-frame-share",
+    ((subjW * scale * subjH * scale) / (boxW * boxH)).toFixed(3));
+}
 function lintPhotoSubjectShare(){
   var frames = document.querySelectorAll("[data-photo-fill]");
   Array.prototype.forEach.call(frames, function(frame){
     var img = frame.querySelector("img");
     if(!img || frame.getAttribute("data-photo-subject-share")) return;
     var src = img.getAttribute("src") || "";
-    function apply(share){
-      if(share == null){
+    function apply(measured){
+      if(measured == null){
         frame.setAttribute("data-photo-subject-share", "unmeasured");
         return;
       }
-      frame.setAttribute("data-photo-subject-share", share.toFixed(3));
-      if(share < PHOTO_SUBJECT_MIN_SHARE){
+      frame.setAttribute("data-photo-subject-share",
+        measured.share.toFixed(3));
+      if(measured.share < PHOTO_SUBJECT_MIN_SHARE){
         frame.setAttribute("data-photo-lint", "subject-share");
         frame.style.display = "none";
         if(PHOTO_SUBJECT_QUEUE.indexOf(src) === -1){
           PHOTO_SUBJECT_QUEUE.push(src);
         }
+        return;
       }
+      applyTallPhotoZoom(frame, img, measured);
     }
     if(src in PHOTO_SUBJECT_CACHE){ apply(PHOTO_SUBJECT_CACHE[src]); return; }
     var probe = new Image();
     probe.crossOrigin = "anonymous";
     probe.onload = function(){
-      var share = null;
+      var measured = null;
       try {
+        var natW = probe.naturalWidth || 1;
+        var natH = probe.naturalHeight || 1;
+        var maxDim = 160;
+        var cw = Math.max(1, Math.round(maxDim *
+          Math.min(1, natW / natH)));
+        var ch = Math.max(1, Math.round(maxDim *
+          Math.min(1, natH / natW)));
+        if(natW >= natH){ cw = maxDim; } else { ch = maxDim; }
         var canvas = document.createElement("canvas");
-        canvas.width = 96; canvas.height = 96;
+        canvas.width = cw; canvas.height = ch;
         var ctx = canvas.getContext("2d");
-        ctx.drawImage(probe, 0, 0, 96, 96);
-        var data = ctx.getImageData(0, 0, 96, 96).data;
-        var subject = 0, total = 0;
-        for(var i = 0; i < data.length; i += 16){
-          total++;
-          if(data[i] < 242 || data[i + 1] < 242 || data[i + 2] < 242) subject++;
+        ctx.drawImage(probe, 0, 0, cw, ch);
+        var data = ctx.getImageData(0, 0, cw, ch).data;
+        var subject = 0, total = cw * ch;
+        var minX = cw, minY = ch, maxX = -1, maxY = -1;
+        for(var y = 0; y < ch; y++){
+          for(var x = 0; x < cw; x++){
+            var i = (y * cw + x) * 4;
+            if(data[i + 3] >= 128 &&
+               (data[i] < 242 || data[i + 1] < 242 || data[i + 2] < 242)){
+              subject++;
+              if(x < minX) minX = x;
+              if(x > maxX) maxX = x;
+              if(y < minY) minY = y;
+              if(y > maxY) maxY = y;
+            }
+          }
         }
-        share = total ? subject / total : null;
-      } catch(e){ share = null; }
-      PHOTO_SUBJECT_CACHE[src] = share;
-      apply(share);
+        measured = {
+          share: total ? subject / total : 0,
+          aspect: natW / natH,
+          bbox: maxX >= 0 ? {
+            x0: minX / cw, x1: (maxX + 1) / cw,
+            y0: minY / ch, y1: (maxY + 1) / ch
+          } : null
+        };
+      } catch(e){ measured = null; }
+      PHOTO_SUBJECT_CACHE[src] = measured;
+      apply(measured);
     };
     probe.onerror = function(){
       PHOTO_SUBJECT_CACHE[src] = null;
@@ -260,6 +352,22 @@ function lintPhotoSubjectShare(){
     probe.src = src;
   });
 }
+/* A resize across a breakpoint changes the tall frame, so the
+   zoom refits from the cached subject box. */
+var PHOTO_ZOOM_RESIZE_TIMER = null;
+window.addEventListener("resize", function(){
+  if(PHOTO_ZOOM_RESIZE_TIMER) window.clearTimeout(PHOTO_ZOOM_RESIZE_TIMER);
+  PHOTO_ZOOM_RESIZE_TIMER = window.setTimeout(function(){
+    var frames = document.querySelectorAll(
+      ".product-photo--tall,.related-photo--tall");
+    Array.prototype.forEach.call(frames, function(frame){
+      var img = frame.querySelector("img");
+      if(!img) return;
+      var measured = PHOTO_SUBJECT_CACHE[img.getAttribute("src") || ""];
+      if(measured) applyTallPhotoZoom(frame, img, measured);
+    });
+  }, 150);
+});
 function cents(n){ return Math.round(n * 100); }
 
 /* Audience tag, taken only from what the retailer listing states: the
@@ -1204,14 +1312,18 @@ function retailerTermsHTML(r){
    Golf Town price carries the one line form below. Every other
    retailer's line is shortened the same way, from its own recorded
    terms, with no exclusion invented for it. */
+/* One short line in the price box for every retailer (Dec 12,
+   2026): the usable fact only, no exclusions tail. The full
+   recorded terms, exclusions included, stand in the shipping
+   and returns terms fold and on the Retailers page. */
 var PRICE_MATCH_SHORT = {
-  "sport-chek": "in store only, before purchase or within 15 days, against a lower advertised Canadian price from an authorized retailer in Canada for the same item; exclusions apply, including limited-time offers, flash sales and closeout items.",
-  "sporting-life": "one-time price adjustment within 14 days for online purchases, and matching against an authorized Canadian retailer with a physical store in the ship-to province; exclusions apply, including limited-time savings events and closeouts.",
+  "sport-chek": "in store, within 15 days of purchase.",
+  "sporting-life": "one adjustment within 14 days online.",
   "canadian-tire": "no price match commitment is stated.",
-  "decathlon": "one-time price adjustment if Decathlon marks the item down within 14 days of purchase; no competitor price match is stated.",
-  "canadian-pro-shop-online": "match or beat a competitor's advertised price on an identical item, shipping considered, and 30-day price protection on its own site; exclusions apply, including clearance, promo codes and discontinued lines.",
-  "cobra-puma-ca": "no competitor price match is stated; if its own price drops within 7 days of purchase, the difference is refunded.",
-  "ernies-sports-experts": "product pages carry a Price Guarantee banner; no price match terms are stated."
+  "decathlon": "one adjustment if it drops in 14 days.",
+  "canadian-pro-shop-online": "match or beat a competitor's price.",
+  "cobra-puma-ca": "no competitor match; 7-day price refund.",
+  "ernies-sports-experts": "Price Guarantee banner; no terms stated."
 };
 function featuredTermsHTML(retailerName, featuredPriceCad, product, headlineStale){
   var staleMark = headlineStale
@@ -1243,14 +1355,12 @@ function featuredTermsHTML(retailerName, featuredPriceCad, product, headlineStal
       }
     } else if(terms.priceMatch){
       /* One short line stating the usable fact plainly (Dec 12,
-         2026): the 30 day price adjustment and where the lower
-         price can be found. The exclusions stand in the shipping
-         and returns terms fold under the store table, and the
-         line repeats in no store row and no fold summary. */
+         2026): the 30 day price adjustment only. The exclusions
+         stand in the shipping and returns terms fold under the
+         store table, never named in this line, and the line
+         repeats in no store row and no fold summary. */
       lines += '<p class="term-line"><strong>Price match:</strong> ' +
-        'one adjustment if it drops within 30 days at Golf Town ' +
-        'or an authorized Canadian retailer with physical stores; ' +
-        'exclusions below.</p>';
+        'one adjustment if it drops in 30 days.</p>';
     }
   } else if(terms.priceMatch && PRICE_MATCH_SHORT[r.retailerId]){
     /* Short form only, never the full recorded paragraph: a
@@ -3895,6 +4005,76 @@ function dayNum(iso){
   var p = String(iso || "").split("-");
   return Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
 }
+/* Visible recorded low sparkline (Dec 12, 2026): in the Price
+   history Summary, without a tap, the cumulative lowest recorded
+   price by read date as a step line. One exact point per read
+   date: the minimum price read on or before that date, across
+   every store in the record. It stands only where that low moved
+   and at least two read dates stand; a flat history carries none.
+   It is never called a price drop, because the low can move when
+   a new store enters the record. The full chart, legend, change
+   log and all checks stay in the fold below, unchanged. */
+function recordedLowSparkHTML(priced){
+  var sorted = priced.slice().sort(function(a, b){
+    var byDate = a.readDate.localeCompare(b.readDate);
+    return byDate !== 0 ? byDate : a.idx - b.idx;
+  });
+  var series = [];
+  var cumLow = null;
+  sorted.forEach(function(r){
+    if(cumLow == null || cents(r.priceCad) < cents(cumLow)) cumLow = r.priceCad;
+    if(series.length && series[series.length - 1].readDate === r.readDate){
+      series[series.length - 1].low = cumLow;
+    } else {
+      series.push({ readDate:r.readDate, low:cumLow });
+    }
+  });
+  if(series.length < 2) return "";
+  var first = series[0], last = series[series.length - 1];
+  if(cents(first.low) === cents(last.low)) return "";
+  var lowFirstDate = last.readDate;
+  for(var i = 0; i < series.length; i++){
+    if(cents(series[i].low) === cents(last.low)){ lowFirstDate = series[i].readDate; break; }
+  }
+  var label = "Recorded low, lowest read by date: " + money(first.low) +
+    " on " + fmtDate(first.readDate) + " to " + money(last.low) +
+    ", first read " + fmtDate(lowFirstDate) +
+    ", latest read " + fmtDate(last.readDate) + ".";
+  var W = 680, H = 64, L = 4, R = 4, T = 10, B = 10;
+  var iw = W - L - R, ih = H - T - B;
+  var minD = dayNum(first.readDate), maxD = dayNum(last.readDate);
+  var spanD = maxD - minD;
+  var hiP = first.low, loP = last.low;
+  function X(iso){ return spanD === 0 ? L + iw / 2 : L + (dayNum(iso) - minD) / spanD * iw; }
+  function Y(v){ return T + (hiP - v) / (hiP - loP) * ih; }
+  function pt(x, y){ return x.toFixed(1) + "," + y.toFixed(1); }
+  var dAttr = "M " + pt(X(first.readDate), Y(first.low));
+  for(var j = 1; j < series.length; j++){
+    dAttr += " L " + pt(X(series[j].readDate), Y(series[j - 1].low)) +
+      " L " + pt(X(series[j].readDate), Y(series[j].low));
+  }
+  var markers = "";
+  for(var k = 1; k < series.length; k++){
+    if(cents(series[k].low) === cents(series[k - 1].low)) continue;
+    var mx = X(series[k].readDate), my = Y(series[k].low);
+    markers += '<line x1="' + mx.toFixed(1) + '" y1="' + (my - 7).toFixed(1) +
+      '" x2="' + mx.toFixed(1) + '" y2="' + (my + 7).toFixed(1) +
+      '" stroke="#C8102E" stroke-width="2" vector-effect="non-scaling-stroke"></line>';
+  }
+  var endX = X(last.readDate), endY = Y(last.low);
+  markers += '<line x1="' + endX.toFixed(1) + '" y1="' + (endY - 7).toFixed(1) +
+    '" x2="' + endX.toFixed(1) + '" y2="' + (endY + 7).toFixed(1) +
+    '" stroke="#C8102E" stroke-width="2" vector-effect="non-scaling-stroke"></line>';
+  return '<div class="ph-spark"><p class="ph-spark-label">' + esc(label) + '</p>' +
+    '<svg class="ph-spark-svg" viewBox="0 0 ' + W + ' ' + H + '"' +
+    ' preserveAspectRatio="none" role="img" data-points="' + series.length + '"' +
+    ' aria-label="' + esc(label +
+      " Step line of the cumulative lowest recorded price by read date.") + '">' +
+    '<line x1="' + L + '" y1="' + (H - 4) + '" x2="' + (W - R) + '" y2="' + (H - 4) +
+    '" stroke="#E3DCC8" stroke-width="1" vector-effect="non-scaling-stroke"></line>' +
+    '<path d="' + dAttr + '" fill="none" stroke="#0B382B" stroke-width="2"' +
+    ' vector-effect="non-scaling-stroke"></path>' + markers + '</svg></div>';
+}
 function historyChartSVG(byStore, storeOrder, lowest, priced){
   var minIso = priced[0].readDate, maxIso = priced[0].readDate;
   var minP = priced[0].priceCad, maxP = priced[0].priceCad;
@@ -4006,6 +4186,7 @@ function priceHistoryHTML(p, storeRows){
         fmtDate(historyLatest) + ".") +
     "</span></li>";
   h += "</ul>";
+  h += recordedLowSparkHTML(priced);
   var detail = '<h3 class="history-head">Recorded prices</h3>' +
     '<ul class="ph-legend">' + storeOrder.map(function(name, i){
       var reads = byStore[name];
@@ -4619,9 +4800,15 @@ function relatedTileHTML(source, target){
      (Dec 12, 2026), in the shop tile's own forms: the headline
      store and figure, its read date, and the saving only where
      the drop claim stands. */
-  /* Every tile stands in the host category and normalized
-     subcategory, so the meta line is the read date only. */
-  var meta = "Read " + fmtDate(target.headlineReadDate || target.readDate);
+  /* Generation label in the meta line where the record proves
+     it (Dec 12, 2026): Current or Prior from the target's own
+     generation tag, beside the read date. A year or Gen 2
+     wording is a model year, not a stated generation, so it
+     prints no label, and an unstated generation prints none:
+     never guessed. */
+  var genLabel = relatedGeneration(target);
+  var meta = (genLabel ? genLabel + " \u00b7 " : "") +
+    "Read " + fmtDate(target.headlineReadDate || target.readDate);
   var saves = (target.isDrop && target.savingCad > 0)
     ? '<span class="related-saves">Saves ' + moneyWhole(target.savingCad) +
       (target.savingBasis === "recorded" ? ' vs recorded high' : ' vs was price') +
@@ -4927,8 +5114,18 @@ function productHTML(skuId){
     if(p.isDrop && featuredRow && featuredRow.savingCad > 0){
       var statedWas = featuredRow.current.wasPriceCad;
       if(statedWas != null && cents(statedWas) > cents(featuredRow.current.priceCad)){
+        /* Percent chip (Dec 12, 2026): beside the saves line only,
+           the saving against the featured store's stated was price
+           rounded to the nearest whole percent. Never on a recorded
+           high basis, never in the store table, never on a tile. A
+           saving too small to reach one percent of the was price
+           carries no chip rather than a 0% claim. */
+        var savesPct = Math.round(featuredRow.savingCad / statedWas * 100);
         h += '<p class="saves">Saves ' + moneyWhole(featuredRow.savingCad) +
-          ' against the was price.</p>';
+          ' against the was price.' +
+          (savesPct >= 1
+            ? ' <span class="saves-pct">' + savesPct + '% off</span>' : '') +
+          '</p>';
       }
     }
     if(p.details && p.details.offer){
@@ -5305,9 +5502,11 @@ function productHTML(skuId){
 
   var factsHTML = h.slice(hBeforeFacts.length);
   h = hBeforeFacts;
-  h += '<section class="block" aria-label="' +
-    (oneStoreRow ? 'Only store read' : 'Prices by store') + '">' +
-    sectionHead(oneStoreRow ? "Only store read" : "Prices by store");
+  /* The heading is Prices by store on every product page, one
+     store or many (Dec 12, 2026); the Only store read row tag
+     stands once as the single qualifier on a one store page. */
+  h += '<section class="block" aria-label="Prices by store">' +
+    sectionHead("Prices by store");
   if(splitPending){
     h += '<p class="empty-note">' + esc(detailStatus === "failed" ? DETAIL_FAILED_LINE : DETAIL_LOADING_LINE) + '</p>';
     h += '</section>';
@@ -5645,6 +5844,26 @@ function productHTML(skuId){
 
   /* Exactly one verify line closes every product page. */
   h += "<p class=\"verify-line\">Facts read from the retailer's own page on the date shown. Prices and specs can change. The retailer page is the final word.</p>";
+
+  /* Phone sticky Buy bar (Dec 12, 2026): product pages only, and
+     only where the price box carries a featured Buy link. Hidden
+     by default; bindStickyBuy shows it on phone widths once the
+     price box Buy button has scrolled above the viewport, and
+     hides it again at the footer or a signup form. The price is
+     the price box headline figure, the store is the featured
+     store, and the Buy href is the price box Buy href exactly.
+     One bar per page, inside the app root, so a route change
+     removes it with the page. */
+  if(headlineFigure != null && featuredRow && featuredRow.productUrl){
+    h += '<div class="sticky-buy" data-sticky-buy role="region" hidden' +
+      ' aria-label="Buy ' + esc(productTitle(p.brand, p.model)) + '">' +
+      '<div class="sticky-buy-in">' +
+      '<span class="sticky-buy-price">' + money(headlineFigure) +
+      '<span class="sticky-buy-store">' + esc(featuredRow.retailer) + '</span></span>' +
+      '<a class="sticky-buy-btn" href="' + esc(featuredRow.productUrl) +
+      '" target="_blank" rel="noreferrer">Buy at ' + esc(featuredRow.retailer) +
+      '</a></div></div>';
+  }
 
   h += '</div></div>';
   return h;
@@ -7211,7 +7430,105 @@ function syncFooterVerify(name, app){
       FOOTER_VERIFY_PARENT.firstChild);
   }
 }
+/* Phone sticky Buy bar behaviour (Dec 12, 2026): shown only on
+   phone widths, only after the price box Buy button has scrolled
+   above the viewport, and hidden again when that button returns
+   or when the footer or a signup form is in view, so it never
+   covers a form or the footer links. IntersectionObserver drives
+   it, with a scroll fallback where the observer is unavailable.
+   Teardown runs on every route change, so no bar, observer or
+   listener leaks onto a section page. */
+var stickyBuyTeardown = null;
+function teardownStickyBuy(){
+  if(stickyBuyTeardown){
+    var teardown = stickyBuyTeardown;
+    stickyBuyTeardown = null;
+    teardown();
+  }
+  if(document.body) document.body.classList.remove("sticky-buy-visible");
+}
+function bindStickyBuy(app){
+  teardownStickyBuy();
+  if(!app || !app.querySelector) return;
+  var bar = app.querySelector("[data-sticky-buy]");
+  var buyBtn = app.querySelector(".price-box .buy-btn");
+  if(!bar || !buyBtn) return;
+  var footer = document.querySelector("footer.site");
+  var forms = Array.prototype.slice.call(
+    app.querySelectorAll("form[data-signup-form]"));
+  /* Absent matchMedia counts as not phone, the same guard form
+     the Scorecard pencil bind uses, so the bar simply never binds
+     where the API is missing and the page renders settled. */
+  if(!window.matchMedia) return;
+  var phone = window.matchMedia("(max-width: 767px)");
+  var buyAbove = false;
+  var footerInView = false;
+  var formInView = forms.map(function(){ return false; });
+  function sync(){
+    var show = phone.matches && buyAbove && !footerInView &&
+      formInView.indexOf(true) === -1;
+    if(show) bar.classList.add("show"); else bar.classList.remove("show");
+    if(document.body){
+      if(show) document.body.classList.add("sticky-buy-visible");
+      else document.body.classList.remove("sticky-buy-visible");
+    }
+  }
+  bar.removeAttribute("hidden");
+  var observer = null;
+  var onScroll = null;
+  if("IntersectionObserver" in window){
+    observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.target === buyBtn){
+          buyAbove = !entry.isIntersecting &&
+            entry.boundingClientRect.bottom <= 0;
+        } else if(entry.target === footer){
+          footerInView = entry.isIntersecting;
+        } else {
+          var idx = forms.indexOf(entry.target);
+          if(idx !== -1) formInView[idx] = entry.isIntersecting;
+        }
+      });
+      sync();
+    });
+    observer.observe(buyBtn);
+    if(footer) observer.observe(footer);
+    forms.forEach(function(form){ observer.observe(form); });
+  } else {
+    onScroll = function(){
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      buyAbove = buyBtn.getBoundingClientRect().bottom <= 0;
+      footerInView = !!footer &&
+        footer.getBoundingClientRect().top < vh &&
+        footer.getBoundingClientRect().bottom > 0;
+      forms.forEach(function(form, idx){
+        var r = form.getBoundingClientRect();
+        formInView[idx] = r.height > 0 && r.top < vh && r.bottom > 0;
+      });
+      sync();
+    };
+    document.addEventListener("scroll", onScroll, { capture:true, passive:true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+  var onPhoneChange = function(){ sync(); };
+  if(phone.addEventListener) phone.addEventListener("change", onPhoneChange);
+  else if(phone.addListener) phone.addListener(onPhoneChange);
+  sync();
+  stickyBuyTeardown = function(){
+    if(observer) observer.disconnect();
+    if(onScroll){
+      document.removeEventListener("scroll", onScroll, { capture:true });
+      window.removeEventListener("resize", onScroll);
+    }
+    if(phone.removeEventListener) phone.removeEventListener("change", onPhoneChange);
+    else if(phone.removeListener) phone.removeListener(onPhoneChange);
+    bar.classList.remove("show");
+    if(document.body) document.body.classList.remove("sticky-buy-visible");
+  };
+}
 function route(){
+  teardownStickyBuy();
   var current = currentRoute();
   var name = current.name;
   var app = document.getElementById("app");
@@ -7228,7 +7545,7 @@ function route(){
   else if(name === "retailers"){ app.innerHTML = retailersHTML(); bindRetailers(); }
   else if(name === "alerts"){ app.innerHTML = alertsHTML(); }
   else if(name === "golf-show"){ app.innerHTML = golfShowHTML(); }
-  else if(name === "product"){ app.innerHTML = productHTML(current.sku || ""); navName = "shop"; }
+  else if(name === "product"){ app.innerHTML = productHTML(current.sku || ""); navName = "shop"; bindStickyBuy(app); }
   else { app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
   syncFooterVerify(name, app);
   lintPhotoSubjectShare();
