@@ -1142,28 +1142,58 @@ function shortReturnsText(retailerName){
 function shortReturnsHTML(retailerName){
   return '<span class="snote">' + esc(shortReturnsText(retailerName)) + '</span>';
 }
-/* One short terms line per store row (Dec 11, 2026): short shipping
-   and short returns combined, for example "Free standard shipping
-   over $99 \u00b7 Returns: 30 days." The pickup line, the full
-   shipping wording and the full returns detail move to one fold
-   under the table, each store named once. */
+/* One short line per store row (Dec 11, 2026): the shipping short
+   form only, for example "Free shipping over $99". Returns detail,
+   the pickup line and the full shipping wording stand in the
+   shipping and returns fold under the table, each store named
+   once, so no row carries a two line terms block. The short form
+   keeps the free shipping threshold a shopper compares on and
+   leaves qualifiers to the fold; it never states a threshold the
+   full wording does not. */
 function shortShippingText(retailer){
   var m = RETAILER_BY_NAME[retailer];
   if(!m) return "";
   var line = rowShippingLine(m.freeShipping || "Not stated",
     PICKUP_TERMS[retailer] != null);
   if(!line) return "";
-  if(line.trim().toLowerCase() === "not stated") return "Shipping not stated";
+  if(line.trim().toLowerCase() === "not stated" ||
+    line.trim().toLowerCase() === "not applicable"){
+    return "Shipping not stated";
+  }
   var first = line.split(/;\s*/)[0].trim().replace(/\.+$/, "");
-  return first.charAt(0).toUpperCase() + first.slice(1);
+  first = first.charAt(0).toUpperCase() + first.slice(1);
+  /* A stated flat club fee with a free threshold in a later clause
+     keeps both figures, in the same short form. */
+  var clubFee = first.match(/^Club ground shipping (\$[\d.]+)$/i);
+  var freeOver = line.match(/free[^;]*over (\$[\d.]+)/i);
+  if(clubFee && freeOver){
+    return "Shipping " + clubFee[1] + ", free over " + freeOver[1];
+  }
+  return first
+    .replace(/^Own pages state free shipping/i, "Free shipping")
+    .replace(/^Free standard shipping/i, "Free shipping")
+    .replace(/^Free shipping across Canada/i, "Free shipping")
+    .replace(/, Canada (only|wide)$/i, "")
+    .replace(/ in Canada and US$/i, "")
+    .replace(/ with oversize limits$/i, "")
+    .replace(/^Free shipping on orders of (\$[\d.]+) plus$/i,
+      "Free shipping on $1+ orders")
+    .replace(/^Free shipping on orders over (\$[\d.]+), .* or (\$[\d.]+) depending on product category$/i,
+      "Free shipping over $1 to $2")
+    .replace(/^No shipping fee or free threshold published$/i,
+      "Fees at checkout only")
+    .replace(/^Flat (\$[\d.]+) home delivery, Canada only$/i,
+      "Flat $1 home delivery")
+    .replace(/^FedEx free at (\$[\d.]+) or more$/i,
+      "Free shipping at $1+");
 }
 function rowTermsLineText(retailer){
-  var shipping = shortShippingText(retailer);
-  var returns = shortReturnsText(retailer);
-  return shipping ? shipping + " \u00b7 " + returns : returns;
+  return shortShippingText(retailer);
 }
 function rowTermsLineHTML(retailer){
-  return '<span class="snote terms-line">' + esc(rowTermsLineText(retailer)) + '</span>';
+  var line = rowTermsLineText(retailer);
+  if(!line) return "";
+  return '<span class="snote terms-line">' + esc(line) + '</span>';
 }
 function fullTermsFoldHTML(storeRows){
   if(!storeRows.length) return "";
@@ -3758,6 +3788,25 @@ function productHTML(skuId){
     if(lowestPerBall){
       h += '<p class="per-ball-line">' + lowestPerBall + '</p>';
     }
+    /* Headline freshness (Dec 11, 2026): a headline read older
+       than three days, with a fresher store read on the same page,
+       states its read date prominently in the box, in plain form,
+       so the headline never sits over fresher reads without saying
+       how old it is. The over seven days Stale read marker below
+       stands as it was. */
+    var headlineReadDate = featuredRow ? featuredRow.current.readDate
+      : p.headlineReadDate;
+    var headlineAgeDays = isRealDate(headlineReadDate)
+      ? dayNum(TODAY_TORONTO) - dayNum(headlineReadDate) : 0;
+    var hasFresherStoreRead = isRealDate(headlineReadDate) &&
+      storeRows.some(function(row){
+        return isRealDate(row.current.readDate) &&
+          row.current.readDate > headlineReadDate;
+      });
+    if(headlineAgeDays > 3 && hasFresherStoreRead){
+      h += '<p class="freshness-line">Read ' + fmtDate(headlineReadDate) +
+        '. Fresher reads below.</p>';
+    }
     /* Trim pass (Dec 11, 2026): the answer sentence above the box
        already names the featured store and its read date in plain
        words, so the box repeats them only when no answer sentence
@@ -3789,10 +3838,7 @@ function productHTML(skuId){
        seven days old carries the plain Stale read marker in the
        price box, beside the terms line, in the same fixed form the
        store rows carry. */
-    var headlineReadDate = featuredRow ? featuredRow.current.readDate
-      : p.headlineReadDate;
-    var headlineStale = isRealDate(headlineReadDate) &&
-      dayNum(TODAY_TORONTO) - dayNum(headlineReadDate) > 7;
+    var headlineStale = headlineAgeDays > 7;
     if(featuredRow){
       h += featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p, headlineStale);
     } else if(headlineStale){
@@ -4072,8 +4118,11 @@ function productHTML(skuId){
     var showWas = hasAnyWas;
     var showSaves = hasAnySaving && hasAnyWas;
     var middleCols = 1 + (showWas ? 1 : 0) + (showSaves ? 1 : 0);
-    var grid = 'style="grid-template-columns:minmax(0,1.9fr) repeat(' +
-      middleCols + ',minmax(0,1fr)) minmax(0,1.1fr) minmax(0,0.8fr)"';
+    /* The store column carries the name and its one short shipping
+       line; the buy column only ever holds the short Buy label, so
+       it stays narrow and the store column takes the width. */
+    var grid = 'style="grid-template-columns:minmax(0,2.3fr) repeat(' +
+      middleCols + ',minmax(0,1fr)) minmax(0,1fr) minmax(84px,0.55fr)"';
     var mobileGrid = 'style="grid-template-columns:repeat(' +
       (middleCols + 1) + ',minmax(0,1fr))"';
     function storeRowHTML(row, idx, omitTermsLine, omitDeliveredReason){
@@ -4127,7 +4176,12 @@ function productHTML(skuId){
       rh += '</div>';
       rh += '<div class="r-cell buy-cell">';
       if(row.productUrl){
-        rh += '<a class="buy-pill" href="' + esc(row.productUrl) + '" target="_blank" rel="noreferrer">Buy at ' + esc(row.retailer) + '</a>';
+        /* Short Buy label on one line at every width: the store is
+           named in the row itself, and the aria label carries the
+           full "Buy at store" form. A long store name in the pill
+           stacked word over word in the squeezed tablet table and
+           broke mid word. */
+        rh += '<a class="buy-pill" href="' + esc(row.productUrl) + '" target="_blank" rel="noreferrer" aria-label="Buy at ' + esc(row.retailer) + '">Buy</a>';
       }
       rh += '</div>';
       rh += '</div>';
@@ -4158,7 +4212,7 @@ function productHTML(skuId){
     }
     /* Visible store rows cap at three; the remaining stores sit
        behind one fold, rows in the page for search. When visible
-       rows carry an identical short shipping and returns line,
+       rows carry an identical short shipping line,
        that line prints once above the table and comes off those
        rows: as "All stores shown:" when every visible row carries
        it, named by its stores when only some do. A visible row
@@ -4176,7 +4230,7 @@ function productHTML(skuId){
     });
     var sharedTermsLine = null;
     visibleTerms.forEach(function(line){
-      if(sharedTermsLine) return;
+      if(sharedTermsLine || !line) return;
       if(visibleTerms.filter(function(other){ return other === line; }).length >= 2){
         sharedTermsLine = line;
       }

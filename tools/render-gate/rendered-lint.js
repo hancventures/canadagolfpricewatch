@@ -82,7 +82,10 @@ const CHECKED_CLASSES = [
   /* Judgement audit measurable classes (Dec 11, 2026). */
   "tile saves basis missing","lowest note false","empty was column",
   "related tile store unnamed","thumbnail alt missing",
-  "retailer own grammar","stale headline unmarked"
+  "retailer own grammar","stale headline unmarked",
+  /* Quantum page pass (Dec 11, 2026). */
+  "buy button word stacked","headline date prominence missing",
+  "photo frame mostly empty","store terms line long"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -235,10 +238,22 @@ async function main() {
     const cssPath = path.join(baseDir, "assets", "app.css");
     const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, "utf8") : "";
     if (!/\.buy-pill\{[^}]*max-width:\s*100%/.test(css) ||
-        !/\.buy-pill\{[^}]*white-space:\s*normal/.test(css) ||
+        !/\.buy-pill\{[^}]*white-space:\s*nowrap/.test(css) ||
         !/\.r-cell\.buy-cell\{[^}]*grid-column:\s*1\/-1/.test(css))
       fault("buy button clipped", "site css",
-        "buy pill must wrap at max-width 100% in a full width phone cell");
+        "buy pill must be one line at max-width 100% in a full width phone cell");
+    /* Buy pill never word stacked (Quantum, Dec 11, 2026): no
+       overflow-wrap anywhere, one line label, full width narrow cell. */
+    if (/\.buy-pill\{[^}]*overflow-wrap:\s*anywhere/.test(css) ||
+        !/\.buy-pill\{[^}]*white-space:\s*nowrap/.test(css))
+      fault("buy button word stacked", "site css",
+        "buy pill must be one line nowrap with no anywhere wrap");
+    /* Photo fills frame (Quantum): tight padding, img height set,
+       object-fit contain so nothing crops. */
+    if (!/\.product-photo\{margin-bottom:16px;border:[^}]*padding:\s*(?:[0-9]|1[0-2])px/.test(css) ||
+        !/\.product-photo img\{[^}]*object-fit:\s*contain/.test(css))
+      fault("photo frame mostly empty", "site css",
+        "product photo frame padding must be tight, img contain");
     if (!/\.ruled\{[^}]*overflow:\s*hidden/.test(css) ||
         !/\.r-row\{[^}]*min-width:\s*0/.test(css) ||
         /width:\s*1[0-9]{2}vw/.test(css))
@@ -683,7 +698,8 @@ async function main() {
       const buy = r.row.querySelector("a.buy-pill");
       if (cur.productUrl && !buy)
         fault("buy link missing", sku, rec);
-      if (buy && !buy.textContent.includes(rec))
+      if (buy && !(buy.getAttribute("aria-label") || "").includes(rec) &&
+          !buy.textContent.includes(rec))
         fault("buy link retailer mismatch", sku, norm(buy.textContent));
     });
 
@@ -850,6 +866,27 @@ async function main() {
           fault("stale headline unmarked", sku,
             p.headlineRetailer + " read " + current[p.headlineRetailer].readDate);
       }
+    }
+    /* Quantum page pass: headline date prominence, buy label,
+       terms line length. */
+    {
+      const head = p.headlineRetailer && current[p.headlineRetailer];
+      if (head && todayN - dayNum(head.readDate) > 3) {
+        const fresher = Object.values(current).some(r => r.readDate > head.readDate);
+        const boxEl = root.querySelector(".price-box");
+        if (fresher && (!boxEl || !/Fresher reads below/.test(boxEl.textContent)))
+          fault("headline date prominence missing", sku,
+            p.headlineRetailer + " read " + head.readDate);
+      }
+      root.querySelectorAll(".buy-pill").forEach(a => {
+        if (norm(a.textContent) !== "Buy")
+          fault("buy button word stacked", sku, norm(a.textContent));
+      });
+      root.querySelectorAll(".terms-line").forEach(e => {
+        const t = norm(e.textContent);
+        if (t.length > 48 || /Returns:/.test(t))
+          fault("store terms line long", sku, t.slice(0, 80));
+      });
     }
     if (!root.querySelector(".verify-line"))
       fault("verify line missing", sku, "");
