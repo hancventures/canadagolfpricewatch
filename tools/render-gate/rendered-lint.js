@@ -211,7 +211,19 @@ const CHECKED_CLASSES = [
   /* Local rules v3 (Dec 13, 2026): trust copy said once, and
      Join by email opens the real Friday signup form. */
   "trust copy repeat",
-  "join action missing or broken"
+  "join action missing or broken",
+  /* Scorecard pink fix (Dec 13, 2026): dark mode never lightens
+     brand red into pink. Save is brass soft at readable contrast,
+     the pencil is saturated true red as a graphic mark. */
+  "scorecard pink hue",
+  /* Alerts v2 (Dec 13, 2026): one visible email field, separate
+     list joins, exact threshold, no repeated timing, trust panel
+     closes the page with no blank under the footer. */
+  "alerts hidden form",
+  "alerts copy repeat",
+  "alerts threshold wording",
+  "alerts blank footer",
+  "scorecard basis repeat"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -1049,13 +1061,10 @@ function savesBasisLabelFaults(sectionLine, basisLabels, headLabels) {
     reasons.push("Scorecard head labels are [" + heads.join(", ") +
       "], not Product, Store reads lowest first, Gap");
   (basisLabels || []).forEach((t, i) => {
-    if (norm(t) !== "vs highest store read")
-      reasons.push("Scorecard row " + (i + 1) + " verdict basis " +
-        "label is " + JSON.stringify(norm(t)) +
-        ", not the short vs highest store read");
+    if (norm(t))
+      reasons.push("Scorecard row " + (i + 1) + " repeats the verdict basis " +
+        JSON.stringify(norm(t)) + ", basis stands once in the section head");
   });
-  if (!(basisLabels || []).length)
-    reasons.push("Scorecard carries no verdict basis labels");
   return reasons;
 }
 function scorecardLowestFirstFaults(rows) {
@@ -1076,13 +1085,12 @@ function scorecardLowestFirstFaults(rows) {
         reasons.push(name + " store reads are not lowest first, " +
           reads.map(r => r.price).join(", "));
     }
-    if (norm(reads[0].tag) !== "Lowest read")
-      reasons.push(name + " first store read carries no Lowest " +
-        "read label");
+    if (norm(reads[0].tag) !== "Lowest")
+      reasons.push(name + " first store read carries no Lowest label");
     reads.forEach((r, k) => {
-      if (k > 0 && norm(r.tag) === "Lowest read")
+      if (k > 0 && norm(r.tag) === "Lowest")
         reasons.push(name + " read " + (k + 1) +
-          " also claims Lowest read");
+          " also claims Lowest");
       if (!!r.circled !== (k === 0))
         reasons.push(name + " pencil circle state is wrong on " +
           "read " + (k + 1) + ", the circle belongs on the first " +
@@ -1098,16 +1106,16 @@ function scorecardVerdictFaults(sectionText, rows) {
     reasons.push("Scorecard repeats the long saves basis label " +
       "instead of stating the basis once in the section head");
   const shortCount = (text.match(/vs highest store read/g) || []).length;
-  if ((rows || []).length && shortCount !== rows.length)
-    reasons.push("Scorecard short verdict basis label stands " +
-      shortCount + " times for " + rows.length + " rows");
+  if (shortCount)
+    reasons.push("Scorecard repeats the verdict basis per row " +
+      shortCount + " times, basis stands once in the section head");
   (rows || []).forEach((row, i) => {
     const name = row.sku || ("row " + (i + 1));
     if (!/^Save \$[\d,]+$/.test(norm(row.verdictText)))
       reasons.push(name + " row head carries no Save verdict, " +
         "verdict is " + JSON.stringify(norm(row.verdictText)));
-    if (norm(row.basisText) !== "vs highest store read")
-      reasons.push(name + " verdict basis is " +
+    if (norm(row.basisText))
+      reasons.push(name + " verdict repeats the basis " +
         JSON.stringify(norm(row.basisText)));
   });
   if (!(rows || []).length)
@@ -1329,6 +1337,32 @@ function joinActionCssFaults(css) {
       /white-space\s*:\s*nowrap/.test(r.body)))
     reasons.push("Local rules copy can clip at larger text size " +
       "(overflow hidden or nowrap in an lr rule)");
+  return reasons;
+}
+function scorecardPinkCssFaults(css) {
+  const reasons = [];
+  const dark = css.match(/@media\(prefers-color-scheme:dark\)\{([\s\S]*?)\n  \}/);
+  const block = dark ? dark[1] : "";
+  const hexes = [...block.matchAll(/#[0-9a-fA-F]{6}/g)].map(m => m[0].toUpperCase());
+  const rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255);
+  const hsv = h => { const [r,g,b]=rgb(h), mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+    let hue=0; if(d){ if(mx===r) hue=((g-b)/d)%6; else if(mx===g) hue=(b-r)/d+2; else hue=(r-g)/d+4; hue*=60; if(hue<0)hue+=360; }
+    return {hue, sat:mx?d/mx:0, val:mx}; };
+  const lum = h => { const c=rgb(h).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));
+    return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+  const contrast = (a,b) => { const x=lum(a),y=lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  hexes.forEach(h => { const c=hsv(h);
+    if ((c.hue>=320 || c.hue<=15) && c.sat<.65 && c.val>.55)
+      reasons.push("Scorecard dark colour " + h + " is pink hue " +
+        Math.round(c.hue) + " saturation " + Math.round(c.sat*100) + " percent"); });
+  const accent = (block.match(/--sc-accent:(#[0-9a-fA-F]{6})/)||[])[1];
+  if (!accent || accent.toUpperCase()!=="#D3B96F" || contrast(accent,"#0B382B")<4.5)
+    reasons.push("Scorecard dark Save accent " + (accent||"missing") +
+      " is not brass soft #D3B96F at 4.5 to 1 or better on deep green");
+  const pencil = (block.match(/\.sc-card \.pencil path\{stroke:(#[0-9a-fA-F]{6})\}/)||[])[1];
+  if (!pencil || hsv(pencil).sat<.65 || contrast(pencil,"#0B382B")<3)
+    reasons.push("Scorecard dark pencil " + (pencil||"missing") +
+      " is not saturated true red at 3 to 1 or better on deep green");
   return reasons;
 }
 function homeCardHeightCssFaults(css) {
@@ -2109,6 +2143,8 @@ async function main() {
       fault("drops premium density cheap tells", "site css", reason));
     joinActionCssFaults(css).forEach(reason =>
       fault("join action missing or broken", "site css", reason));
+    scorecardPinkCssFaults(css).forEach(reason =>
+      fault("scorecard pink hue", "site css", reason));
     const stickyJsTokens = ["data-sticky-buy", "sticky-buy-visible",
       "footer.site", "form[data-signup-form]",
       'matchMedia("(max-width: 767px)")', "teardownStickyBuy"];
@@ -2357,7 +2393,7 @@ async function main() {
             "Scorecard row " + (idx + 1) + " carries no thumb");
         row.querySelectorAll(".sc-price-wrap").forEach(wrapEl => {
           const date = wrapEl.querySelector(".sc-read-date");
-          if (!date || !/^read [A-Z][a-z]{2} \d{1,2}$/
+          if (!date || !/^[A-Z][a-z]{2} \d{1,2}$/
                 .test(norm(date.textContent)))
             fault("scorecard date circle overlap", name,
               "Scorecard row " + (idx + 1) + " price cell carries " +
@@ -2486,6 +2522,62 @@ async function main() {
             "signup fold is not closed behind Join by email");
       }
     }
+    if (name === "home") {
+      const sc = root.querySelector(".sc-card");
+      if (sc) {
+        const scText = textOf(visibleClone(sc));
+        const basis = (scText.match(/highest store read/gi) || []).length;
+        if (basis !== 1 || /vs highest store read|Lowest read/.test(scText))
+          fault("scorecard basis repeat", name,
+            "Scorecard basis said " + basis + " times or retired repeat labels stand");
+        const rows = Array.from(sc.querySelectorAll("a.sc-row"));
+        rows.forEach((r, i) => {
+          const thumb = r.querySelector(".sc-thumb img");
+          if (!thumb || !thumb.getAttribute("src"))
+            fault("scorecard basis repeat", name, "Scorecard row " + i + " lacks a real photo");
+          if (r.querySelectorAll("a").length)
+            fault("scorecard basis repeat", name, "Scorecard row " + i + " nests links inside the one record link");
+        });
+        const r50 = rows.find(r => /Garmin Approach R50/.test(r.textContent));
+        if (r50 && !/Just Golf Stuff/.test(r50.textContent))
+          fault("scorecard basis repeat", name, "R50 proof row missing its highest store read");
+      }
+    }
+    if (name === "alerts") {
+      const form = root.querySelector("form[data-alerts-form]");
+      const emails = root.querySelectorAll('input[type="email"]');
+      const joins = Array.from(root.querySelectorAll("[data-alert-join]"));
+      if (!form || emails.length !== 1 || emails[0].closest("details"))
+        fault("alerts hidden form", name,
+          "Alerts must show exactly one visible email field, found " + emails.length);
+      const subjects = joins.map(b => b.getAttribute("data-subject"));
+      if (joins.length !== 2 ||
+          subjects.indexOf("Flag alerts signup") < 0 ||
+          subjects.indexOf("Friday Price Report signup") < 0)
+        fault("alerts hidden form", name,
+          "Alerts joins do not submit separately by list: " + subjects.join(", "));
+      joins.forEach(b => {
+        const list = b.getAttribute("data-list");
+        if (!root.querySelector('[data-alert-err="' + list + '"]') ||
+            !root.querySelector('[data-alert-status="' + list + '"]') ||
+            !b.getAttribute("data-joined"))
+          fault("alerts hidden form", name,
+            list + " join lacks its own joined or error state");
+      });
+      const visText = textOf(visibleClone(root));
+      if (!/new low by at least 15 percent or \$50/.test(visText) ||
+          /recorded low|in the record/.test(visText))
+        fault("alerts threshold wording", name,
+          "Flag threshold is not the exact plain new low wording");
+      const fridayCount = (visText.match(/Friday/g) || []).length;
+      if (fridayCount > 2 || /join either, or both|add your email address in the card/i.test(visText))
+        fault("alerts copy repeat", name,
+          "Friday said " + fridayCount + " times or retired repeat copy stands");
+      if (!root.querySelector(".al-trust") ||
+          !/Leave anytime\. Every email says how/.test(visText))
+        fault("alerts blank footer", name,
+          "Alerts trust panel with leave wording missing at page close");
+    }
     /* tiles on section pages: price vs page headline */
     root.querySelectorAll("article.tile[data-tile-sku]").forEach(t => {
       const sku = t.getAttribute("data-tile-sku");
@@ -2588,6 +2680,29 @@ async function main() {
           fault("drops filters missing", name,
             "Drops facet group missing: " + f);
       });
+      /* Exact facet set, order and headings (Dec 13, 2026): the
+         approved Drops v7 facets are Category, Saving, Price,
+         Brand and nothing else. Presence alone let a live build
+         showing Category, Retailer, Discount read as a match in
+         cold verify, so any extra, renamed or reordered group
+         faults here. */
+      const facetGroups = Array.from(
+        root.querySelectorAll("[data-drops-facet-group]"))
+        .map(g => g.getAttribute("data-drops-facet-group"));
+      if (JSON.stringify(facetGroups) !==
+          JSON.stringify(["category", "saving", "price", "brand"]))
+        fault("drops filters missing", name,
+          "Drops facet groups are " + facetGroups.join(", ") +
+          ", not exactly category, saving, price, brand");
+      const facetHeadings = Array.from(
+        root.querySelectorAll("[data-drops-facet-group] h3"))
+        .map(h => norm(h.textContent));
+      if (JSON.stringify(facetHeadings) !== JSON.stringify([
+          "Category", "Saving vs was or recorded high",
+          "Price listed, before tax", "Brand"]))
+        fault("drops filters missing", name,
+          "Drops facet headings are " + facetHeadings.join(" | ") +
+          ", not Category, Saving, Price, Brand");
       const sortLabels = Array.from(root.querySelectorAll("[data-drops-sort]"))
         .map(b => norm(b.textContent));
       if (JSON.stringify(sortLabels) !==
