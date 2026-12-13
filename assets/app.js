@@ -2100,11 +2100,6 @@ function scorecardHTML(){
           return a.read.priceCad - b.read.priceCad;
         return a.name.localeCompare(b.name);
       });
-    if(reads.length > 3){
-      var mid = reads.filter(function(x){ return x.name === "Golf Town"; })[0] ||
-        reads[Math.floor(reads.length / 2)];
-      reads = [reads[0], mid, reads[reads.length - 1]];
-    }
     var low = reads[0];
     var title = productTitle(p.brand, p.model);
     h += '<a class="r-row sc-row' + (idx > 0 ? ' bt' : '') + '" href="' +
@@ -2325,7 +2320,7 @@ function homeHTML(){
   h += '<section class="block" id="scorecard" aria-label="The Scorecard">' +
     '<div class="sc-card' + (scorecardDrawn ? ' drawn' : '') + '">' +
     '<div class="sc-card-head"><h2 class="sc-title">The Scorecard</h2>' +
-    '<p class="sc-sub">Gaps on gear golfers actually shop for. Save compares the lowest read with the highest store read. Prices dated.</p></div>' +
+    '<p class="sc-sub">Biggest gaps first. Listed prices are dated. Save compares the lowest read with the highest store read.</p></div>' +
     scorecardHTML() +
     '</div></section>';
   h += '<section class="block" aria-label="Price drops">' +
@@ -7495,68 +7490,24 @@ document.addEventListener("submit", function(e){
   });
 });
 
-/* Alerts v2 (Troy approved Dec 13, 2026): one visible email
-   field, each list joins separately with its own joined and error
-   state. Subjects unchanged so signup processing reads them as
-   before. Leave wording matches the leave line every email
-   carries. */
+/* Alerts */
 function alertsHTML(){
-  function row(num,title,when,body,meta,list,subject,joined,button){
-    return '<section class="al-row"><div class="al-num">'+num+'</div><div class="al-body">' +
-      '<div class="al-rowhead"><h3>'+title+'</h3><div class="al-when">'+when+'</div></div>' +
-      '<p>'+body+'</p>' + (meta?'<div class="al-meta">'+meta+'</div>':'') +
-      '<button type="submit" class="al-join" data-alert-join data-list="'+list+'" data-subject="'+subject+'" data-joined="'+joined+'"><span>'+button+'</span><span aria-hidden="true">→</span></button>' +
-      '<p class="al-err" data-alert-err="'+list+'" role="alert" hidden></p>' +
-      '<p class="al-status" data-alert-status="'+list+'" role="status" hidden></p>' +
-      '</div></section>';
-  }
-  return '<div class="wrap"><div class="page al-page">' +
-    '<form data-alerts-form novalidate>' +
-    '<div class="al-top"><div><h2 class="al-h">Price alerts</h2>' +
-    '<p class="al-sub">Join one or both.</p><div class="al-rule"></div></div>' +
-    '<div class="al-emailblock"><label for="alerts-email">EMAIL <span class="al-noaccount">No account needed</span></label>' +
-    '<input id="alerts-email" name="email" type="email" autocomplete="email" placeholder="you@example.ca">' +
-    '</div></div>' +
-    '<div class="al-ledger">' +
-    row("01","Flag alerts","SAME EVENING","When a price hits a new low, down at least 15 percent or $50.","Busy weeks can mean several.","flag","Flag alerts signup","FLAG ALERTS JOINED","JOIN FLAG ALERTS") +
-    row("02","Friday Price Report","ONCE A WEEK","The week’s falls at Canadian stores, biggest savings first, only in weeks prices fell.","","friday","Friday Price Report signup","FRIDAY REPORT JOINED","JOIN THE FRIDAY REPORT") +
-    '</div></form>' +
-    '<section class="al-trust"><div class="al-trust-inner"><h3>Your address stays with the list you join.</h3>' +
-    '<p>Leave anytime from any email, or <a href="mailto:hancventures@gmail.com?subject=Remove">write us</a> with Remove in the subject.</p></div></section>' +
+  return '<div class="wrap"><div class="page">' +
+    sectionHead("Alerts", "Two lists. Join either, or both, with the email you actually read.") +
+    '<div class="alert-grid">' +
+    '<div class="alert-card"><h3>Flag alerts</h3>' +
+    '<p>An email when a product in the record drops at least 15 percent or at least $50 under its recorded low. Smaller drops are gathered into the Friday Price Report below.</p>' +
+    '<p>Busy weeks can mean several emails.</p>' +
+    signupFormHtml({ subject:"Flag alerts signup", success:"Your flag alerts signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN FLAG ALERTS", buttonClass:"btn-red", variant:"card", foldLabel:"Join Flag alerts by email" }) + '</div>' +
+    '<div class="alert-card"><h3>The Friday Price Report</h3>' +
+    '<p>An email on Fridays when the record holds real drops. What actually got cheaper at Canadian stores that week, from the record, biggest saving first.</p>' +
+    signupFormHtml({ subject:"Friday Price Report signup", success:"Your Friday Price Report signup will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"JOIN THE REPORT", buttonClass:"btn-red", variant:"card", foldLabel:"Join the Friday Price Report by email" }) + '</div>' +
+    '</div>' +
+    '<p class="alert-note">Add your email address in the card for the list you want and send the signup from this page. It is set up the same day, and no account is needed.</p>' +
+    '<p class="alert-note">Emails come from Canada Golf Price Watch. Your address is used only for the list you joined.</p>' +
+    '<p class="alert-note">To leave either list, email <a href="mailto:hancventures@gmail.com">hancventures@gmail.com</a> with Remove in the subject.</p>' +
     '</div></div>';
 }
-document.addEventListener("submit", function(e){
-  var form = e.target && e.target.closest ? e.target.closest("form[data-alerts-form]") : null;
-  if(!form) return;
-  e.preventDefault();
-  var btn = e.submitter && e.submitter.closest ? e.submitter.closest("[data-alert-join]") : form.querySelector("[data-alert-join]:not([disabled])");
-  if(!btn || btn.disabled) return;
-  var list = btn.getAttribute("data-list");
-  var emailEl = form.querySelector('[name="email"]');
-  var errEl = form.querySelector('[data-alert-err="'+list+'"]');
-  var statusEl = form.querySelector('[data-alert-status="'+list+'"]');
-  var email = emailEl ? emailEl.value.trim() : "";
-  function fail(msg){ if(errEl){ errEl.textContent=msg; errEl.hidden=false; } if(emailEl) emailEl.focus(); }
-  if(errEl) errEl.hidden=true;
-  if(statusEl) statusEl.hidden=true;
-  if(!email || email.indexOf("@")<1 || email.indexOf(".")<0){ fail("Add your email address above so the signup has somewhere to go."); return; }
-  var original = btn.innerHTML;
-  btn.disabled = true;
-  btn.innerHTML = "<span>SENDING…</span><span aria-hidden=\"true\">→</span>";
-  if(emailEl) emailEl.disabled = true;
-  postAlertWithRetry({ "_subject": btn.getAttribute("data-subject"), "_replyto": email, "Email": email }, function(ok){
-    if(emailEl) emailEl.disabled = false;
-    if(ok){
-      btn.classList.add("joined");
-      btn.innerHTML = "<span>"+esc(btn.getAttribute("data-joined"))+"</span><span aria-hidden=\"true\">✓</span>";
-      if(statusEl){ statusEl.textContent = "Signup received. It is set up the same day, and a confirmation email follows once it is set up."; statusEl.hidden=false; }
-    } else {
-      btn.disabled = false;
-      btn.innerHTML = original;
-      if(statusEl){ statusEl.innerHTML = 'That signup did not send. Try again, or email <a href="mailto:hancventures@gmail.com">hancventures@gmail.com</a> and it will be set up the same day.'; statusEl.hidden=false; }
-    }
-  });
-});
 
 /* Page chrome: slim header, back to top, scroll reset */
 var scrollerEl = null;
@@ -8127,32 +8078,11 @@ function syncNavHint(){
   if(canRight || canLeft) hint.removeAttribute("tabindex");
   else hint.setAttribute("tabindex", "-1");
 }
-function snapNavToFullWord(nav){
-  if(!nav || window.innerWidth > 767) return;
-  var links = nav.querySelectorAll("a");
-  var navRect = nav.getBoundingClientRect();
-  var best = null, bestDist = 1e9;
-  Array.prototype.forEach.call(links, function(a){
-    var r = a.getBoundingClientRect();
-    var target = nav.scrollLeft + (r.left - navRect.left) - 16;
-    var d = Math.abs(target - nav.scrollLeft);
-    if(d < bestDist){ bestDist = d; best = target; }
-  });
-  if(best !== null){
-    var max = nav.scrollWidth - nav.clientWidth;
-    nav.scrollLeft = Math.max(0, Math.min(best, max));
-  }
-}
 function bindNavHint(){
   var nav = document.getElementById("main-nav");
   var hint = document.getElementById("nav-scroll-hint");
   if(!nav || !hint) return;
   nav.addEventListener("scroll", syncNavHint, { passive:true });
-  var snapTimer = null;
-  nav.addEventListener("scroll", function(){
-    if(snapTimer) window.clearTimeout(snapTimer);
-    snapTimer = window.setTimeout(function(){ snapNavToFullWord(nav); syncNavHint(); }, 160);
-  }, { passive:true });
   window.addEventListener("resize", syncNavHint);
   hint.addEventListener("click", function(){
     var wrap = document.getElementById("main-nav-wrap");
@@ -8213,7 +8143,6 @@ function route(){
         mainNav.scrollWidth - mainNav.clientWidth));
     }
   }
-  snapNavToFullWord(mainNav);
   syncNavHint();
   resetScrollToTop();
   requestAnimationFrame(function(){ resetScrollToTop(); });

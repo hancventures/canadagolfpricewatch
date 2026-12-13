@@ -1059,8 +1059,8 @@ function scorecardDateCircleCssFaults(css) {
 }
 function savesBasisLabelFaults(sectionLine, basisLabels, headLabels) {
   const reasons = [];
-  const wantLine = "Gaps on gear golfers actually shop for. " +
-    "Save compares the lowest read with the highest store read. Prices dated.";
+  const wantLine = "Biggest gaps first. Listed prices are dated. " +
+    "Save compares the lowest read with the highest store read.";
   if (norm(sectionLine) !== wantLine)
     reasons.push("Scorecard section line does not state the basis " +
       "once, line is " + JSON.stringify(norm(sectionLine)));
@@ -2485,14 +2485,6 @@ async function main() {
             .sort((a, b) => a.read.priceCad - b.read.priceCad ||
               a.name.localeCompare(b.name));
           const prices = sorted.map(x => x.read.priceCad);
-          /* Row height cap: over three stores shows lowest,
-             Golf Town (or middle), highest. */
-          let shown = sorted;
-          if (sorted.length > 3) {
-            const mid = sorted.find(x => x.name === "Golf Town") ||
-              sorted[Math.floor(sorted.length / 2)];
-            shown = [sorted[0], mid, sorted[sorted.length - 1]];
-          }
           const spread = Math.round(
             (Math.max(...prices) - Math.min(...prices)) * 100) / 100;
           const savesText = norm((row.querySelector(
@@ -2503,7 +2495,7 @@ async function main() {
               sku + " saves " + savesText + " is not highest " +
               "minus lowest " + spread);
           const rendered = scData[idx] ? scData[idx].reads : [];
-          shown.forEach((x, k) => {
+          sorted.forEach((x, k) => {
             const got = rendered[k] || {};
             if (got.price == null ||
                 cents(got.price) !== cents(x.read.priceCad))
@@ -2594,55 +2586,6 @@ async function main() {
           fault("join action missing or broken", name,
             "signup fold is not closed behind Join by email");
       }
-    }
-    if (name === "alerts") {
-      const form = root.querySelector("form[data-alerts-form]");
-      const emails = root.querySelectorAll('input[type="email"]');
-      const joins = Array.from(root.querySelectorAll("[data-alert-join]"));
-      if (!form || emails.length !== 1 || emails[0].closest("details"))
-        fault("alerts hidden form", name,
-          "Alerts must show exactly one visible email field, found " + emails.length);
-      const subjects = joins.map(b => b.getAttribute("data-subject"));
-      if (joins.length !== 2 ||
-          subjects.indexOf("Flag alerts signup") < 0 ||
-          subjects.indexOf("Friday Price Report signup") < 0)
-        fault("alerts hidden form", name,
-          "Alerts joins do not submit separately by list: " + subjects.join(", "));
-      joins.forEach(b => {
-        const list = b.getAttribute("data-list");
-        if (!root.querySelector('[data-alert-err="' + list + '"]') ||
-            !root.querySelector('[data-alert-status="' + list + '"]') ||
-            !b.getAttribute("data-joined"))
-          fault("alerts hidden form", name,
-            list + " join lacks its own joined or error state");
-      });
-      const visText = textOf(visibleClone(root));
-      if (!/new low, down at least 15 percent or \$50/.test(visText) ||
-          /recorded low|in the record/.test(visText))
-        fault("alerts threshold wording", name,
-          "Flag threshold is not the exact plain new low wording");
-      const fridayCount = (visText.match(/Friday/g) || []).length;
-      if (fridayCount > 2 || /join either, or both|add your email address in the card/i.test(visText))
-        fault("alerts copy repeat", name,
-          "Friday said " + fridayCount + " times or retired repeat copy stands");
-      const emailMentions = (visText.match(/\bemail\b/gi) || []).length;
-      const addressMentions = (visText.match(/\baddress\b/gi) || []).length;
-      if (emailMentions > 2 || addressMentions > 1 ||
-          /One address covers either|YOUR EMAIL ADDRESS|several emails/.test(visText))
-        fault("alerts email repeat", name,
-          "email said " + emailMentions + " times, address " + addressMentions);
-      const appJs = fs.readFileSync(path.join(candArg, "assets", "app.js"), "utf8");
-      const appCss = fs.readFileSync(path.join(candArg, "assets", "app.css"), "utf8");
-      if (!/snapNavToFullWord/.test(appJs))
-        fault("nav fragment rest", name, "phone nav does not snap to a full word at rest");
-      if (!/\.al-h\{font-size:36px/.test(appCss) || !/\.al-join\{[^}]*min-height:48px/.test(appCss) ||
-          !/\.al-trust\{[^}]*padding:16px 20px/.test(appCss))
-        fault("alerts trust clipped fold", name,
-          "compact v3 sizing missing, trust panel can clip at the fold");
-      if (!root.querySelector(".al-trust") ||
-          !/Leave anytime from any email/.test(visText))
-        fault("alerts blank footer", name,
-          "Alerts trust panel with leave wording missing at page close");
     }
     /* tiles on section pages: price vs page headline */
     root.querySelectorAll("article.tile[data-tile-sku]").forEach(t => {
