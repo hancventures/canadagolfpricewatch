@@ -2026,8 +2026,18 @@ function scorecardEntries(){
     if(b.spread !== a.spread) return b.spread - a.spread;
     return a.product.model.localeCompare(b.product.model);
   });
-  var qualifying = entries.filter(function(e){ return e.spread >= 10; });
-  return qualifying.length ? qualifying.slice(0,3) : entries.slice(0,1);
+  var qualifying = entries.filter(function(e){
+    return e.lowest <= 2500 && e.spread >= 100 &&
+      e.spread >= e.highest * 0.10 && photoIsClean(e.product);
+  });
+  var picked = [], seenCategory = {};
+  qualifying.forEach(function(e){
+    if(picked.length >= 3) return;
+    var cat = e.product.category || "";
+    if(seenCategory[cat]) return;
+    seenCategory[cat] = true; picked.push(e);
+  });
+  return picked;
 }
 /* Red pencil circle on each Scorecard row's best price, drawn once the
    first time the Scorecard scrolls into view. If it is already in view
@@ -2090,6 +2100,11 @@ function scorecardHTML(){
           return a.read.priceCad - b.read.priceCad;
         return a.name.localeCompare(b.name);
       });
+    if(reads.length > 3){
+      var mid = reads.filter(function(x){ return x.name === "Golf Town"; })[0] ||
+        reads[Math.floor(reads.length / 2)];
+      reads = [reads[0], mid, reads[reads.length - 1]];
+    }
     var low = reads[0];
     var title = productTitle(p.brand, p.model);
     h += '<a class="r-row sc-row' + (idx > 0 ? ' bt' : '') + '" href="' +
@@ -2114,7 +2129,7 @@ function scorecardHTML(){
       h += '<div class="r-cell sc-read' +
         (i === 0 ? ' sc-read-lowest' : '') + (tied ? ' sc-tied' : '') +
         '"><span class="rlabel sc-store">' + esc(item.name) +
-        (i === 0 ? '<span class="sc-tag">Lowest</span>' :
+        (i === 0 ? '<span class="sc-tag">Lowest read</span>' :
           tied ? '<span class="sc-tag">Essentially tied</span>' : '') +
         (i > 0 ? '<span class="sc-delta">+' + money(delta) + '</span>' : '') +
         '</span>';
@@ -2131,12 +2146,13 @@ function scorecardHTML(){
       /* Every read carries its own read date beside its price, clear
          of the pencil circle, so a leg that could not be re-read
          tonight shows its age on the row itself. */
-      h += '<span class="sc-read-date">' + fmtDay(read.readDate) + '</span>';
+      h += '<span class="sc-read-date">read ' + fmtDay(read.readDate) + '</span>';
       h += '</span></div>';
     });
     h += '</div>';
     h += '<span class="sc-verdict"><span class="sc-verdict-main">Save ' +
       '<span class="cell-saves">' + moneyWhole(e.spread) + '</span></span>' +
+      '<span class="sc-verdict-basis">vs highest store read</span>' +
       '<span class="sc-view">View record <span aria-hidden="true">\u203a</span></span></span>';
     h += '</a>';
   });
@@ -2309,7 +2325,7 @@ function homeHTML(){
   h += '<section class="block" id="scorecard" aria-label="The Scorecard">' +
     '<div class="sc-card' + (scorecardDrawn ? ' drawn' : '') + '">' +
     '<div class="sc-card-head"><h2 class="sc-title">The Scorecard</h2>' +
-    '<p class="sc-sub">Biggest gaps first. Listed prices are dated. Save compares the lowest read with the highest store read.</p></div>' +
+    '<p class="sc-sub">Gaps on gear golfers actually shop for. Save compares the lowest read with the highest store read. Prices dated.</p></div>' +
     scorecardHTML() +
     '</div></section>';
   h += '<section class="block" aria-label="Price drops">' +
@@ -7415,16 +7431,16 @@ function alertsHTML(){
   return '<div class="wrap"><div class="page al-page">' +
     '<form data-alerts-form novalidate>' +
     '<div class="al-top"><div><h2 class="al-h">Price alerts</h2>' +
-    '<p class="al-sub">Join one or both. One address covers either.</p><div class="al-rule"></div></div>' +
-    '<div class="al-emailblock"><label for="alerts-email">YOUR EMAIL ADDRESS</label>' +
+    '<p class="al-sub">Join one or both.</p><div class="al-rule"></div></div>' +
+    '<div class="al-emailblock"><label for="alerts-email">EMAIL <span class="al-noaccount">No account needed</span></label>' +
     '<input id="alerts-email" name="email" type="email" autocomplete="email" placeholder="you@example.ca">' +
-    '<p class="al-note">No account needed.</p></div></div>' +
+    '</div></div>' +
     '<div class="al-ledger">' +
-    row("01","Flag alerts","SENT THAT EVENING","Email when a price drops to a new low by at least 15 percent or $50.","Busy weeks can mean several emails.","flag","Flag alerts signup","FLAG ALERTS JOINED","JOIN FLAG ALERTS") +
-    row("02","Friday Price Report","ONCE A WEEK","The week’s price falls at Canadian golf stores, biggest savings first. Only when prices fell.","","friday","Friday Price Report signup","FRIDAY REPORT JOINED","JOIN THE FRIDAY REPORT") +
+    row("01","Flag alerts","SAME EVENING","When a price hits a new low, down at least 15 percent or $50.","Busy weeks can mean several.","flag","Flag alerts signup","FLAG ALERTS JOINED","JOIN FLAG ALERTS") +
+    row("02","Friday Price Report","ONCE A WEEK","The week’s falls at Canadian stores, biggest savings first, only in weeks prices fell.","","friday","Friday Price Report signup","FRIDAY REPORT JOINED","JOIN THE FRIDAY REPORT") +
     '</div></form>' +
     '<section class="al-trust"><div class="al-trust-inner"><h3>Your address stays with the list you join.</h3>' +
-    '<p>Leave anytime. Every email says how, or email <a href="mailto:hancventures@gmail.com?subject=Remove">hancventures@gmail.com</a> with Remove in the subject.</p></div></section>' +
+    '<p>Leave anytime from any email, or <a href="mailto:hancventures@gmail.com?subject=Remove">write us</a> with Remove in the subject.</p></div></section>' +
     '</div></div>';
 }
 document.addEventListener("submit", function(e){
@@ -8029,11 +8045,32 @@ function syncNavHint(){
   if(canRight || canLeft) hint.removeAttribute("tabindex");
   else hint.setAttribute("tabindex", "-1");
 }
+function snapNavToFullWord(nav){
+  if(!nav || window.innerWidth > 767) return;
+  var links = nav.querySelectorAll("a");
+  var navRect = nav.getBoundingClientRect();
+  var best = null, bestDist = 1e9;
+  Array.prototype.forEach.call(links, function(a){
+    var r = a.getBoundingClientRect();
+    var target = nav.scrollLeft + (r.left - navRect.left) - 16;
+    var d = Math.abs(target - nav.scrollLeft);
+    if(d < bestDist){ bestDist = d; best = target; }
+  });
+  if(best !== null){
+    var max = nav.scrollWidth - nav.clientWidth;
+    nav.scrollLeft = Math.max(0, Math.min(best, max));
+  }
+}
 function bindNavHint(){
   var nav = document.getElementById("main-nav");
   var hint = document.getElementById("nav-scroll-hint");
   if(!nav || !hint) return;
   nav.addEventListener("scroll", syncNavHint, { passive:true });
+  var snapTimer = null;
+  nav.addEventListener("scroll", function(){
+    if(snapTimer) window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(function(){ snapNavToFullWord(nav); syncNavHint(); }, 160);
+  }, { passive:true });
   window.addEventListener("resize", syncNavHint);
   hint.addEventListener("click", function(){
     var wrap = document.getElementById("main-nav-wrap");
@@ -8094,6 +8131,7 @@ function route(){
         mainNav.scrollWidth - mainNav.clientWidth));
     }
   }
+  snapNavToFullWord(mainNav);
   syncNavHint();
   resetScrollToTop();
   requestAnimationFrame(function(){ resetScrollToTop(); });

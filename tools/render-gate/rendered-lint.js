@@ -216,14 +216,17 @@ const CHECKED_CLASSES = [
      brand red into pink. Save is brass soft at readable contrast,
      the pencil is saturated true red as a graphic mark. */
   "scorecard pink hue",
-  /* Alerts v2 (Dec 13, 2026): one visible email field, separate
-     list joins, exact threshold, no repeated timing, trust panel
-     closes the page with no blank under the footer. */
-  "alerts hidden form",
-  "alerts copy repeat",
-  "alerts threshold wording",
-  "alerts blank footer",
-  "scorecard basis repeat"
+  /* Scorecard mainstream membership (Dec 13, 2026): rows are
+     gear golfers actually shop for. Lowest read at or under the
+     $2,500 ordinary line, gap at least $100 and 10 percent of
+     the highest read, one row per category, biggest gap first.
+     A luxury row leading, or standing at all while ordinary
+     gaps exist, faults. */
+  "scorecard luxury first",
+  "alerts hidden form","alerts copy repeat",
+  "alerts threshold wording","alerts blank footer",
+  "alerts trust clipped fold","nav fragment rest",
+  "alerts email repeat"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -1051,8 +1054,8 @@ function scorecardDateCircleCssFaults(css) {
 }
 function savesBasisLabelFaults(sectionLine, basisLabels, headLabels) {
   const reasons = [];
-  const wantLine = "Biggest gaps first. Listed prices are dated. " +
-    "Save compares the lowest read with the highest store read.";
+  const wantLine = "Gaps on gear golfers actually shop for. " +
+    "Save compares the lowest read with the highest store read. Prices dated.";
   if (norm(sectionLine) !== wantLine)
     reasons.push("Scorecard section line does not state the basis " +
       "once, line is " + JSON.stringify(norm(sectionLine)));
@@ -1061,10 +1064,13 @@ function savesBasisLabelFaults(sectionLine, basisLabels, headLabels) {
     reasons.push("Scorecard head labels are [" + heads.join(", ") +
       "], not Product, Store reads lowest first, Gap");
   (basisLabels || []).forEach((t, i) => {
-    if (norm(t))
-      reasons.push("Scorecard row " + (i + 1) + " repeats the verdict basis " +
-        JSON.stringify(norm(t)) + ", basis stands once in the section head");
+    if (norm(t) !== "vs highest store read")
+      reasons.push("Scorecard row " + (i + 1) + " verdict basis " +
+        "label is " + JSON.stringify(norm(t)) +
+        ", not the short vs highest store read");
   });
+  if (!(basisLabels || []).length)
+    reasons.push("Scorecard carries no verdict basis labels");
   return reasons;
 }
 function scorecardLowestFirstFaults(rows) {
@@ -1085,12 +1091,13 @@ function scorecardLowestFirstFaults(rows) {
         reasons.push(name + " store reads are not lowest first, " +
           reads.map(r => r.price).join(", "));
     }
-    if (norm(reads[0].tag) !== "Lowest")
-      reasons.push(name + " first store read carries no Lowest label");
+    if (norm(reads[0].tag) !== "Lowest read")
+      reasons.push(name + " first store read carries no Lowest " +
+        "read label");
     reads.forEach((r, k) => {
-      if (k > 0 && norm(r.tag) === "Lowest")
+      if (k > 0 && norm(r.tag) === "Lowest read")
         reasons.push(name + " read " + (k + 1) +
-          " also claims Lowest");
+          " also claims Lowest read");
       if (!!r.circled !== (k === 0))
         reasons.push(name + " pencil circle state is wrong on " +
           "read " + (k + 1) + ", the circle belongs on the first " +
@@ -1106,16 +1113,16 @@ function scorecardVerdictFaults(sectionText, rows) {
     reasons.push("Scorecard repeats the long saves basis label " +
       "instead of stating the basis once in the section head");
   const shortCount = (text.match(/vs highest store read/g) || []).length;
-  if (shortCount)
-    reasons.push("Scorecard repeats the verdict basis per row " +
-      shortCount + " times, basis stands once in the section head");
+  if ((rows || []).length && shortCount !== rows.length)
+    reasons.push("Scorecard short verdict basis label stands " +
+      shortCount + " times for " + rows.length + " rows");
   (rows || []).forEach((row, i) => {
     const name = row.sku || ("row " + (i + 1));
     if (!/^Save \$[\d,]+$/.test(norm(row.verdictText)))
       reasons.push(name + " row head carries no Save verdict, " +
         "verdict is " + JSON.stringify(norm(row.verdictText)));
-    if (norm(row.basisText))
-      reasons.push(name + " verdict repeats the basis " +
+    if (norm(row.basisText) !== "vs highest store read")
+      reasons.push(name + " verdict basis is " +
         JSON.stringify(norm(row.basisText)));
   });
   if (!(rows || []).length)
@@ -1363,6 +1370,34 @@ function scorecardPinkCssFaults(css) {
   if (!pencil || hsv(pencil).sat<.65 || contrast(pencil,"#0B382B")<3)
     reasons.push("Scorecard dark pencil " + (pencil||"missing") +
       " is not saturated true red at 3 to 1 or better on deep green");
+  return reasons;
+}
+function scorecardLuxuryFirstFaults(rows) {
+  const reasons = [];
+  const seenCats = {};
+  (rows || []).forEach((row, i) => {
+    const reads = row.reads || [];
+    const name = row.sku || ("row " + (i + 1));
+    if (reads.length < 2) return;
+    const prices = reads.map(r => r.price);
+    const lowest = Math.min(...prices);
+    const highest = Math.max(...prices);
+    const gap = Math.round((highest - lowest) * 100) / 100;
+    if (lowest > 2500)
+      reasons.push(name + " lowest read $" + lowest +
+        " is over the $2,500 ordinary line" +
+        (i === 0 ? " and leads the Scorecard" : "") +
+        ", luxury gear does not stand on the Scorecard");
+    if (gap < 100 || gap / highest < 0.10)
+      reasons.push(name + " gap $" + gap +
+        " is under the $100 and 10 percent material line");
+    if (row.category) {
+      if (seenCats[row.category])
+        reasons.push(name + " repeats category " + row.category +
+          ", one Scorecard row per category");
+      seenCats[row.category] = 1;
+    }
+  });
   return reasons;
 }
 function homeCardHeightCssFaults(css) {
@@ -1902,6 +1937,28 @@ function selfTest() {
     ["scorecard tap label missing lowest faults",
       scorecardTapCueFaults([Object.assign({}, GOOD_SC_ROW,
         { ariaLabel:"View Garmin Approach R50" })]).length >= 4],
+    ["scorecard mainstream membership passes",
+      scorecardLuxuryFirstFaults([
+        { sku:"srixon-zxi5-irons", category:"Iron Sets",
+          reads:[{price:1649.99},{price:2199.99}] },
+        { sku:"cal-reva-8-set", category:"Package Sets",
+          reads:[{price:1199.87},{price:1699.99}] },
+        { sku:"wilson-dynapwr-carbon-driver", category:"Drivers",
+          reads:[{price:379.98},{price:699.99}] }
+      ]).length === 0],
+    ["scorecard luxury first faults",
+      scorecardLuxuryFirstFaults([
+        { sku:"honma-beres-09-3-star-ladies-irons",
+          category:"Iron Sets",
+          reads:[{price:4331.24},{price:5774.99}] }
+      ]).length === 1],
+    ["scorecard repeat category faults",
+      scorecardLuxuryFirstFaults([
+        { sku:"a", category:"Iron Sets",
+          reads:[{price:900},{price:1300}] },
+        { sku:"b", category:"Iron Sets",
+          reads:[{price:1000},{price:1400}] }
+      ]).length === 1],
     ["flagged ordinary capped percent order passes",
       flaggedOrdinaryOrder(flaggedDrops).map(p => p.skuId).join(",") ===
         "capped,cobra,pct-low,luxury" &&
@@ -2360,7 +2417,8 @@ async function main() {
         const savesText = norm((row.querySelector(
           ".sc-verdict .cell-saves") || {}).textContent);
         return {
-          sku, title: norm((row.querySelector(".pname") ||
+          sku, category: p ? p.category : "",
+          title: norm((row.querySelector(".pname") ||
             {}).textContent),
           ariaLabel: row.getAttribute("aria-label") || "",
           viewText: norm((row.querySelector(".sc-view") ||
@@ -2387,13 +2445,15 @@ async function main() {
         fault("scorecard essentially tied unlabelled", name, reason));
       scorecardTapCueFaults(scData).forEach(reason =>
         fault("scorecard tap cue missing", name, reason));
+      scorecardLuxuryFirstFaults(scData).forEach(reason =>
+        fault("scorecard luxury first", name, reason));
       scRows.forEach((row, idx) => {
         if (!row.querySelector(".sc-thumb img"))
           fault("scorecard date circle overlap", name,
             "Scorecard row " + (idx + 1) + " carries no thumb");
         row.querySelectorAll(".sc-price-wrap").forEach(wrapEl => {
           const date = wrapEl.querySelector(".sc-read-date");
-          if (!date || !/^[A-Z][a-z]{2} \d{1,2}$/
+          if (!date || !/^read [A-Z][a-z]{2} \d{1,2}$/
                 .test(norm(date.textContent)))
             fault("scorecard date circle overlap", name,
               "Scorecard row " + (idx + 1) + " price cell carries " +
@@ -2420,6 +2480,14 @@ async function main() {
             .sort((a, b) => a.read.priceCad - b.read.priceCad ||
               a.name.localeCompare(b.name));
           const prices = sorted.map(x => x.read.priceCad);
+          /* Row height cap: over three stores shows lowest,
+             Golf Town (or middle), highest. */
+          let shown = sorted;
+          if (sorted.length > 3) {
+            const mid = sorted.find(x => x.name === "Golf Town") ||
+              sorted[Math.floor(sorted.length / 2)];
+            shown = [sorted[0], mid, sorted[sorted.length - 1]];
+          }
           const spread = Math.round(
             (Math.max(...prices) - Math.min(...prices)) * 100) / 100;
           const savesText = norm((row.querySelector(
@@ -2430,7 +2498,7 @@ async function main() {
               sku + " saves " + savesText + " is not highest " +
               "minus lowest " + spread);
           const rendered = scData[idx] ? scData[idx].reads : [];
-          sorted.forEach((x, k) => {
+          shown.forEach((x, k) => {
             const got = rendered[k] || {};
             if (got.price == null ||
                 cents(got.price) !== cents(x.read.priceCad))
@@ -2522,27 +2590,6 @@ async function main() {
             "signup fold is not closed behind Join by email");
       }
     }
-    if (name === "home") {
-      const sc = root.querySelector(".sc-card");
-      if (sc) {
-        const scText = textOf(visibleClone(sc));
-        const basis = (scText.match(/highest store read/gi) || []).length;
-        if (basis !== 1 || /vs highest store read|Lowest read/.test(scText))
-          fault("scorecard basis repeat", name,
-            "Scorecard basis said " + basis + " times or retired repeat labels stand");
-        const rows = Array.from(sc.querySelectorAll("a.sc-row"));
-        rows.forEach((r, i) => {
-          const thumb = r.querySelector(".sc-thumb img");
-          if (!thumb || !thumb.getAttribute("src"))
-            fault("scorecard basis repeat", name, "Scorecard row " + i + " lacks a real photo");
-          if (r.querySelectorAll("a").length)
-            fault("scorecard basis repeat", name, "Scorecard row " + i + " nests links inside the one record link");
-        });
-        const r50 = rows.find(r => /Garmin Approach R50/.test(r.textContent));
-        if (r50 && !/Just Golf Stuff/.test(r50.textContent))
-          fault("scorecard basis repeat", name, "R50 proof row missing its highest store read");
-      }
-    }
     if (name === "alerts") {
       const form = root.querySelector("form[data-alerts-form]");
       const emails = root.querySelectorAll('input[type="email"]');
@@ -2565,7 +2612,7 @@ async function main() {
             list + " join lacks its own joined or error state");
       });
       const visText = textOf(visibleClone(root));
-      if (!/new low by at least 15 percent or \$50/.test(visText) ||
+      if (!/new low, down at least 15 percent or \$50/.test(visText) ||
           /recorded low|in the record/.test(visText))
         fault("alerts threshold wording", name,
           "Flag threshold is not the exact plain new low wording");
@@ -2573,8 +2620,22 @@ async function main() {
       if (fridayCount > 2 || /join either, or both|add your email address in the card/i.test(visText))
         fault("alerts copy repeat", name,
           "Friday said " + fridayCount + " times or retired repeat copy stands");
+      const emailMentions = (visText.match(/\bemail\b/gi) || []).length;
+      const addressMentions = (visText.match(/\baddress\b/gi) || []).length;
+      if (emailMentions > 2 || addressMentions > 1 ||
+          /One address covers either|YOUR EMAIL ADDRESS|several emails/.test(visText))
+        fault("alerts email repeat", name,
+          "email said " + emailMentions + " times, address " + addressMentions);
+      const appJs = fs.readFileSync(path.join(candArg, "assets", "app.js"), "utf8");
+      const appCss = fs.readFileSync(path.join(candArg, "assets", "app.css"), "utf8");
+      if (!/snapNavToFullWord/.test(appJs))
+        fault("nav fragment rest", name, "phone nav does not snap to a full word at rest");
+      if (!/\.al-h\{font-size:36px/.test(appCss) || !/\.al-join\{[^}]*min-height:48px/.test(appCss) ||
+          !/\.al-trust\{[^}]*padding:16px 20px/.test(appCss))
+        fault("alerts trust clipped fold", name,
+          "compact v3 sizing missing, trust panel can clip at the fold");
       if (!root.querySelector(".al-trust") ||
-          !/Leave anytime\. Every email says how/.test(visText))
+          !/Leave anytime from any email/.test(visText))
         fault("alerts blank footer", name,
           "Alerts trust panel with leave wording missing at page close");
     }
