@@ -222,7 +222,16 @@ const CHECKED_CLASSES = [
      the highest read, one row per category, biggest gap first.
      A luxury row leading, or standing at all while ordinary
      gaps exist, faults. */
-  "scorecard luxury first"
+  "scorecard luxury first",
+  "alerts hidden form","alerts copy repeat",
+  "alerts threshold wording","alerts blank footer",
+  "alerts trust clipped fold","nav fragment rest",
+  "alerts email repeat",
+  /* Gifts v2 (Dec 13, 2026): Best gift rule, budget once,
+     counts recomputed, exact SAVE, no junk lead. */
+  "gifts junk lead","gifts duplicated budget control",
+  "gifts placeholder counts","gifts rounded save",
+  "gifts count disagree"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -2837,6 +2846,79 @@ async function main() {
       if (m && !bySku[decodeURIComponent(m[1])])
         fault("dead product link on section", name, m[1]);
     });
+    if (name === "gifts") {
+      const budgetBtns = root.querySelectorAll("[data-gift-ceiling]");
+      if (budgetBtns.length !== 3 ||
+          root.querySelectorAll(".gift-budgets").length !== 1 ||
+          root.querySelector(".gift-panel [data-gift-ceiling]"))
+        fault("gifts duplicated budget control", name,
+          "budget buttons " + budgetBtns.length + ", groups " +
+          root.querySelectorAll(".gift-budgets").length);
+      if (/in budget/i.test(text))
+        fault("gifts placeholder counts", name,
+          "placeholder in budget count wording rendered");
+      const panel = root.querySelector(".gift-panel");
+      if (!panel || !panel.hasAttribute("hidden"))
+        fault("gifts duplicated budget control", name,
+          "Filters panel is not closed by default");
+      if (!/listed before tax/i.test(text) ||
+          !/Best gift first/i.test(text))
+        fault("gifts junk lead", name,
+          "tax basis or Best gift sort wording missing");
+      let giftRec = [];
+      try {
+        giftRec = JSON.parse(w.eval(
+          "JSON.stringify(giftProducts(giftsState.ceiling).map(function(p){" +
+          "return {skuId:p.skuId,category:p.category,brand:p.brand," +
+          "model:p.model,subcategory:p.subcategory,audience:p.audience," +
+          "price:p.headlineListedPriceCad,savingCad:p.savingCad};}))"));
+      } catch (e) { giftRec = []; }
+      const counts = {};
+      giftRec.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+      root.querySelectorAll("[data-gift-category]").forEach(btn => {
+        const cat = btn.getAttribute("data-gift-category");
+        const shown = Number((btn.querySelector(".gift-count") || {}).textContent);
+        const want = cat === "All" ? giftRec.length : (counts[cat] || 0);
+        if (shown !== want)
+          fault("gifts count disagree", name,
+            cat + " shows " + shown + ", eligible set holds " + want);
+        if (cat !== "All" && want < 3)
+          fault("gifts count disagree", name,
+            cat + " dead end category row with count " + want);
+      });
+      const cards = Array.from(root.querySelectorAll(".gift-card[data-gift-sku]"));
+      if (!cards.length)
+        fault("gifts junk lead", name, "no gift cards rendered");
+      cards.slice(0, 8).forEach(card => {
+        const rec = giftRec.find(p =>
+          p.skuId === card.getAttribute("data-gift-sku"));
+        const words = rec ? (rec.brand + " " + rec.model + " " +
+          (rec.subcategory || "") + " " + (rec.audience || "")).toLowerCase() : "";
+        if (!rec || rec.price < 10 ||
+            /used and recycled|\brecycled\b|\bused\b|\bgrade\b|\bjunior\b|\bkids\b|\byouth\b/.test(words))
+          fault("gifts junk lead", name,
+            card.getAttribute("data-gift-sku") + " leads the shortlist");
+        const saveEl = card.querySelector(".gift-save");
+        if (rec && rec.savingCad > 0) {
+          const shown = saveEl ? figures(saveEl.textContent)[0] : null;
+          if (shown == null || cents(shown) !== cents(rec.savingCad))
+            fault("gifts rounded save", name,
+              rec.skuId + " SAVE shows " + shown +
+              ", exact saving is " + rec.savingCad);
+        }
+        if (card.tagName !== "A" || !/\/product\//.test(card.getAttribute("href") || ""))
+          fault("gifts junk lead", name,
+            card.getAttribute("data-gift-sku") + " card is not one whole link");
+      });
+      const seeTotal = (() => {
+        try { return w.eval("giftsFilteredList().length"); } catch (e) { return null; }
+      })();
+      const showing = /Showing \d+ to \d+ of ([\d,]+)/.exec(text);
+      if (seeTotal != null && showing &&
+          Number(showing[1].replace(/,/g, "")) !== seeTotal)
+        fault("gifts count disagree", name,
+          "showing total " + showing[1] + " vs eligible " + seeTotal);
+    }
     if (name === "just-landed") {
       const cs = text.indexOf("Coming Soon");
       const landed = text.search(/Just Landed|landed/i);
