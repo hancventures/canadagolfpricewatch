@@ -565,6 +565,7 @@ async function main() {
       if (!p.flagRetailer) return false;
       if (DROPS_DEAD_PHOTO_SKUS[p.skuId]) return false;
       if (!isRealDate(p.flagReadDate) || p.flagReadDate < DROPS_FRESH_FROM) return false;
+      if (!(p.savingCad > 0) || !p.isDrop) return false;
       return true;
     }).length;
     var sc = scorecardEntries().map(function (e) { return e.product.skuId; });

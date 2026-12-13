@@ -197,7 +197,21 @@ const CHECKED_CLASSES = [
   "scorecard verdict missing or basis repeated",
   "scorecard essentially tied unlabelled",
   "scorecard row height budget",
-  "scorecard tap cue missing"
+  "scorecard tap cue missing",
+  /* Drops v7 premium ledger (Dec 13, 2026): Filters with live
+     facet counts inside the other choices, ordinary ranking on
+     the Drops page itself, no listed drop without a displayed
+     saving under the single read big drop guard, and the premium
+     density form Troy approved in the v7 sample. */
+  "drops filters missing",
+  "drops facet count disagree",
+  "drops first tile luxury outlier",
+  "drops listed without saving",
+  "drops premium density cheap tells",
+  /* Local rules v3 (Dec 13, 2026): trust copy said once, and
+     Join by email opens the real Friday signup form. */
+  "trust copy repeat",
+  "join action missing or broken"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -1243,6 +1257,80 @@ function flaggedLuxuryFirstFaults(rendered, drops) {
       "ordinary capped saving order [" + want + "]");
   return reasons;
 }
+
+function dropsPremiumCssFaults(css) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  const phoneGrid = cssBodies(rules, ".drops-grid", "phone").join(";");
+  if (!/grid-template-columns\s*:\s*1fr/.test(phoneGrid) ||
+      /repeat\(\s*2/.test(phoneGrid))
+    reasons.push("Drops phone grid is not one editorial column, " +
+      "the cramped two column form is a cheap tell");
+  const baseGrid = cssBodies(rules, ".drops-grid", "base").join(";");
+  if (!/grid-template-columns\s*:\s*repeat\(\s*3\s*,\s*1fr\s*\)/.test(baseGrid))
+    reasons.push("Drops desktop grid is not three columns");
+  const photo = cssLastPx(cssBodies(rules, ".drops-photo", "base"), "height");
+  const phonePhoto = cssLastPx(cssBodies(rules, ".drops-photo", "phone"), "height");
+  if (!(photo >= 190))
+    reasons.push("Drops card photo height " + photo +
+      "px is under the 190px premium floor, small photos are a cheap tell");
+  if (!(phonePhoto >= 170))
+    reasons.push("Drops phone card photo height " + phonePhoto +
+      "px is under the 170px premium floor");
+  /* Photo share floor: the photo frame holds at least 45 percent
+     of a 400px editorial card budget. */
+  if (photo != null && photo / 400 < 0.45)
+    reasons.push("Drops card photo share " +
+      Math.round(photo / 400 * 100) + " percent is under the 45 percent floor");
+  const val = cssBodies(rules, ".drops-val", "base").join(";");
+  if (/border\s*:\s*1px\s+solid/.test(val) ||
+      /border-radius\s*:\s*([5-9]|\d{2,})px/.test(val))
+    reasons.push("Drops facet rows are boxed chips or pills, " +
+      "not ledger rows with dotted leaders");
+  if (!/border-bottom\s*:\s*1px\s+dotted/.test(val))
+    reasons.push("Drops facet rows carry no dotted ledger leader");
+  const valH = cssLastPx(cssBodies(rules, ".drops-val", "base"), "min-height");
+  const valPhoneH = cssLastPx(cssBodies(rules, ".drops-val", "phone"), "min-height");
+  if (valH !== 36)
+    reasons.push("Drops desktop facet rows are " + valH + "px, not 36px");
+  if (valPhoneH !== 44)
+    reasons.push("Drops phone facet rows are " + valPhoneH + "px, not 44px targets");
+  const off = cssBodies(rules, ".drops-off", "base").join(";");
+  if (/background\s*:\s*var\(--red\)/.test(off) ||
+      /border-radius\s*:\s*([5-9]|\d{2,})px/.test(off))
+    reasons.push("Drops percent chip is a red pill, red stays " +
+      "rationed to the saving, the was strike and Clear all");
+  const price = cssLastPx(cssBodies(rules, ".drops-card .price", "base"), "font-size");
+  if (!(price >= 30))
+    reasons.push("Drops card price size " + price +
+      "px is under the 30px editorial floor");
+  return reasons;
+}
+
+function joinActionCssFaults(css) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  const summary = cssBodies(rules, ".lr-action .fold>summary", "base").join(";");
+  if (cssLastPx([summary], "min-height") !== 56)
+    reasons.push("Join by email phone target min-height is " +
+      cssLastPx([summary], "min-height") + "px, not 56px");
+  if (/(^|;)\s*height\s*:/.test(summary) ||
+      /white-space\s*:\s*nowrap/.test(summary))
+    reasons.push("Join by email target has a fixed height or nowrap, " +
+      "larger text would clip instead of growing it");
+  const desk = rules.filter(r => r.media &&
+    /min-width:\s*768px/.test(r.media) &&
+    r.sel === ".lr-action .fold>summary").map(r => r.body).join(";");
+  if (cssLastPx([desk], "min-height") !== 64)
+    reasons.push("Join by email desktop target min-height is " +
+      cssLastPx([desk], "min-height") + "px, not 64px");
+  const lrRules = rules.filter(r => /^\.lr-/.test(r.sel));
+  if (lrRules.some(r => /overflow\s*:\s*hidden/.test(r.body) ||
+      /white-space\s*:\s*nowrap/.test(r.body)))
+    reasons.push("Local rules copy can clip at larger text size " +
+      "(overflow hidden or nowrap in an lr rule)");
+  return reasons;
+}
 function homeCardHeightCssFaults(css) {
   const rules = cssRuleList(css);
   const reasons = [];
@@ -2017,6 +2105,10 @@ async function main() {
       fault("scorecard tap cue missing", "site css", reason));
     homeCardHeightCssFaults(css).forEach(reason =>
       fault("home card height", "site css", reason));
+    dropsPremiumCssFaults(css).forEach(reason =>
+      fault("drops premium density cheap tells", "site css", reason));
+    joinActionCssFaults(css).forEach(reason =>
+      fault("join action missing or broken", "site css", reason));
     const stickyJsTokens = ["data-sticky-buy", "sticky-buy-visible",
       "footer.site", "form[data-signup-form]",
       'matchMedia("(max-width: 767px)")', "teardownStickyBuy"];
@@ -2350,6 +2442,50 @@ async function main() {
           "home Flagged renders " + flagTiles.length +
           " cards, expected " + wantTiles);
     }
+    if (name === "home") {
+      /* Local rules v3 rendered checks. */
+      const lr = root.querySelector(".local-rules");
+      if (!lr) {
+        fault("join action missing or broken", name,
+          "Local rules section missing");
+      } else {
+        const visText = textOf(visibleClone(lr));
+        const countOf = re => (visText.match(re) || []).length;
+        if (countOf(/never sell the ranking/gi) !== 1)
+          fault("trust copy repeat", name,
+            "never sell the ranking said " +
+            countOf(/never sell the ranking/gi) +
+            " times in Local rules, expected once");
+        if (countOf(/Friday/g) > 2)
+          fault("trust copy repeat", name,
+            "Friday said " + countOf(/Friday/g) +
+            " times in Local rules and panel, expected at most twice");
+        if (countOf(/join by email/gi) !== 1)
+          fault("trust copy repeat", name,
+            "Join by email said " + countOf(/join by email/gi) +
+            " times visibly, expected once");
+        if (/biggest saving first/i.test(visText) ||
+            /binding on the house|commission blind/i.test(visText))
+          fault("trust copy repeat", name,
+            "retired trust wording stands in Local rules");
+        const summary = lr.querySelector(".lr-action .fold>summary");
+        const form = lr.querySelector(
+          ".lr-action form[data-signup-form]");
+        if (!summary || !/join by email/i.test(summary.textContent))
+          fault("join action missing or broken", name,
+            "Join by email action missing");
+        if (!form ||
+            form.getAttribute("data-subject") !== "Friday Price Report signup" ||
+            !form.querySelector('input[type="email"]') ||
+            !form.querySelector('button[type="submit"]'))
+          fault("join action missing or broken", name,
+            "Join by email does not open the real Friday signup form");
+        const fold = lr.querySelector(".lr-action details.fold");
+        if (!fold || fold.hasAttribute("open"))
+          fault("join action missing or broken", name,
+            "signup fold is not closed behind Join by email");
+      }
+    }
     /* tiles on section pages: price vs page headline */
     root.querySelectorAll("article.tile[data-tile-sku]").forEach(t => {
       const sku = t.getAttribute("data-tile-sku");
@@ -2357,6 +2493,173 @@ async function main() {
       if (!p) { fault("tile unknown product", name, sku); return; }
       checkTile(name + " tile " + sku, t, p);
     });
+    if (name === "drops") {
+      /* Drops v7 rendered checks (Dec 13, 2026). Counts are
+         recomputed here from the DROPS record, never read back
+         from the page's own facet code. */
+      let dropsRec = [];
+      try {
+        dropsRec = JSON.parse(w.eval(
+          "JSON.stringify(DROPS.map(function(p){return {" +
+          "skuId:p.skuId,brand:p.brand,brandFacet:brandFacetName(p.brand)," +
+          "model:p.model,category:p.category," +
+          "headlinePriceCad:p.headlinePriceCad," +
+          "headlineListedPriceCad:p.headlineListedPriceCad," +
+          "savingCad:p.savingCad,highPriceCad:p.highPriceCad,isDrop:p.isDrop};}))"));
+      } catch (e) { dropsRec = []; }
+      const savingBand = p => {
+        const pct = p.savingCad > 0 && p.highPriceCad > 0
+          ? p.savingCad / p.highPriceCad : 0;
+        if (pct < 0.10) return "under-10";
+        if (pct < 0.20) return "10-19";
+        if (pct < 0.30) return "20-29";
+        if (pct < 0.40) return "30-39";
+        return "40-plus";
+      };
+      const priceBand = p => {
+        if (p.headlineListedPriceCad == null) return null;
+        const c = Math.round(p.headlineListedPriceCad * 100);
+        if (c < 10000) return "under-100";
+        if (c < 25000) return "100-249";
+        if (c < 50000) return "250-499";
+        if (c < 100000) return "500-999";
+        return "1000-plus";
+      };
+      const facetVal = (p, f) => f === "category" ? p.category
+        : f === "brand" ? p.brandFacet
+        : f === "price" ? priceBand(p) : savingBand(p);
+      const checkDropsRender = (label, rootEl, sel) => {
+        const tiles = Array.from(rootEl.querySelectorAll(
+          "#drops-results article.tile[data-tile-sku]"));
+        tiles.forEach(t => {
+          const rec = dropsRec.find(p =>
+            p.skuId === t.getAttribute("data-tile-sku"));
+          const saves = t.querySelector(".saves");
+          if (!rec || !(rec.savingCad > 0) || !rec.isDrop ||
+              !saves || !/Saves \$/.test(saves.textContent))
+            fault("drops listed without saving", label,
+              t.getAttribute("data-tile-sku") +
+              " lists with no displayed saving");
+        });
+        const expectedCounts = {};
+        ["category", "saving", "price", "brand"].forEach(f => {
+          expectedCounts[f] = {};
+          dropsRec.forEach(p => {
+            const inside = ["category", "saving", "price", "brand"]
+              .every(g => g === f || sel[g] === "All" ||
+                facetVal(p, g) === sel[g]);
+            if (!inside) return;
+            const v = facetVal(p, f);
+            if (v != null)
+              expectedCounts[f][v] = (expectedCounts[f][v] || 0) + 1;
+          });
+        });
+        rootEl.querySelectorAll("[data-drops-facet]").forEach(btn => {
+          const f = btn.getAttribute("data-drops-facet");
+          const v = btn.getAttribute("data-drops-value");
+          const countEl = btn.querySelector(".drops-count");
+          const shown = countEl ? Number(countEl.textContent) : null;
+          const want = expectedCounts[f][v] || 0;
+          if (shown !== want ||
+              (want === 0 && btn.getAttribute("aria-pressed") !== "true"))
+            fault("drops facet count disagree", label,
+              f + " " + v + " shows " + shown +
+              ", record inside other choices holds " + want);
+        });
+        rootEl.querySelectorAll(".drops-val-zero").forEach(el => {
+          if (!/none right now/.test(el.textContent))
+            fault("drops facet count disagree", label,
+              "zero facet row does not read none right now: " +
+              norm(el.textContent).slice(0, 60));
+        });
+        return tiles;
+      };
+      const noSel = { category:"All", saving:"All", price:"All", brand:"All" };
+      const filterBtn = root.querySelector("[data-drops-filters]");
+      if (!filterBtn)
+        fault("drops filters missing", name,
+          "Drops renders no Filters button");
+      const rail = root.querySelector(".drops-rail");
+      if (!rail || !rail.hasAttribute("hidden"))
+        fault("drops filters missing", name,
+          "Drops Filters panel is not closed by default");
+      ["category", "saving", "price", "brand"].forEach(f => {
+        if (!root.querySelector('[data-drops-facet-group="' + f + '"]'))
+          fault("drops filters missing", name,
+            "Drops facet group missing: " + f);
+      });
+      const sortLabels = Array.from(root.querySelectorAll("[data-drops-sort]"))
+        .map(b => norm(b.textContent));
+      if (JSON.stringify(sortLabels) !==
+          JSON.stringify(["Saving", "Low price", "High price"]))
+        fault("drops filters missing", name,
+          "Drops sort labels are " + sortLabels.join(", ") +
+          ", not Saving, Low price, High price");
+      if (!/Biggest savings first/.test(text) ||
+          /Ordinary prices lead/i.test(text))
+        fault("drops filters missing", name,
+          "Drops sort wording is not Biggest savings first");
+      const defaultTiles = checkDropsRender(name, root, noSel);
+      const renderedFirst = defaultTiles.slice(0, 8).map(t =>
+        dropsRec.find(p => p.skuId === t.getAttribute("data-tile-sku")) ||
+        { skuId: t.getAttribute("data-tile-sku") });
+      flaggedLuxuryFirstFaults(renderedFirst, dropsRec)
+        .forEach(reason =>
+          fault("drops first tile luxury outlier", name, reason));
+      const expectedFirst = flaggedOrdinaryOrder(dropsRec)
+        .slice(0, renderedFirst.length).map(p => p.skuId).join(",");
+      if (renderedFirst.map(p => p.skuId).join(",") !== expectedFirst)
+        fault("drops first tile luxury outlier", name,
+          "first tiles are not the ordinary ranking order");
+      /* Open panel and a worked filter, rendered through the
+         page's own state, then restored. */
+      try {
+        const cats = {};
+        dropsRec.forEach(p => {
+          if (savingBand(p) === "40-plus")
+            cats[p.category] = (cats[p.category] || 0) + 1;
+        });
+        const topCat = Object.keys(cats).sort((a, b) => cats[b] - cats[a])[0];
+        w.eval("dropsState.category=" + JSON.stringify(topCat) +
+          ";dropsState.saving='40-plus';dropsState.filtersOpen=true;dropsState.page=1;");
+        const openRoot = render(w.eval("dropsHTML()"));
+        const sel = { category:topCat, saving:"40-plus", price:"All", brand:"All" };
+        checkDropsRender(name + " filtered", openRoot, sel);
+        const openRail = openRoot.querySelector(".drops-rail");
+        if (!openRail || openRail.hasAttribute("hidden"))
+          fault("drops filters missing", name + " filtered",
+            "open Filters panel does not show the ledger rail");
+        if (!openRoot.querySelector("[data-drops-see]"))
+          fault("drops filters missing", name + " filtered",
+            "open Filters panel carries no See drops bar");
+        const activeChips = openRoot.querySelectorAll("[data-drops-clear]");
+        if (activeChips.length !== 2 ||
+            !openRoot.querySelector("[data-drops-clear-all]"))
+          fault("drops filters missing", name + " filtered",
+            "active filter chips outside the panel: " +
+            activeChips.length + ", expected 2 with Clear all");
+        const btn = openRoot.querySelector("[data-drops-filters]");
+        if (!btn || !/Filters\s*·\s*2/.test(btn.textContent))
+          fault("drops filters missing", name + " filtered",
+            "Filters button carries no active count of 2");
+        const wantFiltered = dropsRec.filter(p =>
+          p.category === topCat && savingBand(p) === "40-plus").length;
+        const gotTiles = openRoot.querySelectorAll(
+          "#drops-results article.tile").length;
+        if (gotTiles !== Math.min(24, wantFiltered))
+          fault("drops facet count disagree", name + " filtered",
+            "filtered tiles " + gotTiles + ", record holds " + wantFiltered);
+      } catch (e) {
+        fault("drops filters missing", name,
+          "filtered Drops render failed: " + e.message.slice(0, 100));
+      } finally {
+        try {
+          w.eval("dropsState.category='All';dropsState.saving='All';" +
+            "dropsState.price='All';dropsState.brand='All';" +
+            "dropsState.filtersOpen=false;dropsState.page=1;");
+        } catch (e) {}
+      }
+    }
     root.querySelectorAll('a[href*="/product/"]').forEach(a => {
       const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
       if (m && !bySku[decodeURIComponent(m[1])])
@@ -2717,11 +3020,13 @@ async function main() {
         !figs.some(f => cents(f) === cents(p.headlinePriceCad)))
       fault("tile price vs page price", page,
         "tile figures " + figs.join(",") + " headline " + p.headlinePriceCad);
-    const savesM = /Saves \$([\d,]+)/.exec(t);
-    if (savesM && !/Saves \$[\d,]+ (vs|against) /.test(t))
+    const savesM = /Saves \$([\d,]+(?:\.\d{2})?)/.exec(t);
+    if (savesM && !/Saves \$[\d,]+(?:\.\d{2})? (vs|against) /.test(t))
       fault("tile saves basis missing", page, t.slice(0, 90));
     if (savesM && p.savingCad != null &&
-        Number(savesM[1].replace(/,/g, "")) !== Math.round(p.savingCad))
+        (savesM[1].includes(".")
+          ? cents(Number(savesM[1].replace(/,/g, ""))) !== cents(p.savingCad)
+          : Number(savesM[1].replace(/,/g, "")) !== Math.round(p.savingCad)))
       fault("tile saves vs page saves", page,
         "tile Saves $" + savesM[1] + " record saving " + p.savingCad);
   }
@@ -2740,7 +3045,8 @@ async function main() {
         fault("doubled word", page, m[0] + " in: " + text.slice(0, 90));
       if (/Not included: not stated/i.test(text))
         fault("stitched fragment", page, "Not included: not stated");
-      if (/\bas listed\b/i.test(text) && text !== "Prices as listed")
+      if (/\bas listed\b/i.test(text) && text !== "Prices as listed" &&
+          text !== "Exactly as listed. Tax added at checkout, differs by province.")
         fault("process wording in copy", page, text.slice(0, 90));
       const fr = /\b(ensemble|b\u00e2ton|gaucher|droitier|livraison|magasin|prix r\u00e9gulier)\b/i.exec(text);
       if (fr) fault("French in display copy", page, fr[0]);
