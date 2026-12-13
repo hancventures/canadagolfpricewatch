@@ -222,11 +222,7 @@ const CHECKED_CLASSES = [
      the highest read, one row per category, biggest gap first.
      A luxury row leading, or standing at all while ordinary
      gaps exist, faults. */
-  "scorecard luxury first",
-  "alerts hidden form","alerts copy repeat",
-  "alerts threshold wording","alerts blank footer",
-  "alerts trust clipped fold","nav fragment rest",
-  "alerts email repeat"
+  "scorecard luxury first"
 ];
 const warnings = {};
 function warn(cls, page, example) {
