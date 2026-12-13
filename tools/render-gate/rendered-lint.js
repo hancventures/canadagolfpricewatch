@@ -186,7 +186,18 @@ const CHECKED_CLASSES = [
      columns on phone. */
   "nav clipped no affordance","scorecard date circle overlap",
   "saves basis unlabelled","flagged luxury first",
-  "home card height"
+  "home card height",
+  /* Scorecard verdict first ledger (Dec 12, 2026): store reads
+     lowest first with the circle on the leading price, the gap
+     verdict in the row head with the basis stated once, a second
+     read within a dollar labelled essentially tied, phone rows
+     inside the height budget, and an explicit View record cue
+     with a full accessible row label. */
+  "scorecard lowest not first",
+  "scorecard verdict missing or basis repeated",
+  "scorecard essentially tied unlabelled",
+  "scorecard row height budget",
+  "scorecard tap cue missing"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -979,46 +990,212 @@ function scorecardDateCircleCssFaults(css) {
       !/height\s*:\s*calc\(\s*100%\s*\+\s*16px\s*\)/.test(pencil))
     reasons.push("pencil circle geometry is not the approved " +
       "11px side and 8px top and bottom extension");
-  const baseDate = cssBodies(rules, ".scorecard .sc-read-date", "base");
-  const baseMargin = cssLastPx(baseDate, "margin-top");
-  if (baseMargin == null || (bottomExt != null &&
-        baseMargin <= bottomExt))
-    reasons.push("desktop Scorecard read date margin-top " +
-      baseMargin + "px does not clear the pencil circle " +
-      "extending " + bottomExt + "px below the price");
+  const baseThumb = cssBodies(rules, ".scorecard .sc-thumb", "base");
+  if (!(cssLastPx(baseThumb, "width") >= 64) ||
+      !(cssLastPx(baseThumb, "height") >= 64))
+    reasons.push("desktop Scorecard thumb is under 64 by 64px, " +
+      cssLastPx(baseThumb, "width") + " by " +
+      cssLastPx(baseThumb, "height") + "px");
   const phoneThumb = cssBodies(rules, ".scorecard .sc-thumb", "phone");
-  if (cssLastPx(phoneThumb, "width") !== 64 ||
-      cssLastPx(phoneThumb, "height") !== 64)
-    reasons.push("phone Scorecard thumb is not 64 by 64px");
-  const wrap = cssBodies(rules, ".scorecard .sc-price-wrap", "phone")
-    .join(";");
-  const gap = cssLastPx([wrap], "gap");
-  if (!/display\s*:\s*flex/.test(wrap) || gap == null ||
-      (rightExt != null && gap <= rightExt))
-    reasons.push("phone Scorecard price and read date do not stand " +
-      "side by side with a gap over the pencil circle " +
-      rightExt + "px side extension, gap is " + gap + "px");
-  const phoneDate = cssBodies(rules, ".scorecard .sc-read-date", "phone");
-  if (cssLastPx(phoneDate, "margin-top") !== 0)
-    reasons.push("phone Scorecard read date is not on the price " +
-      "line, margin-top is not 0");
+  if (cssLastPx(phoneThumb, "width") !== 72 ||
+      cssLastPx(phoneThumb, "height") !== 72)
+    reasons.push("phone Scorecard thumb is not 72 by 72px");
+  ["base", "phone"].forEach(kind => {
+    const wrap = cssBodies(rules, ".scorecard .sc-price-wrap", kind)
+      .join(";");
+    const gap = cssLastPx([wrap], "gap");
+    if (!/display\s*:\s*flex/.test(wrap) || gap == null ||
+        (rightExt != null && gap <= rightExt))
+      reasons.push(kind + " Scorecard price and read date do not " +
+        "stand side by side with a gap over the pencil circle " +
+        rightExt + "px side extension, gap is " + gap + "px");
+    const date = cssBodies(rules, ".scorecard .sc-read-date", kind);
+    if (cssLastPx(date, "margin-top") !== 0)
+      reasons.push(kind + " Scorecard read date is not on the " +
+        "price line, margin-top is not 0");
+  });
+  const reduced = rules.filter(r => r.media &&
+    /prefers-reduced-motion:\s*reduce/.test(r.media) &&
+    r.sel === ".pencil path").map(r => r.body).join(";");
+  if (!/stroke-dashoffset\s*:\s*0(\s|;|$)/.test(reduced) ||
+      !/opacity\s*:\s*\.92/.test(reduced))
+    reasons.push("pencil circle is not settled under " +
+      "prefers-reduced-motion");
   return reasons;
 }
-function savesBasisLabelFaults(headLabels, rowLabels) {
+function savesBasisLabelFaults(sectionLine, basisLabels, headLabels) {
   const reasons = [];
-  if (!(headLabels || []).some(t =>
-        norm(t) === "SAVES VS THE HIGHEST STORE WE READ"))
-    reasons.push("Scorecard head does not label SAVES VS THE " +
-      "HIGHEST STORE WE READ, head is [" +
-      (headLabels || []).join(", ") + "]");
-  (rowLabels || []).forEach((t, i) => {
-    if (norm(t) !== "Saves vs highest store we read")
-      reasons.push("Scorecard row " + (i + 1) + " saves label is " +
-        JSON.stringify(norm(t)) + ", not Saves vs highest " +
-        "store we read");
+  const wantLine = "Biggest gaps first. Listed prices are dated. " +
+    "Save compares the lowest read with the highest store read.";
+  if (norm(sectionLine) !== wantLine)
+    reasons.push("Scorecard section line does not state the basis " +
+      "once, line is " + JSON.stringify(norm(sectionLine)));
+  const heads = (headLabels || []).map(t => norm(t));
+  if (heads.join("|") !== "PRODUCT|STORE READS LOWEST FIRST|GAP")
+    reasons.push("Scorecard head labels are [" + heads.join(", ") +
+      "], not Product, Store reads lowest first, Gap");
+  (basisLabels || []).forEach((t, i) => {
+    if (norm(t) !== "vs highest store read")
+      reasons.push("Scorecard row " + (i + 1) + " verdict basis " +
+        "label is " + JSON.stringify(norm(t)) +
+        ", not the short vs highest store read");
   });
-  if (!(rowLabels || []).length)
-    reasons.push("Scorecard carries no saves row labels");
+  if (!(basisLabels || []).length)
+    reasons.push("Scorecard carries no verdict basis labels");
+  return reasons;
+}
+function scorecardLowestFirstFaults(rows) {
+  const reasons = [];
+  if (!(rows || []).length) {
+    reasons.push("Scorecard renders no rows");
+    return reasons;
+  }
+  (rows || []).forEach((row, i) => {
+    const reads = row.reads || [];
+    const name = row.sku || ("row " + (i + 1));
+    if (reads.length < 2) {
+      reasons.push(name + " carries under two store reads");
+      return;
+    }
+    for (let k = 1; k < reads.length; k++) {
+      if (cents(reads[k].price) < cents(reads[k - 1].price))
+        reasons.push(name + " store reads are not lowest first, " +
+          reads.map(r => r.price).join(", "));
+    }
+    if (norm(reads[0].tag) !== "Lowest read")
+      reasons.push(name + " first store read carries no Lowest " +
+        "read label");
+    reads.forEach((r, k) => {
+      if (k > 0 && norm(r.tag) === "Lowest read")
+        reasons.push(name + " read " + (k + 1) +
+          " also claims Lowest read");
+      if (!!r.circled !== (k === 0))
+        reasons.push(name + " pencil circle state is wrong on " +
+          "read " + (k + 1) + ", the circle belongs on the first " +
+          "store read alone");
+    });
+  });
+  return reasons;
+}
+function scorecardVerdictFaults(sectionText, rows) {
+  const reasons = [];
+  const text = norm(sectionText);
+  if (/Saves vs highest store we read/i.test(text))
+    reasons.push("Scorecard repeats the long saves basis label " +
+      "instead of stating the basis once in the section head");
+  const shortCount = (text.match(/vs highest store read/g) || []).length;
+  if ((rows || []).length && shortCount !== rows.length)
+    reasons.push("Scorecard short verdict basis label stands " +
+      shortCount + " times for " + rows.length + " rows");
+  (rows || []).forEach((row, i) => {
+    const name = row.sku || ("row " + (i + 1));
+    if (!/^Save \$[\d,]+$/.test(norm(row.verdictText)))
+      reasons.push(name + " row head carries no Save verdict, " +
+        "verdict is " + JSON.stringify(norm(row.verdictText)));
+    if (norm(row.basisText) !== "vs highest store read")
+      reasons.push(name + " verdict basis is " +
+        JSON.stringify(norm(row.basisText)));
+  });
+  if (!(rows || []).length)
+    reasons.push("Scorecard renders no verdict rows");
+  return reasons;
+}
+function scorecardTiedFaults(rows) {
+  const reasons = [];
+  (rows || []).forEach((row, i) => {
+    const reads = row.reads || [];
+    const name = row.sku || ("row " + (i + 1));
+    const lowest = Math.min(...reads.map(r => r.price));
+    reads.forEach((r, k) => {
+      const delta = Math.round((r.price - lowest) * 100) / 100;
+      if (delta > 0 && delta <= 1 &&
+          norm(r.tag) !== "Essentially tied")
+        reasons.push(name + " read " + (k + 1) + " is within " +
+          "a dollar of the lowest read, delta " + delta +
+          ", with no Essentially tied label");
+      if (delta > 1 && norm(r.tag) === "Essentially tied")
+        reasons.push(name + " read " + (k + 1) +
+          " claims Essentially tied at delta " + delta);
+    });
+  });
+  return reasons;
+}
+function scorecardRowHeightCssFaults(css) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  const phone = sel => cssBodies(rules, sel, "phone");
+  const rowBodies = phone(".scorecard .sc-row");
+  let pad = null;
+  rowBodies.forEach(body => {
+    const m = /(?:^|;)\s*padding\s*:\s*([^;]+)/g;
+    let hit; while ((hit = m.exec(body))) pad = hit[1].trim();
+  });
+  const padParts = pad ? pad.split(/\s+/).map(v => parseFloat(v)) : [];
+  const padTop = padParts[0], padRight = padParts[1],
+    padBottom = padParts.length > 2 ? padParts[2] : padParts[0],
+    padLeft = padParts.length > 3 ? padParts[3] : padParts[1];
+  const thumb = cssLastPx(phone(".scorecard .sc-thumb"), "height");
+  const readsMargin = cssLastPx(phone(".scorecard .sc-reads"),
+    "margin-top");
+  const readsPad = cssLastPx(phone(".scorecard .sc-reads"),
+    "padding-top");
+  const readH = cssLastPx(phone(".scorecard .sc-read"), "min-height");
+  const lowH = cssLastPx(phone(".scorecard .sc-read-lowest"),
+    "min-height");
+  const parts = [padTop, padBottom, thumb, readsMargin, readsPad,
+    readH, lowH];
+  if (parts.some(v => v == null || isNaN(v))) {
+    reasons.push("phone Scorecard row geometry is incomplete, " +
+      "padding " + pad + ", thumb " + thumb + ", reads margin " +
+      readsMargin + ", reads padding " + readsPad + ", read " +
+      readH + ", lowest read " + lowH);
+    return reasons;
+  }
+  if (!(padLeft >= 14) || !(padRight >= 14))
+    reasons.push("phone Scorecard row side margins are " + padLeft +
+      " and " + padRight + "px, under the 14px floor");
+  const base = padTop + thumb + readsMargin + 1 + readsPad + lowH +
+    padBottom;
+  const three = base + 2 * readH;
+  const two = base + readH;
+  if (three > 196)
+    reasons.push("phone Scorecard three store row geometry is " +
+      three + "px, over the 196px budget");
+  if (two > 166)
+    reasons.push("phone Scorecard two store row geometry is " +
+      two + "px, over the 166px budget");
+  return reasons;
+}
+function scorecardTapCueCssFaults(css) {
+  const rules = cssRuleList(css);
+  const reasons = [];
+  const row = cssBodies(rules, ".scorecard .sc-row", "base");
+  if (!(cssLastPx(row, "min-height") >= 44))
+    reasons.push("Scorecard tap row minimum height is under 44px");
+  if (!rules.some(r => r.sel === ".scorecard .sc-view"))
+    reasons.push("Scorecard carries no View record cue rule");
+  return reasons;
+}
+function scorecardTapCueFaults(rows) {
+  const reasons = [];
+  (rows || []).forEach((row, i) => {
+    const name = row.sku || ("row " + (i + 1));
+    if (!/^View record/.test(norm(row.viewText)))
+      reasons.push(name + " carries no View record tap cue");
+    const aria = norm(row.ariaLabel);
+    const wants = [row.title, row.lowStore, row.lowPriceText,
+      row.lowDateText, row.saveText ? "Save " + row.saveText : ""];
+    wants.forEach(want => {
+      if (want && !aria.includes(norm(want)))
+        reasons.push(name + " accessible row label does not name " +
+          JSON.stringify(want));
+    });
+    if (!/^View record for /.test(aria))
+      reasons.push(name + " accessible row label does not open " +
+        "with View record for the product");
+  });
+  if (!(rows || []).length)
+    reasons.push("Scorecard renders no tappable rows");
   return reasons;
 }
 function flaggedOrdinaryOrder(drops) {
@@ -1188,12 +1365,40 @@ function selfTest() {
   const GOOD_SCORECARD_CSS =
     ".pencil{left:-11px;top:-8px;width:calc(100% + 22px);" +
     "height:calc(100% + 16px)}" +
-    ".scorecard .sc-read-date{display:block;margin-top:2px}" +
-    ".scorecard .sc-read-date{margin-top:10px}" +
+    ".scorecard .sc-thumb{width:72px;height:72px}" +
+    ".scorecard .sc-price-wrap{display:flex;gap:14px}" +
+    ".scorecard .sc-read-date{margin-top:0}" +
+    ".scorecard .sc-row{min-height:44px}" +
+    ".scorecard .sc-view{display:block}" +
+    "@media(prefers-reduced-motion:reduce){" +
+    ".pencil path{stroke-dashoffset:0;opacity:.92}}" +
     "@media(max-width:767px){" +
-    ".scorecard .sc-thumb{width:64px;height:64px}" +
-    ".scorecard .sc-price-wrap{display:flex;gap:16px}" +
-    ".scorecard .sc-read-date{margin-top:0}}";
+    ".scorecard .sc-thumb{width:72px;height:72px}" +
+    ".scorecard .sc-price-wrap{display:flex;gap:14px}" +
+    ".scorecard .sc-read-date{margin-top:0}" +
+    ".scorecard .sc-row{padding:8px 14px 6px}" +
+    ".scorecard .sc-reads{margin-top:6px;padding-top:4px}" +
+    ".scorecard .sc-read{min-height:30px}" +
+    ".scorecard .sc-read-lowest{min-height:34px}}";
+  const GOOD_SC_ROW = {
+    sku:"garmin-approach-r50", title:"Garmin Approach R50",
+    ariaLabel:"View record for Garmin Approach R50. Lowest read " +
+      "Golf Vault $6,299.95 read Dec 10. Save $950 versus the " +
+      "highest store we read.",
+    viewText:"View record \u203a", verdictText:"Save $950",
+    basisText:"vs highest store read", savesText:"$950",
+    lowStore:"Golf Vault", lowPriceText:"$6,299.95",
+    lowDateText:"read Dec 10",
+    reads:[
+      { price:6299.95, tag:"Lowest read", circled:true },
+      { price:6299.98, tag:"Essentially tied", circled:false },
+      { price:7249.99, tag:"", circled:false }
+    ]
+  };
+  const GOOD_SC_SECTION =
+    "Biggest gaps first. Listed prices are dated. Save compares " +
+    "the lowest read with the highest store read. Save $950 " +
+    "vs highest store read View record";
   const GOOD_HOME_CARD_CSS =
     "@media(max-width:767px){" +
     ".flagged-grid{grid-template-columns:repeat(2,minmax(0,1fr));" +
@@ -1481,30 +1686,100 @@ function selfTest() {
       navAffordanceFaults(GOOD_NAV_CSS_FULL,
         GOOD_NAV_JS.replace("navRect.right - 44", "navRect.right"),
         GOOD_NAV_HTML).length === 1],
-    ["scorecard date clear of circle thumb 64 passes",
+    ["scorecard date clear of circle thumb 72 passes",
       scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS).length === 0],
     ["scorecard date under circle desktop faults",
       scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS.replace(
-        "margin-top:10px", "margin-top:2px")).length === 1],
+        "margin-top:0", "margin-top:10px")).length === 1],
     ["scorecard date gap inside circle extension faults",
       scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS.replace(
-        "gap:16px", "gap:11px")).length === 1],
-    ["scorecard thumb under 64 faults",
+        "gap:14px", "gap:11px")).length === 1],
+    ["scorecard thumb under 72 faults",
       scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS.replace(
-        "width:64px;height:64px", "width:48px;height:48px"))
+        "width:72px;height:72px", "width:56px;height:56px"))
         .length === 1],
-    ["saves basis labelled head and rows passes",
+    ["scorecard circle motion unsettled faults",
+      scorecardDateCircleCssFaults(GOOD_SCORECARD_CSS.replace(
+        "stroke-dashoffset:0", "stroke-dashoffset:100"))
+        .length === 1],
+    ["saves basis stated once short verdict labels passes",
       savesBasisLabelFaults(
-        ["PRODUCT", "SAVES VS THE HIGHEST STORE WE READ"],
-        ["Saves vs highest store we read",
-         "Saves vs highest store we read"]).length === 0],
-    ["saves basis bare Saves row label faults",
+        "Biggest gaps first. Listed prices are dated. Save " +
+        "compares the lowest read with the highest store read.",
+        ["vs highest store read", "vs highest store read"],
+        ["PRODUCT", "STORE READS LOWEST FIRST", "GAP"]).length === 0],
+    ["saves basis long row label faults",
       savesBasisLabelFaults(
-        ["PRODUCT", "SAVES VS THE HIGHEST STORE WE READ"],
-        ["Saves"]).length === 1],
-    ["saves basis bare SAVES head faults",
-      savesBasisLabelFaults(["PRODUCT", "SAVES"],
-        ["Saves vs highest store we read"]).length === 1],
+        "Biggest gaps first. Listed prices are dated. Save " +
+        "compares the lowest read with the highest store read.",
+        ["Saves vs highest store we read"],
+        ["PRODUCT", "STORE READS LOWEST FIRST", "GAP"]).length === 1],
+    ["saves basis retailer union head faults",
+      savesBasisLabelFaults(
+        "Store listed prices. Each price carries its read date.",
+        [],
+        ["PRODUCT", "GOLF TOWN",
+         "SAVES VS THE HIGHEST STORE WE READ"]).length === 3],
+    ["scorecard lowest first circled passes",
+      scorecardLowestFirstFaults([GOOD_SC_ROW]).length === 0],
+    ["scorecard lowest second faults",
+      scorecardLowestFirstFaults([Object.assign({}, GOOD_SC_ROW, {
+        reads:[
+          { price:6299.98, tag:"", circled:false },
+          { price:6299.95, tag:"Lowest read", circled:true },
+          { price:7249.99, tag:"", circled:false }
+        ] })]).length >= 2],
+    ["scorecard circle on second read faults",
+      scorecardLowestFirstFaults([Object.assign({}, GOOD_SC_ROW, {
+        reads:[
+          { price:6299.95, tag:"Lowest read", circled:false },
+          { price:6299.98, tag:"Essentially tied", circled:true },
+          { price:7249.99, tag:"", circled:false }
+        ] })]).length === 2],
+    ["scorecard verdict in row head passes",
+      scorecardVerdictFaults(GOOD_SC_SECTION,
+        [GOOD_SC_ROW]).length === 0],
+    ["scorecard verdict missing faults",
+      scorecardVerdictFaults(GOOD_SC_SECTION,
+        [Object.assign({}, GOOD_SC_ROW,
+          { verdictText:"", basisText:"" })]).length === 2],
+    ["scorecard basis repeated long form faults",
+      scorecardVerdictFaults(GOOD_SC_SECTION +
+        " Saves vs highest store we read $950",
+        [GOOD_SC_ROW]).length === 1],
+    ["scorecard essentially tied labelled passes",
+      scorecardTiedFaults([GOOD_SC_ROW]).length === 0],
+    ["scorecard essentially tied unlabelled faults",
+      scorecardTiedFaults([Object.assign({}, GOOD_SC_ROW, {
+        reads:[
+          { price:6299.95, tag:"Lowest read", circled:true },
+          { price:6299.98, tag:"", circled:false },
+          { price:7249.99, tag:"", circled:false }
+        ] })]).length === 1],
+    ["scorecard false essentially tied faults",
+      scorecardTiedFaults([Object.assign({}, GOOD_SC_ROW, {
+        reads:[
+          { price:1649.99, tag:"Lowest read", circled:true },
+          { price:2199.99, tag:"Essentially tied", circled:false }
+        ] })]).length === 1],
+    ["scorecard row height budget passes",
+      scorecardRowHeightCssFaults(GOOD_SCORECARD_CSS).length === 0],
+    ["scorecard row height over budget faults",
+      scorecardRowHeightCssFaults(GOOD_SCORECARD_CSS.replace(
+        "min-height:30px", "min-height:40px")).length === 2],
+    ["scorecard row side margin under 14 faults",
+      scorecardRowHeightCssFaults(GOOD_SCORECARD_CSS.replace(
+        "padding:8px 14px 6px", "padding:8px 10px 6px"))
+        .length === 1],
+    ["scorecard tap cue and label passes",
+      scorecardTapCueFaults([GOOD_SC_ROW]).length === 0 &&
+      scorecardTapCueCssFaults(GOOD_SCORECARD_CSS).length === 0],
+    ["scorecard tap cue missing faults",
+      scorecardTapCueFaults([Object.assign({}, GOOD_SC_ROW,
+        { viewText:"" })]).length === 1],
+    ["scorecard tap label missing lowest faults",
+      scorecardTapCueFaults([Object.assign({}, GOOD_SC_ROW,
+        { ariaLabel:"View Garmin Approach R50" })]).length >= 4],
     ["flagged ordinary capped percent order passes",
       flaggedOrdinaryOrder(flaggedDrops).map(p => p.skuId).join(",") ===
         "capped,cobra,pct-low,luxury" &&
@@ -1736,6 +2011,10 @@ async function main() {
       fault("nav clipped no affordance", "site", reason));
     scorecardDateCircleCssFaults(css).forEach(reason =>
       fault("scorecard date circle overlap", "site css", reason));
+    scorecardRowHeightCssFaults(css).forEach(reason =>
+      fault("scorecard row height budget", "site css", reason));
+    scorecardTapCueCssFaults(css).forEach(reason =>
+      fault("scorecard tap cue missing", "site css", reason));
     homeCardHeightCssFaults(css).forEach(reason =>
       fault("home card height", "site css", reason));
     const stickyJsTokens = ["data-sticky-buy", "sticky-buy-visible",
@@ -1893,19 +2172,93 @@ async function main() {
       if (!text.includes(coverage))
         fault("count disagree", name,
           "coverage line is not " + JSON.stringify(coverage));
-      /* Scorecard saves basis and spread, date beside the
-         circled price, thumb on every row. */
+      /* Scorecard verdict first ledger: basis stated once,
+         store reads lowest first, verdict in the row head, tied
+         reads labelled, View record cue, spread and delta
+         arithmetic recomputed from the record. */
+      const scSection = root.querySelector("#scorecard");
+      const sectionLine = norm((root.querySelector(
+        "#scorecard .sc-sub") || {}).textContent);
       const headLabels = Array.from(root.querySelectorAll(
         ".scorecard .r-head span")).map(e => e.textContent);
-      const rowLabels = Array.from(root.querySelectorAll(
-        ".scorecard .sc-saves .rlabel")).map(e => e.textContent);
-      savesBasisLabelFaults(headLabels, rowLabels).forEach(reason =>
-        fault("saves basis unlabelled", name, reason));
+      const basisLabels = Array.from(root.querySelectorAll(
+        ".scorecard .sc-verdict-basis")).map(e => e.textContent);
+      savesBasisLabelFaults(sectionLine, basisLabels, headLabels)
+        .forEach(reason =>
+          fault("saves basis unlabelled", name, reason));
       const scRows = Array.from(root.querySelectorAll(
         ".scorecard .r-row"));
       if (!scRows.length)
         fault("saves basis unlabelled", name,
           "Scorecard renders no rows");
+      const scData = scRows.map(row => {
+        const href = row.getAttribute("href") || "";
+        const sku = decodeURIComponent(
+          (href.match(/\/product\/([^/?#]+)/) || [])[1] || "");
+        const p = bySku[sku];
+        let lowStore = "", lowPrice = null;
+        if (p) {
+          const byRetailer = {};
+          (p.reads || []).forEach(r => {
+            if (r.priceCad == null) return;
+            const cur = byRetailer[r.retailer];
+            if (!cur || r.readDate >= cur.readDate)
+              byRetailer[r.retailer] = r;
+          });
+          const sorted = Object.keys(byRetailer)
+            .map(n => ({ name:n, read:byRetailer[n] }))
+            .sort((a, b) => a.read.priceCad - b.read.priceCad ||
+              a.name.localeCompare(b.name));
+          if (sorted.length) {
+            lowStore = sorted[0].name;
+            lowPrice = sorted[0].read.priceCad;
+          }
+        }
+        let readEls = Array.from(row.querySelectorAll(".sc-read"));
+        if (!readEls.length)
+          readEls = Array.from(row.querySelectorAll(
+            ".r-cell:not(.sc-saves)"))
+            .filter(el => el.querySelector(".cell-low, .cell-price"));
+        const reads = readEls.map(el => {
+          const priceEl = el.querySelector(".cell-low, .cell-price");
+          return {
+            price: figures(priceEl ? priceEl.textContent : "")[0],
+            tag: norm((el.querySelector(".sc-tag") || {}).textContent),
+            deltaText: norm((el.querySelector(".sc-delta") ||
+              {}).textContent),
+            circled: !!el.querySelector(".pencil-wrap")
+          };
+        });
+        const savesText = norm((row.querySelector(
+          ".sc-verdict .cell-saves") || {}).textContent);
+        return {
+          sku, title: norm((row.querySelector(".pname") ||
+            {}).textContent),
+          ariaLabel: row.getAttribute("aria-label") || "",
+          viewText: norm((row.querySelector(".sc-view") ||
+            {}).textContent),
+          verdictText: norm((row.querySelector(
+            ".sc-verdict-main") || {}).textContent),
+          basisText: norm((row.querySelector(
+            ".sc-verdict-basis") || {}).textContent),
+          savesText, lowStore,
+          lowPriceText: lowPrice == null ? "" : moneyLint(lowPrice),
+          lowDateText: norm((row.querySelector(".sc-read-date") ||
+            {}).textContent),
+          reads
+        };
+      });
+      scorecardLowestFirstFaults(scData).forEach(reason =>
+        fault("scorecard lowest not first", name, reason));
+      scorecardVerdictFaults(
+        scSection ? scSection.textContent : "", scData)
+        .forEach(reason => fault(
+          "scorecard verdict missing or basis repeated",
+          name, reason));
+      scorecardTiedFaults(scData).forEach(reason =>
+        fault("scorecard essentially tied unlabelled", name, reason));
+      scorecardTapCueFaults(scData).forEach(reason =>
+        fault("scorecard tap cue missing", name, reason));
       scRows.forEach((row, idx) => {
         if (!row.querySelector(".sc-thumb img"))
           fault("scorecard date circle overlap", name,
@@ -1934,17 +2287,39 @@ async function main() {
             if (!cur || r.readDate >= cur.readDate)
               byRetailer[r.retailer] = r;
           });
-          const prices = Object.values(byRetailer)
-            .map(r => r.priceCad);
+          const sorted = Object.keys(byRetailer)
+            .map(n => ({ name:n, read:byRetailer[n] }))
+            .sort((a, b) => a.read.priceCad - b.read.priceCad ||
+              a.name.localeCompare(b.name));
+          const prices = sorted.map(x => x.read.priceCad);
           const spread = Math.round(
             (Math.max(...prices) - Math.min(...prices)) * 100) / 100;
           const savesText = norm((row.querySelector(
-            ".sc-saves .cell-saves") || {}).textContent);
+            ".sc-verdict .cell-saves") || {}).textContent);
           if (savesText !== moneyLint(Math.round(spread))
                 .replace(/\.00$/, ""))
             fault("scorecard spread arithmetic", name,
               sku + " saves " + savesText + " is not highest " +
               "minus lowest " + spread);
+          const rendered = scData[idx] ? scData[idx].reads : [];
+          sorted.forEach((x, k) => {
+            const got = rendered[k] || {};
+            if (got.price == null ||
+                cents(got.price) !== cents(x.read.priceCad))
+              fault("scorecard spread arithmetic", name,
+                sku + " read " + (k + 1) + " rendered price " +
+                got.price + " is not the record read " +
+                x.read.priceCad + " at " + x.name);
+            if (k > 0) {
+              const delta = Math.round(
+                (x.read.priceCad - prices[0]) * 100) / 100;
+              if (got.deltaText !== "+" + moneyLint(delta))
+                fault("scorecard spread arithmetic", name,
+                  sku + " read " + (k + 1) + " delta " +
+                  JSON.stringify(got.deltaText) + " is not exact " +
+                  "+" + moneyLint(delta) + " from the lowest read");
+            }
+          });
         }
       });
       /* Home Flagged ordinary ranking and compact grid form. */

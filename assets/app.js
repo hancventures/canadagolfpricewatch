@@ -10,7 +10,6 @@ var DETAILS_BY_SKU = DETAILS;
 var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var CATEGORY_ORDER = ["Drivers","Fairways and Hybrids","Iron Sets","Single Irons","Wedges","Putters","Package Sets","Balls","Bags","Shoes","Gloves","Tech","Push Carts"];
-var SCORECARD_ORDER = ["Golf Town","GlobalGolf Canada","Canadian Pro Shop Online","Sporting Life","Niagara Golf Warehouse"];
 
 function isRealDate(iso){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return false;
@@ -1922,7 +1921,10 @@ function buildFactCovered(item, p, buildLine){
 }
 /* Split a structured note into the body segments that still need
    to render and the not stated items that are not already stated
-   in the Features card. */
+   in the Features card. Items split on semicolons and on sentence
+   breaks alike: a sentence form note is several facts, and judging
+   it as one item let a single overlapping Features line suppress
+   the whole Included segment (Dec 12, 2026, feature run 3). */
 function structuredNoteParts(p, segments, buildLine, hasFeatures){
   var statedItems = [];
   var statedNotStated = [];
@@ -1961,7 +1963,7 @@ function structuredNoteParts(p, segments, buildLine, hasFeatures){
       return;
     }
     if(label === "Included:") includedText = body;
-    var items = body.replace(/\.$/, "").split(/;\s*/)
+    var items = body.replace(/\.$/, "").split(/;\s*|\.\s+/)
       .map(function(item){ return item.trim(); })
       .filter(function(item){ return !!item && !isNoneWording(item); });
     var seen = {};
@@ -1984,13 +1986,13 @@ function structuredNoteParts(p, segments, buildLine, hasFeatures){
   };
 }
 
-/* Scorecard: one ruled grid. For every product with priced reads at two
-   or more retailers, take the latest read per retailer; spread is
-   highest minus lowest at store listed prices. Biggest first; top
-   three spreads of at least $10, fewer if fewer clear it, the single
-   biggest if none do. Columns are the union of retailers holding a
-   read in the shown rows, with SAVES last and blank cells where a
-   store has no read for that product. */
+/* Scorecard: verdict first ledger. For every product with priced
+   reads at two or more retailers, take the latest read per retailer;
+   spread is highest minus lowest at store listed prices. Biggest
+   first; top three spreads of at least $10, fewer if fewer clear it,
+   the single biggest if none do. Each row states the gap verdict in
+   its head, then the store reads lowest first, so the circled price
+   always leads its row. */
 function scorecardEntries(){
   /* Held off the Scorecard until the cross store match is proven by the record. */
   var SCORECARD_HOLD = ["srixon-zxi7-irons", "xxio-14-ladies-premium-set", "xxio-prime-royal-edition-irons"];
@@ -2062,48 +2064,55 @@ function bindScorecardPencil(){
 function scorecardHTML(){
   var rows = scorecardEntries();
   if(!rows.length) return "";
-  var present = {};
-  rows.forEach(function(e){
-    Object.keys(e.byRetailer).forEach(function(n){ present[n] = true; });
-  });
-  var cols = SCORECARD_ORDER.filter(function(n){ return present[n]; });
-  Object.keys(present).filter(function(n){ return SCORECARD_ORDER.indexOf(n) === -1; })
-    .sort().forEach(function(n){ cols.push(n); });
-  var grid = 'style="grid-template-columns:minmax(0,1.6fr) repeat(' + cols.length + ',minmax(0,1fr)) minmax(0,0.9fr)"';
-  var mobileGrid = 'style="grid-template-columns:repeat(' + (cols.length + 1) + ',minmax(0,1fr))"';
   var h = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
     '<filter id="pencil-rough" x="-5%" y="-5%" width="110%" height="110%">' +
     '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>' +
     '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>' +
     '</filter></defs></svg>';
   h += '<div class="ruled scorecard">';
-  /* The saves figure is the spread against the highest store read on
-     the row, and the label says so wherever it prints, so the figure
-     cannot read as the gap to the next store. */
-  h += '<div class="r-head" ' + grid + ' aria-hidden="true"><span>PRODUCT</span>' +
-    cols.map(function(c){ return '<span class="r">' + esc(c.toUpperCase()) + '</span>'; }).join("") +
-    '<span class="r sc-saves-head">SAVES VS THE HIGHEST STORE WE READ</span></div>';
+  h += '<div class="r-head sc-head" aria-hidden="true"><span>PRODUCT</span>' +
+    '<span>STORE READS LOWEST FIRST</span>' +
+    '<span class="r sc-gap-head">GAP</span></div>';
   rows.forEach(function(e, idx){
     var p = e.product;
-    h += '<a class="r-row' + (idx > 0 ? ' bt' : '') + '" ' + grid + ' href="' + pathFor("product", p.skuId) + '" aria-label="View ' + esc(productTitle(p.brand, p.model)) + '">';
+    var reads = Object.keys(e.byRetailer).map(function(name){
+      return { name:name, read:e.byRetailer[name] };
+    }).filter(function(item){ return item.read.priceCad != null; })
+      .sort(function(a, b){
+        if(a.read.priceCad !== b.read.priceCad)
+          return a.read.priceCad - b.read.priceCad;
+        return a.name.localeCompare(b.name);
+      });
+    var low = reads[0];
+    var title = productTitle(p.brand, p.model);
+    h += '<a class="r-row sc-row' + (idx > 0 ? ' bt' : '') + '" href="' +
+      pathFor("product", p.skuId) + '" aria-label="View record for ' +
+      esc(title) + '. Lowest read ' + esc(low.name) + ' ' +
+      money(low.read.priceCad) + ' read ' + fmtDay(low.read.readDate) +
+      '. Save ' + moneyWhole(e.spread) +
+      ' versus the highest store we read.">';
     if(photoIsClean(p)){
-      h += '<div class="r-first has-photo"><span class="sc-thumb" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' + esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>' +
-        '<span class="r-text"><span class="pname">' + esc(productTitle(p.brand, p.model)) + '</span>' +
-        '<span class="psub">' + esc(p.subcategory) + ' · ' + esc(p.generation) + '</span></span></div>';
+      h += '<div class="r-first sc-row-head has-photo"><span class="sc-thumb" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' + esc(title) + '" loading="lazy"></span>' +
+        '<span class="r-text"><span class="pname">' + esc(title) + '</span>' +
+        '<span class="psub">' + esc(p.subcategory) + ' \u00b7 ' + esc(p.generation) + '</span></span></div>';
     } else {
-      h += '<div class="r-first"><span class="pname">' + esc(productTitle(p.brand, p.model)) + '</span>' +
-        '<span class="psub">' + esc(p.subcategory) + ' · ' + esc(p.generation) + '</span></div>';
+      h += '<div class="r-first sc-row-head"><span class="r-text"><span class="pname">' + esc(title) + '</span>' +
+        '<span class="psub">' + esc(p.subcategory) + ' \u00b7 ' + esc(p.generation) + '</span></span></div>';
     }
-    h += '<div class="r-cells" ' + mobileGrid + '>';
-    cols.forEach(function(c){
-      var read = e.byRetailer[c];
-      if(!read || read.priceCad == null){
-        h += '<div class="r-cell" aria-hidden="true"></div>';
-        return;
-      }
-      h += '<div class="r-cell"><span class="rlabel">' + esc(c.toUpperCase()) + '</span>';
+    h += '<div class="r-cells sc-reads">';
+    reads.forEach(function(item, i){
+      var read = item.read;
+      var delta = Math.round((read.priceCad - low.read.priceCad) * 100) / 100;
+      var tied = i > 0 && delta <= 1;
+      h += '<div class="r-cell sc-read' +
+        (i === 0 ? ' sc-read-lowest' : '') + (tied ? ' sc-tied' : '') +
+        '"><span class="rlabel sc-store">' + esc(item.name) +
+        (i === 0 ? '<span class="sc-tag">Lowest read</span>' :
+          tied ? '<span class="sc-tag">Essentially tied</span>' : '') +
+        (i > 0 ? '<span class="sc-delta">+' + money(delta) + '</span>' : '') +
+        '</span>';
       h += '<span class="sc-price-wrap">';
-      if(c === p.lowestRetailer){
+      if(i === 0){
         h += '<span class="pencil-wrap" style="--pencil-delay:' + (idx * 35 / 100) + 's">' +
           '<span class="cell-low">' + money(read.priceCad) + '</span>' +
           '<svg class="pencil" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true">' +
@@ -2112,14 +2121,18 @@ function scorecardHTML(){
       } else {
         h += '<span class="cell-price">' + money(read.priceCad) + '</span>';
       }
-      /* Every leg carries its own read date, so a leg that could not
-         be re-read tonight shows its age on the row itself. */
+      /* Every read carries its own read date beside its price, clear
+         of the pencil circle, so a leg that could not be re-read
+         tonight shows its age on the row itself. */
       h += '<span class="sc-read-date">read ' + fmtDay(read.readDate) + '</span>';
       h += '</span></div>';
     });
-    h += '<div class="r-cell right sc-saves"><span class="rlabel">Saves vs highest store we read</span>' +
-      '<span class="cell-saves">' + moneyWhole(e.spread) + '</span></div>';
-    h += '</div></a>';
+    h += '</div>';
+    h += '<span class="sc-verdict"><span class="sc-verdict-main">Save ' +
+      '<span class="cell-saves">' + moneyWhole(e.spread) + '</span></span>' +
+      '<span class="sc-verdict-basis">vs highest store read</span>' +
+      '<span class="sc-view">View record <span aria-hidden="true">\u203a</span></span></span>';
+    h += '</a>';
   });
   h += '</div>';
   return h;
@@ -2291,8 +2304,7 @@ function homeHTML(){
   h += '<section class="block" id="scorecard" aria-label="The Scorecard">' +
     '<div class="sc-card' + (scorecardDrawn ? ' drawn' : '') + '">' +
     '<div class="sc-card-head"><h2 class="sc-title">The Scorecard</h2>' +
-    '<p class="sc-sub">Store listed prices. Each price carries its read date.</p>' +
-    '<p class="sc-rule">The Scorecard lists the biggest price gaps between stores first.</p></div>' +
+    '<p class="sc-sub">Biggest gaps first. Listed prices are dated. Save compares the lowest read with the highest store read.</p></div>' +
     scorecardHTML() +
     '</div></section>';
   h += '<section class="block" aria-label="Price drops">' +
