@@ -4030,47 +4030,62 @@ function dayNum(iso){
   var p = String(iso || "").split("-");
   return Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
 }
-/* Visible recorded low sparkline (Dec 12, 2026): in the Price
-   history Summary, without a tap, the cumulative lowest recorded
-   price by read date as a step line. One exact point per read
-   date: the minimum price read on or before that date, across
-   every store in the record. It stands only where that low moved
-   and at least two read dates stand; a flat history carries none.
-   It is never called a price drop, because the low can move when
-   a new store enters the record. The full chart, legend, change
-   log and all checks stay in the fold below, unchanged. */
-function recordedLowSpark(priced){
+/* Lowest listed history graph (Dec 14, 2026, winner A): in the
+   Price history section, without a tap, the lowest listed price
+   by read date as a step line. Each store latest read carries
+   forward until that store is read again, matching how store
+   rows rank latest known prices. The line can rise and fall.
+   Start label, red Low marker and label where the recorded low
+   is neither start nor now, green Now endpoint marker and label
+   at the latest priced read. Endpoint price is the headline
+   lowest listed. It stands only where the range moved across
+   at least two read dates; flat and one date histories carry
+   none. The full chart, legend, change log and all checks stay
+   in the fold below, unchanged. */
+function lowestListedSpark(priced){
   var sorted = priced.slice().sort(function(a, b){
     var byDate = a.readDate.localeCompare(b.readDate);
     return byDate !== 0 ? byDate : a.idx - b.idx;
   });
+  var carried = {};
   var series = [];
-  var cumLow = null;
-  sorted.forEach(function(r){
-    if(cumLow == null || cents(r.priceCad) < cents(cumLow)) cumLow = r.priceCad;
-    if(series.length && series[series.length - 1].readDate === r.readDate){
-      series[series.length - 1].low = cumLow;
-    } else {
-      series.push({ readDate:r.readDate, low:cumLow });
+  var i = 0;
+  while(i < sorted.length){
+    var date = sorted[i].readDate;
+    while(i < sorted.length && sorted[i].readDate === date){
+      carried[sorted[i].retailer] = sorted[i].priceCad;
+      i++;
     }
-  });
+    var low = null;
+    Object.keys(carried).forEach(function(name){
+      if(low == null || cents(carried[name]) < cents(low)) low = carried[name];
+    });
+    series.push({ readDate:date, low:low });
+  }
   if(series.length < 2) return null;
   var first = series[0], last = series[series.length - 1];
-  if(cents(first.low) === cents(last.low)) return null;
-  var lowFirstDate = last.readDate;
-  for(var i = 0; i < series.length; i++){
-    if(cents(series[i].low) === cents(last.low)){ lowFirstDate = series[i].readDate; break; }
+  var hiP = first.low, loP = first.low, lowPoint = first;
+  series.forEach(function(point){
+    if(cents(point.low) > cents(hiP)) hiP = point.low;
+    if(cents(point.low) < cents(loP)){ loP = point.low; lowPoint = point; }
+  });
+  if(cents(hiP) === cents(loP)) return null;
+  var lowShown = lowPoint !== first && cents(loP) !== cents(last.low);
+  function endDate(iso){
+    return iso.slice(0, 4) === last.readDate.slice(0, 4)
+      ? fmtDay(iso) : fmtDate(iso);
   }
-  /* The visible summary and endpoint labels carry the short form;
-     the accessible name states every exact point in the series. */
-  var label = "Recorded low by date: " + series.map(function(point){
+  /* The visible labels carry the short form; the accessible
+     name states every exact point, the low, and now. */
+  var label = "Lowest listed price by date: " + series.map(function(point){
     return money(point.low) + " on " + fmtDate(point.readDate);
-  }).join("; ") + ". Latest read " + fmtDate(last.readDate) + ".";
+  }).join("; ") + ". Recorded low " + money(loP) + " on " +
+    fmtDate(lowPoint.readDate) + ". Now " + money(last.low) + " on " +
+    fmtDate(last.readDate) + ".";
   var W = 680, H = 64, L = 4, R = 4, T = 10, B = 10;
   var iw = W - L - R, ih = H - T - B;
   var minD = dayNum(first.readDate), maxD = dayNum(last.readDate);
   var spanD = maxD - minD;
-  var hiP = first.low, loP = last.low;
   function X(iso){ return spanD === 0 ? L + iw / 2 : L + (dayNum(iso) - minD) / spanD * iw; }
   function Y(v){ return T + (hiP - v) / (hiP - loP) * ih; }
   function pt(x, y){ return x.toFixed(1) + "," + y.toFixed(1); }
@@ -4079,32 +4094,37 @@ function recordedLowSpark(priced){
     dAttr += " L " + pt(X(series[j].readDate), Y(series[j - 1].low)) +
       " L " + pt(X(series[j].readDate), Y(series[j].low));
   }
-  var markers = "";
-  for(var k = 1; k < series.length; k++){
-    if(cents(series[k].low) === cents(series[k - 1].low)) continue;
-    var mx = X(series[k].readDate), my = Y(series[k].low);
-    markers += '<line x1="' + mx.toFixed(1) + '" y1="' + (my - 7).toFixed(1) +
+  function tick(iso, v, color, width){
+    var mx = X(iso), my = Y(v);
+    return '<line x1="' + mx.toFixed(1) + '" y1="' + (my - 7).toFixed(1) +
       '" x2="' + mx.toFixed(1) + '" y2="' + (my + 7).toFixed(1) +
-      '" stroke="#C8102E" stroke-width="2" vector-effect="non-scaling-stroke"></line>';
+      '" stroke="' + color + '" stroke-width="' + width +
+      '" vector-effect="non-scaling-stroke"></line>';
   }
-  var endX = X(last.readDate), endY = Y(last.low);
-  markers += '<line x1="' + endX.toFixed(1) + '" y1="' + (endY - 7).toFixed(1) +
-    '" x2="' + endX.toFixed(1) + '" y2="' + (endY + 7).toFixed(1) +
-    '" stroke="#C8102E" stroke-width="2" vector-effect="non-scaling-stroke"></line>';
+  var markers = "";
+  if(cents(loP) !== cents(last.low)) markers += tick(lowPoint.readDate, loP, "#C8102E", 2);
+  markers += tick(last.readDate, last.low, "#0B382B", 3);
+  var lowPct = Math.max(16, Math.min(84, X(lowPoint.readDate) / W * 100));
   return {
     latestReadDate:last.readDate,
     html:'<div class="ph-spark">' +
       '<svg class="ph-spark-svg" viewBox="0 0 ' + W + ' ' + H + '"' +
       ' preserveAspectRatio="none" role="img" data-points="' + series.length + '"' +
       ' aria-label="' + esc(label +
-        " Step line of the cumulative lowest recorded price by read date.") + '">' +
+        " Step line of the lowest listed price by read date," +
+        " each store carried to its next read.") + '">' +
       '<line x1="' + L + '" y1="' + (H - 4) + '" x2="' + (W - R) + '" y2="' + (H - 4) +
       '" stroke="#E3DCC8" stroke-width="1" vector-effect="non-scaling-stroke"></line>' +
       '<path d="' + dAttr + '" fill="none" stroke="#0B382B" stroke-width="2"' +
       ' vector-effect="non-scaling-stroke"></path>' + markers + '</svg>' +
       '<div class="ph-spark-ends" aria-hidden="true">' +
-      '<span>' + esc(money(first.low) + " · " + fmtDate(first.readDate)) + '</span>' +
-      '<span>' + esc(money(last.low) + " · " + fmtDate(lowFirstDate)) + '</span>' +
+      '<span>' + esc(money(first.low) + " \u00b7 " + endDate(first.readDate)) + '</span>' +
+      (lowShown
+        ? '<span class="ph-spark-low" style="left:' + lowPct.toFixed(1) + '%">' +
+          esc("Low " + money(loP) + " \u00b7 " + endDate(lowPoint.readDate)) + '</span>'
+        : '') +
+      '<span class="ph-spark-now">' +
+      esc("Now " + money(last.low) + " \u00b7 " + endDate(last.readDate)) + '</span>' +
       '</div></div>'
   };
 }
@@ -4193,12 +4213,10 @@ function priceHistoryHTML(p, storeRows){
      store and its date; a tie goes to the earliest read in the record. */
   var lowest = priced[0];
   priced.forEach(function(r){ if(cents(r.priceCad) < cents(lowest.priceCad)) lowest = r; });
-  /* With a sparkline, one merged summary line names the recorded
-     low by date and the latest read; endpoint labels under the
-     line carry the first and recorded low prices and dates, with
-     no second prose label repeating them. Without a sparkline,
-     the existing dates summary stands. The full exact series
-     stays in the sparkline accessible name and chart below. */
+  /* With a history graph, labels under the line carry start,
+     recorded low and now prices and dates, with no prose label
+     repeating them. The full exact series stays in the graph
+     accessible name and chart below. */
   var lowDates = (byStore[lowest.retailer] || []).filter(function(r){
     return cents(r.priceCad) === cents(lowest.priceCad);
   }).map(function(r){ return r.readDate; }).sort();
@@ -4208,7 +4226,7 @@ function priceHistoryHTML(p, storeRows){
     .filter(isRealDate).sort();
   var historyFirst = checkDates[0] || lowFirst;
   var historyLatest = checkDates[checkDates.length - 1] || lowLatest;
-  var spark = recordedLowSpark(priced);
+  var spark = lowestListedSpark(priced);
   var h = '';
   if(spark) h += spark.html;
   var detail = '<h3 class="history-head">Recorded prices</h3>' +
@@ -5937,7 +5955,9 @@ function productHTML(skuId){
   h += factsHTML;
   var priceHistory = priceHistoryHTML(p, storeRows);
   if(priceHistory){
-    var latestReadDate = (p.reads || []).map(function(r){
+    var latestReadDate = (p.reads || []).filter(function(r){
+      return r.priceCad != null;
+    }).map(function(r){
       return r.readDate;
     }).filter(isRealDate).sort().pop();
     h += '<section class="block" aria-label="Price history">' +

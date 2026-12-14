@@ -159,7 +159,7 @@ const CHECKED_CLASSES = [
   "related generation label missing",
   /* Visual additions pass (Dec 12, 2026): phone sticky Buy
      bar, savings percent chip on the stated was basis only,
-     and the recorded low sparkline where the cumulative low
+     and the history graph where the lowest listed range
      actually moved. Each check recomputes its expectation
      from the record, never from the rendered element. */
   "sticky bar overlap safe area","sparkline data exact",
@@ -254,6 +254,10 @@ const CHECKED_CLASSES = [
   "conditional verdict presence","conditional verdict delivered repeat",
   "conditional verdict trivial gap","product top fold label",
   "notes fold label repeat","history summary repeat",
+  /* History graph winner A (Dec 14, 2026): lowest listed by
+     date, endpoint is now at latest priced read, never the
+     cumulative recorded low form. */
+  "history graph current endpoint",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -668,8 +672,8 @@ function relatedGenerationFault(host, tile) {
    by the product checks and the synthetic negative proofs.
    The sticky bar CSS must keep the bar phone only, hidden by
    default, clear of the safe area, with page bottom padding
-   while it stands. The sparkline series is the cumulative
-   lowest recorded price by read date, one point per date.
+   while it stands. The history graph series is the lowest
+   listed price by read date, each store carried forward.
    The percent chip rests on the featured store stated was
    price only, never a recorded high. */
 function cssRuleList(css) {
@@ -804,65 +808,123 @@ function moneyLint(n) {
   return new Intl.NumberFormat("en-CA",
     { style: "currency", currency: "CAD" }).format(n);
 }
-function cumulativeLowSeries(reads) {
+function lowestListedSeries(reads) {
   const priced = (reads || [])
     .map((r, idx) => ({ r, idx }))
     .filter(x => x.r.priceCad != null)
     .sort((a, b) => a.r.readDate === b.r.readDate
       ? a.idx - b.idx
       : (a.r.readDate < b.r.readDate ? -1 : 1));
+  const carried = {};
   const series = [];
-  let cumLow = null;
-  priced.forEach(x => {
-    if (cumLow == null || cents(x.r.priceCad) < cents(cumLow))
-      cumLow = x.r.priceCad;
-    if (series.length &&
-        series[series.length - 1].readDate === x.r.readDate)
-      series[series.length - 1].low = cumLow;
-    else series.push({ readDate: x.r.readDate, low: cumLow });
-  });
+  let i = 0;
+  while (i < priced.length) {
+    const date = priced[i].r.readDate;
+    while (i < priced.length && priced[i].r.readDate === date) {
+      carried[priced[i].r.retailer] = priced[i].r.priceCad;
+      i++;
+    }
+    let low = null;
+    Object.keys(carried).forEach(name => {
+      if (low == null || cents(carried[name]) < cents(low))
+        low = carried[name];
+    });
+    series.push({ readDate: date, low });
+  }
   return series;
 }
 function sparklineExpected(reads) {
-  const series = cumulativeLowSeries(reads);
-  if (series.length < 2 ||
-      cents(series[0].low) === cents(series[series.length - 1].low))
-    return { eligible: false, series };
+  const series = lowestListedSeries(reads);
+  if (series.length < 2) return { eligible: false, series };
   const first = series[0], last = series[series.length - 1];
-  const lowFirstDate = series.find(x =>
-    cents(x.low) === cents(last.low)).readDate;
-  const summary = "Recorded low by date. Latest read " +
-    fmtDateLint(last.readDate) + ".";
+  let hiP = first.low, loP = first.low, lowPoint = first;
+  series.forEach(x => {
+    if (cents(x.low) > cents(hiP)) hiP = x.low;
+    if (cents(x.low) < cents(loP)) { loP = x.low; lowPoint = x; }
+  });
+  if (cents(hiP) === cents(loP)) return { eligible: false, series };
+  const lowShown = lowPoint !== first && cents(loP) !== cents(last.low);
+  const endDate = iso => iso.slice(0, 4) === last.readDate.slice(0, 4)
+    ? fmtDateLint(iso).replace(/, \d{4}$/, "")
+    : fmtDateLint(iso);
+  const summary = "Price history \u00b7 latest read " +
+    fmtDateLint(last.readDate);
   const ends = [moneyLint(first.low) + " \u00b7 " +
-      fmtDateLint(first.readDate),
-    moneyLint(last.low) + " \u00b7 " + fmtDateLint(lowFirstDate)];
-  /* Accessible name, builder form (Dec 12, 2026): the visible
-     summary and endpoint labels carry the short form and the
-     aria label states every exact point in the series, the
-     form app.js recordedLowSpark builds. Recompute that exact
-     string from the record; an endpoint only aria faults. */
-  const label = "Recorded low by date: " + series.map(x =>
+      endDate(first.readDate)];
+  if (lowShown) ends.push("Low " + moneyLint(loP) + " \u00b7 " +
+    endDate(lowPoint.readDate));
+  ends.push("Now " + moneyLint(last.low) + " \u00b7 " +
+    endDate(last.readDate));
+  /* Accessible name, builder form (Dec 14, 2026): visible
+     labels carry the short form and the aria label states
+     every exact point, the recorded low, and now, the form
+     app.js lowestListedSpark builds. */
+  const label = "Lowest listed price by date: " + series.map(x =>
     moneyLint(x.low) + " on " + fmtDateLint(x.readDate)).join("; ") +
-    ". Latest read " + fmtDateLint(last.readDate) + ".";
+    ". Recorded low " + moneyLint(loP) + " on " +
+    fmtDateLint(lowPoint.readDate) + ". Now " + moneyLint(last.low) +
+    " on " + fmtDateLint(last.readDate) + ".";
   const W = 680, H = 64, L = 4, R = 4, T = 10, B = 10;
   const iw = W - L - R, ih = H - T - B;
   const minD = dayNum(first.readDate), maxD = dayNum(last.readDate);
   const spanD = maxD - minD;
   const X = iso => spanD === 0 ? L + iw / 2
     : L + (dayNum(iso) - minD) / spanD * iw;
-  const Y = v => T + (first.low - v) / (first.low - last.low) * ih;
+  const Y = v => T + (hiP - v) / (hiP - loP) * ih;
   const pt = (x, y) => x.toFixed(1) + "," + y.toFixed(1);
   let path = "M " + pt(X(first.readDate), Y(first.low));
   for (let j = 1; j < series.length; j++)
     path += " L " + pt(X(series[j].readDate), Y(series[j - 1].low)) +
       " L " + pt(X(series[j].readDate), Y(series[j].low));
-  const markers = [];
-  for (let k = 1; k < series.length; k++)
-    if (cents(series[k].low) !== cents(series[k - 1].low))
-      markers.push(X(series[k].readDate).toFixed(1));
-  markers.push(X(last.readDate).toFixed(1));
-  return { eligible: true, series, first, last, lowFirstDate,
-    summary, ends, label, path, markers };
+  const markers = cents(loP) !== cents(last.low)
+    ? [X(lowPoint.readDate).toFixed(1)] : [];
+  const nowMarker = X(last.readDate).toFixed(1);
+  const lowPct = Math.max(16, Math.min(84,
+    X(lowPoint.readDate) / W * 100)).toFixed(1);
+  return { eligible: true, series, first, last, loP, lowPoint,
+    lowShown, summary, ends, label, path, markers, nowMarker,
+    lowPct };
+}
+/* History graph endpoint faults (Dec 14, 2026): pure check
+   shared by product pages and synthetic proofs. Rendered ends
+   and aria against recomputed expectation and headline. The
+   cumulative recorded low form faults on every leg. */
+function historyEndpointFaults(exp, headlinePriceCad, rendered) {
+  const out = [];
+  if (!exp.eligible) {
+    if (rendered.sparkCount)
+      out.push("history graph renders on a flat or one date range");
+    return out;
+  }
+  if (rendered.sparkCount !== 1) {
+    out.push(rendered.sparkCount + " history graphs, expected 1");
+    return out;
+  }
+  const ends = rendered.ends || [];
+  const nowLabel = ends[ends.length - 1] || "";
+  if (!/^Now \$/.test(nowLabel))
+    out.push("right label is not Now: " + nowLabel);
+  if (headlinePriceCad != null &&
+      cents(exp.last.low) !== cents(headlinePriceCad))
+    out.push("endpoint " + moneyLint(exp.last.low) +
+      " differs from headline lowest listed " +
+      moneyLint(headlinePriceCad));
+  if (nowLabel.indexOf(moneyLint(exp.last.low)) === -1)
+    out.push("Now label " + nowLabel + " carries no endpoint " +
+      moneyLint(exp.last.low));
+  if (/^Recorded low by date/.test(rendered.aria || ""))
+    out.push("cumulative recorded low form stands");
+  if ((rendered.aria || "").indexOf("Now " +
+      moneyLint(exp.last.low) + " on " +
+      fmtDateLint(exp.last.readDate)) === -1)
+    out.push("aria carries no Now endpoint at latest priced read " +
+      fmtDateLint(exp.last.readDate));
+  if (rendered.heading &&
+      rendered.heading.indexOf(fmtDateLint(exp.last.readDate)) === -1)
+    out.push("heading " + rendered.heading +
+      " differs from latest priced read " +
+      fmtDateLint(exp.last.readDate));
+  return out;
 }
 /* Builder CSS forms (Dec 12, 2026): pure recomputations shared
    by the site checks, the product checks and the synthetic
@@ -2144,42 +2206,84 @@ function selfTest() {
         "function bindStickyBuy(app){ if(!window.matchMedia) " +
         "return; var phone = " +
         "window.matchMedia(\"(max-width: 767px)\"); }")],
-    ["sparkline changed low exact label and points",
+    ["history graph rise after low exact labels and points",
       (() => { const e = sparklineExpected([
-          { priceCad: 1999.99, readDate: "2026-11-21" },
-          { priceCad: 1999.99, readDate: "2026-12-01" },
-          { priceCad: 1599.99, readDate: "2026-12-08" },
-          { priceCad: 1599.99, readDate: "2026-12-12" }]);
-        return e.eligible && e.series.length === 4 &&
-          e.summary === "Recorded low by date. Latest read Dec 12, 2026." &&
-          e.ends.join("|") === "$1,999.99 \u00b7 Nov 21, 2026|$1,599.99 \u00b7 Dec 8, 2026" &&
-          e.label === "Recorded low by date: $1,999.99 on Nov 21, 2026; " +
-            "$1,999.99 on Dec 1, 2026; $1,599.99 on Dec 8, 2026; " +
-            "$1,599.99 on Dec 12, 2026. Latest read Dec 12, 2026."; })()],
-    ["sparkline endpoint only aria is not the exact series",
+          { retailer: "A", priceCad: 105, readDate: "2026-11-23" },
+          { retailer: "B", priceCad: 75, readDate: "2026-12-02" },
+          { retailer: "B", priceCad: 105, readDate: "2026-12-03" },
+          { retailer: "C", priceCad: 89.99, readDate: "2026-12-03" },
+          { retailer: "D", priceCad: 89.95, readDate: "2026-12-10" },
+          { retailer: "D", priceCad: 89.95, readDate: "2026-12-14" }]);
+        return e.eligible && e.series.length === 5 &&
+          e.ends.join("|") ===
+            "$105.00 \u00b7 Nov 23|Low $75.00 \u00b7 Dec 2|" +
+            "Now $89.95 \u00b7 Dec 14" &&
+          e.label === "Lowest listed price by date: " +
+            "$105.00 on Nov 23, 2026; $75.00 on Dec 2, 2026; " +
+            "$89.99 on Dec 3, 2026; $89.95 on Dec 10, 2026; " +
+            "$89.95 on Dec 14, 2026. Recorded low $75.00 on " +
+            "Dec 2, 2026. Now $89.95 on Dec 14, 2026." &&
+          historyEndpointFaults(e, 89.95, { sparkCount: 1,
+            ends: e.ends, aria: e.label,
+            heading: e.summary }).length === 0; })()],
+    ["history graph cumulative form faults endpoint",
       (() => { const e = sparklineExpected([
-          { priceCad: 1999.99, readDate: "2026-11-21" },
-          { priceCad: 1599.99, readDate: "2026-12-08" },
-          { priceCad: 1599.99, readDate: "2026-12-12" }]);
-        const endpointOnly = e.summary + " " + e.ends[0] +
-          " to " + e.ends[1] + ".";
-        return e.label !== endpointOnly &&
-          e.label.includes("$1,599.99 on Dec 12, 2026"); })()],
-    ["sparkline flat history renders none",
+          { retailer: "A", priceCad: 105, readDate: "2026-11-23" },
+          { retailer: "B", priceCad: 75, readDate: "2026-12-02" },
+          { retailer: "B", priceCad: 105, readDate: "2026-12-03" },
+          { retailer: "D", priceCad: 89.95, readDate: "2026-12-14" }]);
+        const faults = historyEndpointFaults(e, 89.95,
+          { sparkCount: 1,
+            ends: ["$105.00 \u00b7 Nov 23, 2026",
+              "$75.00 \u00b7 Dec 2, 2026"],
+            aria: "Recorded low by date: $105.00 on Nov 23, 2026; " +
+              "$75.00 on Dec 2, 2026. Latest read Dec 14, 2026.",
+            heading: e.summary });
+        return faults.length >= 3; })()],
+    ["history graph fall to new low at now hides low label",
+      (() => { const e = sparklineExpected([
+          { retailer: "A", priceCad: 1999.99, readDate: "2026-11-21" },
+          { retailer: "A", priceCad: 1599.99, readDate: "2026-12-08" },
+          { retailer: "A", priceCad: 1599.99, readDate: "2026-12-12" }]);
+        return e.eligible && !e.lowShown &&
+          e.ends.join("|") ===
+            "$1,999.99 \u00b7 Nov 21|Now $1,599.99 \u00b7 Dec 12" &&
+          e.markers.length === 0; })()],
+    ["history graph low equals now after rise hides low label",
+      (() => { const e = sparklineExpected([
+          { retailer: "A", priceCad: 100, readDate: "2026-11-21" },
+          { retailer: "A", priceCad: 120, readDate: "2026-12-01" },
+          { retailer: "A", priceCad: 100, readDate: "2026-12-12" }]);
+        return e.eligible && !e.lowShown &&
+          e.ends[1] === "Now $100.00 \u00b7 Dec 12"; })()],
+    ["history graph flat history renders none",
       !sparklineExpected([
-        { priceCad: 100, readDate: "2026-11-21" },
-        { priceCad: 120, readDate: "2026-12-01" },
-        { priceCad: 100, readDate: "2026-12-12" }]).eligible],
-    ["sparkline same date reads collapse to one point",
+        { retailer: "A", priceCad: 100, readDate: "2026-11-21" },
+        { retailer: "B", priceCad: 120, readDate: "2026-12-01" },
+        { retailer: "A", priceCad: 100, readDate: "2026-12-12" }]).eligible],
+    ["history graph same date multiple stores one point",
       (() => { const e = sparklineExpected([
-          { priceCad: 200, readDate: "2026-11-21" },
-          { priceCad: 150, readDate: "2026-11-21" },
-          { priceCad: 150, readDate: "2026-12-12" }]);
+          { retailer: "A", priceCad: 200, readDate: "2026-11-21" },
+          { retailer: "B", priceCad: 150, readDate: "2026-11-21" },
+          { retailer: "B", priceCad: 150, readDate: "2026-12-12" }]);
         return !e.eligible && e.series.length === 2 &&
           e.series[0].low === 150; })()],
-    ["sparkline single date renders none",
+    ["history graph stale store carried forward",
+      (() => { const e = sparklineExpected([
+          { retailer: "A", priceCad: 80, readDate: "2026-11-21" },
+          { retailer: "B", priceCad: 100, readDate: "2026-11-21" },
+          { retailer: "B", priceCad: 90, readDate: "2026-12-12" }]);
+        return !e.eligible && e.series[1].low === 80; })()],
+    ["history graph single date renders none",
       !sparklineExpected([
-        { priceCad: 100, readDate: "2026-12-12" }]).eligible],
+        { retailer: "A", priceCad: 100, readDate: "2026-12-12" }]).eligible],
+    ["history graph endpoint headline mismatch faults",
+      (() => { const e = sparklineExpected([
+          { retailer: "A", priceCad: 100, readDate: "2026-11-21" },
+          { retailer: "A", priceCad: 90, readDate: "2026-12-12" }]);
+        return historyEndpointFaults(e, 85, { sparkCount: 1,
+          ends: e.ends, aria: e.label,
+          heading: e.summary }).length === 1; })()],
     ["percent chip stated was arithmetic",
       savingsChipExpected({ isDrop: true, featuredSaving: 400,
         statedWas: 1999.99, featuredPrice: 1599.99 }) === 20 &&
@@ -4361,24 +4465,25 @@ async function main() {
         fault("savings percent chip arithmetic", sku,
           pctOffCount + " percent off claims vs " + chips.length +
           " chips");
-      /* Sparkline: renders exactly where the cumulative lowest
-         by date changed across at least two dates, visible in
-         the Summary without a tap, points, path, markers,
-         label and aria figures exact against the record. */
+      /* History graph: renders exactly where the lowest listed
+         range moved across at least two dates, visible without
+         a tap, points, path, markers, labels and aria exact
+         against the record, endpoint now at latest priced read
+         equal to headline lowest listed. */
       const sparkExp = sparklineExpected(p.reads || []);
       const sparks = Array.from(root.querySelectorAll(".ph-spark"));
       visualCounts.sparkline += sparks.length;
       if (sparkExp.eligible) visualExpected.sparkline++;
       if (sparks.length !== (sparkExp.eligible ? 1 : 0))
         fault("sparkline data exact", sku,
-          sparks.length + " sparklines, cumulative low " +
-          (sparkExp.eligible ? "changed" : "unchanged") +
+          sparks.length + " history graphs, lowest listed range " +
+          (sparkExp.eligible ? "moved" : "flat") +
           " across " + sparkExp.series.length + " dates");
       else if (sparks.length === 1) {
         const spark = sparks[0];
         if (spark.closest("details"))
           fault("sparkline data exact", sku,
-            "sparkline sits inside a fold, not visible in Summary");
+            "history graph sits inside a fold, not visible");
         const summary = norm(textOf(
           root.querySelector(".ph-summary-dates")));
         if (summary)
@@ -4386,21 +4491,33 @@ async function main() {
             "summary sentence stands: " + summary);
         if (spark.querySelector(".ph-spark-label"))
           fault("sparkline summary repeat", sku,
-            "sparkline prose label repeats the history summary");
-        const ends = Array.from(
-          spark.querySelectorAll(".ph-spark-ends span"))
-          .map(el => norm(textOf(el)));
+            "history graph prose label repeats the summary");
+        const endEls = Array.from(
+          spark.querySelectorAll(".ph-spark-ends span"));
+        const ends = endEls.map(el => norm(textOf(el)));
         if (JSON.stringify(ends) !== JSON.stringify(sparkExp.ends))
           fault("sparkline data exact", sku,
-            "endpoint labels " + ends.join(" | ") +
+            "labels " + ends.join(" | ") +
             " expected " + sparkExp.ends.join(" | "));
+        const lowEl = spark.querySelector(".ph-spark-low");
+        if (sparkExp.lowShown) {
+          const left = lowEl
+            ? (lowEl.getAttribute("style") || "") : "";
+          if (!lowEl || left.indexOf(
+              "left:" + sparkExp.lowPct + "%") === -1)
+            fault("sparkline data exact", sku,
+              "low label position " + left +
+              " expected left:" + sparkExp.lowPct + "%");
+        } else if (lowEl)
+          fault("sparkline data exact", sku,
+            "low label stands where low is start or now");
         const label = ends.join(" to ");
         if (/price drop/i.test(label))
           fault("sparkline data exact", sku,
-            "sparkline label claims a price drop: " + label);
+            "history graph label claims a price drop: " + label);
         const svg = spark.querySelector("svg.ph-spark-svg");
         if (!svg)
-          fault("sparkline data exact", sku, "no sparkline svg");
+          fault("sparkline data exact", sku, "no history graph svg");
         else {
           if (Number(svg.getAttribute("data-points")) !==
               sparkExp.series.length)
@@ -4409,8 +4526,8 @@ async function main() {
               " expected " + sparkExp.series.length);
           const aria = norm(svg.getAttribute("aria-label"));
           const expectedAria = sparkExp.label +
-            " Step line of the cumulative lowest recorded price" +
-            " by read date.";
+            " Step line of the lowest listed price by read date," +
+            " each store carried to its next read.";
           if (aria !== expectedAria)
             fault("sparkline data exact", sku,
               "aria label " + aria + " expected " + expectedAria);
@@ -4425,9 +4542,29 @@ async function main() {
           if (JSON.stringify(markerXs) !==
               JSON.stringify(sparkExp.markers))
             fault("sparkline data exact", sku,
-              "markers " + markerXs.join(",") + " expected " +
+              "low markers " + markerXs.join(",") + " expected " +
               sparkExp.markers.join(","));
+          const nowXs = Array.from(
+            svg.querySelectorAll('line[stroke="#0B382B"][stroke-width="3"]'))
+            .map(l => Number(l.getAttribute("x1")).toFixed(1));
+          if (JSON.stringify(nowXs) !==
+              JSON.stringify([sparkExp.nowMarker]))
+            fault("history graph current endpoint", sku,
+              "now marker " + nowXs.join(",") + " expected " +
+              sparkExp.nowMarker);
+          const histSec = root.querySelector(
+            'section[aria-label="Price history"]');
+          historyEndpointFaults(sparkExp, p.headlinePriceCad, {
+            sparkCount: sparks.length, ends, aria,
+            heading: histSec
+              ? norm(textOf(histSec.querySelector("h2"))) : ""
+          }).forEach(msg =>
+            fault("history graph current endpoint", sku, msg));
         }
+      } else {
+        historyEndpointFaults(sparkExp, p.headlinePriceCad,
+          { sparkCount: sparks.length }).forEach(msg =>
+          fault("history graph current endpoint", sku, msg));
       }
     }
 

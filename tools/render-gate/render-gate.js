@@ -229,16 +229,25 @@ function relatedShortFault(host, tileCount, products, audienceOf) {
   return tileCount < want ? want : 0;
 }
 
-/* History form trim v3 (Dec 14, 2026): summary sentence out,
-   heading carries latest read, sparkline endpoints stay exact. */
+/* History graph form (Dec 14, 2026): summary sentence out,
+   heading carries latest priced read, graph labels are start,
+   optional Low, and Now at the endpoint. Cumulative recorded
+   low labels fault. */
 function historySummaryOk(summaryText, ends, appText) {
   if (String(summaryText || "").trim()) return false;
   if (!/Price history \u00b7 latest read [A-Z][a-z]{2} \d{1,2}, \d{4}/
       .test(appText || "")) return false;
-  const list = ends || [];
-  return list.length === 0 || (list.length === 2 && list.every(t =>
-    /^\$[\d,]+\.\d{2} \u00b7 [A-Z][a-z]{2} \d{1,2}, \d{4}$/
-      .test(String(t || "").trim())));
+  const list = (ends || []).map(t => String(t || "").trim());
+  if (!list.length) return true;
+  const moneyDate = /^\$[\d,]+\.\d{2} \u00b7 [A-Z][a-z]{2} \d{1,2}(, \d{4})?$/;
+  if (!moneyDate.test(list[0])) return false;
+  if (!new RegExp("^Now " + moneyDate.source.slice(1))
+      .test(list[list.length - 1])) return false;
+  if (list.length === 2) return true;
+  if (list.length === 3)
+    return new RegExp("^Low " + moneyDate.source.slice(1))
+      .test(list[1]);
+  return false;
 }
 
 /* Synthetic proofs for the pool above, run with
@@ -299,19 +308,28 @@ function selfTest() {
     ["unavoidable short passes",
       relatedShortFault(host, 2, strict, aud) === 0 &&
       relatedShortFault(host, 3, sameOnly, aud) === 0],
-    ["trim v3 history heading plus endpoints passes",
+    ["history graph start low now labels pass",
       historySummaryOk("",
-        ["$2,199.99 \u00b7 Nov 20, 2026", "$1,649.99 \u00b7 Dec 2, 2026"],
+        ["$105.00 \u00b7 Nov 23", "Low $75.00 \u00b7 Dec 2",
+         "Now $89.95 \u00b7 Dec 14"],
+        "Price history \u00b7 latest read Dec 14, 2026")],
+    ["history graph start now labels pass",
+      historySummaryOk("",
+        ["$2,199.99 \u00b7 Nov 20", "Now $1,649.99 \u00b7 Dec 12"],
         "Price history \u00b7 latest read Dec 12, 2026")],
-    ["trim v3 history summary sentence faults",
+    ["history graph cumulative low labels fault",
+      !historySummaryOk("",
+        ["$105.00 \u00b7 Nov 23, 2026", "$75.00 \u00b7 Dec 2, 2026"],
+        "Price history \u00b7 latest read Dec 14, 2026")],
+    ["history summary sentence faults",
       !historySummaryOk(
         "Recorded low by date. Latest read Dec 12, 2026.", [],
         "Price history \u00b7 latest read Dec 12, 2026")],
-    ["trim v3 history malformed endpoint faults",
+    ["history graph malformed endpoint faults",
       !historySummaryOk("",
-        ["$2,199.99 \u00b7 Nov 20, 2026"],
+        ["$2,199.99 \u00b7 Nov 20"],
         "Price history \u00b7 latest read Dec 12, 2026")],
-    ["trim v3 history heading without latest read faults",
+    ["history heading without latest read faults",
       !historySummaryOk("", [], "Price history")]
   ];
   let failed = 0;
