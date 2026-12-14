@@ -222,7 +222,19 @@ const CHECKED_CLASSES = [
      the highest read, one row per category, biggest gap first.
      A luxury row leading, or standing at all while ordinary
      gaps exist, faults. */
-  "scorecard luxury first"
+  "scorecard luxury first",
+  /* Photo health gate (Dec 14, 2026): the Samba Golf Vault photo
+     404 Troy flagged by screenshot. tools/photo-health.py probes
+     every latest photos.csv address before the lint and writes
+     photo-health-state.json beside this file. A confirmed dead
+     photo (GET 404 or 410) faults when it is new against the
+     legacy baseline or sits on a featured surface (would-be Drops
+     or Scorecard); legacy baseline dead photos warn and stay out
+     of Drops through DROPS_DEAD_PHOTO_SKUS, which must equal the
+     confirmed dead set exactly. Refused or unreadable hosts are
+     unproven, never dead. */
+  "photo url confirmed dead","photo url stale",
+  "photo dead list stale","photo record differs"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -236,6 +248,75 @@ function fault(cls, page, example) {
   f.count++;
   if (page) f.pages.add(page);
   if (example && f.examples.length < 5) f.examples.push(page + ": " + example);
+}
+/* Photo health findings, pure so the self test can pin the
+   ratchet: products is the candidate record, state is
+   photo-health-state.json, dropsDeadSkus is the parsed
+   DROPS_DEAD_PHOTO_SKUS list, featuredSkus the would-be Drops and
+   Scorecard skus. Returns {cls, severity, sku, example} rows. */
+function photoHealthFindings(products, state, dropsDeadSkus,
+                             featuredSkus, todayIso) {
+  const out = [];
+  const add = (cls, severity, sku, example) =>
+    out.push({ cls, severity, sku, example });
+  if (!state || !state.products) {
+    add("photo url stale", "fault", "site",
+      "photo-health-state.json missing or unreadable, run " +
+      "tools/photo-health.py before the lint");
+    return out;
+  }
+  const baseline = new Set(state.baseline_dead || []);
+  const featured = new Set(featuredSkus || []);
+  const maxAge = state.max_age_days || 7;
+  const todayMs = Date.parse(todayIso + "T00:00:00Z");
+  const dead = new Set();
+  products.forEach(p => {
+    const rec = state.products[p.skuId];
+    const photo = p.photo || {};
+    if (!rec) {
+      add("photo record differs", "fault", p.skuId,
+        "no photo health record for candidate product");
+      return;
+    }
+    if ((rec.image_url || "") !== (photo.imageUrl || "") ||
+        (rec.retailer || "") !== (photo.retailer || "") ||
+        (rec.photo_date || "") !== (photo.photoDate || ""))
+      add("photo record differs", "fault", p.skuId,
+        "candidate photo " + (photo.retailer || "none") + " " +
+        (photo.photoDate || "") + " " + (photo.imageUrl || "none") +
+        " vs record " + (rec.retailer || "none") + " " +
+        (rec.photo_date || "") + " " + (rec.image_url || "none"));
+    if (rec.verdict === "dead_404_410") {
+      dead.add(p.skuId);
+      const hard = featured.has(p.skuId) || !baseline.has(p.skuId);
+      add("photo url confirmed dead", hard ? "fault" : "warn", p.skuId,
+        (featured.has(p.skuId) ? "featured " : "") +
+        (baseline.has(p.skuId) ? "legacy baseline " : "new ") +
+        "dead photo " + rec.image_url);
+    } else if (rec.verdict !== "alive" && rec.verdict !== "missing") {
+      add("photo url stale", "warn", p.skuId,
+        rec.verdict + " photo not proven alive " + rec.image_url);
+    } else if (rec.verdict === "alive") {
+      const age = (todayMs -
+        Date.parse((rec.checked_date || "") + "T00:00:00Z")) / 86400000;
+      if (!(age >= 0 && age <= maxAge))
+        add("photo url stale", featured.has(p.skuId) ? "fault" : "warn",
+          p.skuId, "photo checked " + (rec.checked_date || "never") +
+          ", over " + maxAge + " days before " + todayIso);
+    }
+  });
+  const listed = new Set(dropsDeadSkus || []);
+  listed.forEach(sku => {
+    if (!dead.has(sku))
+      add("photo dead list stale", "fault", sku,
+        "in DROPS_DEAD_PHOTO_SKUS but photo not confirmed dead");
+  });
+  dead.forEach(sku => {
+    if (!listed.has(sku))
+      add("photo dead list stale", "fault", sku,
+        "confirmed dead photo missing from DROPS_DEAD_PHOTO_SKUS");
+  });
+  return out;
 }
 const moneyRe = /\$([\d,]+\.\d{2})/g;
 function figures(text) {
@@ -1975,7 +2056,95 @@ function selfTest() {
         .length === 7],
     ["home flagged photo over compact height faults",
       homeCardHeightCssFaults(GOOD_HOME_CARD_CSS.replace(
-        "height:104px", "height:196px")).length === 1]
+        "height:104px", "height:196px")).length === 1],
+    /* Photo health gate (Dec 14, 2026): legacy dead warns, new or
+       featured dead faults, the Drops list must equal the dead
+       set, a candidate photo off the record faults, refused hosts
+       warn unproven and stale checks warn or fault on featured. */
+    ["photo legacy dead warns list exact passes",
+      (() => { const f = photoHealthFindings(
+        [{ skuId:"old", photo:{ retailer:"Store",
+            imageUrl:"https://x/old.jpg", photoDate:"2026-12-10" } }],
+        { max_age_days:7, baseline_dead:["old"], products:{ old:{
+            retailer:"Store", image_url:"https://x/old.jpg",
+            photo_date:"2026-12-10", verdict:"dead_404_410",
+            checked_date:"2026-12-14" } } },
+        ["old"], [], "2026-12-14");
+        return f.length === 1 && f[0].severity === "warn" &&
+          f[0].cls === "photo url confirmed dead"; })()],
+    ["photo new dead faults",
+      (() => { const f = photoHealthFindings(
+        [{ skuId:"new", photo:{ retailer:"Store",
+            imageUrl:"https://x/new.jpg", photoDate:"2026-12-10" } }],
+        { max_age_days:7, baseline_dead:[], products:{ new:{
+            retailer:"Store", image_url:"https://x/new.jpg",
+            photo_date:"2026-12-10", verdict:"dead_404_410",
+            checked_date:"2026-12-14" } } },
+        ["new"], [], "2026-12-14");
+        return f.length === 1 && f[0].severity === "fault"; })()],
+    ["photo featured legacy dead faults",
+      (() => { const f = photoHealthFindings(
+        [{ skuId:"old", photo:{ retailer:"Store",
+            imageUrl:"https://x/old.jpg", photoDate:"2026-12-10" } }],
+        { max_age_days:7, baseline_dead:["old"], products:{ old:{
+            retailer:"Store", image_url:"https://x/old.jpg",
+            photo_date:"2026-12-10", verdict:"dead_404_410",
+            checked_date:"2026-12-14" } } },
+        ["old"], ["old"], "2026-12-14");
+        return f.length === 1 && f[0].severity === "fault"; })()],
+    ["photo dead list stale both ways faults",
+      (() => { const f = photoHealthFindings(
+        [{ skuId:"alive", photo:{ retailer:"Store",
+            imageUrl:"https://x/a.jpg", photoDate:"2026-12-10" } },
+         { skuId:"dead", photo:{ retailer:"Store",
+            imageUrl:"https://x/d.jpg", photoDate:"2026-12-10" } }],
+        { max_age_days:7, baseline_dead:["dead"], products:{
+            alive:{ retailer:"Store", image_url:"https://x/a.jpg",
+              photo_date:"2026-12-10", verdict:"alive",
+              checked_date:"2026-12-14" },
+            dead:{ retailer:"Store", image_url:"https://x/d.jpg",
+              photo_date:"2026-12-10", verdict:"dead_404_410",
+              checked_date:"2026-12-14" } } },
+        ["alive"], [], "2026-12-14");
+        return f.filter(x => x.cls === "photo dead list stale" &&
+          x.severity === "fault").length === 2; })()],
+    ["photo record differs faults",
+      (() => { const f = photoHealthFindings(
+        [{ skuId:"a", photo:{ retailer:"Store",
+            imageUrl:"https://x/other.jpg", photoDate:"2026-12-10" } }],
+        { max_age_days:7, baseline_dead:[], products:{ a:{
+            retailer:"Store", image_url:"https://x/a.jpg",
+            photo_date:"2026-12-10", verdict:"alive",
+            checked_date:"2026-12-14" } } },
+        [], [], "2026-12-14");
+        return f.length === 1 &&
+          f[0].cls === "photo record differs" &&
+          f[0].severity === "fault"; })()],
+    ["photo refused warns unproven not dead",
+      (() => { const f = photoHealthFindings(
+        [{ skuId:"a", photo:{ retailer:"Store",
+            imageUrl:"https://x/a.jpg", photoDate:"2026-12-10" } }],
+        { max_age_days:7, baseline_dead:[], products:{ a:{
+            retailer:"Store", image_url:"https://x/a.jpg",
+            photo_date:"2026-12-10", verdict:"unproven_refused",
+            checked_date:"2026-12-14" } } },
+        [], [], "2026-12-14");
+        return f.length === 1 && f[0].cls === "photo url stale" &&
+          f[0].severity === "warn"; })()],
+    ["photo stale check featured faults plain warns",
+      (() => { const mk = feat => photoHealthFindings(
+        [{ skuId:"a", photo:{ retailer:"Store",
+            imageUrl:"https://x/a.jpg", photoDate:"2026-12-01" } }],
+        { max_age_days:7, baseline_dead:[], products:{ a:{
+            retailer:"Store", image_url:"https://x/a.jpg",
+            photo_date:"2026-12-01", verdict:"alive",
+            checked_date:"2026-12-01" } } },
+        [], feat, "2026-12-14");
+        return mk([])[0].severity === "warn" &&
+          mk(["a"])[0].severity === "fault"; })()],
+    ["photo state missing faults",
+      photoHealthFindings([], null, [], [], "2026-12-14")
+        .length === 1]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -2090,6 +2259,41 @@ async function main() {
   }
   const appJs = fs.existsSync(path.join(baseDir, "assets", "app.js"))
     ? fs.readFileSync(path.join(baseDir, "assets", "app.js"), "utf8") : "";
+  /* Photo health gate (Dec 14, 2026): state written by
+     tools/photo-health.py before this lint, shipped beside this
+     file in the publish zip. Featured is would-be Drops (the
+     Drops rules with the dead photo exclusion removed, so a dead
+     photo cannot hide its own featured fault) plus Scorecard. */
+  {
+    let photoState = null;
+    for (const cand of [
+        path.join(baseDir, "tools", "render-gate",
+                  "photo-health-state.json"),
+        path.join(__dirname, "photo-health-state.json")]) {
+      try { photoState = JSON.parse(fs.readFileSync(cand, "utf8")); break; }
+      catch (e) {}
+    }
+    const dropsDead = [...appJs.matchAll(
+      /var DROPS_DEAD_PHOTO_SKUS = \{([\s\S]*?)\};/g)]
+      .flatMap(m => [...m[1].matchAll(/"([^"]+)":1/g)].map(x => x[1]));
+    let featured = [];
+    try {
+      featured = JSON.parse(w.eval(`JSON.stringify(
+        PRODUCTS.filter(function(p){
+          return p.flagRetailer && isRealDate(p.flagReadDate) &&
+            p.flagReadDate >= DROPS_FRESH_FROM &&
+            p.savingCad > 0 && p.isDrop;
+        }).map(function(p){ return p.skuId; })
+        .concat(scorecardEntries().map(function(e){
+          return e.product.skuId; })))`));
+    } catch (e) {
+      fault("photo url confirmed dead", "site",
+        "featured surfaces unreadable: " + e.message.slice(0, 120));
+    }
+    photoHealthFindings(products, photoState, dropsDead, featured, TODAY)
+      .forEach(f => (f.severity === "fault" ? fault : warn)(
+        f.cls, f.sku, f.example));
+  }
   /* Disclosure vs record: an affiliate claim needs a tracked link. */
   const trackedLink = /partnerize|awin1|impact\.com|rakuten|cj\.com|avantlink|flexoffers|skimresources|viglink/i
     .test(html + appJs);
