@@ -3897,135 +3897,12 @@ function perBallText(p, price){
 
 /* Product page */
 /* Price history display, computed from this product's own reads in
-   the record, per store: a saving is never computed across stores,
+   the record: a saving is never computed across stores,
    and no stock element appears anywhere in the display, because the
    record holds no per check stock state to show. Reads keep their
    record order within a date, so the last appended read on a date is
    that store's latest read for that date, the same pick the store
    table above makes. */
-var HISTORY_COLORS = ["#0B382B","#C8102E","#B07E2E","#2E5E7E","#5B7A29","#8C4A2F","#3E7C7B","#6E5A7E","#4A4A44","#A03D63","#7A6A2F","#1F7A8C"];
-/* Each store line carries its own dash pattern and marker shape as
-   well as its colour, in store order: the first store is solid with
-   round markers and every later store is dashed or dotted with a
-   different marker, so a line that sits on top of another at nearly
-   the same price never hides the line under it, which shows through
-   the gaps. The legend swatch draws the same dash and marker. */
-var HISTORY_DASHES = ["", "8 4", "2 3", "12 4 3 4", "5 5", "14 6",
-  "3 3 9 3", "9 3 3 3", "4 2", "16 5 4 5", "6 3 2 3", "11 4 2 2 2 4"];
-function historyMarker(shape, x, y, color){
-  var s = ' fill="' + color + '" stroke="#FFFFFF" stroke-width="0.7"';
-  var kind = shape % 6;
-  if(kind === 1){
-    return '<rect x="' + (x - 3).toFixed(1) + '" y="' + (y - 3).toFixed(1) +
-      '" width="6" height="6"' + s + '></rect>';
-  }
-  if(kind === 2){
-    return '<polygon points="' + x.toFixed(1) + ',' + (y - 3.6).toFixed(1) +
-      ' ' + (x - 3.4).toFixed(1) + ',' + (y + 2.8).toFixed(1) +
-      ' ' + (x + 3.4).toFixed(1) + ',' + (y + 2.8).toFixed(1) + '"' + s + '></polygon>';
-  }
-  if(kind === 3){
-    return '<polygon points="' + x.toFixed(1) + ',' + (y - 3.8).toFixed(1) +
-      ' ' + (x + 3.4).toFixed(1) + ',' + y.toFixed(1) +
-      ' ' + x.toFixed(1) + ',' + (y + 3.8).toFixed(1) +
-      ' ' + (x - 3.4).toFixed(1) + ',' + y.toFixed(1) + '"' + s + '></polygon>';
-  }
-  if(kind === 4){
-    return '<path d="M ' + (x - 3.2).toFixed(1) + ' ' + (y - 3.2).toFixed(1) +
-      ' L ' + (x + 3.2).toFixed(1) + ' ' + (y + 3.2).toFixed(1) +
-      ' M ' + (x + 3.2).toFixed(1) + ' ' + (y - 3.2).toFixed(1) +
-      ' L ' + (x - 3.2).toFixed(1) + ' ' + (y + 3.2).toFixed(1) +
-      '" fill="none" stroke="' + color + '" stroke-width="2"></path>';
-  }
-  if(kind === 5){
-    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) +
-      '" r="3.2" fill="#FFFFFF" stroke="' + color + '" stroke-width="2"></circle>';
-  }
-  return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) +
-    '" r="3" ' + 'fill="' + color + '" stroke="#FFFFFF" stroke-width="0.7"></circle>';
-}
-function historyLegendSwatch(i, color){
-  var dash = HISTORY_DASHES[i % HISTORY_DASHES.length];
-  return '<svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true" focusable="false" style="flex:none">' +
-    '<line x1="0" y1="5" x2="26" y2="5" stroke="' + color + '" stroke-width="2"' +
-    (dash ? ' stroke-dasharray="' + dash + '"' : '') + '></line>' +
-    historyMarker(i, 13, 5, color) + '</svg>';
-}
-/* The recorded prices axis is a round scale tight to the data,
-   never a store price and never a $0 baseline the data does not
-   approach: the step is the smallest clean 1, 2 or 5 times a power
-   of ten that covers a quarter of the price range (at least a
-   dollar on a product over $20, so a few cents between stores
-   never becomes the scale), the axis minimum and maximum round
-   outward to that step, and each end then pads by a full step
-   unless the nearest point already clears it by a quarter step,
-   so no point sits on the edge of the chart. A single price, or
-   every read at one price, scales to a step near one percent of
-   that price. Every label is a step value; whole dollar labels
-   print with no cents. */
-function historyAxis(minP, maxP){
-  var span = maxP - minP;
-  /* A range of a few cents on a high price still scales to the
-     price, not to the cents: the target never falls below half a
-     percent of the top price. One price alone targets one percent. */
-  var target = span > 0 ? Math.max(span / 4, maxP * 0.005)
-    : Math.max(maxP * 0.01, 0.1);
-  var pow = Math.pow(10, Math.floor(Math.log10(target)));
-  var norm = target / pow;
-  var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * pow;
-  var minStep = maxP >= 20 ? 1 : maxP >= 5 ? 0.5 : 0.1;
-  if(step < minStep) step = minStep;
-  function clean(v){ return Math.round(v * 100) / 100; }
-  function bounds(s){
-    var lo = clean(Math.floor(minP / s) * s);
-    var hi = clean(Math.ceil(maxP / s) * s);
-    if(minP - lo < s / 4) lo = clean(lo - s);
-    if(hi - maxP < s / 4) hi = clean(hi + s);
-    if(lo < 0) lo = 0;
-    if(hi <= lo) hi = clean(lo + s);
-    var ticks = [];
-    for(var v = lo; v <= hi + s / 2; v = clean(v + s)) ticks.push(clean(v));
-    return { lo:lo, hi:hi, ticks:ticks };
-  }
-  step = clean(step);
-  var axis = bounds(step);
-  /* At least three labels: drop to the next clean step below and
-     recompute, rather than printing a midpoint off the scale. */
-  while(axis.ticks.length < 3 && step > minStep){
-    var p = Math.pow(10, Math.floor(Math.log10(step)));
-    var m = Math.round(step / p);
-    step = clean(m === 1 ? 5 * p / 10 : m === 2 ? p : 2 * p);
-    if(step < minStep) step = minStep;
-    axis = bounds(step);
-  }
-  return axis;
-}
-function historyTickMoney(v){
-  if(Math.round(v * 100) % 100 === 0){
-    return "$" + Math.round(v).toLocaleString("en-CA");
-  }
-  return money(v);
-}
-/* The lowest recorded price with both of its dates labelled: the
-   first date that price was read at that store and the latest date
-   it was read there, or the one date when they are the same. The
-   Summary and the chart description state this same form, so the
-   page never carries one date for the low in one place and another
-   date for it somewhere else with neither labelled. */
-function lowestEverText(lowest, storeReads){
-  var dates = storeReads.filter(function(r){
-    return cents(r.priceCad) === cents(lowest.priceCad);
-  }).map(function(r){ return r.readDate; }).sort();
-  var first = dates[0] || lowest.readDate;
-  var latest = dates[dates.length - 1] || lowest.readDate;
-  if(first === latest){
-    return money(lowest.priceCad) + " at " + lowest.retailer +
-      ", read " + fmtDate(first) + ".";
-  }
-  return money(lowest.priceCad) + " at " + lowest.retailer +
-    ", first read " + fmtDate(first) +
-    ", latest read " + fmtDate(latest) + ".";
-}
 function dayNum(iso){
   var p = String(iso || "").split("-");
   return Math.floor(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) / 86400000);
@@ -4040,8 +3917,10 @@ function dayNum(iso){
    at the latest priced read. Endpoint price is the headline
    lowest listed. It stands only where the range moved across
    at least two read dates; flat and one date histories carry
-   none. The full chart, legend, change log and all checks stay
-   in the fold below, unchanged. */
+   none. The fold below holds the price changes table only
+   (Dec 14, 2026, winner A): the graph above is the one graph,
+   and a second per store chart duplicated it with overlapping
+   lines and near 6px axis text on a phone. */
 function lowestListedSpark(priced){
   var sorted = priced.slice().sort(function(a, b){
     var byDate = a.readDate.localeCompare(b.readDate);
@@ -4128,66 +4007,6 @@ function lowestListedSpark(priced){
       '</div></div>'
   };
 }
-function historyChartSVG(byStore, storeOrder, lowest, priced){
-  var minIso = priced[0].readDate, maxIso = priced[0].readDate;
-  var minP = priced[0].priceCad, maxP = priced[0].priceCad;
-  priced.forEach(function(r){
-    if(r.readDate < minIso) minIso = r.readDate;
-    if(r.readDate > maxIso) maxIso = r.readDate;
-    if(r.priceCad < minP) minP = r.priceCad;
-    if(r.priceCad > maxP) maxP = r.priceCad;
-  });
-  /* A single recorded price draws on the same tight axis as every
-     other series, centred on its date, never a bare dot with no
-     scale and never a $0 baseline. */
-  var W = 680, H = 264, L = 66, R = 14, T = 16, B = 30;
-  var iw = W - L - R, ih = H - T - B;
-  var minD = dayNum(minIso), maxD = dayNum(maxIso), spanD = maxD - minD;
-  var axis = historyAxis(minP, maxP);
-  var loP = axis.lo, hiP = axis.hi;
-  function X(d){ return spanD === 0 ? L + iw / 2 : L + (d - minD) / spanD * iw; }
-  function Y(v){ return T + (hiP - v) / (hiP - loP) * ih; }
-  function pt(x, y){ return x.toFixed(1) + "," + y.toFixed(1); }
-  var s = '<svg class="ph-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-    esc("Step chart of recorded prices by store, " +
-      (minIso === maxIso ? fmtDate(minIso) : fmtDate(minIso) + " to " + fmtDate(maxIso)) +
-      ". Lowest price we have ever recorded: " +
-      lowestEverText(lowest, byStore[lowest.retailer] || [lowest])) + '">';
-  axis.ticks.forEach(function(v){
-    var y = Y(v);
-    s += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) +
-      '" stroke="#E3DCC8" stroke-width="1"></line>' +
-      '<text x="' + (L - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + esc(historyTickMoney(v)) + '</text>';
-  });
-  s += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (W - R) + '" y2="' + (T + ih) + '" stroke="#E3DCC8" stroke-width="1"></line>';
-  if(minIso === maxIso){
-    s += '<text x="' + (L + iw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(fmtDay(minIso)) + '</text>';
-  } else {
-    s += '<text x="' + L + '" y="' + (H - 8) + '">' + esc(fmtDay(minIso)) + '</text>' +
-      '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(fmtDay(maxIso)) + '</text>';
-  }
-  storeOrder.forEach(function(name, i){
-    var reads = byStore[name];
-    if(!reads.length) return;
-    var color = HISTORY_COLORS[i % HISTORY_COLORS.length];
-    var dash = HISTORY_DASHES[i % HISTORY_DASHES.length];
-    if(reads.length > 1 && spanD > 0){
-      var dAttr = "M " + pt(X(dayNum(reads[0].readDate)), Y(reads[0].priceCad));
-      for(var j = 1; j < reads.length; j++){
-        dAttr += " L " + pt(X(dayNum(reads[j].readDate)), Y(reads[j - 1].priceCad)) +
-          " L " + pt(X(dayNum(reads[j].readDate)), Y(reads[j].priceCad));
-      }
-      s += '<path d="' + dAttr + '" fill="none" stroke="' + color + '" stroke-width="2"' +
-        (dash ? ' stroke-dasharray="' + dash + '"' : '') + '></path>';
-    }
-    reads.forEach(function(r){
-      s += historyMarker(i, X(dayNum(r.readDate)), Y(r.priceCad), color);
-    });
-  });
-  s += '<circle cx="' + X(dayNum(lowest.readDate)).toFixed(1) + '" cy="' + Y(lowest.priceCad).toFixed(1) +
-    '" r="6.5" fill="none" stroke="#C8102E" stroke-width="2"></circle>';
-  return s + "</svg>";
-}
 function priceHistoryHTML(p, storeRows){
   var priced = [];
   p.reads.forEach(function(r, idx){
@@ -4209,33 +4028,20 @@ function priceHistoryHTML(p, storeRows){
       return byDate !== 0 ? byDate : a.idx - b.idx;
     });
   });
-  /* The lowest recorded price across the product's reads, with its
-     store and its date; a tie goes to the earliest read in the record. */
-  var lowest = priced[0];
-  priced.forEach(function(r){ if(cents(r.priceCad) < cents(lowest.priceCad)) lowest = r; });
-  /* With a history graph, labels under the line carry start,
-     recorded low and now prices and dates, with no prose label
-     repeating them. The full exact series stays in the graph
-     accessible name and chart below. */
-  var lowDates = (byStore[lowest.retailer] || []).filter(function(r){
-    return cents(r.priceCad) === cents(lowest.priceCad);
-  }).map(function(r){ return r.readDate; }).sort();
-  var lowFirst = lowDates[0] || lowest.readDate;
-  var lowLatest = lowDates[lowDates.length - 1] || lowest.readDate;
-  var checkDates = p.reads.map(function(r){ return r.readDate; })
-    .filter(isRealDate).sort();
-  var historyFirst = checkDates[0] || lowFirst;
-  var historyLatest = checkDates[checkDates.length - 1] || lowLatest;
   var spark = lowestListedSpark(priced);
   var h = '';
   if(spark) h += spark.html;
-  var detail = '<h3 class="history-head">Recorded prices</h3>' +
-    '<ul class="ph-legend">' + storeOrder.map(function(name, i){
-      var reads = byStore[name];
-      return '<li>' + historyLegendSwatch(i, HISTORY_COLORS[i % HISTORY_COLORS.length]) +
-        esc(name) + " · " + money(reads[reads.length - 1].priceCad) + "</li>";
-    }).join("") + "</ul>";
-  detail += historyChartSVG(byStore, storeOrder, lowest, priced);
+  /* Winner A (Dec 14, 2026): changes table only in the fold.
+     No second chart, no legend. Tracked line states first priced
+     read and distinct priced stores. */
+  var pricedDates = priced.map(function(r){ return r.readDate; }).sort();
+  var firstPriced = pricedDates[0];
+  var latestPriced = pricedDates[pricedDates.length - 1];
+  var pricedStores = [];
+  priced.forEach(function(r){
+    if(pricedStores.indexOf(r.retailer) === -1) pricedStores.push(r.retailer);
+  });
+  var detail = '';
   /* The change log: only the checks where a store's price moved from
      that store's previous read, latest first. */
   var changes = [];
@@ -4254,14 +4060,23 @@ function priceHistoryHTML(p, storeRows){
   });
   detail += '<h3 class="history-head">Price changes</h3>';
   if(changes.length){
-    detail += '<ul class="ph-list">' + changes.map(function(c){
-      return '<li><span class="ph-k">' + esc(c.retailer) + " · " + fmtDate(c.readDate) + '</span>' +
-        '<span class="ph-v">Price ' + (cents(c.to) < cents(c.from) ? "fell" : "rose") +
-        " from " + money(c.from) + " to " + money(c.to) + ".</span></li>";
+    detail += '<ul class="ph-list ph-changes">' + changes.map(function(c){
+      var fell = cents(c.to) < cents(c.from);
+      var when = c.readDate.slice(0, 4) === latestPriced.slice(0, 4)
+        ? fmtDay(c.readDate) : fmtDate(c.readDate);
+      return '<li aria-label="' + esc(c.retailer + ", " +
+          fmtDate(c.readDate) + ", price " + (fell ? "fell" : "rose") +
+          " from " + money(c.from) + " to " + money(c.to) + ".") + '">' +
+        '<span class="ph-k">' + esc(when) + " \u00b7 " + esc(c.retailer) + '</span>' +
+        '<span class="ph-v ' + (fell ? "ph-down" : "ph-up") + '">' +
+        money(c.from) + " \u2192 " + money(c.to) + "</span></li>";
     }).join("") + "</ul>";
   } else {
-    detail += '<p class="ph-none">No price change has been recorded for this product.</p>';
+    detail += '<p class="ph-none">No price change recorded.</p>';
   }
+  detail += '<p class="ph-tracked">Tracked since ' + fmtDate(firstPriced) +
+    " \u00b7 " + pricedStores.length +
+    (pricedStores.length === 1 ? " store read" : " stores read") + "</p>";
   /* Every read in the record, latest first, behind the expand control. */
   var checks = p.reads.map(function(r, idx){
     return { retailer:r.retailer, priceCad:r.priceCad, readDate:r.readDate, idx:idx };

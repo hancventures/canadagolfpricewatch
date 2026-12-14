@@ -497,9 +497,17 @@
     .ph-v{text-align:left}
   }
   .ph-none{margin:12px 0 0;font-family:var(--sans);font-size:14px;line-height:1.65}
-  .ph-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 0;list-style:none;padding:0;font-family:var(--sans);font-size:13px}
-  .ph-legend li{display:flex;align-items:center;gap:8px}
-  .ph-swatch{width:18px;height:4px;flex:none}
+  /* History detail winner A (Dec 14, 2026): changes table only,
+     date and store left, exact from to figures right, rise red,
+     fall green, tracked line under. No legend, no second chart. */
+  .ph-changes .ph-v{font-weight:700;white-space:nowrap}
+  .ph-changes .ph-up{color:#C8102E}
+  .ph-changes .ph-down{color:var(--green)}
+  .ph-tracked{margin:12px 0 0;font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--dim)}
+  @media(max-width:767px){
+    .ph-changes li{flex-direction:row;align-items:baseline}
+    .ph-changes .ph-v{text-align:right}
+  }
   /* Lowest listed history graph (Dec 14, 2026): visible without
      a tap, full width, 64px tall. Start left, Low centred on its
      date, Now right in green. */
@@ -512,9 +520,6 @@
   .ph-spark-ends span:last-child{text-align:right}
   .ph-spark-low{position:absolute;transform:translateX(-50%);color:#C8102E;font-weight:700;white-space:nowrap}
   .ph-spark-now{color:var(--green);font-weight:700;white-space:nowrap}
-  .ph-chart{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--border);background:#fff}
-  .ph-chart text{font-family:var(--sans);font-size:11px;fill:var(--dim)}
-  .ph-chart .ph-chart-big{font-size:14px;fill:var(--text)}
   .ph-toggle{
     margin-top:20px;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;
     border:1px solid var(--green);color:var(--green);

@@ -258,6 +258,10 @@ const CHECKED_CLASSES = [
      date, endpoint is now at latest priced read, never the
      cumulative recorded low form. */
   "history graph current endpoint",
+  /* History detail winner A (Dec 14, 2026): changes table only
+     in the fold, one graph on the page, no per store chart or
+     legend, rows and tracked line recomputed from the record. */
+  "history detail duplicate chart",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -924,6 +928,111 @@ function historyEndpointFaults(exp, headlinePriceCad, rendered) {
     out.push("heading " + rendered.heading +
       " differs from latest priced read " +
       fmtDateLint(exp.last.readDate));
+  return out;
+}
+/* History detail winner A (Dec 14, 2026): pure recomputation
+   shared by product pages and synthetic proofs. Changes are a
+   store price moving from that store previous priced read,
+   newest first, exact to the cent. Tracked since is the first
+   priced read, stores read the distinct priced stores. */
+function historyDetailExpected(reads) {
+  const priced = (reads || [])
+    .map((r, idx) => ({ r, idx }))
+    .filter(x => x.r.priceCad != null);
+  if (!priced.length) return null;
+  const byStore = {};
+  priced.forEach(({ r, idx }) => {
+    (byStore[r.retailer] = byStore[r.retailer] || [])
+      .push({ priceCad: r.priceCad, readDate: r.readDate, idx });
+  });
+  const changes = [];
+  Object.keys(byStore).forEach(name => {
+    const storeReads = byStore[name].sort((a, b) =>
+      a.readDate === b.readDate ? a.idx - b.idx
+        : (a.readDate < b.readDate ? -1 : 1));
+    for (let i = 1; i < storeReads.length; i++)
+      if (cents(storeReads[i].priceCad) !==
+          cents(storeReads[i - 1].priceCad))
+        changes.push({ retailer: name,
+          readDate: storeReads[i].readDate, idx: storeReads[i].idx,
+          from: storeReads[i - 1].priceCad, to: storeReads[i].priceCad });
+  });
+  changes.sort((a, b) => a.readDate === b.readDate
+    ? b.idx - a.idx : (a.readDate < b.readDate ? 1 : -1));
+  const dates = priced.map(x => x.r.readDate).sort();
+  const first = dates[0], latest = dates[dates.length - 1];
+  const stores = Object.keys(byStore).length;
+  const rows = changes.map(c => {
+    const fell = cents(c.to) < cents(c.from);
+    const when = c.readDate.slice(0, 4) === latest.slice(0, 4)
+      ? fmtDateLint(c.readDate).replace(/, \d{4}$/, "")
+      : fmtDateLint(c.readDate);
+    return {
+      text: when + " \u00b7 " + c.retailer + " " +
+        moneyLint(c.from) + " \u2192 " + moneyLint(c.to),
+      dir: fell ? "ph-down" : "ph-up",
+      aria: c.retailer + ", " + fmtDateLint(c.readDate) +
+        ", price " + (fell ? "fell" : "rose") + " from " +
+        moneyLint(c.from) + " to " + moneyLint(c.to) + "."
+    };
+  });
+  return { rows, zero: changes.length === 0,
+    tracked: "Tracked since " + fmtDateLint(first) + " \u00b7 " +
+      stores + (stores === 1 ? " store read" : " stores read"),
+    checksCount: (reads || []).length };
+}
+function historyDetailFaults(exp, rendered) {
+  const out = [];
+  if (!exp) {
+    if (rendered.detailPresent)
+      out.push("history detail stands with no priced read");
+    return out;
+  }
+  if (!rendered.detailPresent) {
+    out.push("history detail missing with priced reads");
+    return out;
+  }
+  if (rendered.chartCount)
+    out.push(rendered.chartCount +
+      " per store charts in detail, expected none");
+  if (rendered.legendCount)
+    out.push(rendered.legendCount +
+      " history legends in detail, expected none");
+  if (rendered.recordedHead)
+    out.push("Recorded prices heading stands in detail");
+  if (rendered.graphCount > 1)
+    out.push(rendered.graphCount +
+      " graphs in price history, expected at most 1");
+  const expTexts = exp.rows.map(r => r.text);
+  if (JSON.stringify(rendered.rows || []) !==
+      JSON.stringify(expTexts))
+    out.push("change rows " + (rendered.rows || []).join(" | ") +
+      " expected " + expTexts.join(" | "));
+  const expDirs = exp.rows.map(r => r.dir);
+  if (JSON.stringify(rendered.dirs || []) !==
+      JSON.stringify(expDirs))
+    out.push("change row directions " +
+      (rendered.dirs || []).join(",") + " expected " +
+      expDirs.join(","));
+  const expArias = exp.rows.map(r => r.aria);
+  if (JSON.stringify(rendered.arias || []) !==
+      JSON.stringify(expArias))
+    out.push("change row aria labels differ from the record");
+  if (exp.zero && rendered.zeroLine !== "No price change recorded.")
+    out.push("zero change line " + (rendered.zeroLine || "missing") +
+      " expected No price change recorded.");
+  if (!exp.zero && rendered.zeroLine)
+    out.push("zero change line stands beside change rows: " +
+      rendered.zeroLine);
+  if (rendered.tracked !== exp.tracked)
+    out.push("tracked line " + (rendered.tracked || "missing") +
+      " expected " + exp.tracked);
+  if (rendered.checksCount !== exp.checksCount)
+    out.push("all checks holds " + rendered.checksCount +
+      " rows, record holds " + exp.checksCount);
+  if (rendered.foldLabel !== "See price history detail")
+    out.push("history fold label " +
+      (rendered.foldLabel || "missing"));
   return out;
 }
 /* Builder CSS forms (Dec 12, 2026): pure recomputations shared
@@ -2284,6 +2393,69 @@ function selfTest() {
         return historyEndpointFaults(e, 85, { sparkCount: 1,
           ends: e.ends, aria: e.label,
           heading: e.summary }).length === 1; })()],
+    ["history detail changes table exact passes",
+      (() => { const reads = [
+          { retailer: "Adidas Canada", priceCad: 105, readDate: "2026-11-23" },
+          { retailer: "Golf Town", priceCad: 75, readDate: "2026-12-02" },
+          { retailer: "Golf Town", priceCad: 105, readDate: "2026-12-03" },
+          { retailer: "Just Golf Stuff", priceCad: 89.99, readDate: "2026-12-02" },
+          { retailer: "Golf Vault", priceCad: 89.95, readDate: "2026-12-10" },
+          { retailer: "Golf Vault", priceCad: 89.95, readDate: "2026-12-14" }];
+        const e = historyDetailExpected(reads);
+        return e.rows.length === 1 &&
+          e.rows[0].text === "Dec 3 \u00b7 Golf Town $75.00 \u2192 $105.00" &&
+          e.rows[0].dir === "ph-up" &&
+          e.tracked === "Tracked since Nov 23, 2026 \u00b7 4 stores read" &&
+          historyDetailFaults(e, { detailPresent: true,
+            chartCount: 0, legendCount: 0, recordedHead: false,
+            graphCount: 1, rows: e.rows.map(r => r.text),
+            dirs: e.rows.map(r => r.dir),
+            arias: e.rows.map(r => r.aria), zeroLine: "",
+            tracked: e.tracked, checksCount: reads.length,
+            foldLabel: "See price history detail" }).length === 0; })()],
+    ["history detail duplicate chart and legend fault",
+      (() => { const e = historyDetailExpected([
+          { retailer: "A", priceCad: 100, readDate: "2026-12-01" },
+          { retailer: "A", priceCad: 90, readDate: "2026-12-12" }]);
+        const faults = historyDetailFaults(e, { detailPresent: true,
+          chartCount: 1, legendCount: 1, recordedHead: true,
+          graphCount: 2, rows: e.rows.map(r => r.text),
+          dirs: e.rows.map(r => r.dir),
+          arias: e.rows.map(r => r.aria), zeroLine: "",
+          tracked: e.tracked, checksCount: 2,
+          foldLabel: "See price history detail" });
+        return faults.length === 4 &&
+          e.rows[0].dir === "ph-down"; })()],
+    ["history detail zero change line exact",
+      (() => { const e = historyDetailExpected([
+          { retailer: "A", priceCad: 100, readDate: "2026-12-01" },
+          { retailer: "A", priceCad: 100, readDate: "2026-12-12" }]);
+        return e.zero && e.tracked ===
+          "Tracked since Dec 1, 2026 \u00b7 1 store read" &&
+          historyDetailFaults(e, { detailPresent: true,
+            chartCount: 0, legendCount: 0, recordedHead: false,
+            graphCount: 0, rows: [], dirs: [], arias: [],
+            zeroLine: "No price change recorded.",
+            tracked: e.tracked, checksCount: 2,
+            foldLabel: "See price history detail" }).length === 0 &&
+          historyDetailFaults(e, { detailPresent: true,
+            chartCount: 0, legendCount: 0, recordedHead: false,
+            graphCount: 0, rows: [], dirs: [], arias: [],
+            zeroLine: "", tracked: e.tracked, checksCount: 2,
+            foldLabel: "See price history detail" }).length === 1; })()],
+    ["history detail wrong row figures fault",
+      (() => { const e = historyDetailExpected([
+          { retailer: "A", priceCad: 100, readDate: "2025-12-01" },
+          { retailer: "A", priceCad: 90, readDate: "2026-01-12" }]);
+        return e.rows[0].text ===
+          "Jan 12 \u00b7 A $100.00 \u2192 $90.00" &&
+          historyDetailFaults(e, { detailPresent: true,
+            chartCount: 0, legendCount: 0, recordedHead: false,
+            graphCount: 1,
+            rows: ["Jan 12 \u00b7 A $100.00 \u2192 $95.00"],
+            dirs: ["ph-down"], arias: e.rows.map(r => r.aria),
+            zeroLine: "", tracked: e.tracked, checksCount: 2,
+            foldLabel: "See price history detail" }).length === 1; })()],
     ["percent chip stated was arithmetic",
       savingsChipExpected({ isDrop: true, featuredSaving: 400,
         statedWas: 1999.99, featuredPrice: 1599.99 }) === 20 &&
@@ -4565,6 +4737,46 @@ async function main() {
         historyEndpointFaults(sparkExp, p.headlinePriceCad,
           { sparkCount: sparks.length }).forEach(msg =>
           fault("history graph current endpoint", sku, msg));
+      }
+      /* History detail winner A: changes table only, one graph,
+         rows, zero line, tracked line and all checks exact. */
+      {
+        const histSec = root.querySelector(
+          'section[aria-label="Price history"]');
+        const scope = histSec || root;
+        const changeLis = Array.from(
+          scope.querySelectorAll(".ph-changes li"));
+        const foldLabels = Array.from(
+          scope.querySelectorAll("details.fold > summary"))
+          .map(x => norm(textOf(x)));
+        historyDetailFaults(
+          historyDetailExpected(p.reads || []), {
+            detailPresent: !!histSec,
+            chartCount: scope.querySelectorAll(".ph-chart").length,
+            legendCount: scope.querySelectorAll(".ph-legend").length,
+            recordedHead: Array.from(
+              scope.querySelectorAll("h3.history-head"))
+              .some(h => norm(textOf(h)) === "Recorded prices"),
+            graphCount: scope.querySelectorAll("svg").length,
+            rows: changeLis.map(li => norm(textOf(li))),
+            dirs: changeLis.map(li => {
+              const v = li.querySelector(".ph-v");
+              return v && v.classList.contains("ph-down")
+                ? "ph-down"
+                : v && v.classList.contains("ph-up")
+                  ? "ph-up" : "none";
+            }),
+            arias: changeLis.map(li =>
+              norm(li.getAttribute("aria-label"))),
+            zeroLine: norm(textOf(scope.querySelector(".ph-none"))),
+            tracked: norm(textOf(
+              scope.querySelector(".ph-tracked"))),
+            checksCount:
+              scope.querySelectorAll(".ph-checks li").length,
+            foldLabel: foldLabels.find(t =>
+              /price history detail/i.test(t)) || ""
+          }).forEach(msg =>
+            fault("history detail duplicate chart", sku, msg));
       }
     }
 
