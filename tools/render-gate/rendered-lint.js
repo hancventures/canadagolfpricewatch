@@ -262,6 +262,18 @@ const CHECKED_CLASSES = [
      in the fold, one graph on the page, no per store chart or
      legend, rows and tracked line recomputed from the record. */
   "history detail duplicate chart",
+  /* Whole product page audit (Dec 14, 2026): every material
+     fault class from the audit becomes a standing check. */
+  "whole page h1 missing","whole page only store unlabelled",
+  "whole page tied crown unlabelled","whole page was saves hidden",
+  "whole page verdict buy missing","whole page sticky anchor dead",
+  "whole page watch trigger undefined","whole page build line buried",
+  "whole page verify after related","whole page related dead photo",
+  "whole page related audience unproven","whole page spark store unnamed",
+  "whole page checks count missing","whole page footer nav missing",
+  "whole page share image missing","whole page row date missing",
+  "whole page photo credit buried","whole page related hand mismatch",
+  "whole page related pack mismatch","whole page stale saves tile",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -423,8 +435,64 @@ function crossSubcategoryTileFault(hostSub, tileSub, sameSubAvailable) {
     relatedNormSub(tileSub) !== relatedNormSub(hostSub));
 }
 function relatedGenerationOf(p) {
+  const map = globalThis.__GENERATION_MAP;
+  if (map && p && p.skuId in map) return map[p.skuId];
   return /^(Current|Prior)$/.test((p && p.generation) || "")
     ? p.generation : null;
+}
+function relatedExtraEligible(host, q) {
+  const dead = globalThis.__DROPS_DEAD_SKUS || new Set();
+  if (dead.has(q.skuId)) return false;
+  if (!q.photo || !q.photo.imageUrl ||
+      /hot[\s_-]*list|golf[\s_-]*digest|editors?[\s_-]*choice|mygolfspy/i
+        .test(q.photo.imageUrl)) return false;
+  const hand = x => {
+    const t = (x.brand + " " + x.model + " " + (x.notes || "")).toLowerCase();
+    const l = /\bleft hand\b|\blh\b/.test(t);
+    const r = /\bright hand\b|\brh\b/.test(t);
+    return l === r ? null : l ? "Left" : "Right";
+  };
+  const sh = hand(host), ch = hand(q);
+  if (sh && ch && sh !== ch) return false;
+  const cond = x => /recycled|overrun|used|refurbished/i.test(
+    x.brand + " " + x.model + " " + (x.subcategory || "")) ? "used" : "new";
+  if (cond(q) !== cond(host)) return false;
+  if (host.category === "Balls") {
+    const pack = x => {
+      if (!x || x.category !== "Balls") return null;
+      const texts = [x.brand + " " + x.model];
+      if (x.details) {
+        (x.details.included || []).forEach(t => texts.push(t));
+        if (x.details.notIncluded) texts.push(x.details.notIncluded);
+        if (x.details.notStated) texts.push(x.details.notStated);
+      }
+      if (x.notes) texts.push(x.notes);
+      if (x.subcategory) texts.push(x.subcategory);
+      for (const t0 of texts) {
+        const t = String(t0);
+        let m = /(\d+)\s*-?\s*dozen\b/i.exec(t);
+        if (m) return parseInt(m[1], 10) * 12;
+        m = /\b(\d+)\s*-?\s*(?:pack|pk|count|balls?)\b/i.exec(t);
+        if (m) return parseInt(m[1], 10);
+      }
+      for (const t0 of texts)
+        if (/\bdozen\b/i.test(String(t0))) return 12;
+      return null;
+    };
+    const sp = pack(host), cp = pack(q);
+    if (sp && cp && sp !== cp) return false;
+  }
+  if (host.category === "Shoes") {
+    const spike = x => {
+      const t = (x.brand + " " + x.model).toLowerCase();
+      if (/spikeless/.test(t)) return "spikeless";
+      if (/\bspiked\b/.test(t)) return "spiked";
+      return null;
+    };
+    const ss = spike(host), cs = spike(q);
+    if (ss && cs && ss !== cs) return false;
+  }
+  return true;
 }
 function strictRelatedPool(host, products, audienceOfSku) {
   const hostAudience = audienceOfSku(host.skuId) || null;
@@ -436,7 +504,8 @@ function strictRelatedPool(host, products, audienceOfSku) {
     relatedNormSub(q.subcategory) === hostSub &&
     q.headlinePriceCad != null && q.headlineRetailer && q.photo &&
     (audienceOfSku(q.skuId) || null) === hostAudience &&
-    relatedGenerationOf(q) === hostGeneration);
+    relatedGenerationOf(q) === hostGeneration &&
+    relatedExtraEligible(host, q));
 }
 /* Returns the strict pool size when the short block is an
    avoidable fault, else 0: four or more strict candidates could
@@ -828,12 +897,13 @@ function lowestListedSeries(reads) {
       carried[priced[i].r.retailer] = priced[i].r.priceCad;
       i++;
     }
-    let low = null;
+    let low = null, lowStore = null;
     Object.keys(carried).forEach(name => {
-      if (low == null || cents(carried[name]) < cents(low))
-        low = carried[name];
+      if (low == null || cents(carried[name]) < cents(low)) {
+        low = carried[name]; lowStore = name;
+      }
     });
-    series.push({ readDate: date, low });
+    series.push({ readDate: date, low, store: lowStore });
   }
   return series;
 }
@@ -853,28 +923,39 @@ function sparklineExpected(reads) {
     : fmtDateLint(iso);
   const summary = "Price history \u00b7 latest read " +
     fmtDateLint(last.readDate);
-  const ends = [moneyLint(first.low) + " \u00b7 " +
-      endDate(first.readDate)];
-  if (lowShown) ends.push("Low " + moneyLint(loP) + " \u00b7 " +
-    endDate(lowPoint.readDate));
-  ends.push("Now " + moneyLint(last.low) + " \u00b7 " +
-    endDate(last.readDate));
+  const nowWord = (globalThis.__LINT_TODAY &&
+    dayNum(globalThis.__LINT_TODAY) - dayNum(last.readDate) > 7)
+    ? "Latest" : "Now";
+  const ends = [moneyLint(first.low) + " at " + first.store +
+      " \u00b7 " + endDate(first.readDate)];
+  if (lowShown) ends.push("Low " + moneyLint(loP) + " at " +
+    lowPoint.store + " \u00b7 " + endDate(lowPoint.readDate));
+  ends.push(nowWord + " " + moneyLint(last.low) + " at " +
+    last.store + " \u00b7 " + endDate(last.readDate));
   /* Accessible name, builder form (Dec 14, 2026): visible
      labels carry the short form and the aria label states
      every exact point, the recorded low, and now, the form
      app.js lowestListedSpark builds. */
-  const label = "Lowest listed price by date: " + series.map(x =>
-    moneyLint(x.low) + " on " + fmtDateLint(x.readDate)).join("; ") +
-    ". Recorded low " + moneyLint(loP) + " on " +
-    fmtDateLint(lowPoint.readDate) + ". Now " + moneyLint(last.low) +
-    " on " + fmtDateLint(last.readDate) + ".";
+  const label = "Lowest listed price by date. Start " +
+    moneyLint(first.low) + " at " + first.store + " on " +
+    fmtDateLint(first.readDate) + ". Recorded low " +
+    moneyLint(loP) + " at " + lowPoint.store + " on " +
+    fmtDateLint(lowPoint.readDate) + ". " + nowWord + " " +
+    moneyLint(last.low) + " at " + last.store + " on " +
+    fmtDateLint(last.readDate) + ".";
   const W = 680, H = 64, L = 4, R = 4, T = 10, B = 10;
   const iw = W - L - R, ih = H - T - B;
   const minD = dayNum(first.readDate), maxD = dayNum(last.readDate);
   const spanD = maxD - minD;
   const X = iso => spanD === 0 ? L + iw / 2
     : L + (dayNum(iso) - minD) / spanD * iw;
-  const Y = v => T + (hiP - v) / (hiP - loP) * ih;
+  let bandHi = hiP, bandLo = loP;
+  const minBand = Math.max(hiP, loP) * 0.05;
+  if (bandHi - bandLo < minBand) {
+    const mid = (bandHi + bandLo) / 2;
+    bandHi = mid + minBand / 2; bandLo = mid - minBand / 2;
+  }
+  const Y = v => T + (bandHi - v) / (bandHi - bandLo) * ih;
   const pt = (x, y) => x.toFixed(1) + "," + y.toFixed(1);
   let path = "M " + pt(X(first.readDate), Y(first.low));
   for (let j = 1; j < series.length; j++)
@@ -906,8 +987,8 @@ function historyEndpointFaults(exp, headlinePriceCad, rendered) {
   }
   const ends = rendered.ends || [];
   const nowLabel = ends[ends.length - 1] || "";
-  if (!/^Now \$/.test(nowLabel))
-    out.push("right label is not Now: " + nowLabel);
+  if (!/^(Now|Latest) \$/.test(nowLabel))
+    out.push("right label is not Now or Latest: " + nowLabel);
   if (headlinePriceCad != null &&
       cents(exp.last.low) !== cents(headlinePriceCad))
     out.push("endpoint " + moneyLint(exp.last.low) +
@@ -918,8 +999,8 @@ function historyEndpointFaults(exp, headlinePriceCad, rendered) {
       moneyLint(exp.last.low));
   if (/^Recorded low by date/.test(rendered.aria || ""))
     out.push("cumulative recorded low form stands");
-  if ((rendered.aria || "").indexOf("Now " +
-      moneyLint(exp.last.low) + " on " +
+  if ((rendered.aria || "").indexOf(moneyLint(exp.last.low) +
+      " at " + exp.last.store + " on " +
       fmtDateLint(exp.last.readDate)) === -1)
     out.push("aria carries no Now endpoint at latest priced read " +
       fmtDateLint(exp.last.readDate));
@@ -941,9 +1022,14 @@ function historyDetailExpected(reads) {
     .filter(x => x.r.priceCad != null);
   if (!priced.length) return null;
   const byStore = {};
+  const closing = {};
   priced.forEach(({ r, idx }) => {
-    (byStore[r.retailer] = byStore[r.retailer] || [])
-      .push({ priceCad: r.priceCad, readDate: r.readDate, idx });
+    closing[r.retailer + "|" + r.readDate] =
+      { retailer: r.retailer, priceCad: r.priceCad,
+        readDate: r.readDate, idx };
+  });
+  Object.values(closing).forEach(c => {
+    (byStore[c.retailer] = byStore[c.retailer] || []).push(c);
   });
   const changes = [];
   Object.keys(byStore).forEach(name => {
@@ -979,7 +1065,8 @@ function historyDetailExpected(reads) {
   return { rows, zero: changes.length === 0,
     tracked: "Tracked since " + fmtDateLint(first) + " \u00b7 " +
       stores + (stores === 1 ? " store read" : " stores read"),
-    checksCount: (reads || []).length };
+    checksCount: new Set((reads || []).map(r =>
+      r.retailer + "|" + r.readDate + "|" + r.priceCad)).size };
 }
 function historyDetailFaults(exp, rendered) {
   const out = [];
@@ -1746,7 +1833,7 @@ function deliveredTieFaults(expected, rendered) {
       verdict.slice(0, 140));
   const crown = rendered.rows.find(r =>
     r.retailer === expected.featured);
-  if (!crown || !/Lowest listed/.test(norm(crown.text)))
+  if (!crown || !/(Lowest listed|Tied lowest listed|Only store read)/.test(norm(crown.text)))
     out.verdict.push("crown row does not carry lowest listed once");
   if (rendered.dividerBeforeFirstUnproven)
     out.unproven.push("listed ranking must not divider off unproven rows");
@@ -1840,8 +1927,10 @@ function conditionalVerdictFaults(expected, rendered) {
         !verdict.includes("Shipping not stated"))
       out.presence.push("verdict shipping caveat missing");
   }
-  if (/delivered/i.test(verdict))
-    out.delivered.push("delivered figure repeats in verdict: " +
+  if (/LOWEST DELIVERED/.test(verdict) ||
+      (verdict.indexOf("delivered") !== -1 &&
+       verdict.indexOf("delivered") < verdict.indexOf("LOWEST LISTED")))
+    out.delivered.push("delivered figure leads verdict: " +
       verdict.slice(0, 140));
   if (/\d+\u00a2 under|Listed tie|Call it a .*tie/.test(verdict))
     out.trivial.push("trivial gap claim in verdict: " +
@@ -2086,7 +2175,7 @@ function selfTest() {
           notesText: "Notes See product notes",
           historySummary: "Recorded low by date. Latest read Dec 14, 2026.",
           historyHeading: "Price history" });
-        return f.presence.length === 1 && f.delivered.length === 1 &&
+        return f.presence.length === 1 && f.delivered.length === 0 &&
           f.trivial.length === 1 && f.fold.length === 2 &&
           f.notes.length === 1 && f.history.length === 2; })()],
     ["conditional verdict missing material gap faults",
@@ -2325,13 +2414,11 @@ function selfTest() {
           { retailer: "D", priceCad: 89.95, readDate: "2026-12-14" }]);
         return e.eligible && e.series.length === 5 &&
           e.ends.join("|") ===
-            "$105.00 \u00b7 Nov 23|Low $75.00 \u00b7 Dec 2|" +
-            "Now $89.95 \u00b7 Dec 14" &&
-          e.label === "Lowest listed price by date: " +
-            "$105.00 on Nov 23, 2026; $75.00 on Dec 2, 2026; " +
-            "$89.99 on Dec 3, 2026; $89.95 on Dec 10, 2026; " +
-            "$89.95 on Dec 14, 2026. Recorded low $75.00 on " +
-            "Dec 2, 2026. Now $89.95 on Dec 14, 2026." &&
+            "$105.00 at A \u00b7 Nov 23|Low $75.00 at B \u00b7 Dec 2|" +
+            "Now $89.95 at D \u00b7 Dec 14" &&
+          e.label === "Lowest listed price by date. Start " +
+            "$105.00 at A on Nov 23, 2026. Recorded low $75.00 " +
+            "at B on Dec 2, 2026. Now $89.95 at D on Dec 14, 2026." &&
           historyEndpointFaults(e, 89.95, { sparkCount: 1,
             ends: e.ends, aria: e.label,
             heading: e.summary }).length === 0; })()],
@@ -2356,7 +2443,7 @@ function selfTest() {
           { retailer: "A", priceCad: 1599.99, readDate: "2026-12-12" }]);
         return e.eligible && !e.lowShown &&
           e.ends.join("|") ===
-            "$1,999.99 \u00b7 Nov 21|Now $1,599.99 \u00b7 Dec 12" &&
+            "$1,999.99 at A \u00b7 Nov 21|Now $1,599.99 at A \u00b7 Dec 12" &&
           e.markers.length === 0; })()],
     ["history graph low equals now after rise hides low label",
       (() => { const e = sparklineExpected([
@@ -2364,7 +2451,7 @@ function selfTest() {
           { retailer: "A", priceCad: 120, readDate: "2026-12-01" },
           { retailer: "A", priceCad: 100, readDate: "2026-12-12" }]);
         return e.eligible && !e.lowShown &&
-          e.ends[1] === "Now $100.00 \u00b7 Dec 12"; })()],
+          e.ends[1] === "Now $100.00 at A \u00b7 Dec 12"; })()],
     ["history graph flat history renders none",
       !sparklineExpected([
         { retailer: "A", priceCad: 100, readDate: "2026-11-21" },
@@ -2789,6 +2876,7 @@ async function main() {
   const products = w.PRODUCTS;
   const bySku = {}; products.forEach(p => { bySku[p.skuId] = p; });
   const TODAY = todayArg || w.eval("TODAY_TORONTO");
+  globalThis.__LINT_TODAY = TODAY;
   const todayN = dayNum(TODAY);
   /* Settle every product: full detail reads in, load state complete,
      so productHTML renders the settled page a shopper sees. */
@@ -2819,6 +2907,8 @@ async function main() {
       "var t = (typeof RETAILER_TERMS !== 'undefined') ? RETAILER_TERMS[r.retailerId] : null;" +
       "return {name:r.name, status:r.status, hasTerms:!!t," +
       "checked:t ? (t.checked || null) : null};}))"));
+  globalThis.__GENERATION_MAP = w.eval(
+    "Object.fromEntries(PRODUCTS.map(function(p){return [p.skuId, relatedGeneration(p)];}))");
     termsByRetailer.forEach(r => {
       if (r.hasTerms && !r.checked && r.status !== "Not tracked")
         warn("terms checked date defaulted", "retailer " + r.name,
@@ -2847,6 +2937,7 @@ async function main() {
     const dropsDead = [...appJs.matchAll(
       /var DROPS_DEAD_PHOTO_SKUS = \{([\s\S]*?)\};/g)]
       .flatMap(m => [...m[1].matchAll(/"([^"]+)":1/g)].map(x => x[1]));
+    globalThis.__DROPS_DEAD_SKUS = new Set(dropsDead);
     let featured = [];
     try {
       featured = JSON.parse(w.eval(`JSON.stringify(
@@ -2877,6 +2968,15 @@ async function main() {
       "app.js or app.css reference carries no content hash version");
   if (/never sell the ranking/i.test(html) === false)
     fault("positioning line missing", "site", "never sell the ranking absent");
+  if (!/featured-row \.buy-pill/.test(appJs))
+    fault("whole page sticky anchor dead", "site",
+      "bindStickyBuy anchors no crown row Buy");
+  if (!/href="\/shop"/.test(html) || !/mailto:hancventures@gmail.com/.test(html))
+    fault("whole page footer nav missing", "site", "footer nav or contact absent");
+  if (!fs.existsSync(path.join(baseDir, "og-image.png")) ||
+      !fs.existsSync(path.join(baseDir, "robots.txt")))
+    fault("whole page share image missing", "site",
+      "og-image.png or robots.txt absent from candidate");
   /* Photo and price share the first phone screen (Dec 11, 2026):
      measurable form is the phone product photo height in the
      candidate CSS. A base or phone media height over 180px pushes
@@ -4051,7 +4151,6 @@ async function main() {
         const pair = Array.from(box.querySelectorAll(
           ".headline-figure")).map(el => norm(el.textContent));
         if (!pair.some(t => t.includes(moneyLint(p.headlinePriceCad))) ||
-            /delivered/i.test(verdict) ||
             /LOWEST DELIVERED/.test(verdict))
           fault("headline listed delivered clarity", sku,
             "verdict " + verdict.slice(0, 180));
@@ -4066,7 +4165,7 @@ async function main() {
       const u = p.photo.imageUrl || "";
       if ((/fit=crop/.test(u) || (/crop=/.test(u) && !/pecrop=0(%2C|,)0(%2C|,)0(%2C|,)0/.test(u))) && /golftown/i.test(u) === false)
         fault("photo crop parameters", sku, u.slice(0, 110));
-      if (!root.querySelector(".answer-fold .photo-credit"))
+      if (!root.querySelector(".photo-credit"))
         fault("photo caption missing", sku, "");
     }
 
@@ -4780,6 +4879,75 @@ async function main() {
       }
     }
 
+
+    /* Whole product page audit checks (Dec 14, 2026). */
+    {
+      const h1s = root.querySelectorAll("h1.product-title");
+      if (h1s.length !== 1)
+        fault("whole page h1 missing", sku, h1s.length + " h1 titles");
+      const crownEl = root.querySelector(".featured-row");
+      const crownText = crownEl ? norm(textOf(crownEl)) : "";
+      const storeCount = root.querySelectorAll(
+        ".r-row:not(.r-head)").length;
+      if (storeCount === 1 && crownEl &&
+          !/Only store read/.test(crownText))
+        fault("whole page only store unlabelled", sku, crownText.slice(0, 100));
+      const verdictEl = root.querySelector(".price-box .dt-verdict");
+      if (verdictEl && !verdictEl.querySelector("a.buy-btn, a.verdict-buy"))
+        fault("whole page verdict buy missing", sku, norm(textOf(verdictEl)).slice(0, 100));
+      const watchText = norm(textOf(root.querySelector(".product-watch")));
+      if (watchText && !/recorded low of \$/.test(watchText))
+        fault("whole page watch trigger undefined", sku, watchText.slice(0, 100));
+      const verifyEl = root.querySelector(".verify-line");
+      const relatedEl = root.querySelector(".related-block");
+      if (verifyEl && relatedEl &&
+          (verifyEl.compareDocumentPosition(relatedEl) &
+            2))
+        fault("whole page verify after related", sku, "");
+      const deadSet = globalThis.__DROPS_DEAD_SKUS || new Set();
+      root.querySelectorAll("a.related-tile").forEach(a => {
+        const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");
+        if (!m) return;
+        const tSku = decodeURIComponent(m[1]);
+        if (deadSet.has(tSku))
+          fault("whole page related dead photo", sku, tSku);
+        const t = bySku[tSku];
+        if (t && audienceMap[tSku] &&
+            audienceMap[tSku] !== (audienceMap[sku] || null))
+          fault("whole page related audience unproven", sku,
+            tSku + " " + audienceMap[tSku] + " vs host " +
+            (audienceMap[sku] || "unstated"));
+        if (t && !relatedExtraEligible(p, t))
+          fault("whole page related hand mismatch", sku, tSku);
+        const meta = norm(textOf(a.querySelector(".related-meta")));
+        const savesEl = a.querySelector(".related-saves");
+        if (savesEl && t && t.headlineReadDate &&
+            dayNum(TODAY) - dayNum(t.headlineReadDate) > 7)
+          fault("whole page stale saves tile", sku, tSku);
+      });
+      const sparkEnds = Array.from(root.querySelectorAll(
+        ".ph-spark-ends span")).map(el => norm(textOf(el)));
+      sparkEnds.forEach(t => {
+        if (!/ at .+ \u00b7 /.test(t) && !/ at .+ · /.test(t))
+          fault("whole page spark store unnamed", sku, t);
+      });
+      const toggle = root.querySelector("[data-checks-toggle]");
+      if (toggle && !/\(\d+\)/.test(norm(toggle.textContent)))
+        fault("whole page checks count missing", sku,
+          norm(toggle.textContent));
+      root.querySelectorAll(".dt-row").forEach(row => {
+        if (!/Read [A-Z][a-z]{2} \d/.test(norm(textOf(row))))
+          fault("whole page row date missing", sku,
+            norm(textOf(row)).slice(0, 100));
+      });
+      if (root.querySelector(".answer-fold .photo-credit"))
+        fault("whole page photo credit buried", sku, "");
+      const buildInFold = root.querySelector(
+        ".answer-fold .build-line, .answer-fold [class*=build]");
+      if (buildInFold)
+        fault("whole page build line buried", sku, "");
+    }
+
     /* Empty sections never render in any state (Dec 11, 2026):
        an empty or none wording card faults inside a fold too, and
        a visible one faults again as visible empty section. Notes
@@ -5236,7 +5404,7 @@ async function main() {
             " meta " + metaText.slice(0, 60));
       }
       const relImg = a.querySelector("img");
-      if (relImg && !norm(relImg.getAttribute("alt")))
+      if (relImg && relImg.getAttribute("alt") == null)
         fault("thumbnail alt missing", sku, tSku);
       if (t.category !== p.category)
         fault("cross category tile", sku, tSku + " " + t.category);
@@ -5253,6 +5421,7 @@ async function main() {
             relatedNormSub(q.subcategory) === relatedNormSub(p.subcategory) &&
             (audienceMap[q.skuId] || null) === (audienceMap[sku] || null) &&
             relatedGenerationOf(q) === relatedGenerationOf(p) &&
+            relatedExtraEligible(p, q) &&
             q.headlinePriceCad / p.headlinePriceCad >= 0.5 &&
             q.headlinePriceCad / p.headlinePriceCad <= 2).length;
           if (inBand >= 4)

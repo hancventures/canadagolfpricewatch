@@ -1354,3 +1354,17 @@
     .dt-verdict-slim .verdict-store{font-size:19px}
     .dt-verdict-slim .dt-verdict-side{font-size:14px}
   }
+
+/* Whole product page audit Dec 14, 2026 */
+.related-photo{height:185px}
+.related-photo--tall{height:236px}
+.buy-pill{min-height:44px;display:inline-flex;align-items:center}
+.back-link{min-height:44px;display:inline-flex;align-items:center}
+.verdict-buy{display:inline-block;margin-top:10px;padding:12px 18px;background:#C8102E;color:#FAF7EE;border-radius:999px;font-weight:700;text-decoration:none}
+.verdict-rival,.verdict-delivered,.verdict-perball{display:block;margin-top:6px}
+.product-return{margin:18px 0;font-family:var(--sans);font-size:14px}
+.watch-trigger{font-family:var(--sans);font-size:14px;margin:0 0 10px}
+.ph-flat{font-family:var(--sans);font-size:14px}
+.no-buy-line{font-family:var(--sans);font-size:13px;color:#5b5546}
+.photo-credit{margin-top:6px}
+@media(max-width:767px){.related-photo{height:185px}.related-photo--tall{height:224px}}

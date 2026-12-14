@@ -194,8 +194,67 @@ function relatedNormSub(x) {
   return s;
 }
 function relatedGenerationOf(p) {
+  const map = globalThis.__GATE_GENERATION_MAP;
+  if (map && p && p.skuId in map) return map[p.skuId];
   return /^(Current|Prior)$/.test((p && p.generation) || "")
     ? p.generation : null;
+}
+/* Whole page audit Dec 14 2026: related pool also excludes dead
+   photos, badge photos, exclusive hand mismatch, condition
+   mismatch, Balls pack mismatch, Shoes spike mismatch. */
+function relatedExtraEligible(host, q) {
+  const dead = globalThis.__GATE_DEAD_SKUS || new Set();
+  if (dead.has(q.skuId)) return false;
+  if (!q.photo || !q.photo.imageUrl ||
+      /hot[\s_-]*list|golf[\s_-]*digest|editors?[\s_-]*choice|mygolfspy/i
+        .test(q.photo.imageUrl)) return false;
+  const hand = x => {
+    const t = (x.brand + " " + x.model + " " + (x.notes || "")).toLowerCase();
+    const l = /\bleft hand\b|\blh\b/.test(t);
+    const r = /\bright hand\b|\brh\b/.test(t);
+    return l === r ? null : l ? "Left" : "Right";
+  };
+  const sh = hand(host), ch = hand(q);
+  if (sh && ch && sh !== ch) return false;
+  const cond = x => /recycled|overrun|used|refurbished/i.test(
+    x.brand + " " + x.model + " " + (x.subcategory || "")) ? "used" : "new";
+  if (cond(q) !== cond(host)) return false;
+  if (host.category === "Balls") {
+    const pack = x => {
+      if (!x || x.category !== "Balls") return null;
+      const texts = [x.brand + " " + x.model];
+      if (x.details) {
+        (x.details.included || []).forEach(t => texts.push(t));
+        if (x.details.notIncluded) texts.push(x.details.notIncluded);
+        if (x.details.notStated) texts.push(x.details.notStated);
+      }
+      if (x.notes) texts.push(x.notes);
+      if (x.subcategory) texts.push(x.subcategory);
+      for (const t0 of texts) {
+        const t = String(t0);
+        let m = /(\d+)\s*-?\s*dozen\b/i.exec(t);
+        if (m) return parseInt(m[1], 10) * 12;
+        m = /\b(\d+)\s*-?\s*(?:pack|pk|count|balls?)\b/i.exec(t);
+        if (m) return parseInt(m[1], 10);
+      }
+      for (const t0 of texts)
+        if (/\bdozen\b/i.test(String(t0))) return 12;
+      return null;
+    };
+    const sp = pack(host), cp = pack(q);
+    if (sp && cp && sp !== cp) return false;
+  }
+  if (host.category === "Shoes") {
+    const spike = x => {
+      const t = (x.brand + " " + x.model).toLowerCase();
+      if (/spikeless/.test(t)) return "spikeless";
+      if (/\bspiked\b/.test(t)) return "spiked";
+      return null;
+    };
+    const ss = spike(host), cs = spike(q);
+    if (ss && cs && ss !== cs) return false;
+  }
+  return true;
 }
 function strictRelatedPool(host, products, audienceOf) {
   const hostAudience = audienceOf(host) || null;
@@ -208,7 +267,8 @@ function strictRelatedPool(host, products, audienceOf) {
     relatedNormSub(q.subcategory) === hostSub &&
     q.headlinePriceCad != null && q.headlineRetailer && q.photo &&
     (audienceOf(q) || null) === hostAudience &&
-    relatedGenerationOf(q) === hostGeneration);
+    relatedGenerationOf(q) === hostGeneration &&
+    relatedExtraEligible(host, q));
 }
 /* Expected tile count from a strict pool: at most four, at
    most two same brand while other brands can fill the block,
@@ -239,9 +299,9 @@ function historySummaryOk(summaryText, ends, appText) {
       .test(appText || "")) return false;
   const list = (ends || []).map(t => String(t || "").trim());
   if (!list.length) return true;
-  const moneyDate = /^\$[\d,]+\.\d{2} \u00b7 [A-Z][a-z]{2} \d{1,2}(, \d{4})?$/;
+  const moneyDate = /^\$[\d,]+\.\d{2} at .+ \u00b7 [A-Z][a-z]{2} \d{1,2}(, \d{4})?$/;
   if (!moneyDate.test(list[0])) return false;
-  if (!new RegExp("^Now " + moneyDate.source.slice(1))
+  if (!new RegExp("^(Now|Latest) " + moneyDate.source.slice(1))
       .test(list[list.length - 1])) return false;
   if (list.length === 2) return true;
   if (list.length === 3)
@@ -310,12 +370,12 @@ function selfTest() {
       relatedShortFault(host, 3, sameOnly, aud) === 0],
     ["history graph start low now labels pass",
       historySummaryOk("",
-        ["$105.00 \u00b7 Nov 23", "Low $75.00 \u00b7 Dec 2",
-         "Now $89.95 \u00b7 Dec 14"],
+        ["$105.00 at A \u00b7 Nov 23", "Low $75.00 at B \u00b7 Dec 2",
+         "Now $89.95 at D \u00b7 Dec 14"],
         "Price history \u00b7 latest read Dec 14, 2026")],
     ["history graph start now labels pass",
       historySummaryOk("",
-        ["$2,199.99 \u00b7 Nov 20", "Now $1,649.99 \u00b7 Dec 12"],
+        ["$2,199.99 at A \u00b7 Nov 20", "Now $1,649.99 at A \u00b7 Dec 12"],
         "Price history \u00b7 latest read Dec 12, 2026")],
     ["history graph cumulative low labels fault",
       !historySummaryOk("",
@@ -652,7 +712,9 @@ async function main() {
       if (st === "loaded" || st === "failed") break;
     }
     await sleep(30);
-    const want = expectedReads[sku];
+    const want = new Set(fullReads[sku]
+      .filter(r => r.priceCad != null)
+      .map(r => r.retailer + "|" + r.readDate + "|" + r.priceCad)).size;
     const priced = expectedPriced[sku];
     const panel = doc.querySelector("[data-checks-panel]");
     const panelCount = panel ? panel.querySelectorAll("li").length : null;
@@ -752,7 +814,11 @@ async function main() {
       ? w.eval("Object.fromEntries(PRODUCTS.map(function(p){" +
           "return [p.skuId, relatedAudience(p)];}))")
       : {};
-    const audienceOf = q => audienceMap[q.skuId] || q.audience || null;
+    const audienceOf = q => audienceMap[q.skuId] || null;
+    globalThis.__GATE_GENERATION_MAP = w.eval(
+      "Object.fromEntries(PRODUCTS.map(function(p){return [p.skuId, relatedGeneration(p)];}))");
+    globalThis.__GATE_DEAD_SKUS = new Set(w.eval(
+      "Object.keys(DROPS_DEAD_PHOTO_SKUS || {})"));
     for (const p of sample) {
       if (p.lowestPriceCad == null) continue;
       const sku = p.skuId;
