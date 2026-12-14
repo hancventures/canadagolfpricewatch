@@ -812,9 +812,11 @@ async function main() {
       const answerPara = Array.from(app.querySelectorAll("p"))
         .find(el => /Canadian price we have read for the/.test(el.textContent));
       if (!answerPara) problems.push(sku + ": no answer paragraph");
-      else if (big && answerPara.textContent.indexOf(big.textContent.trim()) === -1) {
-        problems.push(sku + ": answer paragraph does not carry the price box headline " +
-          JSON.stringify(big.textContent.trim()));
+      else if (big) {
+        const fig = (big.textContent.match(/\$[\d,]+\.\d{2}/) || [])[0];
+        if (!fig || answerPara.textContent.indexOf(fig) === -1)
+          problems.push(sku + ": answer paragraph does not carry the price box headline " +
+            JSON.stringify(big.textContent.trim()));
       }
       if (!/price in Canada \| Canada Golf Price Watch$/.test(doc.title || "")) {
         problems.push(sku + ": route title is " + JSON.stringify(doc.title));

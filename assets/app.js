@@ -227,8 +227,13 @@ function isTallPhotoFrame(frame){
     (frame.classList.contains("product-photo--tall") ||
      frame.classList.contains("related-photo--tall")));
 }
+function isProductPhotoFrame(frame){
+  return !!(frame.classList &&
+    frame.classList.contains("product-photo"));
+}
 function applyTallPhotoZoom(frame, img, measured){
-  if(!isTallPhotoFrame(frame) || !measured || !measured.bbox) return;
+  if(!(isTallPhotoFrame(frame) || isProductPhotoFrame(frame)) ||
+    !measured || !measured.bbox) return;
   var boxW = img.clientWidth, boxH = img.clientHeight;
   if(!boxW || !boxH) return;
   var style = window.getComputedStyle(img);
@@ -257,7 +262,10 @@ function applyTallPhotoZoom(frame, img, measured){
      near white sample missed still stands whole. */
   var fitW = subjW + renderedW * 0.06;
   var fitH = subjH + renderedH * 0.06;
-  var scale = Math.min((boxW - 16) / fitW, (boxH - 16) / fitH, 1.8);
+  var scaleCap = isProductPhotoFrame(frame) &&
+    !frame.classList.contains("product-photo--tall") ? 2.6 : 1.8;
+  var scale = Math.min((boxW - 16) / fitW, (boxH - 16) / fitH,
+    scaleCap);
   if(!(scale > 1.05)){
     img.style.transform = "";
     frame.setAttribute("data-photo-zoom", "1");
@@ -317,13 +325,26 @@ function lintPhotoSubjectShare(){
         var ctx = canvas.getContext("2d");
         ctx.drawImage(probe, 0, 0, cw, ch);
         var data = ctx.getImageData(0, 0, cw, ch).data;
+        /* Studio ground can be grey, not white. The four corners
+           name the ground; subject pixels differ from it, so a
+           grey square no longer measures as the whole subject
+           and the zoom can fill the frame with the product. */
+        var cornerIdx = [0, (cw - 1) * 4, (ch - 1) * cw * 4,
+          ((ch - 1) * cw + cw - 1) * 4];
+        var bg = [0, 1, 2].map(function(k){
+          var vals = cornerIdx.map(function(i){ return data[i + k]; })
+            .sort(function(a,b){ return a - b; });
+          return (vals[1] + vals[2]) / 2;
+        });
         var subject = 0, total = cw * ch;
         var minX = cw, minY = ch, maxX = -1, maxY = -1;
         for(var y = 0; y < ch; y++){
           for(var x = 0; x < cw; x++){
             var i = (y * cw + x) * 4;
             if(data[i + 3] >= 128 &&
-               (data[i] < 242 || data[i + 1] < 242 || data[i + 2] < 242)){
+               (Math.abs(data[i] - bg[0]) > 18 ||
+                Math.abs(data[i + 1] - bg[1]) > 18 ||
+                Math.abs(data[i + 2] - bg[2]) > 18)){
               subject++;
               if(x < minX) minX = x;
               if(x > maxX) maxX = x;
@@ -358,7 +379,7 @@ window.addEventListener("resize", function(){
   if(PHOTO_ZOOM_RESIZE_TIMER) window.clearTimeout(PHOTO_ZOOM_RESIZE_TIMER);
   PHOTO_ZOOM_RESIZE_TIMER = window.setTimeout(function(){
     var frames = document.querySelectorAll(
-      ".product-photo--tall,.related-photo--tall");
+      ".product-photo,.related-photo--tall");
     Array.prototype.forEach.call(frames, function(frame){
       var img = frame.querySelector("img");
       if(!img) return;
@@ -705,22 +726,11 @@ function enrich(p){
         (cheaperOos == null || cand.priceCad < cheaperOos.priceCad)) cheaperOos = cand;
     }
   }
-  /* Headline eligibility (Dec 11, 2026): a store whose delivered
-     price is not proven cannot headline the price box, the answer
-     sentence, the tile, or the LOWEST mark, because lowest means
-     lowest delivered. The headline goes to the lowest proven
-     delivered price among the in stock current reads (every current
-     read when all are recorded out of stock), ties to the most
-     recent read and then store name, matching the footer rule. A
-     cheaper store with shipping not stated, a shipping fee not
-     stated, or terms no delivered figure can be worked out from
-     still lists in Prices by store with its reason; it does not
-     headline while a proven store exists. Where no store has a
-     proven delivered price, the headline is the lowest listed
-     price and the box and answer state the shipping reason plainly.
-     lowestPriceCad and lowestRetailer keep their listed price
-     meaning for the price history and the record; the headline
-     fields carry the figure every headline surface states. */
+  /* Headline basis (Troy correction Dec 14, 2026): listed price
+     is primary because not everyone orders online. Lowest listed
+     in stock headlines and ranks; shipping and delivered stand
+     beside it as the secondary online cost. Delivered never
+     displaces a cheaper listed store. */
   var headlineCandidates = [];
   for(name in latestByRetailer){
     if(!oosByRetailer[name]) headlineCandidates.push(latestByRetailer[name]);
@@ -728,33 +738,22 @@ function enrich(p){
   if(!headlineCandidates.length){
     for(name in latestByRetailer) headlineCandidates.push(latestByRetailer[name]);
   }
-  var headlinePick = null, headlineDelivered = null;
+  var headlinePick = null;
   headlineCandidates.forEach(function(r){
-    var d = deliveredFor({ details:details, category:p.category }, r.retailer, r.priceCad);
-    if(!d) return;
-    if(headlinePick == null || cents(d.amount) < cents(headlineDelivered.amount) ||
-       (cents(d.amount) === cents(headlineDelivered.amount) &&
+    if(headlinePick == null || cents(r.priceCad) < cents(headlinePick.priceCad) ||
+       (cents(r.priceCad) === cents(headlinePick.priceCad) &&
         (r.readDate > headlinePick.readDate ||
          (r.readDate === headlinePick.readDate &&
           r.retailer.localeCompare(headlinePick.retailer) < 0)))){
       headlinePick = r;
-      headlineDelivered = d;
     }
   });
-  var headlineProven = headlinePick != null;
-  if(!headlinePick){
-    headlineCandidates.forEach(function(r){
-      if(headlinePick == null || cents(r.priceCad) < cents(headlinePick.priceCad) ||
-         (cents(r.priceCad) === cents(headlinePick.priceCad) &&
-          (r.readDate > headlinePick.readDate ||
-           (r.readDate === headlinePick.readDate &&
-            r.retailer.localeCompare(headlinePick.retailer) < 0)))){
-        headlinePick = r;
-      }
-    });
-  }
+  var headlineDelivered = headlinePick
+    ? deliveredFor({ details:details, category:p.category },
+        headlinePick.retailer, headlinePick.priceCad) : null;
+  var headlineProven = headlineDelivered != null;
   var headlineListed = headlinePick ? headlinePick.priceCad : null;
-  var headlinePrice = headlineProven ? headlineDelivered.amount : headlineListed;
+  var headlinePrice = headlineListed;
   var current = lowest ? lowest.priceCad : null;
   /* Store count for a product: the number of distinct retailers
      holding at least one recorded read for it in the record, priced
@@ -1015,7 +1014,42 @@ PRODUCTS.forEach(function(p){
   /* Category membership guard: a Single Iron subcategory can never
      render under Iron Sets, whatever category a record carries. */
   if(p.subcategory === "Single Iron") p.category = "Single Irons";
-  if(p.headlinePriceCad === undefined){
+  /* Split summary carries latest read per store. Recompute the
+     listed headline at load so an older delivered basis summary
+     can never rank the shopper surfaces. */
+  if(p.reads && p.reads.length){
+    var latest = {};
+    p.reads.forEach(function(r){
+      if(r.priceCad == null) return;
+      if(!latest[r.retailer] || r.readDate >= latest[r.retailer].readDate)
+        latest[r.retailer] = r;
+    });
+    var names = Object.keys(latest);
+    var anyStock = names.some(function(n){
+      return !readIsOutOfStock(p.details, n, latest[n].readDate);
+    });
+    var pick = null;
+    names.forEach(function(n){
+      var r = latest[n];
+      if(anyStock && readIsOutOfStock(p.details, n, r.readDate)) return;
+      if(!pick || cents(r.priceCad) < cents(pick.priceCad) ||
+        (cents(r.priceCad) === cents(pick.priceCad) &&
+         (r.readDate > pick.readDate ||
+          (r.readDate === pick.readDate &&
+           r.retailer.localeCompare(pick.retailer) < 0)))) pick = r;
+    });
+    if(pick){
+      var del = deliveredFor(p, pick.retailer, pick.priceCad);
+      p.headlinePriceCad = pick.priceCad;
+      p.headlineListedPriceCad = pick.priceCad;
+      p.headlineRetailer = pick.retailer;
+      p.headlineReadDate = pick.readDate;
+      p.headlineDeliveredCad = del ? del.amount : null;
+      p.headlineProven = !!del;
+      p.headlineOutOfStock = readIsOutOfStock(
+        p.details, pick.retailer, pick.readDate);
+    }
+  } else if(p.headlinePriceCad === undefined){
     p.headlinePriceCad = p.lowestPriceCad;
     p.headlineListedPriceCad = p.lowestPriceCad;
     p.headlineRetailer = p.lowestRetailer;
@@ -1555,15 +1589,27 @@ function tileHTML(p, roundSaves, useFlag, variant){
        never headlines that store while a proven store exists. */
     var hasRange = p.storeCount >= 2 && p.highestPriceCad != null && p.highestPriceCad > p.lowestPriceCad;
     var showGrade = p.anchorGrade != null && p.priceCad != null && cents(p.headlineListedPriceCad) === cents(p.priceCad);
+    var tileListed = p.headlineListedPriceCad;
     h += '<p class="price">';
     if(showGrade) h += '<span class="grade">' + esc(p.anchorGrade) + '</span> ';
-    h += money(p.headlinePriceCad);
-    var perBallCard = perBallText(p, p.headlinePriceCad);
+    h += money(tileListed) + ' <small class="price-basis">listed</small>';
+    var perBallCard = perBallText(p, tileListed);
     if(perBallCard){
       h += '<span class="per-ball">' + perBallCard + '</span>';
     }
     h += '</p>';
-    h += '<p class="pricenote">' + esc(p.headlineRetailer) + ' · Read ' + fmtDate(p.headlineReadDate || p.readDate) + '</p>';
+    if(p.headlineDeliveredCad != null){
+      var tileShip = (cents(p.headlineDeliveredCad) -
+        cents(tileListed)) / 100;
+      h += '<p class="delivered-note">' + (tileShip > 0
+        ? '+ ' + money(tileShip) + ' shipping = ' +
+          money(p.headlineDeliveredCad) + ' delivered online'
+        : 'Free shipping online') + '</p>';
+    } else {
+      h += '<p class="delivered-note">Online shipping not proven</p>';
+    }
+    h += '<p class="pricenote">' + esc(p.headlineRetailer) +
+      ' · Read ' + fmtDate(p.headlineReadDate || p.readDate) + '</p>';
     if(p.storeCount >= 2 && !hasRange){
       h += '<p class="storecount">Read at ' + p.storeCount + ' stores</p>';
     }
@@ -4453,8 +4499,7 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
      until it is; the settled render that follows the load states
      it. Unpriced products get no sentence. */
   if(splitPending || p.headlinePriceCad == null || !featuredRow) return null;
-  var headline = panelIsDelivered && featuredDeliveredCad != null
-    ? featuredDeliveredCad : featuredRow.current.priceCad;
+  var headline = featuredRow.current.priceCad;
   var featuredDate = fmtDate(featuredRow.current.readDate);
   if(!featuredDate) return null;
   var title = productTitle(p.brand, p.model);
@@ -4462,11 +4507,7 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
     var byDate = (b.current.readDate || "").localeCompare(a.current.readDate || "");
     return byDate !== 0 ? byDate : a.retailer.localeCompare(b.retailer);
   }
-  function amountOf(r){
-    if(!panelIsDelivered) return r.current.priceCad;
-    var d = deliveredFor(p, r.retailer, r.current.priceCad);
-    return d ? d.amount : null;
-  }
+  function amountOf(r){ return r.current.priceCad; }
   function inStock(r){
     return !readIsOutOfStock(p.details, r.retailer, r.current.readDate);
   }
@@ -4508,55 +4549,34 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
   if(storeRows.length === 1){
     base = "The only Canadian price we have read for the " + title + " is " +
       money(headline) + " at " + featuredRow.retailer + ", read " + featuredDate + ".";
-  } else if(panelIsDelivered){
-    if(headTie.length >= 2){
-      base = "The lowest delivered Canadian price we have read for the " + title +
-        " is " + money(headline) + ", read " + readAtList(headTie) + ".";
-    } else {
-      base = "The lowest delivered Canadian price we have read for the " + title +
-        " is " + money(headline) + " at " + featuredRow.retailer + ", read " +
-        featuredDate + ".";
-    }
   } else if(headTie.length >= 2){
-    base = "The lowest Canadian price we have read for the " + title + " is " +
-      money(headline) + ", read " + readAtList(headTie) + ".";
+    base = "The lowest listed Canadian price we have read for the " + title +
+      " is " + money(headline) + ", read " + readAtList(headTie) + ".";
   } else {
-    base = "The lowest Canadian price we have read for the " + title + " is " +
-      money(headline) + " at " + featuredRow.retailer + ", read " + featuredDate + ".";
+    base = "The lowest listed Canadian price we have read for the " + title +
+      " is " + money(headline) + " at " + featuredRow.retailer + ", read " +
+      featuredDate + ".";
   }
   var text = base;
-  /* Every cheaper listed price whose delivered price is not proven
-     is named with its price, read date and reason, in the fixed
-     form, so the headline never hides one and never claims it.
-     Each still lists in Prices by store below. */
-  if(panelIsDelivered){
-    var cheaperUnproven = storeRows.filter(function(r){
-      return r.retailer !== featuredRow.retailer &&
-        (!anyInStock || inStock(r)) &&
-        deliveredFor(p, r.retailer, r.current.priceCad) == null &&
-        cents(r.current.priceCad) < cents(headline);
-    }).sort(function(a, b){
-      var byPrice = cents(a.current.priceCad) - cents(b.current.priceCad);
-      return byPrice !== 0 ? byPrice : byFreshness(a, b);
-    });
-    cheaperUnproven.forEach(function(cu){
-      var reason = deliveredReasonText(p, cu.retailer, cu.current.priceCad);
-      var clause = reason === "Delivered: shipping not stated"
-        ? "with shipping not stated, so that delivered price is not proven"
-        : reason === "Delivered: fee under the free shipping threshold is not stated"
-        ? "with the fee under the free shipping threshold not stated, so that delivered price is not proven"
-        : "and its delivered price is not proven because the shipping terms do not state a fee we can add";
-      text += " " + cu.retailer + " lists it at " + money(cu.current.priceCad) +
-        ", read " + fmtDate(cu.current.readDate) + ", " + clause + ".";
-    });
+  if(panelIsDelivered && featuredDeliveredCad != null){
+    var listedFig = featuredRow.current.priceCad;
+    var shipFig = (cents(featuredDeliveredCad) - cents(listedFig)) / 100;
+    text += shipFig > 0
+      ? " Online at " + featuredRow.retailer + ": listed " +
+        money(listedFig) + " + " + money(shipFig) + " shipping = " +
+        money(featuredDeliveredCad) + " delivered."
+      : " Online at " + featuredRow.retailer + ": listed " +
+        money(listedFig) + ", free shipping, " +
+        money(featuredDeliveredCad) + " delivered.";
   } else {
     var headReason = deliveredReasonText(p, featuredRow.retailer,
       featuredRow.current.priceCad);
-    text += " " + (headReason === "Delivered: shipping not stated"
-      ? "Shipping is not stated, so the delivered price is not proven."
+    text += " Online shipping at " + featuredRow.retailer +
+      " is not proven: " + (headReason === "Delivered: shipping not stated"
+      ? "shipping is not stated."
       : headReason === "Delivered: fee under the free shipping threshold is not stated"
-      ? "The fee under the free shipping threshold is not stated, so the delivered price is not proven."
-      : "The delivered price is not proven because the shipping terms do not state a fee we can add.");
+      ? "the fee under the free shipping threshold is not stated."
+      : "the shipping terms do not state a fee we can add.");
   }
   var baseWithReason = text;
   /* The next price on the same basis as the headline. A tie there
@@ -4860,17 +4880,22 @@ function productHTML(skuId){
   var h = '<div class="wrap"><div class="page product-page' +
     (tallPhoto ? ' product-page--tall' : '') + '">' +
     '<a class="back-link" href="' + pathFor("shop") + '">BACK TO SHOP</a>';
+  /* Product top trim A (Troy approved Dec 14, 2026): name,
+     checked line, big clean product, verdict. Benchmark is the
+     retailer page form, big product then name and price, with
+     our verdict doing the comparison work. */
+  h += '<h2 class="product-title">' + esc(productTitle(p.brand, p.model)) + '</h2>' +
+    '<p class="product-meta">' + esc(p.brand) + ' · ' + esc(p.category) +
+    (p.category === "Balls" ? ' · ' + esc(p.subcategory) : '') +
+    ' · Checked ' + fmtDate(p.headlineReadDate || p.readDate) + '</p>';
   h += '<div class="product-photo-wrap' + (tallPhoto ? ' product-photo-wrap--tall' : '') + '">';
   if(p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
   if(photoIsClean(p)){
     h += '<div class="product-photo' + (tallPhoto ? ' product-photo--tall' : '') +
       '" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
-      esc(productTitle(p.brand, p.model)) + '"><p class="cap">Photo: ' + esc(p.photo.retailer) +
-      ', read ' + fmtDate(p.photo.photoDate) + '.</p></div>';
+      esc(productTitle(p.brand, p.model)) + '"></div>';
   }
   h += '</div>';
-  h += '<h2 class="product-title">' + esc(productTitle(p.brand, p.model)) + '</h2>' +
-    '<p class="product-meta">' + esc(p.brand) + ' · ' + esc(p.category) + (p.category === "Balls" ? ' · ' + esc(p.subcategory) : '') + '</p>';
 
   /* One row per store: that store's current (most recent) priced read.
      Each row has one saving basis, shown in its WAS cell: the current
@@ -4961,33 +4986,22 @@ function productHTML(skuId){
         !readIsOutOfStock(p.details, r.retailer, r.current.readDate);
     });
     headlineRows.forEach(function(r){
-      var d = deliveredFor(p, r.retailer, r.current.priceCad);
-      if(!d) return;
-      if(featuredRow == null || cents(d.amount) < cents(featuredDeliveredCad) ||
-         (cents(d.amount) === cents(featuredDeliveredCad) &&
+      if(featuredRow == null ||
+         cents(r.current.priceCad) < cents(featuredRow.current.priceCad) ||
+         (cents(r.current.priceCad) === cents(featuredRow.current.priceCad) &&
           (r.current.readDate > featuredRow.current.readDate ||
            (r.current.readDate === featuredRow.current.readDate &&
             r.retailer.localeCompare(featuredRow.retailer) < 0)))){
         featuredRow = r;
-        featuredDeliveredCad = d.amount;
-        panelIsDelivered = true;
       }
     });
-    if(!featuredRow){
-      headlineRows.forEach(function(r){
-        if(featuredRow == null ||
-           cents(r.current.priceCad) < cents(featuredRow.current.priceCad) ||
-           (cents(r.current.priceCad) === cents(featuredRow.current.priceCad) &&
-            (r.current.readDate > featuredRow.current.readDate ||
-             (r.current.readDate === featuredRow.current.readDate &&
-              r.retailer.localeCompare(featuredRow.retailer) < 0)))){
-          featuredRow = r;
-        }
-      });
-    }
     if(featuredRow){
-      headlineFigure = panelIsDelivered
-        ? featuredDeliveredCad : featuredRow.current.priceCad;
+      headlineFigure = featuredRow.current.priceCad;
+      var featuredDelivered = deliveredFor(p, featuredRow.retailer,
+        featuredRow.current.priceCad);
+      panelIsDelivered = !!featuredDelivered;
+      featuredDeliveredCad = featuredDelivered
+        ? featuredDelivered.amount : null;
     }
   }
   if(splitPending){
@@ -4996,56 +5010,41 @@ function productHTML(skuId){
     featuredDeliveredCad = p.headlineDeliveredCad;
     headlineFigure = p.headlinePriceCad;
   }
-  /* Delivered tie layout (Troy approved Samba sample A, Dec 14,
-     2026): where the lowest proven delivered price is tied or
-     under a dollar from the next proven delivered price, or a
-     cheaper listed price cannot prove delivered, the verdict
-     leads, proven rows state delivered first with the listed
-     plus shipping arithmetic, and unproven listed rows sit
-     behind a no rank divider. Figures recompute from the same
-     store rows and deliveredFor rule as the headline. */
+  /* Listed tie layout (Troy correction Dec 14, 2026): tie is
+     judged on listed price. Delivered is the secondary online
+     note beside it, never the ranking basis. */
   function deliveredTieJoin(names){
     if(names.length === 1) return names[0];
     return names.slice(0, -1).join(", ") + " and " +
       names[names.length - 1];
   }
   var deliveredTie = null;
-  if(panelIsDelivered && featuredRow && !splitPending){
+  if(featuredRow && !splitPending){
     var dtAnyInStock = storeRows.some(function(row){
       return !readIsOutOfStock(p.details, row.retailer,
         row.current.readDate);
     });
-    var dtProven = [], dtUnproven = [];
-    storeRows.forEach(function(row){
-      if(dtAnyInStock && readIsOutOfStock(p.details, row.retailer,
-        row.current.readDate)) return;
-      var d = deliveredFor(p, row.retailer, row.current.priceCad);
-      if(d) dtProven.push({ row:row, amount:d.amount });
-      else dtUnproven.push(row);
+    var dtRows = storeRows.filter(function(row){
+      return !dtAnyInStock || !readIsOutOfStock(p.details,
+        row.retailer, row.current.readDate);
     });
     var dtNextAmount = null;
-    dtProven.forEach(function(x){
-      if(x.row.retailer === featuredRow.retailer) return;
-      if(cents(x.amount) < cents(headlineFigure)) return;
+    dtRows.forEach(function(row){
+      if(row.retailer === featuredRow.retailer) return;
+      if(cents(row.current.priceCad) < cents(headlineFigure)) return;
       if(dtNextAmount == null ||
-        cents(x.amount) < cents(dtNextAmount)) dtNextAmount = x.amount;
+        cents(row.current.priceCad) < cents(dtNextAmount))
+        dtNextAmount = row.current.priceCad;
     });
-    var dtRivals = dtNextAmount == null ? [] : dtProven.filter(function(x){
-      return x.row.retailer !== featuredRow.retailer &&
-        cents(x.amount) === cents(dtNextAmount);
-    }).map(function(x){ return x.row; });
+    var dtRivals = dtNextAmount == null ? [] : dtRows.filter(function(row){
+      return row.retailer !== featuredRow.retailer &&
+        cents(row.current.priceCad) === cents(dtNextAmount);
+    });
     var dtGapCents = dtNextAmount == null ? null
       : cents(dtNextAmount) - cents(headlineFigure);
-    var dtCheaperUnproven = dtUnproven.filter(function(row){
-      return cents(row.current.priceCad) < cents(headlineFigure);
-    });
-    if((dtRivals.length && dtGapCents < 100) ||
-      dtCheaperUnproven.length){
-      deliveredTie = {
-        rivals:dtRivals,
-        gapCents:dtGapCents,
-        cheaperUnproven:dtCheaperUnproven
-      };
+    if(dtRivals.length && dtGapCents < 100){
+      deliveredTie = { rivals:dtRivals, gapCents:dtGapCents,
+        cheaperUnproven:[] };
     }
   }
   var lowestPerBall = perBallText(p, headlineFigure);
@@ -5053,7 +5052,8 @@ function productHTML(skuId){
     featuredDeliveredCad, splitPending);
   LAST_PRODUCT_ANSWER = answer
     ? { skuId:p.skuId, text:answer.text, base:answer.base } : null;
-  if(answer) h += '<p class="answer-line">' + esc(answer.text) + '</p>';
+  /* Full answer stays whole in the fold below the verdict for
+     search. Visible copy never repeats the verdict. */
 
   /* The headline figure stands three times on the page: the
      answer, the price box, and the featured store row. Any other
@@ -5076,36 +5076,60 @@ function productHTML(skuId){
      the summary store count stands in for the row count. */
   var oneStoreRow = splitPending
     ? p.storeCount === 1 : storeRows.length === 1;
-  h += '<div class="price-box' +
+  var topFoldHTML = "";
+  h += '<div class="price-box verdict-box' +
     (deliveredTie ? ' delivered-tie-box' : '') + '">';
   if(headlineFigure != null){
-    if(deliveredTie) h += '<div class="dt-verdict"><div>';
-    h += '<p class="kicker">' + (deliveredTie
-      ? 'LOWEST DELIVERED'
-      : oneStoreRow
-      ? (panelIsDelivered ? 'ONLY DELIVERED PRICE WE HAVE READ' : 'ONLY PRICE WE HAVE READ')
-      : (panelIsDelivered ? 'LOWEST DELIVERED PRICE WE HAVE READ' : 'LOWEST PRICE WE HAVE READ')) + '</p>' +
-      '<p class="big">' + money(headlineFigure) + '</p>';
+    h += '<div class="dt-verdict"><div>';
+    var headlineListed = headlineFigure;
+    h += '<p class="kicker">' + (oneStoreRow
+      ? 'ONLY LISTED PRICE WE HAVE READ'
+      : 'LOWEST LISTED PRICE WE HAVE READ') + '</p>';
+    h += '<p class="big headline-figure"><span>' +
+      money(headlineListed) + '</span> <small>listed</small></p>';
+    if(panelIsDelivered && featuredDeliveredCad != null){
+      var headlineShipping = (cents(featuredDeliveredCad) -
+        cents(headlineListed)) / 100;
+      h += '<p class="delivered-secondary">' + (headlineShipping > 0
+        ? '+ ' + money(headlineShipping) + ' shipping = ' +
+          money(featuredDeliveredCad) + ' delivered online'
+        : 'Free shipping online') + '</p>';
+    } else {
+      h += '<p class="delivered-secondary">' +
+        'Online shipping not proven</p>';
+    }
     if(lowestPerBall){
       h += '<p class="per-ball-line">' + lowestPerBall + '</p>';
     }
-    if(deliveredTie){
-      var dtRivalNames = deliveredTie.rivals.map(function(row){
+    {
+      var dtRivalNames = deliveredTie ? deliveredTie.rivals.map(function(row){
         return row.retailer;
-      });
+      }) : [];
       h += '</div><div class="dt-verdict-side"><strong>' +
-        esc(featuredRow.retailer) + '</strong>';
+        esc(featuredRow ? featuredRow.retailer : p.headlineRetailer) + '</strong>';
       if(dtRivalNames.length && deliveredTie.gapCents === 0){
-        h += '<span>Tied with ' +
+        h += '<span>Listed tie with ' +
           esc(deliveredTieJoin(dtRivalNames)) + '.</span>' +
-          '<strong>Call it a tie.</strong>';
+          '<strong>Call it a listed tie.</strong>';
       } else if(dtRivalNames.length && deliveredTie.gapCents < 100){
         h += '<span>' + deliveredTie.gapCents + '\u00a2 under ' +
-          esc(deliveredTieJoin(dtRivalNames)) + '.</span>' +
-          '<strong>Call it a tie.</strong>';
-      } else if(deliveredTie.cheaperUnproven.length){
+          esc(deliveredTieJoin(dtRivalNames)) + ' listed.</span>' +
+          '<strong>Call it a listed tie.</strong>';
+      } else if(deliveredTie && deliveredTie.cheaperUnproven.length){
         h += '<span>Cheaper listed prices below do not prove ' +
           'delivered.</span>';
+      } else if(featuredRow){
+        h += '<span>Read ' + fmtDate(featuredRow.current.readDate) +
+          '.</span>';
+      }
+      if(deliveredTie && deliveredTie.rivals.length){
+        var rivalNotes = deliveredTie.rivals.map(function(row){
+          var d = deliveredFor(p, row.retailer, row.current.priceCad);
+          return row.retailer + (d ? (cents(d.amount) === cents(row.current.priceCad) ? ' free shipping online' : ' ' + money(d.amount) + ' delivered online')
+              : ', online shipping not proven');
+        });
+        h += '<span class="rival-delivered-note">' +
+          esc(rivalNotes.join(' · ')) + '.</span>';
       }
       h += '</div></div>';
     }
@@ -5134,7 +5158,7 @@ function productHTML(skuId){
        renders (a split detail load still pending, or a featured
        row the sentence cannot state). */
     if(!answer){
-      h += '<p class="detail">At ' + esc(featuredRow ? featuredRow.retailer : p.headlineRetailer) + ', read ' +
+      topFoldHTML += '<p class="detail">At ' + esc(featuredRow ? featuredRow.retailer : p.headlineRetailer) + ', read ' +
         fmtDate(featuredRow ? featuredRow.current.readDate : (p.headlineReadDate || p.readDate)) + '.</p>';
     }
     /* The box delivered line: where the headline figure is a proven
@@ -5147,11 +5171,7 @@ function productHTML(skuId){
     var boxListed = featuredRow ? featuredRow.current.priceCad
       : p.headlineListedPriceCad;
     var boxRetailer = featuredRow ? featuredRow.retailer : p.headlineRetailer;
-    if(!deliveredTie && panelIsDelivered && boxListed != null &&
-      cents(headlineFigure) !== cents(boxListed)){
-      h += '<p class="delivered-line">Listed ' + money(boxListed) +
-        ' plus shipping.</p>';
-    } else if(!panelIsDelivered && boxRetailer){
+    if(!panelIsDelivered && boxRetailer){
       h += '<p class="delivered-line">' +
         esc(deliveredReasonText(p, boxRetailer, boxListed)) + '</p>';
     }
@@ -5160,13 +5180,14 @@ function productHTML(skuId){
        price box, beside the terms line, in the same fixed form the
        store rows carry. */
     var headlineStale = headlineAgeDays > 7;
+    if(headlineStale) h += '<p class="freshness-line">Stale read</p>';
     if(featuredRow){
-      h += dedupeHeadlineFigure(featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p, headlineStale));
+      topFoldHTML += dedupeHeadlineFigure(featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p, headlineStale));
     } else if(headlineStale){
-      h += '<div class="terms"><p class="stale-line">Stale read</p></div>';
+      topFoldHTML += '<div class="terms"><p class="stale-line">Stale read</p></div>';
     }
     if(p.cheaperOosRetailer){
-      h += '<p class="offer-line">Cheaper at ' + esc(p.cheaperOosRetailer) + ', ' +
+      topFoldHTML += '<p class="offer-line">Cheaper at ' + esc(p.cheaperOosRetailer) + ', ' +
         money(p.cheaperOosPriceCad) + ', recorded out of stock.</p>';
     }
     if(!deliveredTie && featuredRow && featuredRow.productUrl){
@@ -5191,7 +5212,7 @@ function productHTML(skuId){
            saving too small to reach one percent of the was price
            carries no chip rather than a 0% claim. */
         var savesPct = Math.round(featuredRow.savingCad / statedWas * 100);
-        h += '<p class="saves">Saves ' + moneyWhole(featuredRow.savingCad) +
+        topFoldHTML += '<p class="saves">Saves ' + moneyWhole(featuredRow.savingCad) +
           ' against the was price.' +
           (savesPct >= 1
             ? ' <span class="saves-pct">' + savesPct + '% off</span>' : '') +
@@ -5199,7 +5220,7 @@ function productHTML(skuId){
       }
     }
     if(p.details && p.details.offer){
-      h += '<p class="offer-line">Offer as stated: ' + esc(dedupeHeadlineFigure(p.details.offer)) + '</p>';
+      topFoldHTML += '<p class="offer-line">Offer as stated: ' + esc(dedupeHeadlineFigure(p.details.offer)) + '</p>';
     }
     /* The stock note stands in this block only when the headline
        read is itself the recorded out of stock read (every read out of
@@ -5209,7 +5230,7 @@ function productHTML(skuId){
        here. */
     if(p.details && p.details.stockNote && p.headlineRetailer != null &&
       p.headlineOutOfStock && p.details.sourceRetailer === p.headlineRetailer){
-      h += '<p class="offer-line">' + esc(p.details.stockNote) + '</p>';
+      topFoldHTML += '<p class="offer-line">' + esc(p.details.stockNote) + '</p>';
     }
   } else {
     h += '<p class="unpriced-big">Price not yet recorded</p>' +
@@ -5229,11 +5250,23 @@ function productHTML(skuId){
   var watchName = productTitle(p.brand, p.model);
   var watchSubject = "Product watch: " + watchName + " (" + p.skuId + ")";
   var buildLine = buildLineHTML(p);
-  h += dedupeHeadlineFigure(buildLine);
-  h += '<div class="watch-box">' +
+  topFoldHTML += dedupeHeadlineFigure(buildLine);
+  var watchHTML = '<div class="watch-box product-watch">' +
     signupFormHtml({ subject:watchSubject, success:"Your watch on " + watchName + " will be set up the same day, and a confirmation email follows once it is set up.", buttonLabel:"Watch this product", buttonClass:"watch-btn", variant:"watch", fail:"watch", extra:{ "Product":watchName, "SKU":p.skuId }, foldLabel:"Get an email when this product records a new low.", foldAfter:'<p class="watch-privacy">Your address is used only for these alerts.</p>' }) +
     '</div>';
   h += '</div>';
+  /* One cheaper unproven line, then the closed fold. Nothing
+     else stands between verdict and Prices by store. */
+  var answerFoldHTML = (answer
+    ? '<p class="answer-line">' + esc(answer.text) + '</p>' : '') +
+    topFoldHTML +
+    (photoIsClean(p)
+      ? '<p class="cap photo-credit">Photo: ' + esc(p.photo.retailer) +
+        ', read ' + fmtDate(p.photo.photoDate) + '.</p>' : '');
+  if(answerFoldHTML){
+    h += foldHTML("The full answer, terms and photo credit",
+      answerFoldHTML, "answer-fold");
+  }
 
   /* Section order (Dec 12, 2026): price box, Prices by store,
      Features or Notes, Price history, Keep comparing. Compare
@@ -5576,6 +5609,7 @@ function productHTML(skuId){
   if(splitPending){
     h += '<p class="empty-note">' + esc(detailStatus === "failed" ? DETAIL_FAILED_LINE : DETAIL_LOADING_LINE) + '</p>';
     h += '</section>';
+    h += watchHTML;
     h += factsHTML;
   } else {
   if(storeRows.length){
@@ -5588,11 +5622,8 @@ function productHTML(skuId){
       return deliveredFor(p, row.retailer, row.current.priceCad);
     }
     var orderedRows = storeRows.slice().sort(function(a, b){
-      var da = rowDelivered(a), db = rowDelivered(b);
-      if(!!da !== !!db) return da ? -1 : 1;
-      var amountA = da ? da.amount : a.current.priceCad;
-      var amountB = db ? db.amount : b.current.priceCad;
-      var byAmount = cents(amountA) - cents(amountB);
+      var byAmount = cents(a.current.priceCad) -
+        cents(b.current.priceCad);
       if(byAmount !== 0) return byAmount;
       var byDate = (b.current.readDate || "").localeCompare(a.current.readDate || "");
       return byDate !== 0 ? byDate : a.retailer.localeCompare(b.retailer);
@@ -5607,10 +5638,6 @@ function productHTML(skuId){
     function headlineBasisAmount(row){
       if(anyRowInStock2 &&
         readIsOutOfStock(p.details, row.retailer, row.current.readDate)) return null;
-      if(panelIsDelivered){
-        var d = rowDelivered(row);
-        return d ? d.amount : null;
-      }
       return row.current.priceCad;
     }
     var tiedRetailers = {};
@@ -5778,21 +5805,19 @@ function productHTML(skuId){
       var parts = [];
       if(delivered){
         if(cents(delivered.amount) > cents(listed)){
-          parts.push(money(listed) + ' listed + ' +
+          parts.push('+ ' +
             money((cents(delivered.amount) - cents(listed)) / 100) +
-            ' shipping = delivered');
+            ' shipping = ' + money(delivered.amount) + ' delivered online');
         } else if(cents(listed) === cents(headlineFigure)){
           parts.push(delivered.free ? 'Free shipping'
             : 'Shipping included');
         } else {
-          parts.push(money(listed) + ' listed \u00b7 ' +
+          parts.push(
             (delivered.free ? 'Free shipping' : 'Shipping included'));
         }
       } else {
         var reason = deliveredReasonText(p, row.retailer, listed);
-        parts.push((cents(listed) === cents(headlineFigure)
-          ? 'Listed only \u00b7 '
-          : money(listed) + ' listed only \u00b7 ') +
+        parts.push(
           (reason === 'Delivered: shipping not stated'
             ? 'Shipping not stated'
             : reason ===
@@ -5824,7 +5849,7 @@ function productHTML(skuId){
       }
       var rh = '<div class="r-row dt-row' + (idx > 0 ? ' bt' : '') +
         (isLowest ? ' dt-featured' : '') +
-        (!delivered ? ' dt-unproven' : '') + '">' +
+        (!delivered ? ' dt-online-unproven' : '') + '">' +
         '<div class="dt-main"><span class="sname dt-store">' +
         esc(row.retailer) + '</span>' +
         '<span class="dt-sub">' + esc(parts.join(' \u00b7 ')) + '</span>';
@@ -5838,7 +5863,7 @@ function productHTML(skuId){
       }
       rh += '</div><div class="dt-price">';
       rh += '<span class="' + (isLowest ? 'cell-low' : 'cell-price') +
-        '">' + money(delivered ? delivered.amount : listed) + '</span>';
+        '">' + money(listed) + ' <small>listed</small>' + '</span>';
       if(isLowest){
         rh += '<span class="lowest-tag">LOWEST</span>';
       }
@@ -5849,29 +5874,20 @@ function productHTML(skuId){
       }
       rh += '</div><div class="dt-action">';
       if(row.productUrl){
-        rh += '<a class="buy-pill' + (!delivered ? ' dt-check' : '') +
+        rh += '<a class="buy-pill' +
           '" href="' + esc(row.productUrl) +
           '" target="_blank" rel="noreferrer" aria-label="' +
-          (!delivered ? 'Check shipping at ' : 'Buy at ') +
+          'Buy at ' +
           esc(row.retailer) + '">' +
-          (!delivered ? 'Check shipping' : 'Buy') + '</a>';
+          'Buy' + '</a>';
       }
       rh += '</div></div>';
       return rh;
     }
     function deliveredTieRowsHTML(rows, startIdx){
-      var dividerDone = orderedRows.slice(0, startIdx).some(
-        function(row){ return !rowDelivered(row); });
-      var out = '';
-      rows.forEach(function(row, idx){
-        if(!rowDelivered(row) && !dividerDone){
-          out += '<p class="dt-divider">Listed only. Delivered ' +
-            'price not proven, so no rank.</p>';
-          dividerDone = true;
-        }
-        out += deliveredTieRowHTML(row, startIdx + idx);
-      });
-      return out;
+      return rows.map(function(row, idx){
+        return deliveredTieRowHTML(row, startIdx + idx);
+      }).join("");
     }
     function deliveredTieWasLineHTML(){
       var groups = [], byWas = {};
@@ -5917,7 +5933,7 @@ function productHTML(skuId){
         !!RETAILER_BY_NAME[featuredRow.retailer];
     }
     var visibleTerms = visibleRows.map(function(row){
-      return isFeaturedRow(row) ? null : rowTermsLineText(row.retailer);
+      return rowTermsLineText(row.retailer);
     });
     var sharedTermsLine = null;
     visibleTerms.forEach(function(line){
@@ -5970,8 +5986,7 @@ function productHTML(skuId){
     } else {
       visibleRows.forEach(function(row, idx){
         h += storeRowHTML(row, idx,
-          isFeaturedRow(row) ||
-            (!!sharedTermsLine && visibleTerms[idx] === sharedTermsLine),
+          (!!sharedTermsLine && visibleTerms[idx] === sharedTermsLine),
           (isFeaturedRow(row) && !panelIsDelivered) ||
             (!!visibleDeliveredReasons[idx] &&
               !!hoistedDeliveredReasons[visibleDeliveredReasons[idx]]));
@@ -5998,12 +6013,13 @@ function productHTML(skuId){
      Multi store pages keep the note exactly as it was. */
   if(storeRows.length > 1){
     h += '<p class="lowest-note">' + (deliveredTie
-      ? 'Prices before tax. Delivered prices use the shipping terms stated by each store.'
+      ? 'Prices before tax. Lowest listed ranks first. Delivered is the online cost where shipping is proven.'
       : panelIsDelivered
-      ? 'Lowest is the lowest delivered price we have read. If stores tie, the most recent read is marked.'
-      : 'No store here proves a delivered price, so the lowest listed price is marked.') + '</p>';
+      ? 'Lowest is the lowest listed price we have read. Delivered is the online cost where shipping is proven.'
+      : 'Lowest listed ranks first. Online shipping is not proven at the lowest store.') + '</p>';
   }
   h += '</section>';
+  h += watchHTML;
   h += factsHTML;
   var priceHistory = priceHistoryHTML(p, storeRows);
   if(priceHistory){
@@ -6071,7 +6087,13 @@ function productHTML(skuId){
       ' aria-label="Buy ' + esc(productTitle(p.brand, p.model)) + '">' +
       '<div class="sticky-buy-in">' +
       '<span class="sticky-buy-price">' + money(headlineFigure) +
-      '<span class="sticky-buy-store">' + esc(featuredRow.retailer) + '</span></span>' +
+      ' listed' +
+      (panelIsDelivered && featuredDeliveredCad != null
+        ? '<span class="sticky-buy-store">' +
+          money(featuredDeliveredCad) + ' delivered online · ' +
+          esc(featuredRow.retailer) + '</span>'
+        : '<span class="sticky-buy-store">Online shipping not proven · ' +
+          esc(featuredRow.retailer) + '</span>') + '</span>' +
       '<a class="sticky-buy-btn" href="' + esc(featuredRow.productUrl) +
       '" target="_blank" rel="noreferrer">Buy at ' + esc(featuredRow.retailer) +
       '</a></div></div>';

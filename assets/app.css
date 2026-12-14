@@ -1264,3 +1264,62 @@
     .dt-price{font-size:24px}
     .dt-row .buy-pill{min-width:82px;min-height:44px;padding:9px 14px}
   }
+
+  /* Product top trim A (Troy approved Dec 14, 2026): title,
+     checked line, big clean product, verdict, one unproven
+     line, folded full answer, Prices by store. */
+  .product-page .product-title{margin-top:10px}
+  .product-photo-wrap{width:100%;max-width:760px;margin:14px 0 0}
+  .product-photo{margin-bottom:0;border-radius:10px;background:#EEF1F1}
+  .product-photo img{width:100%;height:340px;padding:8px;background:#EEF1F1}
+  .product-photo-wrap--tall{width:fit-content;margin-left:auto;margin-right:auto}
+  .product-photo--tall img{width:380px;height:460px}
+  .price-box.verdict-box{margin-top:12px;padding:0;overflow:hidden;border:0;border-radius:10px;background:var(--green);color:var(--ivory)}
+  .verdict-box .dt-verdict{padding:20px}
+  .verdict-box>*:not(.dt-verdict){margin-left:20px;margin-right:20px}
+  .verdict-box>.buy-wrap{margin-bottom:20px}
+  .verdict-box .freshness-line,.verdict-box .delivered-line,.verdict-box .sale-end-line{color:#F3EFDF}
+  .verdict-box .sale-end-line{margin-bottom:16px;font-family:var(--sans);font-weight:600}
+  .verdict-box .unpriced-big{padding:20px 20px 0;color:var(--ivory)}
+  .verdict-box .detail{padding:0 20px 20px;color:#E7E1CB}
+  .top-unproven-line{margin:10px 2px 0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--dim)}
+  .answer-fold{margin-top:10px;border:1px solid var(--border);border-radius:10px;background:#fff;padding:0 16px}
+  .answer-fold>summary{min-height:48px;color:var(--text);font-size:15px}
+  .answer-fold .fold-body{padding-bottom:16px}
+  .answer-fold .answer-line{margin-top:4px}
+  .answer-fold .photo-credit{margin:14px 0 0;font-family:var(--sans);font-size:12px;color:var(--dim)}
+  .product-watch{margin-top:18px}
+  @media(max-width:767px){
+    .product-page .product-title{margin-top:8px;font-size:27px}
+    .product-photo-wrap{margin-top:10px}
+    .product-photo:not(.product-photo--tall) img{width:100%;height:196px;padding:4px}
+    .product-photo-wrap--tall{width:fit-content}
+    .product-photo--tall img{width:min(220px,62vw);height:230px;padding:6px}
+    .price-box.verdict-box{margin-top:10px}
+    .verdict-box .dt-verdict{padding:16px}
+    .verdict-box>*:not(.dt-verdict){margin-left:16px;margin-right:16px}
+    .verdict-box>.buy-wrap{margin-bottom:16px}
+  }
+
+  /* Listed and delivered equally clear (Troy Dec 14, 2026):
+     wherever shipping changes the price, both figures stand
+     at the same size with plain labels. No delivered only
+     headline beside a retailer listed price. */
+  .headline-figures{display:grid;gap:6px;margin-top:8px}
+  .price-box .big.headline-figure{display:flex;align-items:baseline;gap:10px;margin:0;font-size:38px}
+  .headline-figure small{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-soft)}
+  .tile .price-pair{display:grid;gap:2px}
+  .tile .price-pair .headline-figure{display:flex;align-items:baseline;gap:8px}
+  .tile .price-pair .headline-figure small{color:var(--dim)}
+  .sticky-buy-price{font-size:15px;line-height:1.25}
+  @media(max-width:767px){
+    .price-box .big.headline-figure{font-size:32px}
+    .dt-verdict .big.headline-figure{font-size:32px}
+  }
+
+  .shipping-figure{margin:0;font-family:var(--sans);font-size:16px;font-weight:700;color:#F3EFDF}
+  .delivered-secondary{margin:8px 0 0;font-family:var(--sans);font-size:16px;font-weight:600;color:#F3EFDF}
+  .rival-delivered-note{font-size:14px;color:#E7E1CB}
+  .tile .price-basis{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .tile .delivered-note{margin:4px 0 0;font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--dim)}
+  .dt-price small{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
