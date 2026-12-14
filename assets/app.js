@@ -10,6 +10,24 @@ var DETAILS_BY_SKU = DETAILS;
 var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var CATEGORY_ORDER = ["Drivers","Fairways and Hybrids","Iron Sets","Single Irons","Wedges","Putters","Package Sets","Balls","Bags","Shoes","Gloves","Tech","Push Carts"];
+/* Category deep links (Dec 14, 2026): every category owns a clean
+   Shop address, /shop/bags and friends, so a See all link, a copied
+   address, a refresh and Back all land on that category alone.
+   The slug is the category name lowercased with spaces as hyphens;
+   categoryFromSlug also accepts the plain name and the query form
+   so an older or hand typed address still lands right. */
+function categorySlug(c){
+  return String(c || "").toLowerCase().replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+function categoryFromSlug(slug){
+  var want = categorySlug(decodeURIComponent(String(slug || "")));
+  if(!want || want === "all") return null;
+  for(var i = 0; i < CATEGORY_ORDER.length; i++){
+    if(categorySlug(CATEGORY_ORDER[i]) === want) return CATEGORY_ORDER[i];
+  }
+  return null;
+}
 
 function isRealDate(iso){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return false;
@@ -3524,6 +3542,8 @@ function bindShop(){
         var note = document.querySelector(".shop-search .match-note");
         if(note && note.parentNode) note.parentNode.removeChild(note);
         shopState.category = btn.getAttribute("data-open-category");
+        shopState.activeCategory = shopState.category;
+        syncShopUrl();
         refresh();
         resetScrollToTop();
       });
@@ -3735,6 +3755,7 @@ function bindShop(){
         shopState.category = c;
         shopState.activeCategory = c;
       }
+      syncShopUrl();
       refresh();
       resetScrollToTop();
     });
@@ -3779,6 +3800,7 @@ function bindShop(){
     shopState.category = "All";
     shopState.activeCategory = null;
     shopState.brandSearch = "";
+    syncShopUrl();
     var app = document.getElementById("app");
     app.innerHTML = shopHTML();
     bindShop();
@@ -4759,7 +4781,7 @@ function relatedHTML(p){
   if(!picks.same.length && !picks.nearby.length)
     return '<section class="block related-block" aria-label="Keep comparing">' +
       sectionHead("Keep comparing") +
-      '<p class="related-more"><a href="' + pathFor("shop") +
+      '<p class="related-more"><a href="' + pathForCategory(p.category) +
       '">See all ' + esc(p.category) + ' in Shop</a></p></section>';
   function group(label, list){
     if(!list.length) return "";
@@ -4776,7 +4798,7 @@ function relatedHTML(p){
       ? "More in " + p.category : "Nearby prices in " + p.category,
       picks.nearby) +
     ((picks.same.length + picks.nearby.length) < 4
-      ? '<p class="related-more"><a href="' + pathFor("shop") +
+      ? '<p class="related-more"><a href="' + pathForCategory(p.category) +
         '">See all ' + esc(p.category) + ' in Shop</a></p>' : '') +
     '</section>';
 }
@@ -4806,7 +4828,7 @@ function productHTML(skuId){
   var tallPhoto = tallPhotoCategory(p);
   var h = '<div class="wrap"><div class="page product-page' +
     (tallPhoto ? ' product-page--tall' : '') + '">' +
-    '<a class="back-link" href="' + pathFor("shop") + '">BACK TO SHOP</a>';
+    '<a class="back-link" href="' + shopContextPath() + '">BACK TO SHOP</a>';
   /* Product top trim A (Troy approved Dec 14, 2026): name,
      checked line, big clean product, verdict. Benchmark is the
      retailer page form, big product then name and price, with
@@ -5968,7 +5990,7 @@ function productHTML(skuId){
   h += scorecardLineHTML(p);
   h += "<p class=\"verify-line\">Facts read from the retailers' own pages on the dates shown. Prices and specs can change. The retailer page is the final word.</p>";
   h += relatedHTML(p);
-  h += '<p class="product-return"><a href="' + pathFor("shop") +
+  h += '<p class="product-return"><a href="' + shopContextPath() +
     '">Back to Shop</a> · <a href="' + pathFor("alerts") +
     '">Price alerts</a></p>';
 
@@ -7129,7 +7151,7 @@ function provinceChipsHTML(){
   }).join("");
 }
 function retailerCard(r, showStats){
-  var h = '<a class="ret-card" href="' + pathFor("shop") + '" data-retailer-card="' + esc(r.name) + '" aria-label="Shop the products at ' + esc(r.name) + '"><h3>' + esc(r.name) + '</h3><p class="site">' + esc(r.website) + '</p>';
+  var h = '<a class="ret-card" href="' + pathForShop(null, r.name) + '" data-retailer-card="' + esc(r.name) + '" aria-label="Shop the products at ' + esc(r.name) + '"><h3>' + esc(r.name) + '</h3><p class="site">' + esc(r.website) + '</p>';
   if(r.status !== "Not tracked") h += '<p class="ship"><strong>Shipping as stated:</strong> ' + esc(r.freeShipping || "Not stated") + '</p>';
   if(showStats){
     var s = retailerStats[r.name];
@@ -7587,6 +7609,7 @@ function computeBasePath(){
   }
   var last = segs[segs.length - 1] || "", second = segs[segs.length - 2] || "";
   if(second === "product" && last) segs = segs.slice(0, -2);
+  else if(second === "shop" && last) segs = segs.slice(0, -2);
   else if(last === "shop" || last === "drops" || last === "just-landed" || last === "gifts" || last === "prior" || last === "retailers" || last === "alerts" || last === "golf-show") segs = segs.slice(0, -1);
   return "/" + (segs.length ? segs.join("/") + "/" : "");
 }
@@ -7595,54 +7618,135 @@ function decodeSeg(s){
 }
 function pathFor(name, sku){
   if(name === "product") return BASE_PATH + "product/" + encodeURIComponent(sku || "");
+  if(name === "shop" && sku) return pathForCategory(sku);
   if(!name || name === "home") return BASE_PATH;
   return BASE_PATH + name;
 }
-function normalizeRoute(name, sku, anchor){
-  if(name === "product") return { name:"product", sku:sku || "", anchor:"" };
-  if(name === "shop" || name === "drops" || name === "just-landed" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts" || name === "golf-show") return { name:name, sku:"", anchor:"" };
-  return { name:"home", sku:"", anchor:anchor || "" };
+function pathForCategory(category){
+  var cat = categoryFromSlug(category) || category;
+  return BASE_PATH + "shop" + (cat && cat !== "All"
+    ? "/" + categorySlug(cat) : "");
 }
-function routeFromSegments(segs, anchor){
+function pathForShop(category, retailer){
+  var url = pathForCategory(category);
+  if(retailer) url += "?retailer=" + encodeURIComponent(retailer);
+  return url;
+}
+/* The Shop address a product page returns to: the category and
+   retailer the shopper came from, so Back to Shop never dumps a
+   Bags shopper into the whole catalogue. A cold product load has
+   no context and returns to the whole Shop. */
+function shopContextPath(){
+  return pathForShop(shopState.category === "All" ? null : shopState.category,
+    shopState.retailer);
+}
+function syncShopUrl(){
+  var url = shopContextPath();
+  if(((window.location.pathname || "/") + (window.location.search || "")) === url) return;
+  try{ window.history.pushState(null, "", url); }catch(e){}
+}
+function normalizeRoute(name, sku, anchor, category, retailer){
+  if(name === "product") return { name:"product", sku:sku || "", anchor:"", category:null, retailer:null };
+  if(name === "shop") return { name:"shop", sku:"", anchor:"",
+    category:categoryFromSlug(category) || null,
+    retailer:(retailer && RETAILERS.some(function(r){
+      return r.name === retailer; })) ? retailer : null };
+  if(name === "drops" || name === "just-landed" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts" || name === "golf-show") return { name:name, sku:"", anchor:"", category:null, retailer:null };
+  return { name:"home", sku:"", anchor:anchor || "", category:null, retailer:null };
+}
+function routeFromSegments(segs, anchor, query){
   if(!segs.length) return normalizeRoute("home", "", anchor);
   if(segs[0] === "product") return normalizeRoute("product", decodeSeg(segs[1] || ""));
+  if(segs[0] === "shop"){
+    var q = query || {};
+    return normalizeRoute("shop", "", "",
+      categoryFromSlug(segs[1] || "") || q.category || null,
+      q.retailer || null);
+  }
   return normalizeRoute(decodeSeg(segs[0]), "");
+}
+function parseQuery(search){
+  var out = {};
+  String(search || "").replace(/^\?/, "").split("&").forEach(function(pair){
+    if(!pair) return;
+    var at = pair.indexOf("=");
+    var k = decodeSeg(at === -1 ? pair : pair.slice(0, at));
+    var v = at === -1 ? "" : decodeSeg(pair.slice(at + 1).replace(/\+/g, " "));
+    if(k) out[k] = v;
+  });
+  return out;
 }
 function currentRoute(){
   var hash = window.location.hash || "";
   if(hash.indexOf("#/") === 0){
-    var legacy = routeFromSegments(hash.replace(/^#\/?/, "").split("/").filter(function(s){ return s !== ""; }));
-    try{ window.history.replaceState(null, "", pathFor(legacy.name, legacy.sku)); }catch(e){}
+    var legacyRaw = hash.replace(/^#\/?/, "");
+    var legacyQueryAt = legacyRaw.indexOf("?");
+    var legacy = routeFromSegments(
+      (legacyQueryAt === -1 ? legacyRaw : legacyRaw.slice(0, legacyQueryAt))
+        .split("/").filter(function(s){ return s !== ""; }), "",
+      parseQuery(legacyQueryAt === -1 ? "" : legacyRaw.slice(legacyQueryAt)));
+    try{ window.history.replaceState(null, "",
+      legacy.name === "shop" ? pathForShop(legacy.category, legacy.retailer)
+        : pathFor(legacy.name, legacy.sku)); }catch(e){}
     return legacy;
   }
   var rest = window.location.pathname || "/";
   if(BASE_PATH !== "/" && rest.indexOf(BASE_PATH) === 0) rest = "/" + rest.slice(BASE_PATH.length);
   else if(BASE_PATH !== "/" && rest === BASE_PATH.replace(/\/$/, "")) rest = "/";
   var anchor = hash === "#scorecard" ? "scorecard" : "";
-  return routeFromSegments(rest.split("/").filter(function(s){ return s !== ""; }), anchor);
+  var current = routeFromSegments(rest.split("/").filter(function(s){ return s !== ""; }),
+    anchor, parseQuery(window.location.search || ""));
+  /* Query category form rewrites to the clean category address,
+     so the address bar always carries the shareable form. */
+  if(current.name === "shop" && !current.category &&
+     /^\/shop\/.+/.test(rest.replace(/\/$/, ""))){
+    /* An unknown category segment never stands in the address
+       over the whole catalogue. It rewrites to plain Shop. */
+    try{ window.history.replaceState(null, "",
+      pathForShop(null, current.retailer)); }catch(e){}
+  }
+  if(current.name === "shop" && current.category &&
+     rest.replace(/\/$/, "") === "/shop"){
+    try{ window.history.replaceState(null, "",
+      pathForShop(current.category, current.retailer)); }catch(e){}
+  }
+  return current;
 }
-function navigateTo(name, sku, anchor){
-  var target = normalizeRoute(name, sku, anchor);
-  var url = pathFor(target.name, target.sku) + (target.anchor ? "#" + target.anchor : "");
-  if(((window.location.pathname || "/") + (window.location.hash || "")) === url) return;
+function navigateTo(name, sku, anchor, category, retailer){
+  var target = normalizeRoute(name, sku, anchor, category, retailer);
+  var url = (target.name === "shop"
+      ? pathForShop(target.category, target.retailer)
+      : pathFor(target.name, target.sku)) +
+    (target.anchor ? "#" + target.anchor : "");
+  if(((window.location.pathname || "/") + (window.location.search || "") +
+      (window.location.hash || "")) === url) return;
   try{ window.history.pushState(null, "", url); }catch(e){}
   route();
 }
 function routeFromHref(href){
   if(!href) return null;
   if(href.indexOf("#/") === 0){
-    return routeFromSegments(href.replace(/^#\/?/, "").split("/").filter(function(s){ return s !== ""; }));
+    var legacyRaw = href.replace(/^#\/?/, "");
+    var legacyQueryAt = legacyRaw.indexOf("?");
+    return routeFromSegments(
+      (legacyQueryAt === -1 ? legacyRaw : legacyRaw.slice(0, legacyQueryAt))
+        .split("/").filter(function(s){ return s !== ""; }), "",
+      parseQuery(legacyQueryAt === -1 ? "" : legacyRaw.slice(legacyQueryAt)));
   }
   if(href === "#scorecard") return normalizeRoute("home", "", "scorecard");
   if(href.charAt(0) !== "/") return null;
   var hashAt = href.indexOf("#");
   var anchor = hashAt !== -1 && href.slice(hashAt + 1) === "scorecard" ? "scorecard" : "";
   var rest = hashAt === -1 ? href : href.slice(0, hashAt);
+  var queryAt = rest.indexOf("?");
+  var query = parseQuery(queryAt === -1 ? "" : rest.slice(queryAt));
+  if(queryAt !== -1) rest = rest.slice(0, queryAt);
   if(BASE_PATH !== "/" && rest.indexOf(BASE_PATH) === 0) rest = "/" + rest.slice(BASE_PATH.length);
   var segs = rest.split("/").filter(function(s){ return s !== ""; });
   if(!segs.length) return normalizeRoute("home", "", anchor);
   if(segs[0] === "product") return normalizeRoute("product", decodeSeg(segs[1] || ""));
-  if(segs[0] === "shop" || segs[0] === "drops" || segs[0] === "just-landed" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "golf-show" || segs[0] === "home") return normalizeRoute(segs[0], "", anchor);
+  if(segs[0] === "shop") return routeFromSegments(segs, anchor, query);
+  if(segs[0] === "drops" || segs[0] === "just-landed" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "golf-show" || segs[0] === "home") return normalizeRoute(segs[0], "", anchor);
   return null;
 }
 /* One delegated handler sends every internal link through navigateTo,
@@ -7662,7 +7766,8 @@ document.addEventListener("click", function(e){
   var target = routeFromHref(a.getAttribute("href"));
   if(!target) return;
   e.preventDefault();
-  navigateTo(target.name, target.sku, target.anchor);
+  navigateTo(target.name, target.sku, target.anchor,
+    target.category, target.retailer);
 });
 /* The whole product card is the tap target: a click on a tile that did
    not land on one of its own links opens the product page, the same
@@ -7779,6 +7884,13 @@ function updateHead(current){
       title = "Canada Golf Price Watch";
       description = HOME_DESCRIPTION;
     }
+  } else if(name === "shop" && current.category){
+    var catCount = PRODUCTS.filter(function(p){
+      return p.category === current.category; }).length;
+    title = current.category + " Prices in Canada | Canada Golf Price Watch";
+    description = catCount + " " + current.category.toLowerCase() +
+      " tracked at Canadian stores, every price dated and the store named.";
+    canonical = SITE_ORIGIN + "/shop/" + categorySlug(current.category);
   } else if(name === "shop"){
     title = "Shop Golf Prices in Canada | Canada Golf Price Watch";
     description = PRODUCTS.length + " golf products tracked at Canadian stores, " +
@@ -8008,7 +8120,30 @@ function route(){
   var name = current.name;
   var app = document.getElementById("app");
   var navName = name;
-  if(name !== "shop"){ shopState.retailer = null; }
+  if(name === "shop"){
+    /* The address is the source of truth for category and retailer:
+       a See all link, a copied deep link, a refresh and Back all
+       land on the same set. A changed category or retailer clears
+       the search and filters that belonged to the old set, so no
+       hidden filter thins the category the link promised. The
+       same set returning from a product keeps its context. */
+    var wantCategory = current.category || "All";
+    var wantRetailer = current.retailer || null;
+    if(shopState.category !== wantCategory ||
+       shopState.retailer !== wantRetailer){
+      shopState.search = "";
+      shopState.brandSearch = "";
+      shopState.generation = "All";
+      shopState.audience = "All";
+      shopState.hideUnpriced = false;
+      shopState.facetSel = {};
+      shopState.page = 1;
+    }
+    shopState.category = wantCategory;
+    shopState.activeCategory = current.category || null;
+    shopState.retailer = wantRetailer;
+    lastShopCategory = wantCategory;
+  }
   if(shopObserver){ shopObserver.disconnect(); shopObserver = null; }
   resetScrollToTop();
   if(name === "" || name === "home"){ app.innerHTML = homeHTML(); bindHome(); navName = "home"; }

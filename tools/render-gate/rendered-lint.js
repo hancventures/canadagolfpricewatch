@@ -274,6 +274,13 @@ const CHECKED_CLASSES = [
   "whole page share image missing","whole page row date missing",
   "whole page photo credit buried","whole page related hand mismatch",
   "whole page related pack mismatch","whole page stale saves tile",
+  /* Category route audit (Dec 14, 2026): See all Bags landed on
+     the whole catalogue. Every See all category link carries its
+     category address, every category deep link parses to that
+     category alone, and chip, band, retailer and back links keep
+     the address in step with the set on screen. */
+  "see all category link wrong","category deep link route wrong",
+  "category address sync missing",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -2973,6 +2980,54 @@ async function main() {
       "bindStickyBuy anchors no crown row Buy");
   if (!/href="\/shop"/.test(html) || !/mailto:hancventures@gmail.com/.test(html))
     fault("whole page footer nav missing", "site", "footer nav or contact absent");
+  {
+    let routeAudit = { rows: [], invalid: null, retailer: null, badRetailer: null };
+    try { routeAudit = JSON.parse(w.eval(`JSON.stringify((function(){
+      var rows = CATEGORY_ORDER.map(function(c){
+        var href = pathForCategory(c);
+        var parsed = routeFromHref(href);
+        var query = routeFromHref("/shop?category=" + encodeURIComponent(c));
+        return { category:c, href:href,
+          parsed:parsed && parsed.category,
+          query:query && query.category,
+          count:PRODUCTS.filter(function(p){ return p.category === c; }).length };
+      });
+      return { rows:rows,
+        invalid:routeFromHref("/shop/not-a-category"),
+        retailer:routeFromHref("/shop?retailer=Golf%20Town"),
+        badRetailer:routeFromHref("/shop?retailer=Nope") };
+    })())`)); } catch (e) {
+      fault("category deep link route wrong", "shop", e.message.slice(0, 120));
+    }
+    routeAudit.rows.forEach(r => {
+      const want = "/shop/" + r.category.toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      if (r.href !== want || r.parsed !== r.category ||
+          r.query !== r.category || !r.count)
+        fault("category deep link route wrong", r.category,
+          JSON.stringify(r) + " want " + want);
+    });
+    if (!routeAudit.invalid || routeAudit.invalid.category ||
+        !routeAudit.retailer || routeAudit.retailer.retailer !== "Golf Town" ||
+        !routeAudit.badRetailer || routeAudit.badRetailer.retailer)
+      fault("category deep link route wrong", "shop",
+        JSON.stringify(routeAudit));
+    const syncTokens = ["syncShopUrl()", "pathForCategory(p.category)",
+      "shopContextPath()", "pathForShop(null, r.name)"];
+    const missingSync = syncTokens.filter(tok => !appJs.includes(tok));
+    if (missingSync.length)
+      fault("category address sync missing", "site js",
+        "missing " + missingSync.join(", "));
+    const smPath = path.join(baseDir, "sitemap.xml");
+    if (fs.existsSync(smPath)) {
+      const sm = fs.readFileSync(smPath, "utf8");
+      routeAudit.rows.forEach(r => {
+        if (!sm.includes("https://canadagolfpricewatch.ca" + r.href + "<"))
+          fault("category deep link route wrong", "sitemap.xml",
+            "missing " + r.href);
+      });
+    }
+  }
   if (!fs.existsSync(path.join(baseDir, "og-image.png")) ||
       !fs.existsSync(path.join(baseDir, "robots.txt")))
     fault("whole page share image missing", "site",
@@ -4904,6 +4959,16 @@ async function main() {
           (verifyEl.compareDocumentPosition(relatedEl) &
             2))
         fault("whole page verify after related", sku, "");
+      root.querySelectorAll(".related-more a").forEach(a => {
+        const want = "/shop/" + p.category.toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        if ((a.getAttribute("href") || "") !== want ||
+            !new RegExp("^See all " + p.category.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+              " in Shop$").test(norm(a.textContent)))
+          fault("see all category link wrong", sku,
+            norm(a.textContent) + " href " + a.getAttribute("href") +
+            " want " + want);
+      });
       const deadSet = globalThis.__DROPS_DEAD_SKUS || new Set();
       root.querySelectorAll("a.related-tile").forEach(a => {
         const m = /\/product\/([^/?#]+)/.exec(a.getAttribute("href") || "");

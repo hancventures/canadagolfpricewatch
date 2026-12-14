@@ -1004,7 +1004,7 @@ async function main() {
     shopState.ironBrand = "All"; shopState.ironGender = "All";
     shopState.ironPrice = "All"; shopState.ironFlex = "All";
     shopState.ironHand = "All";
-    shopState.category = "Iron Sets"; shopState.page = 1; route();`);
+    shopState.page = 1; navigateTo("shop", "", "", "Iron Sets", null);`);
   await sleep(60);
   const ironWrap = doc.querySelector("#shop-filters-panel");
   const labels = ironWrap ? Array.from(ironWrap.querySelectorAll(".build-label")).map(el => el.textContent.trim()) : [];
