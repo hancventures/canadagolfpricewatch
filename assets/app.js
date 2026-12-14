@@ -4996,6 +4996,58 @@ function productHTML(skuId){
     featuredDeliveredCad = p.headlineDeliveredCad;
     headlineFigure = p.headlinePriceCad;
   }
+  /* Delivered tie layout (Troy approved Samba sample A, Dec 14,
+     2026): where the lowest proven delivered price is tied or
+     under a dollar from the next proven delivered price, or a
+     cheaper listed price cannot prove delivered, the verdict
+     leads, proven rows state delivered first with the listed
+     plus shipping arithmetic, and unproven listed rows sit
+     behind a no rank divider. Figures recompute from the same
+     store rows and deliveredFor rule as the headline. */
+  function deliveredTieJoin(names){
+    if(names.length === 1) return names[0];
+    return names.slice(0, -1).join(", ") + " and " +
+      names[names.length - 1];
+  }
+  var deliveredTie = null;
+  if(panelIsDelivered && featuredRow && !splitPending){
+    var dtAnyInStock = storeRows.some(function(row){
+      return !readIsOutOfStock(p.details, row.retailer,
+        row.current.readDate);
+    });
+    var dtProven = [], dtUnproven = [];
+    storeRows.forEach(function(row){
+      if(dtAnyInStock && readIsOutOfStock(p.details, row.retailer,
+        row.current.readDate)) return;
+      var d = deliveredFor(p, row.retailer, row.current.priceCad);
+      if(d) dtProven.push({ row:row, amount:d.amount });
+      else dtUnproven.push(row);
+    });
+    var dtNextAmount = null;
+    dtProven.forEach(function(x){
+      if(x.row.retailer === featuredRow.retailer) return;
+      if(cents(x.amount) < cents(headlineFigure)) return;
+      if(dtNextAmount == null ||
+        cents(x.amount) < cents(dtNextAmount)) dtNextAmount = x.amount;
+    });
+    var dtRivals = dtNextAmount == null ? [] : dtProven.filter(function(x){
+      return x.row.retailer !== featuredRow.retailer &&
+        cents(x.amount) === cents(dtNextAmount);
+    }).map(function(x){ return x.row; });
+    var dtGapCents = dtNextAmount == null ? null
+      : cents(dtNextAmount) - cents(headlineFigure);
+    var dtCheaperUnproven = dtUnproven.filter(function(row){
+      return cents(row.current.priceCad) < cents(headlineFigure);
+    });
+    if((dtRivals.length && dtGapCents < 100) ||
+      dtCheaperUnproven.length){
+      deliveredTie = {
+        rivals:dtRivals,
+        gapCents:dtGapCents,
+        cheaperUnproven:dtCheaperUnproven
+      };
+    }
+  }
   var lowestPerBall = perBallText(p, headlineFigure);
   var answer = answerSentence(p, storeRows, featuredRow, panelIsDelivered,
     featuredDeliveredCad, splitPending);
@@ -5024,14 +5076,38 @@ function productHTML(skuId){
      the summary store count stands in for the row count. */
   var oneStoreRow = splitPending
     ? p.storeCount === 1 : storeRows.length === 1;
-  h += '<div class="price-box">';
+  h += '<div class="price-box' +
+    (deliveredTie ? ' delivered-tie-box' : '') + '">';
   if(headlineFigure != null){
-    h += '<p class="kicker">' + (oneStoreRow
+    if(deliveredTie) h += '<div class="dt-verdict"><div>';
+    h += '<p class="kicker">' + (deliveredTie
+      ? 'LOWEST DELIVERED'
+      : oneStoreRow
       ? (panelIsDelivered ? 'ONLY DELIVERED PRICE WE HAVE READ' : 'ONLY PRICE WE HAVE READ')
       : (panelIsDelivered ? 'LOWEST DELIVERED PRICE WE HAVE READ' : 'LOWEST PRICE WE HAVE READ')) + '</p>' +
       '<p class="big">' + money(headlineFigure) + '</p>';
     if(lowestPerBall){
       h += '<p class="per-ball-line">' + lowestPerBall + '</p>';
+    }
+    if(deliveredTie){
+      var dtRivalNames = deliveredTie.rivals.map(function(row){
+        return row.retailer;
+      });
+      h += '</div><div class="dt-verdict-side"><strong>' +
+        esc(featuredRow.retailer) + '</strong>';
+      if(dtRivalNames.length && deliveredTie.gapCents === 0){
+        h += '<span>Tied with ' +
+          esc(deliveredTieJoin(dtRivalNames)) + '.</span>' +
+          '<strong>Call it a tie.</strong>';
+      } else if(dtRivalNames.length && deliveredTie.gapCents < 100){
+        h += '<span>' + deliveredTie.gapCents + '\u00a2 under ' +
+          esc(deliveredTieJoin(dtRivalNames)) + '.</span>' +
+          '<strong>Call it a tie.</strong>';
+      } else if(deliveredTie.cheaperUnproven.length){
+        h += '<span>Cheaper listed prices below do not prove ' +
+          'delivered.</span>';
+      }
+      h += '</div></div>';
     }
     /* Headline freshness (Dec 11, 2026): a headline read older
        than three days, with a fresher store read on the same page,
@@ -5071,7 +5147,7 @@ function productHTML(skuId){
     var boxListed = featuredRow ? featuredRow.current.priceCad
       : p.headlineListedPriceCad;
     var boxRetailer = featuredRow ? featuredRow.retailer : p.headlineRetailer;
-    if(panelIsDelivered && boxListed != null &&
+    if(!deliveredTie && panelIsDelivered && boxListed != null &&
       cents(headlineFigure) !== cents(boxListed)){
       h += '<p class="delivered-line">Listed ' + money(boxListed) +
         ' plus shipping.</p>';
@@ -5093,7 +5169,7 @@ function productHTML(skuId){
       h += '<p class="offer-line">Cheaper at ' + esc(p.cheaperOosRetailer) + ', ' +
         money(p.cheaperOosPriceCad) + ', recorded out of stock.</p>';
     }
-    if(featuredRow && featuredRow.productUrl){
+    if(!deliveredTie && featuredRow && featuredRow.productUrl){
       h += '<div class="buy-wrap"><a class="buy-btn" href="' + esc(featuredRow.productUrl) + '" target="_blank" rel="noreferrer">Buy at ' + esc(featuredRow.retailer) + '</a></div>';
     }
     /* One savings basis, was only (trim pass, Dec 11, 2026): this
@@ -5493,7 +5569,9 @@ function productHTML(skuId){
   /* The heading is Prices by store on every product page, one
      store or many (Dec 12, 2026); the Only store read row tag
      stands once as the single qualifier on a one store page. */
-  h += '<section class="block" aria-label="Prices by store">' +
+  h += '<section class="block' +
+    (deliveredTie ? ' delivered-tie-stores' : '') +
+    '" aria-label="Prices by store">' +
     sectionHead("Prices by store");
   if(splitPending){
     h += '<p class="empty-note">' + esc(detailStatus === "failed" ? DETAIL_FAILED_LINE : DETAIL_LOADING_LINE) + '</p>';
@@ -5692,6 +5770,129 @@ function productHTML(skuId){
       rh += '</div>';
       return rh;
     }
+    function deliveredTieRowHTML(row, idx){
+      var delivered = rowDelivered(row);
+      var isLowest = featuredRow != null &&
+        row.retailer === featuredRow.retailer;
+      var listed = row.current.priceCad;
+      var parts = [];
+      if(delivered){
+        if(cents(delivered.amount) > cents(listed)){
+          parts.push(money(listed) + ' listed + ' +
+            money((cents(delivered.amount) - cents(listed)) / 100) +
+            ' shipping = delivered');
+        } else if(cents(listed) === cents(headlineFigure)){
+          parts.push(delivered.free ? 'Free shipping'
+            : 'Shipping included');
+        } else {
+          parts.push(money(listed) + ' listed \u00b7 ' +
+            (delivered.free ? 'Free shipping' : 'Shipping included'));
+        }
+      } else {
+        var reason = deliveredReasonText(p, row.retailer, listed);
+        parts.push((cents(listed) === cents(headlineFigure)
+          ? 'Listed only \u00b7 '
+          : money(listed) + ' listed only \u00b7 ') +
+          (reason === 'Delivered: shipping not stated'
+            ? 'Shipping not stated'
+            : reason ===
+              'Delivered: fee under the free shipping threshold is not stated'
+            ? 'Fee under the free shipping threshold not stated'
+            : 'Shipping terms do not state a fee we can add'));
+      }
+      var saleEndInBox = featuredRow != null &&
+        row.retailer === featuredRow.retailer &&
+        row.saleEndDate && row.saleEndDate === featuredRow.saleEndDate &&
+        isRealDate(featuredRow.saleEndDate) &&
+        featuredRow.saleEndDate >= TODAY_TORONTO;
+      if(!saleEndInBox && row.saleEndDate &&
+        isRealDate(row.saleEndDate) &&
+        row.saleEndDate >= TODAY_TORONTO){
+        parts.push('Sale ends ' + fmtDay(row.saleEndDate));
+      }
+      parts.push('Read ' + fmtDate(row.current.readDate));
+      var rowPerBall = perBallText(p, listed);
+      if(rowPerBall) parts.push(rowPerBall);
+      if(!isLowest && row.savingCad > 0){
+        var statedWas = row.current.wasPriceCad;
+        parts.push('Saves ' + moneyWhole(row.savingCad) +
+          (statedWas != null && cents(statedWas) > cents(listed)
+            ? ' against was' : ' against recorded high'));
+      }
+      if(row.unsupportedWas && showUnmatchedWasNote){
+        parts.push('Original price not matched at any other store');
+      }
+      var rh = '<div class="r-row dt-row' + (idx > 0 ? ' bt' : '') +
+        (isLowest ? ' dt-featured' : '') +
+        (!delivered ? ' dt-unproven' : '') + '">' +
+        '<div class="dt-main"><span class="sname dt-store">' +
+        esc(row.retailer) + '</span>' +
+        '<span class="dt-sub">' + esc(parts.join(' \u00b7 ')) + '</span>';
+      if(isRealDate(row.current.readDate) &&
+        dayNum(TODAY_TORONTO) - dayNum(row.current.readDate) > 7){
+        rh += '<span class="stale-line">Stale read</span>';
+      }
+      if(readIsOutOfStock(p.details, row.retailer,
+        row.current.readDate)){
+        rh += '<span class="oos-line">Out of stock</span>';
+      }
+      rh += '</div><div class="dt-price">';
+      rh += '<span class="' + (isLowest ? 'cell-low' : 'cell-price') +
+        '">' + money(delivered ? delivered.amount : listed) + '</span>';
+      if(isLowest){
+        rh += '<span class="lowest-tag">LOWEST</span>';
+      }
+      var isTieRival = deliveredTie && deliveredTie.rivals.some(
+        function(rival){ return rival.retailer === row.retailer; });
+      if(tiedRetailers[row.retailer] || isTieRival){
+        rh += '<span class="tied-tag">Tie</span>';
+      }
+      rh += '</div><div class="dt-action">';
+      if(row.productUrl){
+        rh += '<a class="buy-pill' + (!delivered ? ' dt-check' : '') +
+          '" href="' + esc(row.productUrl) +
+          '" target="_blank" rel="noreferrer" aria-label="' +
+          (!delivered ? 'Check shipping at ' : 'Buy at ') +
+          esc(row.retailer) + '">' +
+          (!delivered ? 'Check shipping' : 'Buy') + '</a>';
+      }
+      rh += '</div></div>';
+      return rh;
+    }
+    function deliveredTieRowsHTML(rows, startIdx){
+      var dividerDone = orderedRows.slice(0, startIdx).some(
+        function(row){ return !rowDelivered(row); });
+      var out = '';
+      rows.forEach(function(row, idx){
+        if(!rowDelivered(row) && !dividerDone){
+          out += '<p class="dt-divider">Listed only. Delivered ' +
+            'price not proven, so no rank.</p>';
+          dividerDone = true;
+        }
+        out += deliveredTieRowHTML(row, startIdx + idx);
+      });
+      return out;
+    }
+    function deliveredTieWasLineHTML(){
+      var groups = [], byWas = {};
+      orderedRows.forEach(function(row){
+        var was = row.current.wasPriceCad;
+        if(was == null || cents(was) <= cents(row.current.priceCad)) return;
+        var key = String(cents(was));
+        if(!byWas[key]){
+          byWas[key] = { was:was, names:[] };
+          groups.push(byWas[key]);
+        }
+        byWas[key].names.push(row.retailer);
+      });
+      if(!groups.length) return '';
+      return '<p class="dt-was-line">Was ' + groups.map(function(g){
+        return (cents(g.was) === cents(headlineFigure)
+          ? 'the same figure'
+          : money(g.was)) + ' at ' +
+          esc(deliveredTieJoin(g.names));
+      }).join(', ') + '.</p>';
+    }
     /* Visible store rows cap at three; the remaining stores sit
        behind one fold, rows in the page for search. When visible
        rows carry an identical short shipping line,
@@ -5725,7 +5926,7 @@ function productHTML(skuId){
         sharedTermsLine = line;
       }
     });
-    if(sharedTermsLine){
+    if(sharedTermsLine && !deliveredTie){
       var sharedRows = visibleRows.filter(function(row, idx){
         return visibleTerms[idx] === sharedTermsLine;
       });
@@ -5735,7 +5936,8 @@ function productHTML(skuId){
       h += '<p class="all-stores-terms">' + esc(sharedLabel) + ': ' +
         esc(dedupeHeadlineFigure(sharedTermsLine)) + '</p>';
     }
-    var visibleDeliveredReasons = visibleRows.map(function(row){
+    var visibleDeliveredReasons = deliveredTie ? [] :
+      visibleRows.map(function(row){
       if(rowDelivered(row)) return null;
       if(isFeaturedRow(row) && !panelIsDelivered) return null;
       return deliveredReasonText(p, row.retailer, row.current.priceCad);
@@ -5754,30 +5956,39 @@ function productHTML(skuId){
       h += '<p class="all-stores-terms">' + esc(reasonLabel) + ': ' +
         esc(reason) + '</p>';
     });
-    h += '<div class="ruled store-ruled" style="margin-top:16px;--store-mobile-cols:' +
+    h += '<div class="ruled store-ruled' +
+      (deliveredTie ? ' delivered-tie-ruled' : '') +
+      '" style="margin-top:16px;--store-mobile-cols:' +
       mobileCols.join(" ") + '">';
     h += '<div class="r-head" ' + grid + ' aria-hidden="true"><span>STORE</span>' +
       '<span class="r">PRICE</span>' +
       (showWas ? '<span class="r">WAS</span>' : '') +
       (showSaves ? '<span class="r">SAVES</span>' : '') +
       '<span class="r">READ</span><span class="r">BUY</span></div>';
-    visibleRows.forEach(function(row, idx){
-      h += storeRowHTML(row, idx,
-        isFeaturedRow(row) ||
-          (!!sharedTermsLine && visibleTerms[idx] === sharedTermsLine),
-        (isFeaturedRow(row) && !panelIsDelivered) ||
-          (!!visibleDeliveredReasons[idx] &&
-            !!hoistedDeliveredReasons[visibleDeliveredReasons[idx]]));
-    });
+    if(deliveredTie){
+      h += deliveredTieRowsHTML(visibleRows, 0);
+    } else {
+      visibleRows.forEach(function(row, idx){
+        h += storeRowHTML(row, idx,
+          isFeaturedRow(row) ||
+            (!!sharedTermsLine && visibleTerms[idx] === sharedTermsLine),
+          (isFeaturedRow(row) && !panelIsDelivered) ||
+            (!!visibleDeliveredReasons[idx] &&
+              !!hoistedDeliveredReasons[visibleDeliveredReasons[idx]]));
+      });
+    }
     if(orderedRows.length > 3){
       var moreCount = orderedRows.length - 3;
       h += foldHTML(moreCount === 1 ? "See 1 more store"
           : "See " + moreCount + " more stores",
-        orderedRows.slice(3).map(function(row, idx){
-          return storeRowHTML(row, idx + 3);
-        }).join(""), "more-stores-fold");
+        deliveredTie
+          ? deliveredTieRowsHTML(orderedRows.slice(3), 3)
+          : orderedRows.slice(3).map(function(row, idx){
+              return storeRowHTML(row, idx + 3);
+            }).join(""), "more-stores-fold");
     }
     h += '</div>';
+    if(deliveredTie) h += deliveredTieWasLineHTML();
     h += fullTermsFoldHTML(orderedRows);
   } else {
     h += '<p class="empty-note" style="margin-top:16px">No price reads recorded yet for this model.</p>';
@@ -5786,7 +5997,9 @@ function productHTML(skuId){
      store row there is no tie to explain and no lowest to mark.
      Multi store pages keep the note exactly as it was. */
   if(storeRows.length > 1){
-    h += '<p class="lowest-note">' + (panelIsDelivered
+    h += '<p class="lowest-note">' + (deliveredTie
+      ? 'Prices before tax. Delivered prices use the shipping terms stated by each store.'
+      : panelIsDelivered
       ? 'Lowest is the lowest delivered price we have read. If stores tie, the most recent read is marked.'
       : 'No store here proves a delivered price, so the lowest listed price is marked.') + '</p>';
   }

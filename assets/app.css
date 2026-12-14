@@ -1219,3 +1219,48 @@
     .drops-val{min-height:44px}
     .lr-action{padding:24px 16px}
   }
+
+  /* Delivered tie layout (Troy approved Samba sample A, Dec 14,
+     2026): dark green verdict, proven delivered cards, brass
+     featured rule, listed only rows separated and greyed. */
+  .price-box.delivered-tie-box{padding:0;overflow:hidden}
+  .dt-verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--green);color:var(--ivory);padding:20px}
+  .dt-verdict .kicker{color:var(--brass-soft);letter-spacing:.16em}
+  .dt-verdict .big{color:var(--ivory)}
+  .dt-verdict .per-ball-line{color:#E7E1CB}
+  .dt-verdict-side{align-self:center;font-family:var(--sans);font-size:17px;line-height:1.35}
+  .dt-verdict-side strong,.dt-verdict-side span{display:block}
+  .dt-verdict-side span{margin:4px 0}
+  .delivered-tie-box>*:not(.dt-verdict){margin-left:20px;margin-right:20px}
+  .delivered-tie-box>.watch-box{margin-bottom:20px}
+  .delivered-tie-stores .r-head{display:none}
+  .delivered-tie-ruled{border:0;overflow:visible;background:transparent}
+  .dt-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--border);padding:16px;margin-top:10px}
+  .dt-row.bt{border-top:1px solid var(--border)}
+  .dt-featured{border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass)}
+  .dt-unproven{background:#F7F3E8;color:#5F5A4E}
+  .dt-main{min-width:0}
+  .dt-store{font-family:var(--sans);font-size:19px;font-weight:700;line-height:1.25}
+  .dt-sub{display:block;margin-top:5px;font-family:var(--sans);font-size:14px;line-height:1.45;color:var(--dim)}
+  .dt-price{text-align:right;font-size:28px;line-height:1.1;white-space:nowrap}
+  .dt-price .cell-low,.dt-price .cell-price{font:inherit}
+  .dt-price .cell-low{border:0;background:transparent;padding:0;color:var(--text)}
+  .dt-price .lowest-tag,.dt-price .tied-tag{display:block;width:max-content;margin:5px 0 0 auto}
+  .dt-row .buy-pill{min-width:92px;min-height:48px;border-radius:8px;font-size:16px}
+  .dt-row .buy-pill.dt-check{background:#fff;color:var(--green);border:2px solid var(--green);white-space:normal}
+  .dt-row .buy-pill.dt-check:hover{background:#F3EFE0}
+  .dt-divider{margin:14px 0 0;background:#F3E7C8;color:#6B5312;padding:10px 14px;font-family:var(--sans);font-size:15px;font-weight:700;line-height:1.4}
+  .dt-was-line{margin:14px 0 0;font-family:var(--sans);font-size:14px;line-height:1.6;color:var(--dim)}
+  @media(max-width:767px){
+    .dt-verdict{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px;padding:16px}
+    .dt-verdict .big{font-size:40px}
+    .dt-verdict-side{font-size:15px}
+    .delivered-tie-box>*:not(.dt-verdict){margin-left:16px;margin-right:16px}
+    .delivered-tie-box>.watch-box{margin-bottom:16px}
+    .dt-row{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:14px}
+    .dt-action{grid-column:2;text-align:right}
+    .dt-store{font-size:17px}
+    .dt-sub{font-size:13.5px}
+    .dt-price{font-size:24px}
+    .dt-row .buy-pill{min-width:82px;min-height:44px;padding:9px 14px}
+  }
