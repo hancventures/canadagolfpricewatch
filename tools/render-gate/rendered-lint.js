@@ -281,6 +281,8 @@ const CHECKED_CLASSES = [
      the address in step with the set on screen. */
   "see all category link wrong","category deep link route wrong",
   "category address sync missing",
+  "drops sheet form","drops brand cap","drops brand names single",
+  "drops intro sort wording","drops address state","drops chip basis",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -1666,11 +1668,11 @@ function dropsPremiumCssFaults(css) {
   if (!/border-bottom\s*:\s*1px\s+dotted/.test(val))
     reasons.push("Drops facet rows carry no dotted ledger leader");
   const valH = cssLastPx(cssBodies(rules, ".drops-val", "base"), "min-height");
-  const valPhoneH = cssLastPx(cssBodies(rules, ".drops-val", "phone"), "min-height");
-  if (valH !== 36)
-    reasons.push("Drops desktop facet rows are " + valH + "px, not 36px");
-  if (valPhoneH !== 44)
-    reasons.push("Drops phone facet rows are " + valPhoneH + "px, not 44px targets");
+  if (valH !== 44)
+    reasons.push("Drops sheet facet rows are " + valH + "px, not 44px targets");
+  const sheet = cssBodies(rules, ".drops-sheet", "base").join(";");
+  if (!/position\s*:\s*fixed/.test(sheet))
+    reasons.push("Drops filters are not a fixed sheet over the list");
   const off = cssBodies(rules, ".drops-off", "base").join(";");
   if (/background\s*:\s*var\(--red\)/.test(off) ||
       /border-radius\s*:\s*([5-9]|\d{2,})px/.test(off))
@@ -3610,12 +3612,15 @@ async function main() {
       if (!filterBtn)
         fault("drops filters missing", name,
           "Drops renders no Filters button");
-      const rail = root.querySelector(".drops-rail");
-      if (!rail || !rail.hasAttribute("hidden"))
-        fault("drops filters missing", name,
-          "Drops Filters panel is not closed by default");
+      if (root.querySelector(".drops-rail,.drops-sheet"))
+        fault("drops sheet form", name, "filters inline or open by default");
+      let sheetRoot = root;
+      try { w.eval("dropsState.filtersOpen=true;dropsState.openGroup=null;"); sheetRoot = render(w.eval("dropsHTML()")); w.eval("dropsState.filtersOpen=false;"); }
+      catch(e){ fault("drops sheet form", name, e.message.slice(0,100)); }
+      if (!sheetRoot.querySelector(".drops-sheet") || !sheetRoot.querySelector("[data-drops-backdrop]") || sheetRoot.querySelector(".drops-rail"))
+        fault("drops sheet form", name, "open filters are not a sheet over the list");
       ["category", "saving", "price", "brand"].forEach(f => {
-        if (!root.querySelector('[data-drops-facet-group="' + f + '"]'))
+        if (!sheetRoot.querySelector('[data-drops-facet-group="' + f + '"]'))
           fault("drops filters missing", name,
             "Drops facet group missing: " + f);
       });
@@ -3626,7 +3631,7 @@ async function main() {
          cold verify, so any extra, renamed or reordered group
          faults here. */
       const facetGroups = Array.from(
-        root.querySelectorAll("[data-drops-facet-group]"))
+        sheetRoot.querySelectorAll("[data-drops-facet-group]"))
         .map(g => g.getAttribute("data-drops-facet-group"));
       if (JSON.stringify(facetGroups) !==
           JSON.stringify(["category", "saving", "price", "brand"]))
@@ -3634,7 +3639,7 @@ async function main() {
           "Drops facet groups are " + facetGroups.join(", ") +
           ", not exactly category, saving, price, brand");
       const facetHeadings = Array.from(
-        root.querySelectorAll("[data-drops-facet-group] h3"))
+        sheetRoot.querySelectorAll("[data-drops-group] > span:first-child"))
         .map(h => norm(h.textContent));
       if (JSON.stringify(facetHeadings) !== JSON.stringify([
           "Category", "Saving vs was or recorded high",
@@ -3645,14 +3650,28 @@ async function main() {
       const sortLabels = Array.from(root.querySelectorAll("[data-drops-sort]"))
         .map(b => norm(b.textContent));
       if (JSON.stringify(sortLabels) !==
-          JSON.stringify(["Saving", "Low price", "High price"]))
+          JSON.stringify(["Biggest saving", "Low price", "High price"]))
         fault("drops filters missing", name,
           "Drops sort labels are " + sortLabels.join(", ") +
-          ", not Saving, Low price, High price");
-      if (!/Biggest savings first/.test(text) ||
-          /Ordinary prices lead/i.test(text))
-        fault("drops filters missing", name,
-          "Drops sort wording is not Biggest savings first");
+          ", not Biggest saving, Low price, High price");
+      if (!/biggest savings first/i.test(text) || /Ordinary prices lead/i.test(text))
+        fault("drops intro sort wording", name, "sort wording wrong");
+      const intro = norm((root.querySelector(".section-head p") || {}).textContent || "");
+      if (intro.split(/\s+/).filter(Boolean).length > 10 || !root.querySelector(".drops-how-fold"))
+        fault("drops intro sort wording", name, "intro long or definition unfolded: " + intro);
+      const brandNames = [...new Set(dropsRec.map(p => p.brandFacet).filter(Boolean))];
+      if (brandNames.includes("Assorted Brands") || brandNames.includes("Kirkland Signature") || brandNames.includes("Ecco"))
+        fault("drops brand names single", name, brandNames.join(", "));
+      root.querySelectorAll(".drops-off").forEach(el => {
+        if (!/off (was price|recorded high)$/.test(norm(el.textContent)))
+          fault("drops chip basis", name, norm(el.textContent));
+      });
+      try {
+        const addr = w.eval("applyDropsQuery({category:'Balls',sort:'lowest',page:'2'});dropsUrl()");
+        if (!/\/drops\?category=Balls&sort=lowest&page=2$/.test(addr))
+          fault("drops address state", name, addr);
+        w.eval("applyDropsQuery({});");
+      } catch(e){ fault("drops address state", name, e.message.slice(0,100)); }
       const defaultTiles = checkDropsRender(name, root, noSel);
       const renderedFirst = defaultTiles.slice(0, 8).map(t =>
         dropsRec.find(p => p.skuId === t.getAttribute("data-tile-sku")) ||
@@ -3675,14 +3694,20 @@ async function main() {
         });
         const topCat = Object.keys(cats).sort((a, b) => cats[b] - cats[a])[0];
         w.eval("dropsState.category=" + JSON.stringify(topCat) +
-          ";dropsState.saving='40-plus';dropsState.filtersOpen=true;dropsState.page=1;");
+          ";dropsState.saving='40-plus';dropsState.filtersOpen=true;dropsState.openGroup='brand';dropsState.brandQuery='';dropsState.brandShowAll=false;dropsState.page=1;");
         const openRoot = render(w.eval("dropsHTML()"));
         const sel = { category:topCat, saving:"40-plus", price:"All", brand:"All" };
         checkDropsRender(name + " filtered", openRoot, sel);
-        const openRail = openRoot.querySelector(".drops-rail");
-        if (!openRail || openRail.hasAttribute("hidden"))
-          fault("drops filters missing", name + " filtered",
-            "open Filters panel does not show the ledger rail");
+        if (!openRoot.querySelector(".drops-sheet"))
+          fault("drops sheet form", name + " filtered", "open Filters is not a sheet");
+        const brandBtns = Array.from(openRoot.querySelectorAll('[data-drops-facet="brand"]'));
+        if (brandBtns.length > 8 || !openRoot.querySelector("[data-drops-brand-search]") || !openRoot.querySelector("[data-drops-brand-show-all]"))
+          fault("drops brand cap", name + " filtered", "brand shows " + brandBtns.length);
+        brandBtns.forEach(btn => {
+          const c = Number((btn.querySelector(".drops-count") || {}).textContent || 0);
+          if (c < 3 && btn.getAttribute("aria-pressed") !== "true")
+            fault("drops brand cap", name + " filtered", btn.getAttribute("data-drops-value") + " count " + c);
+        });
         if (!openRoot.querySelector("[data-drops-see]"))
           fault("drops filters missing", name + " filtered",
             "open Filters panel carries no See drops bar");

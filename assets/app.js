@@ -1674,7 +1674,7 @@ function tileHTML(p, roundSaves, useFlag, variant){
     if(dropsCard && p.isDrop && p.highPriceCad > 0){
       var offPct = Math.round(p.savingCad / p.highPriceCad * 100);
       if(offPct >= 1)
-        h += '<p class="drops-off">About ' + offPct + '% off</p>';
+        h += '<p class="drops-off">About ' + offPct + '% off ' + (p.savingBasis === "recorded" ? 'recorded high' : 'was price') + '</p>';
     }
   } else {
     h += '<p class="unpriced">Price not yet recorded</p>';
@@ -2775,7 +2775,11 @@ function brandFacetName(brand){
       BRAND_FACET_CANONICAL[key] = best;
     });
   }
-  return BRAND_FACET_CANONICAL[raw.toLowerCase()] || raw;
+  var key = raw.toLowerCase();
+  if(key === "kirkland signature") return "Kirkland";
+  if(key === "ecco") return "ECCO";
+  if(key === "assorted brands") return null;
+  return BRAND_FACET_CANONICAL[key] || raw;
 }
 var FACET_VALUE_CACHE = {};
 function facetValuesOf(p, facetId){
@@ -2784,7 +2788,7 @@ function facetValuesOf(p, facetId){
   if(cached) return cached;
   var values;
   switch(facetId){
-    case "brand": values = [brandFacetName(p.brand)]; break;
+    case "brand": { var bf = brandFacetName(p.brand); values = bf ? [bf] : []; break; }
     case "gender": values = [genderValueOf(p)]; break;
     case "price": {
       var band = priceBandOf(p);
@@ -6294,9 +6298,35 @@ function bindJustLanded(){
    the same paging the Shop and Just Landed views carry. Changing
    a filter or the sort returns to page 1. */
 var dropsState = {
-  sort:"saving", page:1, filtersOpen:false,
+  sort:"saving", page:1, filtersOpen:false, openGroup:null,
+  brandQuery:"", brandShowAll:false,
   category:"All", saving:"All", price:"All", brand:"All"
 };
+function dropsUrl(){
+  var q = [];
+  DROPS_FACET_ORDER.forEach(function(f){
+    if(dropsState[f] !== "All") q.push(f + "=" + encodeURIComponent(dropsState[f]));
+  });
+  if(dropsState.sort !== "saving") q.push("sort=" + dropsState.sort);
+  if(dropsState.page > 1) q.push("page=" + dropsState.page);
+  return BASE_PATH + "drops" + (q.length ? "?" + q.join("&") : "");
+}
+function syncDropsUrl(){
+  var url = dropsUrl();
+  if(((window.location.pathname || "/") + (window.location.search || "")) === url) return;
+  try{ window.history.pushState(null, "", url); }catch(e){}
+}
+function applyDropsQuery(q){
+  q = q || {};
+  DROPS_FACET_ORDER.forEach(function(f){
+    var v = q[f];
+    dropsState[f] = v && dropsFacetValues(f).some(function(x){ return x.value === v; }) ? v : "All";
+  });
+  dropsState.sort = ["saving","lowest","highest"].indexOf(q.sort) !== -1 ? q.sort : "saving";
+  dropsState.page = Math.max(1, parseInt(q.page, 10) || 1);
+  dropsState.filtersOpen = false;
+  dropsState.openGroup = null;
+}
 var DROPS_FACET_ORDER = ["category", "saving", "price", "brand"];
 var DROPS_FACET_HEADINGS = {
   category:"Category",
@@ -6349,7 +6379,7 @@ function dropsFacetValues(facet){
   if(facet === "saving") return DROPS_SAVING_BANDS;
   if(facet === "price") return DROPS_PRICE_BANDS;
   var seen = {};
-  DROPS.forEach(function(p){ seen[dropsFacetValue(p, facet)] = true; });
+  DROPS.forEach(function(p){ var fv = dropsFacetValue(p, facet); if(fv) seen[fv] = true; });
   var values = Object.keys(seen);
   if(facet === "category"){
     values.sort(function(a, b){
@@ -6358,6 +6388,10 @@ function dropsFacetValues(facet){
         return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
       return a.localeCompare(b);
     });
+  } else if(facet === "brand"){
+    var counts = {};
+    DROPS.forEach(function(p){ var fv = dropsFacetValue(p, facet); if(fv) counts[fv] = (counts[fv] || 0) + 1; });
+    values.sort(function(a, b){ return (counts[b] - counts[a]) || a.localeCompare(b); });
   } else {
     values.sort(function(a, b){ return a.localeCompare(b); });
   }
@@ -6394,7 +6428,7 @@ function dropsActiveFacets(){
 }
 function dropsSortChipsHTML(){
   var chips = [
-    { key:"saving", label:"Saving" },
+    { key:"saving", label:"Biggest saving" },
     { key:"lowest", label:"Low price" },
     { key:"highest", label:"High price" }
   ];
@@ -6405,32 +6439,92 @@ function dropsSortChipsHTML(){
       esc(chip.label) + '</button>';
   }).join("");
 }
+function dropsGroupSummary(facet){
+  if(dropsState[facet] !== "All") return dropsFacetLabel(facet, dropsState[facet]);
+  if(facet === "brand"){
+    var all = dropsFacetValues("brand");
+    var shown = all.filter(function(v){ return dropsFacetCount("brand", v.value) >= 3; }).slice(0, 8);
+    return shown.length + " shown · search " + all.length;
+  }
+  var vals = dropsFacetValues(facet).map(function(v){
+    return { label:v.label, count:dropsFacetCount(facet, v.value) };
+  }).filter(function(v){ return v.count > 0; })
+    .sort(function(a,b){ return b.count - a.count; }).slice(0, 2);
+  return vals.map(function(v){ return v.label + " " + v.count; }).join(" · ");
+}
+function dropsVisibleValues(facet){
+  var values = dropsFacetValues(facet);
+  if(facet !== "brand") return values;
+  var q = dropsState.brandQuery.trim().toLowerCase();
+  if(q) return values.filter(function(v){
+    return v.label.toLowerCase().indexOf(q) !== -1 ||
+      dropsState.brand === v.value;
+  });
+  if(dropsState.brandShowAll) return values;
+  var capped = values.filter(function(v){
+    return dropsFacetCount("brand", v.value) >= 3 ||
+      dropsState.brand === v.value;
+  }).slice(0, 8);
+  if(dropsState.brand !== "All" && !capped.some(function(v){
+    return v.value === dropsState.brand;
+  })){
+    var sel = values.filter(function(v){ return v.value === dropsState.brand; })[0];
+    if(sel) capped.push(sel);
+  }
+  return capped;
+}
 function dropsRailHTML(){
-  var h = '<aside class="drops-rail" aria-label="Drop filters"' +
-    (dropsState.filtersOpen ? '' : ' hidden') + '>';
+  if(!dropsState.filtersOpen) return "";
+  var total = dropsFiltered().length;
+  var h = '<div class="drops-sheet-backdrop" data-drops-backdrop></div>' +
+    '<aside class="drops-sheet" role="dialog" aria-modal="true" aria-label="Drop filters">' +
+    '<div class="drops-sheet-head"><h3>Filters</h3>' +
+    (dropsActiveFacets().length
+      ? '<button type="button" class="drops-sheet-clear" data-drops-clear-all>Clear all</button>' : '') +
+    '<button type="button" class="drops-sheet-close" data-drops-see aria-label="Close filters">×</button></div>' +
+    '<div class="drops-sheet-body">';
   DROPS_FACET_ORDER.forEach(function(facet){
-    h += '<section class="drops-facet-group" data-drops-facet-group="' +
-      facet + '"><h3>' + esc(DROPS_FACET_HEADINGS[facet]) + '</h3>';
-    dropsFacetValues(facet).forEach(function(v){
-      var count = dropsFacetCount(facet, v.value);
-      var selected = dropsState[facet] === v.value;
-      if(count === 0 && !selected){
-        h += '<div class="drops-val drops-val-zero">' +
-          '<span class="drops-val-label">' + esc(v.label) + '</span>' +
-          '<span class="drops-val-none">none right now</span></div>';
-      } else {
-        h += '<button type="button" class="drops-val' +
-          (selected ? ' active' : '') + '" data-drops-facet="' + facet +
-          '" data-drops-value="' + esc(v.value) + '" aria-pressed="' +
-          (selected ? 'true' : 'false') + '">' +
-          '<span class="drops-val-label">' + esc(v.label) + '</span>' +
-          '<span class="drops-count">' + count + '</span></button>';
+    var open = dropsState.openGroup === facet;
+    h += '<section class="drops-facet-group' + (open ? ' open' : '') +
+      '" data-drops-facet-group="' + facet + '">' +
+      '<button type="button" class="drops-group-head" data-drops-group="' + facet +
+      '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span>' + esc(DROPS_FACET_HEADINGS[facet]) + '</span>' +
+      '<span class="drops-group-summary">' + esc(dropsGroupSummary(facet)) + '</span></button>';
+    if(open){
+      h += '<div class="drops-group-body">';
+      if(facet === "brand"){
+        h += '<label class="drops-brand-search"><span>Search brands</span>' +
+          '<input type="search" data-drops-brand-search value="' +
+          esc(dropsState.brandQuery) + '" placeholder="Brand name"></label>';
       }
-    });
+      dropsVisibleValues(facet).forEach(function(v){
+        var count = dropsFacetCount(facet, v.value);
+        var selected = dropsState[facet] === v.value;
+        if(count === 0 && !selected){
+          h += '<div class="drops-val drops-val-zero">' +
+            '<span class="drops-val-label">' + esc(v.label) + '</span>' +
+            '<span class="drops-val-none">none right now</span></div>';
+        } else {
+          h += '<button type="button" class="drops-val' +
+            (selected ? ' active' : '') + '" data-drops-facet="' + facet +
+            '" data-drops-value="' + esc(v.value) + '" aria-pressed="' +
+            (selected ? 'true' : 'false') + '">' +
+            '<span class="drops-val-label">' + esc(v.label) + '</span>' +
+            '<span class="drops-count">' + count + '</span></button>';
+        }
+      });
+      if(facet === "brand" && !dropsState.brandQuery.trim()){
+        var allCount = dropsFacetValues("brand").length;
+        h += '<button type="button" class="drops-show-all" data-drops-brand-show-all>' +
+          (dropsState.brandShowAll ? 'Show fewer brands' : 'Show all ' + allCount + ' brands') +
+          '</button>';
+      }
+      h += '</div>';
+    }
     h += '</section>';
   });
-  var total = dropsFiltered().length;
-  h += '<div class="drops-see-bar"><button type="button" data-drops-see>' +
+  h += '</div><div class="drops-see-bar"><button type="button" data-drops-see>' +
     'See ' + total + (total === 1 ? ' drop' : ' drops') +
     '</button></div></aside>';
   return h;
@@ -6497,7 +6591,8 @@ function dropsListHTML(){
     dropsPaginationHTML(total);
 }
 function bindDrops(){
-  function paint(focusSelector){
+  function paint(focusSelector, syncUrl){
+    if(syncUrl) syncDropsUrl();
     var app = document.getElementById("app");
     if(!app) return;
     app.innerHTML = dropsHTML();
@@ -6509,15 +6604,40 @@ function bindDrops(){
   var filterBtn = document.querySelector("[data-drops-filters]");
   if(filterBtn){
     filterBtn.addEventListener("click", function(){
-      dropsState.filtersOpen = !dropsState.filtersOpen;
+      dropsState.filtersOpen = true;
       paint("[data-drops-filters]");
     });
   }
-  var seeBtn = document.querySelector("[data-drops-see]");
-  if(seeBtn){
-    seeBtn.addEventListener("click", function(){
-      dropsState.filtersOpen = false;
-      paint("[data-drops-filters]");
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-drops-see],[data-drops-backdrop]"),
+    function(el){
+      el.addEventListener("click", function(){
+        dropsState.filtersOpen = false;
+        paint("[data-drops-filters]");
+      });
+    });
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-drops-group]"), function(btn){
+    btn.addEventListener("click", function(){
+      var g = btn.getAttribute("data-drops-group");
+      dropsState.openGroup = dropsState.openGroup === g ? null : g;
+      paint('[data-drops-group="' + g + '"]');
+    });
+  });
+  var brandSearch = document.querySelector("[data-drops-brand-search]");
+  if(brandSearch){
+    brandSearch.addEventListener("input", function(){
+      dropsState.brandQuery = brandSearch.value;
+      paint("[data-drops-brand-search]");
+      var el = document.querySelector("[data-drops-brand-search]");
+      if(el){ el.focus(); try{ el.setSelectionRange(el.value.length, el.value.length); }catch(e){} }
+    });
+  }
+  var brandShowAll = document.querySelector("[data-drops-brand-show-all]");
+  if(brandShowAll){
+    brandShowAll.addEventListener("click", function(){
+      dropsState.brandShowAll = !dropsState.brandShowAll;
+      paint("[data-drops-brand-show-all]");
     });
   }
   Array.prototype.forEach.call(
@@ -6528,7 +6648,7 @@ function bindDrops(){
       dropsState[facet] = dropsState[facet] === value ? "All" : value;
       dropsState.page = 1;
       paint('[data-drops-facet="' + facet + '"][data-drops-value="' +
-        value.replace(/"/g, '\\"') + '"]');
+        value.replace(/"/g, '\\"') + '"]', true);
     });
   });
   Array.prototype.forEach.call(
@@ -6536,7 +6656,7 @@ function bindDrops(){
     btn.addEventListener("click", function(){
       dropsState[btn.getAttribute("data-drops-clear")] = "All";
       dropsState.page = 1;
-      paint("[data-drops-filters]");
+      paint("[data-drops-filters]", true);
     });
   });
   var clearAll = document.querySelector("[data-drops-clear-all]");
@@ -6546,7 +6666,7 @@ function bindDrops(){
         dropsState[facet] = "All";
       });
       dropsState.page = 1;
-      paint("[data-drops-filters]");
+      paint("[data-drops-filters]", true);
     });
   }
   Array.prototype.forEach.call(
@@ -6554,7 +6674,7 @@ function bindDrops(){
     btn.addEventListener("click", function(){
       dropsState.sort = btn.getAttribute("data-drops-sort");
       dropsState.page = 1;
-      paint('[data-drops-sort="' + dropsState.sort + '"]');
+      paint('[data-drops-sort="' + dropsState.sort + '"]', true);
     });
   });
   Array.prototype.forEach.call(
@@ -6565,7 +6685,7 @@ function bindDrops(){
       if(v === "prev") dropsState.page = Math.max(1, dropsState.page - 1);
       else if(v === "next") dropsState.page = Math.min(totalPages, dropsState.page + 1);
       else dropsState.page = parseInt(v, 10) || 1;
-      paint(null);
+      paint(null, true);
       resetScrollToTop();
     });
   });
@@ -6574,10 +6694,12 @@ function dropsHTML(){
   var h = '';
   h += '<div class="wrap"><div class="page">' +
     sectionHead("Drops", DROPS.length +
-      " drops from reads in the last four days. A drop counts only " +
-      "when the current read sits at least 1 percent or at least $2 " +
-      "under the list price or the recorded high. " +
-      "Biggest savings first.");
+      " drops · last four days · biggest savings first") +
+    foldHTML("How a drop counts",
+      '<p>A drop counts only when the current read sits at least ' +
+      '1 percent or at least $2 under the list price or the ' +
+      'recorded high. Prices listed, before tax.</p>',
+      "drops-how-fold");
   if(!DROPS.length){
     h += '<p class="empty-note">No qualifying drops in the record yet.</p>';
   } else {
@@ -7651,7 +7773,8 @@ function normalizeRoute(name, sku, anchor, category, retailer){
     category:categoryFromSlug(category) || null,
     retailer:(retailer && RETAILERS.some(function(r){
       return r.name === retailer; })) ? retailer : null };
-  if(name === "drops" || name === "just-landed" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts" || name === "golf-show") return { name:name, sku:"", anchor:"", category:null, retailer:null };
+  if(name === "drops") return { name:name, sku:"", anchor:"", category:null, retailer:null, drops:anchor && typeof anchor === "object" ? anchor : {} };
+  if(name === "just-landed" || name === "gifts" || name === "prior" || name === "retailers" || name === "alerts" || name === "golf-show") return { name:name, sku:"", anchor:"", category:null, retailer:null };
   return { name:"home", sku:"", anchor:anchor || "", category:null, retailer:null };
 }
 function routeFromSegments(segs, anchor, query){
@@ -7663,6 +7786,7 @@ function routeFromSegments(segs, anchor, query){
       categoryFromSlug(segs[1] || "") || q.category || null,
       q.retailer || null);
   }
+  if(segs[0] === "drops") return normalizeRoute("drops", "", query || {});
   return normalizeRoute(decodeSeg(segs[0]), "");
 }
 function parseQuery(search){
@@ -7716,7 +7840,10 @@ function navigateTo(name, sku, anchor, category, retailer){
   var target = normalizeRoute(name, sku, anchor, category, retailer);
   var url = (target.name === "shop"
       ? pathForShop(target.category, target.retailer)
-      : pathFor(target.name, target.sku)) +
+      : target.name === "drops" && target.drops && Object.keys(target.drops).length
+        ? BASE_PATH + "drops?" + Object.keys(target.drops).map(function(k){
+            return k + "=" + encodeURIComponent(target.drops[k]); }).join("&")
+        : pathFor(target.name, target.sku)) +
     (target.anchor ? "#" + target.anchor : "");
   if(((window.location.pathname || "/") + (window.location.search || "") +
       (window.location.hash || "")) === url) return;
@@ -7746,7 +7873,8 @@ function routeFromHref(href){
   if(!segs.length) return normalizeRoute("home", "", anchor);
   if(segs[0] === "product") return normalizeRoute("product", decodeSeg(segs[1] || ""));
   if(segs[0] === "shop") return routeFromSegments(segs, anchor, query);
-  if(segs[0] === "drops" || segs[0] === "just-landed" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "golf-show" || segs[0] === "home") return normalizeRoute(segs[0], "", anchor);
+  if(segs[0] === "drops") return normalizeRoute("drops", "", query);
+  if(segs[0] === "just-landed" || segs[0] === "gifts" || segs[0] === "prior" || segs[0] === "retailers" || segs[0] === "alerts" || segs[0] === "golf-show" || segs[0] === "home") return normalizeRoute(segs[0], "", anchor);
   return null;
 }
 /* One delegated handler sends every internal link through navigateTo,
@@ -8148,7 +8276,7 @@ function route(){
   resetScrollToTop();
   if(name === "" || name === "home"){ app.innerHTML = homeHTML(); bindHome(); navName = "home"; }
   else if(name === "shop"){ app.innerHTML = shopHTML(); bindShop(); }
-  else if(name === "drops"){ app.innerHTML = dropsHTML(); bindDrops(); }
+  else if(name === "drops"){ applyDropsQuery(current.drops || {}); app.innerHTML = dropsHTML(); bindDrops(); }
   else if(name === "just-landed"){ app.innerHTML = justLandedHTML(); bindJustLanded(); }
   else if(name === "gifts"){ app.innerHTML = giftsHTML(); bindGifts(); }
   else if(name === "prior"){ app.innerHTML = priorHTML(); bindPrior(); }
