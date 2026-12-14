@@ -1332,3 +1332,17 @@
   @media(max-width:767px){
     .product-photo:not(.product-photo--tall) img{height:168px}
   }
+
+  /* Product trim v3 conditional verdict (Troy approved Dec 14,
+     2026): slim one line verdict only on a material gap. */
+  .dt-verdict-slim{align-items:center}
+  .dt-verdict-slim .verdict-store{font-size:24px;font-weight:600}
+  .dt-verdict-slim .dt-verdict-side{text-align:right}
+  .dt-verdict-slim .verdict-gap{color:var(--brass-soft);font-weight:700}
+  .dt-verdict-slim .verdict-shipping{color:#E7E1CB;font-size:14px}
+  .crown-note{display:block;font-family:var(--sans);font-size:13px;color:var(--dim);margin-top:3px}
+  .notes-fold>summary{font-size:23px;font-weight:400;color:var(--green);padding:8px 0}
+  @media(max-width:767px){
+    .dt-verdict-slim .verdict-store{font-size:19px}
+    .dt-verdict-slim .dt-verdict-side{font-size:14px}
+  }

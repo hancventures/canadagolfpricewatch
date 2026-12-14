@@ -250,6 +250,10 @@ const CHECKED_CLASSES = [
   "product repeat listed label","product repeat shipping caveat",
   "product repeat row tag","product was above fold",
   "product unlabelled photo flag","product answer fold position",
+  /* Product trim v3 conditional verdict (Dec 14, 2026). */
+  "conditional verdict presence","conditional verdict delivered repeat",
+  "conditional verdict trivial gap","product top fold label",
+  "notes fold label repeat","history summary repeat",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -1557,8 +1561,8 @@ function deliveredTieFaults(expected, rendered) {
         "record does not qualify");
     return out;
   }
-  if (!rendered.hasBox)
-    out.layout.push("qualifying page has no delivered tie verdict box");
+  if (rendered.hasBox)
+    out.layout.push("tie page renders a verdict box, rows only expected");
   if (rendered.rows.length !== expected.rows.length)
     out.layout.push(rendered.rows.length + " delivered tie rows, " +
       "expected " + expected.rows.length);
@@ -1566,36 +1570,13 @@ function deliveredTieFaults(expected, rendered) {
     out.layout.push("duplicate main Buy button inside delivered " +
       "tie verdict box");
   const verdict = norm(rendered.verdictText);
-  const featuredRow = expected.rows.find(r =>
+  if (verdict)
+    out.verdict.push("tie page verdict text stands: " +
+      verdict.slice(0, 140));
+  const crown = rendered.rows.find(r =>
     r.retailer === expected.featured);
-  const ship = featuredRow && featuredRow.delivered != null
-    ? (cents(featuredRow.delivered) - cents(featuredRow.listed)) / 100 : null;
-  if (!verdict.includes("LOWEST LISTED") ||
-      !featuredRow ||
-      !verdict.includes(moneyLint(featuredRow.listed)) ||
-      (ship != null && ship > 0 && !verdict.includes(
-        "+ " + moneyLint(ship) + " shipping = " +
-        moneyLint(featuredRow.delivered) + " delivered online")) ||
-      (ship === 0 && !verdict.includes("Free shipping")) ||
-      (ship == null && !verdict.includes("Online shipping not proven")) ||
-      !verdict.includes(expected.featured))
-    out.verdict.push("verdict does not state listed primary with " +
-      "delivered secondary: " + verdict.slice(0, 180));
-  if (expected.rivals.length && expected.gapCents === 0) {
-    const want = "Listed tie with " +
-      deliveredTieJoinLint(expected.rivals) + ".";
-    if (!verdict.includes(want) ||
-        verdict.includes("Call it a listed tie."))
-      out.verdict.push("exact tie verdict missing " + want +
-        ": " + verdict.slice(0, 140));
-  } else if (expected.rivals.length && expected.gapCents < 100) {
-    const want = expected.gapCents + "\u00a2 under " +
-      deliveredTieJoinLint(expected.rivals) + " listed.";
-    if (!verdict.includes(want) ||
-        verdict.includes("Call it a listed tie."))
-      out.verdict.push("near tie verdict missing " + want +
-        ": " + verdict.slice(0, 140));
-  }
+  if (!crown || !/Lowest listed/.test(norm(crown.text)))
+    out.verdict.push("crown row does not carry lowest listed once");
   if (rendered.dividerBeforeFirstUnproven)
     out.unproven.push("listed ranking must not divider off unproven rows");
   expected.rows.forEach((exp, idx) => {
@@ -1634,8 +1615,7 @@ function deliveredTieFaults(expected, rendered) {
       if (got.actionText && got.actionText !== "Buy")
         out.unproven.push(exp.retailer + " listed row action " +
           "is " + got.actionText + ", expected Buy");
-      if (exp.retailer !== expected.featured &&
-          !/(Shipping not stated|Fee under the free shipping threshold not stated|Shipping terms do not state a fee we can add)/.test(text))
+      if (!/(Shipping not stated|Fee under the free shipping threshold not stated|Shipping terms do not state a fee we can add)/.test(text))
         out.rows.push(exp.retailer + " unproven row does not " +
           "state listed only with the shipping reason: " +
           text.slice(0, 140));
@@ -1655,6 +1635,63 @@ function deliveredTieFaults(expected, rendered) {
     out.rows.push("was basis line rendered with no stated was " +
       "above listed: " + norm(rendered.wasText).slice(0, 140));
   }
+  return out;
+}
+
+/* Trim v3 conditional verdict: present only at $5 and 2 percent
+   of next listed, slim, no delivered repeat, no trivial gap,
+   short fold labels, no notes or history summary repeat. */
+function conditionalVerdictFaults(expected, rendered) {
+  const out = { presence: [], delivered: [], trivial: [],
+    fold: [], notes: [], history: [] };
+  const want = !!(expected.rivals && expected.rivals.length &&
+    expected.gapCents >= 500 &&
+    expected.gapCents * 100 >= 2 * cents(expected.nextAmount));
+  if (want !== !!rendered.hasVerdict)
+    out.presence.push("verdict " + (rendered.hasVerdict
+      ? "present" : "absent") + ", gap " + expected.gapCents +
+      " cents against next " + expected.nextAmount);
+  const verdict = norm(rendered.verdictText);
+  if (rendered.hasVerdict && want) {
+    const gapMoney = expected.gapCents % 100 === 0
+      ? "$" + (expected.gapCents / 100).toLocaleString("en-CA")
+      : moneyLint(expected.gapCents / 100);
+    const wantGap = gapMoney + " under " +
+      deliveredTieJoinLint(expected.rivals);
+    if (!verdict.includes("LOWEST LISTED") ||
+        !verdict.includes(moneyLint(expected.headline)) ||
+        !verdict.includes(expected.featured) ||
+        !verdict.includes(wantGap))
+      out.presence.push("slim verdict missing lowest, figure, " +
+        "store or exact gap " + wantGap + ": " +
+        verdict.slice(0, 160));
+    if (expected.featuredDelivered == null &&
+        !verdict.includes("Shipping not stated"))
+      out.presence.push("verdict shipping caveat missing");
+  }
+  if (/delivered/i.test(verdict))
+    out.delivered.push("delivered figure repeats in verdict: " +
+      verdict.slice(0, 140));
+  if (/\d+\u00a2 under|Listed tie|Call it a .*tie/.test(verdict))
+    out.trivial.push("trivial gap claim in verdict: " +
+      verdict.slice(0, 140));
+  if (rendered.foldLabel !== "Full answer and terms")
+    out.fold.push("top fold label is " +
+      JSON.stringify(rendered.foldLabel));
+  if (rendered.emailLabel &&
+      rendered.emailLabel !== "Email me at a new low")
+    out.fold.push("email label is " +
+      JSON.stringify(rendered.emailLabel));
+  if (/See product notes/.test(rendered.notesText || ""))
+    out.notes.push("See product notes repeats Notes heading");
+  if (rendered.historySummary)
+    out.history.push("history summary sentence stands: " +
+      norm(rendered.historySummary).slice(0, 120));
+  if (rendered.historyHeading &&
+      !/^Price history \u00b7 latest read /.test(
+        rendered.historyHeading))
+    out.history.push("history heading carries no latest read: " +
+      rendered.historyHeading);
   return out;
 }
 
@@ -1814,16 +1851,13 @@ function selfTest() {
     ]
   };
   const DT_GOOD = {
-    hasBox: true,
-    verdictText: "LOWEST LISTED PRICE WE HAVE READ $89.95 " +
-      "Online shipping not proven Golf Vault 4\u00a2 under " +
-      "Just Golf Stuff listed. " +
-      "Just Golf Stuff $104.98 delivered online.",
+    hasBox: false,
+    verdictText: "",
     dividerBeforeFirstUnproven: false,
     mainBuyCount: 0,
     rows: [
       { retailer: "Golf Vault", price: 89.95,
-        text: "Golf Vault",
+        text: "Golf Vault Lowest listed \u00b7 Fee under the free shipping threshold not stated",
         actionText: "Buy", lowest: true, tie: true,
         unprovenClass: true },
       { retailer: "Just Golf Stuff", price: 89.99,
@@ -1844,19 +1878,54 @@ function selfTest() {
       (() => { const f = deliveredTieFaults(DT_EXPECTED, DT_GOOD);
         return !f.layout.length && !f.verdict.length &&
           !f.unproven.length && !f.rows.length; })()],
-    ["delivered tie missing layout faults",
+    ["delivered tie verdict box faults layout",
       deliveredTieFaults(DT_EXPECTED,
-        Object.assign(dtClone(), { hasBox: false, rows: [] }))
-        .layout.length >= 2],
-    ["delivered tie wrong gap faults verdict arithmetic",
+        Object.assign(dtClone(), { hasBox: true }))
+        .layout.length === 1],
+    ["delivered tie verdict text faults",
       deliveredTieFaults(DT_EXPECTED, Object.assign(dtClone(), {
-        verdictText: DT_GOOD.verdictText.replace("4\u00a2", "3\u00a2")
+        verdictText: "LOWEST LISTED $89.95 Golf Vault " +
+          "4\u00a2 under Just Golf Stuff listed."
       })).verdict.length === 1],
-    ["delivered only headline faults verdict arithmetic",
-      deliveredTieFaults(DT_EXPECTED, Object.assign(dtClone(), {
-        verdictText: "LOWEST DELIVERED $104.98 Just Golf Stuff " +
-          "Call it a tie."
-      })).verdict.length === 1],
+    ["conditional verdict material gap passes",
+      (() => { const f = conditionalVerdictFaults(
+        { rivals: ["Golf Town"], gapCents: 55000,
+          nextAmount: 2199.99, headline: 1649.99,
+          featured: "Just Golf Stuff", featuredDelivered: 1649.99 },
+        { hasVerdict: true,
+          verdictText: "LOWEST LISTED $1,649.99 Just Golf Stuff " +
+            "$550 under Golf Town",
+          foldLabel: "Full answer and terms",
+          emailLabel: "Email me at a new low", notesText: "Notes",
+          historySummary: "",
+          historyHeading: "Price history \u00b7 latest read Dec 14, 2026" });
+        return !f.presence.length && !f.delivered.length &&
+          !f.trivial.length && !f.fold.length && !f.notes.length &&
+          !f.history.length; })()],
+    ["conditional verdict trivial gap faults",
+      (() => { const f = conditionalVerdictFaults(
+        { rivals: ["Just Golf Stuff"], gapCents: 4,
+          nextAmount: 89.99, headline: 89.95,
+          featured: "Golf Vault", featuredDelivered: null },
+        { hasVerdict: true,
+          verdictText: "LOWEST LISTED $89.95 Golf Vault " +
+            "4\u00a2 under Just Golf Stuff $104.98 delivered online",
+          foldLabel: "The full answer, was prices, terms and photo credit",
+          emailLabel: "Get an email when this product records a new low.",
+          notesText: "Notes See product notes",
+          historySummary: "Recorded low by date. Latest read Dec 14, 2026.",
+          historyHeading: "Price history" });
+        return f.presence.length === 1 && f.delivered.length === 1 &&
+          f.trivial.length === 1 && f.fold.length === 2 &&
+          f.notes.length === 1 && f.history.length === 2; })()],
+    ["conditional verdict missing material gap faults",
+      conditionalVerdictFaults(
+        { rivals: ["Golf Town"], gapCents: 600,
+          nextAmount: 100, headline: 94, featured: "Store A",
+          featuredDelivered: 94 },
+        { hasVerdict: false, verdictText: "",
+          foldLabel: "Full answer and terms" })
+        .presence.length === 1],
     ["delivered tie unproven ranked faults",
       (() => { const r = dtClone();
         r.dividerBeforeFirstUnproven = true;
@@ -1871,8 +1940,7 @@ function selfTest() {
           .rows.length === 1; })()],
     ["product repeat clean form passes",
       productRepeatFaults(
-        "LOWEST LISTED $89.95 Online shipping not proven " +
-        "4\u00a2 under Just Golf Stuff listed",
+        "Golf Vault Lowest listed shipping not stated $89.95",
         {}).length === 0],
     ["product repeat live form faults",
       productRepeatFaults(
@@ -3630,7 +3698,8 @@ async function main() {
     checkProcessWording(sku, root);
     const box = root.querySelector(".price-box");
     const big = root.querySelector(".price-box .big");
-    const bigFig = big ? figures(big.textContent)[0] : null;
+    const bigFig = big ? figures(big.textContent)[0]
+      : p.headlinePriceCad;
     const answer = root.querySelector(".answer-line");
     const answerText = textOf(answer);
     {
@@ -3641,12 +3710,14 @@ async function main() {
         'section[aria-label="Prices by store"]');
       const before = (a,b) => !!(a && b &&
         (a.compareDocumentPosition(b) & 4));
-      if (!titleEl || !box || !foldEl || !storeEl ||
-          !before(titleEl, photoEl || box) ||
-          (photoEl && !before(photoEl, box)) ||
-          !before(box, storeEl) || !before(storeEl, foldEl))
+      if (!titleEl || !foldEl || !storeEl ||
+          !before(titleEl, photoEl || box || storeEl) ||
+          (photoEl && box && !before(photoEl, box)) ||
+          (box && !before(box, storeEl)) ||
+          (photoEl && !before(photoEl, storeEl)) ||
+          !before(storeEl, foldEl))
         fault("product top order", sku,
-          "order must be title, photo, verdict, Prices by store, answer fold");
+          "order must be title, photo, verdict if material, Prices by store, answer fold");
       {
         const topClone = root.cloneNode(true);
         topClone.querySelectorAll(
@@ -3699,20 +3770,12 @@ async function main() {
             clutter.map(el => el.getAttribute("class")).join(", ") +
             " above Prices by store");
       }
-      if (p.headlinePriceCad != null) {
+      if (p.headlinePriceCad != null && box) {
         const verdict = norm(textOf(box));
         const pair = Array.from(box.querySelectorAll(
           ".headline-figure")).map(el => norm(el.textContent));
-        const ship = p.headlineDeliveredCad != null
-          ? (cents(p.headlineDeliveredCad) -
-             cents(p.headlinePriceCad)) / 100 : null;
-        if (!pair.includes(moneyLint(p.headlinePriceCad)) ||
-            (ship != null && ship > 0 && !verdict.includes(
-              "+ " + moneyLint(ship) + " shipping = " +
-              moneyLint(p.headlineDeliveredCad) + " delivered online")) ||
-            (ship === 0 && !verdict.includes("Free shipping")) ||
-            (ship == null && !verdict.includes(
-              "Online shipping not proven")) ||
+        if (!pair.some(t => t.includes(moneyLint(p.headlinePriceCad))) ||
+            /delivered/i.test(verdict) ||
             /LOWEST DELIVERED/.test(verdict))
           fault("headline listed delivered clarity", sku,
             "verdict " + verdict.slice(0, 180));
@@ -4163,6 +4226,38 @@ async function main() {
           fault("delivered tie unproven ranked", sku, msg));
         dtFaults.rows.forEach(msg =>
           fault("delivered tie row figures", sku, msg));
+        const histSec = root.querySelector(
+          'section[aria-label="Price history"]');
+        const cvFaults = conditionalVerdictFaults({
+          rivals, gapCents, nextAmount: nextListed,
+          headline: bigFig, featured: featuredName,
+          featuredDelivered
+        }, {
+          hasVerdict: !!root.querySelector(".price-box .dt-verdict"),
+          verdictText: textOf(root.querySelector(".dt-verdict")),
+          foldLabel: norm(textOf(root.querySelector(
+            "details.answer-fold > summary"))),
+          emailLabel: norm(textOf(root.querySelector(
+            ".product-watch summary"))),
+          notesText: textOf(root.querySelector(
+            'section[aria-label="Notes"]')),
+          historySummary: textOf(root.querySelector(
+            ".ph-summary-dates")),
+          historyHeading: histSec
+            ? norm(textOf(histSec.querySelector("h2"))) : ""
+        });
+        cvFaults.presence.forEach(msg =>
+          fault("conditional verdict presence", sku, msg));
+        cvFaults.delivered.forEach(msg =>
+          fault("conditional verdict delivered repeat", sku, msg));
+        cvFaults.trivial.forEach(msg =>
+          fault("conditional verdict trivial gap", sku, msg));
+        cvFaults.fold.forEach(msg =>
+          fault("product top fold label", sku, msg));
+        cvFaults.notes.forEach(msg =>
+          fault("notes fold label repeat", sku, msg));
+        cvFaults.history.forEach(msg =>
+          fault("history summary repeat", sku, msg));
       }
       /* Sticky bar: exactly once where priced with a featured
          Buy link, never elsewhere, hidden by default, price,
@@ -4185,8 +4280,8 @@ async function main() {
           fault("sticky bar overlap safe area", sku,
             "sticky bar not hidden by default");
         const barBtn = bar.querySelector(".sticky-buy-btn");
-        const boxBtn = root.querySelector(".price-box .buy-btn") ||
-          root.querySelector(".dt-featured .buy-pill");
+        const boxBtn = root.querySelector(".featured-row .buy-pill") ||
+          root.querySelector(".price-box .buy-btn");
         if (!barBtn || !boxBtn ||
             barBtn.getAttribute("href") !== boxBtn.getAttribute("href"))
           fault("sticky bar overlap safe area", sku,
@@ -4286,9 +4381,9 @@ async function main() {
             "sparkline sits inside a fold, not visible in Summary");
         const summary = norm(textOf(
           root.querySelector(".ph-summary-dates")));
-        if (summary !== sparkExp.summary)
+        if (summary)
           fault("sparkline summary repeat", sku,
-            "summary " + summary + " expected merged " + sparkExp.summary);
+            "summary sentence stands: " + summary);
         if (spark.querySelector(".ph-spark-label"))
           fault("sparkline summary repeat", sku,
             "sparkline prose label repeats the history summary");
@@ -4299,7 +4394,7 @@ async function main() {
           fault("sparkline data exact", sku,
             "endpoint labels " + ends.join(" | ") +
             " expected " + sparkExp.ends.join(" | "));
-        const label = summary + " " + ends.join(" to ");
+        const label = ends.join(" to ");
         if (/price drop/i.test(label))
           fault("sparkline data exact", sku,
             "sparkline label claims a price drop: " + label);
@@ -4539,8 +4634,7 @@ async function main() {
         fault("empty was column", sku, wasCells.length + " blank WAS cells");
       if (p.headlineRetailer && current[p.headlineRetailer] &&
           todayN - dayNum(current[p.headlineRetailer].readDate) > 7) {
-        const boxEl = root.querySelector(".price-box");
-        if (!boxEl || !/Stale read/.test(boxEl.textContent))
+        if (!/Stale read/.test(root.textContent))
           fault("stale headline unmarked", sku,
             p.headlineRetailer + " read " + current[p.headlineRetailer].readDate);
       }
@@ -4551,8 +4645,7 @@ async function main() {
       const head = p.headlineRetailer && current[p.headlineRetailer];
       if (head && todayN - dayNum(head.readDate) > 3) {
         const fresher = Object.values(current).some(r => r.readDate > head.readDate);
-        const boxEl = root.querySelector(".price-box");
-        if (fresher && (!boxEl || !/Fresher reads below/.test(boxEl.textContent)))
+        if (fresher && !/Fresher reads below/.test(root.textContent))
           fault("headline date prominence missing", sku,
             p.headlineRetailer + " read " + head.readDate);
       }

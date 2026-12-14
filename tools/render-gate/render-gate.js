@@ -229,24 +229,16 @@ function relatedShortFault(host, tileCount, products, audienceOf) {
   return tileCount < want ? want : 0;
 }
 
-/* History summary forms (Dec 12, 2026, builder forms pass):
-   a sparkline page carries one merged summary, Recorded low
-   by date with the latest read, plus the two endpoint labels
-   under the line. A page with no sparkline keeps the old
-   form, Recorded low read or first read followed by the
-   Price history dates. Either complete form passes; a merged
-   summary with missing or malformed endpoints faults. */
+/* History form trim v3 (Dec 14, 2026): summary sentence out,
+   heading carries latest read, sparkline endpoints stay exact. */
 function historySummaryOk(summaryText, ends, appText) {
-  const merged = /^Recorded low by date\. Latest read [A-Z][a-z]{2} \d{1,2}, \d{4}\.$/
-    .test(String(summaryText || "").trim());
-  if (merged) {
-    const list = ends || [];
-    return list.length === 2 && list.every(t =>
-      /^\$[\d,]+\.\d{2} \u00b7 [A-Z][a-z]{2} \d{1,2}, \d{4}$/
-        .test(String(t || "").trim()));
-  }
-  return /Recorded low (first )?read .*Price history/
-    .test(appText || "");
+  if (String(summaryText || "").trim()) return false;
+  if (!/Price history \u00b7 latest read [A-Z][a-z]{2} \d{1,2}, \d{4}/
+      .test(appText || "")) return false;
+  const list = ends || [];
+  return list.length === 0 || (list.length === 2 && list.every(t =>
+    /^\$[\d,]+\.\d{2} \u00b7 [A-Z][a-z]{2} \d{1,2}, \d{4}$/
+      .test(String(t || "").trim())));
 }
 
 /* Synthetic proofs for the pool above, run with
@@ -307,36 +299,20 @@ function selfTest() {
     ["unavoidable short passes",
       relatedShortFault(host, 2, strict, aud) === 0 &&
       relatedShortFault(host, 3, sameOnly, aud) === 0],
-    ["merged summary plus endpoints passes",
-      historySummaryOk(
-        "Recorded low by date. Latest read Dec 12, 2026.",
+    ["trim v3 history heading plus endpoints passes",
+      historySummaryOk("",
         ["$2,199.99 \u00b7 Nov 20, 2026", "$1,649.99 \u00b7 Dec 2, 2026"],
-        "Recorded low by date. Latest read Dec 12, 2026.")],
-    ["merged summary without endpoints faults",
+        "Price history \u00b7 latest read Dec 12, 2026")],
+    ["trim v3 history summary sentence faults",
       !historySummaryOk(
         "Recorded low by date. Latest read Dec 12, 2026.", [],
-        "Recorded low by date. Latest read Dec 12, 2026.")],
-    ["merged summary with one or malformed endpoint faults",
-      !historySummaryOk(
-        "Recorded low by date. Latest read Dec 12, 2026.",
-        ["$2,199.99 \u00b7 Nov 20, 2026"], "") &&
-      !historySummaryOk(
-        "Recorded low by date. Latest read Dec 12, 2026.",
-        ["$2,199.99 \u00b7 Nov 20, 2026", "Dec 2, 2026"], "")],
-    ["old no sparkline summary form passes",
-      historySummaryOk(
-        "Recorded low read Dec 2, 2026. Price history Dec 2, 2026.",
-        [],
-        "Recorded low read Dec 2, 2026. Price history Dec 2, 2026.") &&
-      historySummaryOk(
-        "Recorded low first read Nov 20, 2026, latest read Dec 2, 2026. " +
-          "Price history Nov 20, 2026 to Dec 12, 2026.",
-        [],
-        "Recorded low first read Nov 20, 2026, latest read Dec 2, 2026. " +
-          "Price history Nov 20, 2026 to Dec 12, 2026.")],
-    ["no history summary form faults",
-      !historySummaryOk("Latest read Dec 12, 2026.", [],
-        "Latest read Dec 12, 2026.")]
+        "Price history \u00b7 latest read Dec 12, 2026")],
+    ["trim v3 history malformed endpoint faults",
+      !historySummaryOk("",
+        ["$2,199.99 \u00b7 Nov 20, 2026"],
+        "Price history \u00b7 latest read Dec 12, 2026")],
+    ["trim v3 history heading without latest read faults",
+      !historySummaryOk("", [], "Price history")]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
