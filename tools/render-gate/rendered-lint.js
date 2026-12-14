@@ -283,6 +283,16 @@ const CHECKED_CLASSES = [
   "category address sync missing",
   "drops sheet form","drops brand cap","drops brand names single",
   "drops intro sort wording","drops address state","drops chip basis",
+  /* Deferred sample winner A (Troy approved Dec 14, 2026):
+     Product facts top four, shipping and returns one tap,
+     related basis nearest first, chrome targets and contrast. */
+  "notes wall paragraph","notes fact lost","notes fact rewritten",
+  "terms nested fold","terms tap count",
+  "related tile basis missing","related tile delivered wrong",
+  "related order not nearest","related orphan full width",
+  "image dimensions missing","image srcset missing",
+  "brass small text contrast","skip link missing",
+  "nav tap target under 44","closure label unproven",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -662,11 +672,22 @@ function sourceLineLengthFault(text) {
    class is required on the tile. The class form still passes
    where it stands. An odd grid with neither form faults, and a
    needless orphan class on an even grid still faults. */
+function contrastRatio(fg, bg) {
+  const lum = hex => {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const a = lum(fg), b = lum(bg);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
 function relatedGridOrphanFault(count, orphanTiles, cssSpansOdd) {
-  if (count % 2 === 1 && !cssSpansOdd && orphanTiles !== 1)
+  /* Deferred sample Dec 14, 2026: tiles stay in even pairs, an
+     odd last tile keeps half width. A full width span faults. */
+  if (cssSpansOdd)
+    return "odd related tile spans full phone width";
+  if (orphanTiles !== 0)
     return count + " related tiles with " + orphanTiles + " full width orphan tiles";
-  if (count % 2 === 0 && orphanTiles !== 0)
-    return count + " related tiles with " + orphanTiles + " needless orphan tiles";
   return null;
 }
 function featureSourceLeadOf(text, retailerNames) {
@@ -1944,7 +1965,7 @@ function conditionalVerdictFaults(expected, rendered) {
   if (/\d+\u00a2 under|Listed tie|Call it a .*tie/.test(verdict))
     out.trivial.push("trivial gap claim in verdict: " +
       verdict.slice(0, 140));
-  if (rendered.foldLabel !== "Full answer and terms")
+  if (rendered.foldLabel !== "Full answer")
     out.fold.push("top fold label is " +
       JSON.stringify(rendered.foldLabel));
   if (rendered.emailLabel &&
@@ -2164,8 +2185,8 @@ function selfTest() {
         { hasVerdict: true,
           verdictText: "LOWEST LISTED $1,649.99 Just Golf Stuff " +
             "$550 under Golf Town",
-          foldLabel: "Full answer and terms",
-          emailLabel: "Email me at a new low", notesText: "Notes",
+          foldLabel: "Full answer",
+          emailLabel: "Email me at a new low", notesText: "Product facts",
           historySummary: "",
           historyHeading: "Price history \u00b7 latest read Dec 14, 2026" });
         return !f.presence.length && !f.delivered.length &&
@@ -2181,7 +2202,7 @@ function selfTest() {
             "4\u00a2 under Just Golf Stuff $104.98 delivered online",
           foldLabel: "The full answer, was prices, terms and photo credit",
           emailLabel: "Get an email when this product records a new low.",
-          notesText: "Notes See product notes",
+          notesText: "Product facts See product notes",
           historySummary: "Recorded low by date. Latest read Dec 14, 2026.",
           historyHeading: "Price history" });
         return f.presence.length === 1 && f.delivered.length === 0 &&
@@ -2193,7 +2214,7 @@ function selfTest() {
           nextAmount: 100, headline: 94, featured: "Store A",
           featuredDelivered: 94 },
         { hasVerdict: false, verdictText: "",
-          foldLabel: "Full answer and terms" })
+          foldLabel: "Full answer" })
         .presence.length === 1],
     ["delivered tie unproven ranked faults",
       (() => { const r = dtClone();
@@ -2281,17 +2302,15 @@ function selfTest() {
     ["100 char Facts line passes, 101 faults",
       sourceLineLengthFault("Facts: " + "A".repeat(92) + ".") === null &&
       !!sourceLineLengthFault("Facts: " + "A".repeat(93) + ".")],
-    ["related odd grid half width orphan faults",
-      !!relatedGridOrphanFault(3, 0, false) &&
-      !!relatedGridOrphanFault(1, 0, false)],
-    ["related balanced and full width orphan pass",
-      relatedGridOrphanFault(2, 0, false) === null &&
-      relatedGridOrphanFault(3, 1, false) === null &&
-      relatedGridOrphanFault(1, 1, false) === null],
-    ["related odd grid passes on css selector, no orphan class",
+    ["related odd grid half width orphan passes",
+      relatedGridOrphanFault(3, 0, false) === null &&
+      relatedGridOrphanFault(1, 0, false) === null],
+    ["related full width orphan faults",
+      !!relatedGridOrphanFault(3, 1, false) &&
+      !!relatedGridOrphanFault(1, 0, true)],
+    ["related odd grid css span faults form",
       relatedOrphanCssSpansOdd(GOOD_RELATED_CSS) &&
-      relatedGridOrphanFault(3, 0, true) === null &&
-      relatedGridOrphanFault(1, 0, true) === null],
+      !!relatedGridOrphanFault(3, 0, true)],
     ["related selector missing or desktop only faults form",
       !relatedOrphanCssSpansOdd(".related-grid{display:grid}") &&
       !relatedOrphanCssSpansOdd(
@@ -2303,6 +2322,9 @@ function selfTest() {
     ["related even grid needless orphan class still faults",
       !!relatedGridOrphanFault(2, 1, true) &&
       !!relatedGridOrphanFault(4, 1, false)],
+    ["deferred brass text contrast passes",
+      contrastRatio("#8A6D2F", "#FAF7EE") >= 4.5 &&
+      contrastRatio("#AE8A3C", "#FAF7EE") < 4.5],
     ["store labels hidden phone and desktop, header visible passes",
       storeLabelCssFaults(GOOD_STORE_LABEL_CSS).length === 0],
     ["store labels visible on phone faults",
@@ -3111,10 +3133,9 @@ async function main() {
     sparklineCssFaults(css).forEach(reason =>
       fault("sparkline data exact", "site css", reason));
     relatedCssSpansOdd = relatedOrphanCssSpansOdd(css);
-    if (!relatedCssSpansOdd && !relatedOrphanClassRule(css))
-      fault("related grid orphan", "site css",
-        "odd related grid last tile has no full width phone " +
-        "selector rule and no orphan class rule");
+    if (relatedCssSpansOdd)
+      fault("related orphan full width", "site css",
+        "odd related tile spans full phone width");
     navPhoneCssFaults(css).forEach(reason =>
       fault("nav wraps phone", "site css", reason));
     backTopCssFaults(css).forEach(reason =>
@@ -3139,6 +3160,21 @@ async function main() {
       fault("join action missing or broken", "site css", reason));
     scorecardPinkCssFaults(css).forEach(reason =>
       fault("scorecard pink hue", "site css", reason));
+    /* Deferred chrome site form Dec 14, 2026. */
+    if (!/--brass-text:#8A6D2F/.test(css) ||
+        /color:var\(--brass\)/.test(css) ||
+        contrastRatio("#8A6D2F", "#FAF7EE") < 4.5)
+      fault("brass small text contrast", "site css",
+        "small brass text must use #8A6D2F at 4.5 to 1 or better");
+    if (!/<body>\s*<a class="skip-link" href="#app">/.test(html))
+      fault("skip link missing", "site",
+        "skip link is not first in body");
+    if (!/nav\.main a\{[^}]*min-height:48px/.test(css) ||
+        !/\.slim nav a\{[^}]*min-height:48px/.test(css) ||
+        /nav\.main a\{[^}]*min-height:36px/.test(css) ||
+        !/\.fold>summary\{[^}]*min-height:48px/.test(css))
+      fault("nav tap target under 44", "site css",
+        "nav and fold targets must stand 48px");
     const stickyJsTokens = ["data-sticky-buy", "sticky-buy-visible",
       "footer.site", "form[data-signup-form]",
       'matchMedia("(max-width: 767px)")', "teardownStickyBuy"];
@@ -4275,17 +4311,7 @@ async function main() {
       foldCheck("Features", true);
       foldCheck("Price history", true);
       foldCheck("Delivery terms", true);
-      const notesSec = root.querySelector('section[aria-label="Notes"]');
-      /* Visible notes length excludes the not stated fold, whose
-         summary and list are folded detail, not open copy. */
-      let notesVisible = 0;
-      if (notesSec) {
-        const c = notesSec.cloneNode(true);
-        c.querySelectorAll(".not-stated-fold").forEach(e => e.remove());
-        notesVisible = textOf(c).length;
-      }
-      if (notesSec && notesVisible > 220)
-        foldCheck("Notes", true);
+      /* Product facts top four visible is the approved form. */
       /* signup form folded on the product page */
       root.querySelectorAll("form[data-signup-form]").forEach(f => {
         const fold = f.closest("details.fold");
@@ -4695,7 +4721,7 @@ async function main() {
           emailLabel: norm(textOf(root.querySelector(
             ".product-watch summary"))),
           notesText: textOf(root.querySelector(
-            'section[aria-label="Notes"]')),
+            'section[aria-label="Product facts"]')),
           historySummary: textOf(root.querySelector(
             ".ph-summary-dates")),
           historyHeading: histSec
@@ -5036,6 +5062,104 @@ async function main() {
         ".answer-fold .build-line, .answer-fold [class*=build]");
       if (buildInFold)
         fault("whole page build line buried", sku, "");
+    }
+    /* Deferred sample winner A per product Dec 14, 2026. */
+    {
+      if (root.querySelector('section[aria-label="Notes"]') ||
+          Array.from(root.querySelectorAll(".notes-text")).some(n =>
+            n.tagName !== "LI" && !n.classList.contains("not-stated-plain") &&
+            norm(n.textContent).length > 160))
+        fault("notes wall paragraph", sku, "Notes wall form stands");
+      const factsSec = root.querySelector(
+        'section[aria-label="Product facts"]');
+      if (factsSec) {
+        const visibleFacts = Array.from(factsSec.querySelectorAll(
+          ".product-facts-list .product-fact"))
+          .filter(li => !li.closest("details.fold"));
+        const foldedFacts = Array.from(factsSec.querySelectorAll(
+          ".facts-more-fold .product-fact"));
+        if (visibleFacts.length > 4)
+          fault("notes fact lost", sku,
+            visibleFacts.length + " facts visible, top four only");
+        const moreSummary = norm(textOf(factsSec.querySelector(
+          ".facts-more-fold > summary")));
+        if (foldedFacts.length &&
+            moreSummary !== "See " + foldedFacts.length + " more facts")
+          fault("notes fact lost", sku,
+            "more facts label " + moreSummary + " for " +
+            foldedFacts.length + " folded");
+        if (!foldedFacts.length && moreSummary)
+          fault("notes fact lost", sku, "empty more facts fold");
+        const recordText = norm((p.notes || "") + " " +
+          ((p.details && p.details.included) || []).join(" ")).toLowerCase();
+        factsSec.querySelectorAll(".product-fact").forEach(li => {
+          const fact = norm(li.textContent)
+            .replace(/^Not included:\s*/i, "").toLowerCase()
+            .replace(/\$(\d),(\d)/g, "$$$1$2");
+          const tokens = fact.match(/[a-z0-9]+/g) || [];
+          const missing = tokens.filter(t => !recordText.includes(t));
+          if (tokens.length && missing.length > Math.max(1, tokens.length / 4))
+            fault("notes fact rewritten", sku,
+              norm(li.textContent).slice(0, 90));
+          if (/^(lace|boa) closure$/i.test(norm(li.textContent)) &&
+              !recordText.includes(norm(li.textContent).toLowerCase()))
+            fault("closure label unproven", sku, norm(li.textContent));
+        });
+      }
+      const shipFold = root.querySelector(".shipping-returns-fold");
+      const pricesSec = root.querySelector(
+        'section[aria-label="Prices by store"]');
+      if (shipFold && shipFold.closest(".answer-fold"))
+        fault("terms nested fold", sku, "shipping fold inside answer");
+      if (pricesSec && p.headlinePriceCad != null && !shipFold)
+        fault("terms tap count", sku, "no shipping and returns fold");
+      if (shipFold && norm(textOf(shipFold.querySelector("summary"))) !==
+          "Shipping and returns")
+        fault("terms tap count", sku,
+          norm(textOf(shipFold.querySelector("summary"))));
+      root.querySelectorAll(
+        ".product-photo img, .related-photo img, .tile-photo img")
+        .forEach(img => {
+          if (!img.getAttribute("width") || !img.getAttribute("height"))
+            fault("image dimensions missing", sku,
+              img.getAttribute("src") || "");
+          if (!img.getAttribute("srcset") || !img.getAttribute("sizes"))
+            fault("image srcset missing", sku,
+              img.getAttribute("src") || "");
+        });
+      root.querySelectorAll(".related-grid").forEach(grid => {
+        let lastDist = -1;
+        grid.querySelectorAll("a.related-tile").forEach(a => {
+          const m = /\/product\/([^/?#]+)/.exec(
+            a.getAttribute("href") || "");
+          const t = m ? bySku[decodeURIComponent(m[1])] : null;
+          const basis = norm(textOf(a.querySelector(".related-basis")));
+          const delivered = norm(textOf(
+            a.querySelector(".related-delivered")));
+          if (!t || basis !== "Listed at " + t.headlineRetailer ||
+              !delivered)
+            fault("related tile basis missing", sku,
+              (t ? t.skuId : "?") + " basis " + basis);
+          if (t) {
+            const wantDelivered = t.headlineDeliveredCad != null
+              ? moneyLint(t.headlineDeliveredCad) + " delivered"
+              : "Delivered not proven";
+            if (delivered !== wantDelivered)
+              fault("related tile delivered wrong", sku,
+                t.skuId + " tile " + delivered + " want " + wantDelivered);
+            if (p.headlinePriceCad != null &&
+                t.headlinePriceCad != null) {
+              const dist = Math.abs(
+                t.headlinePriceCad - p.headlinePriceCad);
+              if (dist + 0.001 < lastDist)
+                fault("related order not nearest", sku,
+                  t.skuId + " distance " + dist.toFixed(2) +
+                  " after " + lastDist.toFixed(2));
+              lastDist = Math.max(lastDist, dist);
+            }
+          }
+        });
+      });
     }
 
     /* Empty sections never render in any state (Dec 11, 2026):

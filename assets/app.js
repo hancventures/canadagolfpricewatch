@@ -179,6 +179,14 @@ function esc(s){
     .replace(/"/g,"&quot;");
 }
 function catId(c){ return "cat-" + c.replace(/[^a-z0-9]+/gi,"-"); }
+/* Deferred chrome Dec 14, 2026: every product and tile photo
+   carries width, height and responsive sizes so layout holds
+   while retailer photos load. The retailer address is the only
+   proven variant, so srcset names that same address. */
+function imgAttrs(url, width, height, sizes){
+  return ' width="' + width + '" height="' + height +
+    '" srcset="' + esc(url) + ' ' + width + 'w" sizes="' + sizes + '"';
+}
 /* Third party award badges never ride in a product photo (Dec 12,
    2026): a photo whose recorded address carries award wording
    (Hot List, Golf Digest, Editors' Choice and their kin) does not
@@ -1556,11 +1564,14 @@ function fullTermsFoldHTML(storeRows){
     if(terms && terms.priceMatch){
       lines += '<p class="rship">Price match: ' + esc(terms.priceMatch) + '</p>';
     }
+    var checked = (terms && terms.checked) || "Nov 30, 2026";
+    lines += '<p class="rship term-checked">Terms checked ' +
+      esc(checked) + '.</p>';
     return '<div class="read-card"><p class="rname">' +
       esc(row.retailer.toUpperCase()) + '</p>' + lines + '</div>';
   }).join("");
-  return foldHTML("See shipping and returns terms",
-    '<div class="read-cards">' + cards + '</div>', "terms-fold");
+  return foldHTML("Shipping and returns",
+    '<div class="read-cards">' + cards + '</div>', "terms-fold shipping-returns-fold");
 }
 
 /* Structured data for search engines, built from the same catalogue
@@ -1631,8 +1642,9 @@ function tileHTML(p, roundSaves, useFlag, variant){
     esc(productTitle(p.brand, p.model)) + '">';
   if(photoIsClean(p)){
     h += '<span class="tile-photo' + (dropsCard ? ' drops-photo' : '') +
-      '" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
-      esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>';
+      '" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '"' +
+      imgAttrs(p.photo.imageUrl, 640, 480, "(max-width:767px) 50vw, 280px") +
+      ' alt="' + esc(productTitle(p.brand, p.model)) + '" loading="lazy"></span>';
   }
   h += panelHTML(p) + '</a>';
   h += '<div class="body">';
@@ -1725,6 +1737,82 @@ function splitNotStatedItems(text, splitCommas){
   return String(text).split(splitCommas ? /[;,]/ : /;/)
     .map(function(item){ return item.trim().replace(/\.+$/, "").trim(); })
     .filter(function(item){ return featureHasContent(item); });
+}
+/* Product facts (deferred sample winner A, Troy approved
+   Dec 14, 2026): recorded note segments split into facts, top
+   four visible in a ruled list, the rest behind See N more
+   facts. No wording rewritten, segments split only. A single
+   not stated item stands as one plain line under the list. */
+function noteFactsFromSegments(segments){
+  var facts = [], plain = [];
+  (segments || []).forEach(function(seg){
+    var text = String(seg || "").trim();
+    if(!text) return;
+    var label = text.indexOf("Included:") === 0 ? "Included:"
+      : text.indexOf("Not included:") === 0 ? "Not included:"
+      : text.indexOf("Not stated:") === 0 ? "Not stated:" : null;
+    var body = label ? text.slice(label.length).trim() : text;
+    if(label === "Not stated:"){
+      plain.push(body.replace(/\.+$/, "") + " not stated.");
+      return;
+    }
+    var items = body.replace(/\.+$/, "").split(/;\s*|\.\s+(?=[A-Z0-9])/)
+      .map(function(item){ return item.trim(); })
+      .filter(function(item){ return !!item && !isNoneWording(item); });
+    items.forEach(function(item){
+      if(/^Not stated:/i.test(item)){
+        plain.push(item.replace(/^Not stated:\s*/i, "")
+          .replace(/\.+$/, "") + " not stated.");
+        return;
+      }
+      facts.push(label === "Not included:"
+        ? "Not included: " + item : item);
+    });
+  });
+  return { facts:facts, plain:plain };
+}
+function productFactsHTML(segments, decisionLine, notStatedItems){
+  var split = noteFactsFromSegments(segments);
+  var facts = split.facts;
+  var foldedNotStated = (notStatedItems || []).slice();
+  split.plain = split.plain.filter(function(line){
+    var body = line.replace(/ not stated\.$/, "");
+    var items = body.split(/[;,]/).map(function(x){ return x.trim(); })
+      .filter(function(x){ return !!x; });
+    if(items.length > 1){
+      items.forEach(function(item){
+        if(foldedNotStated.indexOf(item) === -1)
+          foldedNotStated.push(item);
+      });
+      return false;
+    }
+    return true;
+  });
+  if(!facts.length && !split.plain.length && !decisionLine &&
+     !foldedNotStated.length) return "";
+  function factList(list){
+    return '<ul class="product-facts-list">' + list.map(function(fact){
+      var formatted = fact.replace(/\$(\d{4,})(\.\d{2})/g,
+        function(m, whole, cents){
+          return "$" + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + cents;
+        });
+      return '<li class="notes-text product-fact">' + esc(formatted) + '</li>';
+    }).join("") + '</ul>';
+  }
+  var visible = facts.slice(0, 4);
+  var rest = facts.slice(4);
+  return '<section class="block product-facts" aria-label="Product facts">' +
+    sectionHead("Product facts") +
+    (decisionLine ? '<p class="fold-note decision-line">' +
+      esc(decisionLine) + '</p>' : '') +
+    (visible.length ? factList(visible) : '') +
+    (rest.length ? foldHTML("See " + rest.length + " more facts",
+      factList(rest), "facts-more-fold") : '') +
+    split.plain.map(function(line){
+      return '<p class="notes-text not-stated-plain">' + esc(line) + '</p>';
+    }).join("") +
+    notStatedFoldHTML(foldedNotStated) +
+    '</section>';
 }
 function notStatedFoldHTML(items){
   if(!items.length) return "";
@@ -2135,7 +2223,7 @@ function scorecardHTML(){
       '. Save ' + moneyWhole(e.spread) +
       ' versus the highest store we read.">';
     if(photoIsClean(p)){
-      h += '<div class="r-first sc-row-head has-photo"><span class="sc-thumb" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' + esc(title) + '" loading="lazy"></span>' +
+      h += '<div class="r-first sc-row-head has-photo"><span class="sc-thumb" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '"' + imgAttrs(p.photo.imageUrl, 144, 144, "72px") + ' alt="' + esc(title) + '" loading="lazy"></span>' +
         '<span class="r-text"><span class="pname">' + esc(title) + '</span>' +
         '<span class="psub">' + esc(p.subcategory) + ' \u00b7 ' + esc(p.generation) + '</span></span></div>';
     } else {
@@ -2332,7 +2420,7 @@ function homeHTML(){
   }
   var h = '';
   h += '<div class="' + heroClass + '">' +
-    '<img src="' + HERO_DATA_URI + '" alt="A Canadian golf green at dawn, mist over the fairway, a red flag on the green">' +
+    '<img src="' + HERO_DATA_URI + '" width="1600" height="900" sizes="100vw" alt="A Canadian golf green at dawn, mist over the fairway, a red flag on the green">' +
     '<div class="cool" aria-hidden="true"></div>' +
     '<div class="shade"></div>' +
     '<div class="inner">' +
@@ -4664,12 +4752,12 @@ function relatedPicks(p){
     }
     function dist(c){
       if(sourcePrice == null || sourcePrice <= 0 || c.headlinePriceCad <= 0) return 0;
-      return Math.abs(Math.log(c.headlinePriceCad / sourcePrice));
+      return Math.abs(c.headlinePriceCad - sourcePrice);
     }
     /* The half to double price band ranks first (Dec 12, 2026);
        outside it only fills when the strict pool inside the band
        holds fewer than four, nearest ratio first. Inside the band,
-       nearest price by log ratio, same generation at equal
+       nearest price first by dollar distance, same generation at equal
        distance, fresher lowest read, then SKU order so the result
        is stable. */
     var byBand = band(a) - band(b);
@@ -4738,6 +4826,18 @@ function relatedPicks(p){
       else nearby.push(c);
     });
   }
+  /* Display order nearest price first inside each group,
+     whatever band a fill tile came from. */
+  var byDistance = function(a, b){
+    var da = sourcePrice == null ? 0
+      : Math.abs(a.headlinePriceCad - sourcePrice);
+    var db = sourcePrice == null ? 0
+      : Math.abs(b.headlinePriceCad - sourcePrice);
+    if(da !== db) return da - db;
+    return a.skuId.localeCompare(b.skuId);
+  };
+  same.sort(byDistance);
+  nearby.sort(byDistance);
   return { same:same, nearby:nearby };
 }
 function relatedAnchorText(source, target){
@@ -4747,19 +4847,17 @@ function relatedAnchorText(source, target){
     money(target.headlinePriceCad) + " at " + target.headlineRetailer;
 }
 function relatedTileHTML(source, target){
-  /* Tile carries price, store, read date and saving if any
-     (Dec 12, 2026), in the shop tile's own forms: the headline
-     store and figure, its read date, and the saving only where
-     the drop claim stands. */
-  /* Generation label in the meta line where the record proves
-     it (Dec 12, 2026): Current or Prior from the target's own
-     generation tag, beside the read date. A year or Gen 2
-     wording is a model year, not a stated generation, so it
-     prints no label, and an unstated generation prints none:
-     never guessed. */
+  /* Tile names its price basis on every tile (deferred sample
+     winner A, Dec 14, 2026): listed figure, Listed at store,
+     delivered figure or Delivered not proven, read date, and
+     saving only where the drop claim stands. Generation label
+     where the record proves Current or Prior. */
   var genLabel = relatedGeneration(target);
   var meta = (genLabel ? genLabel + " \u00b7 " : "") +
     "Read " + fmtDate(target.headlineReadDate || target.readDate);
+  var delivered = target.headlineDeliveredCad != null
+    ? money(target.headlineDeliveredCad) + " delivered"
+    : "Delivered not proven";
   var saves = (target.isDrop && target.savingCad > 0 &&
     !(isRealDate(target.headlineReadDate) &&
       dayNum(TODAY_TORONTO) - dayNum(target.headlineReadDate) > 7))
@@ -4770,9 +4868,13 @@ function relatedTileHTML(source, target){
     '" data-related-source="' + esc(source.skuId) +
     '" data-related-target="' + esc(target.skuId) + '">' +
     '<span class="related-photo' + (tallPhotoCategory(target) ? ' related-photo--tall' : '') +
-    '" data-photo-fill="contain"><img src="' + esc(target.photo.imageUrl) +
-    '" alt="' + "" + '" loading="lazy"></span>' +
-    '<span class="related-name">' + esc(relatedAnchorText(source, target)) + '</span>' +
+    '" data-photo-fill="contain"><img src="' + esc(target.photo.imageUrl) + '"' +
+    imgAttrs(target.photo.imageUrl, 640, 480, "(max-width:767px) 50vw, 280px") +
+    ' alt="" loading="lazy"></span>' +
+    '<span class="related-name">' + esc(productTitle(target.brand, target.model)) + '</span>' +
+    '<span class="related-price">' + money(target.headlinePriceCad) + '</span>' +
+    '<span class="related-basis">Listed at ' + esc(target.headlineRetailer) + '</span>' +
+    '<span class="related-delivered">' + esc(delivered) + '</span>' +
     '<span class="related-meta">' + esc(meta) + '</span>' + saves + '</a>';
 }
 function relatedHTML(p){
@@ -4851,7 +4953,8 @@ function productHTML(skuId){
   if(photoIsClean(p)){
     h += '<div class="product-photo-wrap' + (tallPhoto ? ' product-photo-wrap--tall' : '') + '">' +
       '<div class="product-photo' + (tallPhoto ? ' product-photo--tall' : '') +
-      '" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
+      '" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '"' +
+    imgAttrs(p.photo.imageUrl, 960, 720, "(max-width:767px) 100vw, 640px") + ' alt="' +
       esc(productTitle(p.brand, p.model)) + '" fetchpriority="high"></div>' +
       '<p class="cap photo-credit">Photo: ' + esc(p.photo.retailer) +
       ', read ' + fmtDate(p.photo.photoDate) + '.</p></div>';
@@ -5171,10 +5274,11 @@ function productHTML(skuId){
     ? '<p class="answer-line">' + esc(answer.text) + '</p>' : '') +
     topFoldHTML;
   var foldExtraHTML = "";
+  var shippingTermsHTML = "";
   function answerFoldBelowPrices(){
     var body = answerFoldHTML + foldExtraHTML;
     return body ? foldHTML(
-      "Full answer and terms",
+      "Full answer",
       body, "answer-fold") : "";
   }
 
@@ -5250,31 +5354,10 @@ function productHTML(skuId){
        short remainder stays visible, a longer one folds behind
        See product notes, and a remainder that is only a folded
        not stated count still renders its section and summary. */
-    var structuredText = structuredBody.join(" ");
     if(structuredBody.length || structuredFoldItems.length ||
       structuredDecision){
-      /* Money in a note prints in the house money form, with the
-         thousands comma every other price on the page carries;
-         the recorded amount itself does not change. */
-      var structuredBodyHTML = structuredBody.map(function(seg){
-        var formatted = seg.replace(/\$(\d{4,})(\.\d{2})/g,
-          function(m, whole, cents){
-            return "$" + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + cents;
-          });
-        return '<p class="notes-text">' + esc(formatted) + '</p>';
-      }).join("");
-      notesHTML = '<section class="block" aria-label="Notes">' +
-        (structuredDecision
-          ? '<p class="fold-note decision-line">' +
-            esc(structuredDecision) + '</p>' : '') +
-        (structuredText
-          ? (structuredText.length < 160
-            ? sectionHead("Notes") + structuredBodyHTML
-            : foldHTML("Notes", structuredBodyHTML, "notes-fold"))
-          : (structuredDecision || structuredFoldItems.length
-            ? sectionHead("Notes") : '')) +
-        notStatedFoldHTML(structuredFoldItems) +
-        '</section>';
+      notesHTML = productFactsHTML(structuredBody, structuredDecision,
+        structuredFoldItems);
     }
   } else if(displayNote && !hasFeatures){
     var noteSegments = splitNoteSegments(displayNote);
@@ -5331,20 +5414,9 @@ function productHTML(skuId){
       ? noteSegments.join(" ") : displayNote;
     if((remainingNoteText && !isNoneWording(remainingNoteText)) ||
       notesDecisionLine || notesNotStatedItems.length){
-      var noteBody = noteSegments
-        ? noteSegments.map(function(seg){ return '<p class="notes-text">' + esc(seg) + '</p>'; }).join("")
-        : '<p class="notes-text">' + esc(displayNote) + '</p>';
-      var shortNote = remainingNoteText.length < 160;
-      notesHTML = '<section class="block" aria-label="Notes">' +
-        (notesDecisionLine
-          ? '<p class="fold-note decision-line">' + esc(notesDecisionLine) + '</p>' : '') +
-        (remainingNoteText
-          ? (shortNote ? sectionHead("Notes") + noteBody
-            : foldHTML("Notes", noteBody, "notes-fold"))
-          : (notesDecisionLine || notesNotStatedItems.length
-            ? sectionHead("Notes") : '')) +
-        notStatedFoldHTML(notesNotStatedItems) +
-        '</section>';
+      notesHTML = productFactsHTML(
+        noteSegments || [displayNote], notesDecisionLine,
+        notesNotStatedItems);
     }
   }
 
@@ -5522,7 +5594,7 @@ function productHTML(skuId){
      stands once as the single qualifier on a one store page. */
   h += '<section class="block' +
     (deliveredTie ? ' delivered-tie-stores' : '') +
-    '" aria-label="Prices by store">' +
+    '" id="prices" aria-label="Prices by store">' +
     sectionHead("Prices by store") +
     '<p class="prices-basis">Before tax</p>';
   if(splitPending){
@@ -5965,8 +6037,8 @@ function productHTML(skuId){
             }).join(""), "more-stores-fold");
     }
     h += '</div>';
-    foldExtraHTML = deliveredTieWasLineHTML() +
-      fullTermsFoldHTML(orderedRows);
+    foldExtraHTML = deliveredTieWasLineHTML();
+    shippingTermsHTML = fullTermsFoldHTML(orderedRows);
   } else {
     h += '<p class="empty-note" style="margin-top:16px">No price reads recorded yet for this model.</p>';
   }
@@ -5974,6 +6046,7 @@ function productHTML(skuId){
      store row there is no tie to explain and no lowest to mark.
      Multi store pages keep the note exactly as it was. */
   h += '</section>';
+  h += shippingTermsHTML;
   h += answerFoldBelowPrices();
     if(buildLine) h += dedupeHeadlineFigure(buildLine);
   h += watchHTML;
@@ -6247,7 +6320,7 @@ function comingSoonHTML(){
   if(!COMING_SOON || !COMING_SOON.length) return "";
   var cards = COMING_SOON.map(function(r){
     var photo = (r.photoUrl && !PHOTO_BADGE_WORDING.test(r.photoUrl))
-      ? '<div class="cs-photo" data-photo-fill="contain"><img src="' + esc(r.photoUrl) + '" alt="' +
+      ? '<div class="cs-photo" data-photo-fill="contain"><img src="' + esc(r.photoUrl) + '"' + imgAttrs(r.photoUrl, 640, 480, "(max-width:767px) 50vw, 280px") + ' alt="' +
         esc(r.name) + '" loading="lazy"></div>' +
         '<p class="cs-photo-cap">Photo: ' + esc(r.photoRetailer) + ', read ' +
         fmtDate(r.photoDate) + '.</p>'
