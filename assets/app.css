@@ -1323,3 +1323,12 @@
   .tile .price-basis{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
   .tile .delivered-note{margin:4px 0 0;font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--dim)}
   .dt-price small{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+  /* Product trim v2 one fact once (Troy approved Dec 14, 2026):
+     basis once under Prices by store, answer fold below rows,
+     phone photo 168px so Prices starts earlier. */
+  .prices-basis{margin:6px 0 0;font-family:var(--sans);font-size:13px;color:var(--dim)}
+  .answer-fold{margin-top:14px}
+  @media(max-width:767px){
+    .product-photo:not(.product-photo--tall) img{height:168px}
+  }

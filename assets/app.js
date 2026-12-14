@@ -4889,7 +4889,6 @@ function productHTML(skuId){
     (p.category === "Balls" ? ' · ' + esc(p.subcategory) : '') +
     ' · Checked ' + fmtDate(p.headlineReadDate || p.readDate) + '</p>';
   h += '<div class="product-photo-wrap' + (tallPhoto ? ' product-photo-wrap--tall' : '') + '">';
-  if(p.isDrop) h += '<span class="drop-flag" aria-label="Price drop"></span>';
   if(photoIsClean(p)){
     h += '<div class="product-photo' + (tallPhoto ? ' product-photo--tall' : '') +
       '" data-photo-fill="contain"><img src="' + esc(p.photo.imageUrl) + '" alt="' +
@@ -5086,7 +5085,7 @@ function productHTML(skuId){
       ? 'ONLY LISTED PRICE WE HAVE READ'
       : 'LOWEST LISTED PRICE WE HAVE READ') + '</p>';
     h += '<p class="big headline-figure"><span>' +
-      money(headlineListed) + '</span> <small>listed</small></p>';
+      money(headlineListed) + '</span></p>';
     if(panelIsDelivered && featuredDeliveredCad != null){
       var headlineShipping = (cents(featuredDeliveredCad) -
         cents(headlineListed)) / 100;
@@ -5110,11 +5109,11 @@ function productHTML(skuId){
       if(dtRivalNames.length && deliveredTie.gapCents === 0){
         h += '<span>Listed tie with ' +
           esc(deliveredTieJoin(dtRivalNames)) + '.</span>' +
-          '<strong>Call it a listed tie.</strong>';
+          '';
       } else if(dtRivalNames.length && deliveredTie.gapCents < 100){
         h += '<span>' + deliveredTie.gapCents + '\u00a2 under ' +
           esc(deliveredTieJoin(dtRivalNames)) + ' listed.</span>' +
-          '<strong>Call it a listed tie.</strong>';
+          '';
       } else if(deliveredTie && deliveredTie.cheaperUnproven.length){
         h += '<span>Cheaper listed prices below do not prove ' +
           'delivered.</span>';
@@ -5125,11 +5124,15 @@ function productHTML(skuId){
       if(deliveredTie && deliveredTie.rivals.length){
         var rivalNotes = deliveredTie.rivals.map(function(row){
           var d = deliveredFor(p, row.retailer, row.current.priceCad);
-          return row.retailer + (d ? (cents(d.amount) === cents(row.current.priceCad) ? ' free shipping online' : ' ' + money(d.amount) + ' delivered online')
-              : ', online shipping not proven');
-        });
-        h += '<span class="rival-delivered-note">' +
-          esc(rivalNotes.join(' · ')) + '.</span>';
+          if(!d) return null;
+          return row.retailer + (cents(d.amount) ===
+            cents(row.current.priceCad)
+            ? ' free shipping online'
+            : ' ' + money(d.amount) + ' delivered online');
+        }).filter(Boolean);
+        if(rivalNotes.length)
+          h += '<span class="rival-delivered-note">' +
+            esc(rivalNotes.join(' · ')) + '.</span>';
       }
       h += '</div></div>';
     }
@@ -5171,10 +5174,8 @@ function productHTML(skuId){
     var boxListed = featuredRow ? featuredRow.current.priceCad
       : p.headlineListedPriceCad;
     var boxRetailer = featuredRow ? featuredRow.retailer : p.headlineRetailer;
-    if(!panelIsDelivered && boxRetailer){
-      h += '<p class="delivered-line">' +
-        esc(deliveredReasonText(p, boxRetailer, boxListed)) + '</p>';
-    }
+    /* Trim v2: shipping caveat stands once, in the verdict
+       secondary line above. No second delivered reason line. */
     /* Stale headline marker (Dec 11, 2026): a headline read over
        seven days old carries the plain Stale read marker in the
        price box, beside the terms line, in the same fixed form the
@@ -5263,9 +5264,12 @@ function productHTML(skuId){
     (photoIsClean(p)
       ? '<p class="cap photo-credit">Photo: ' + esc(p.photo.retailer) +
         ', read ' + fmtDate(p.photo.photoDate) + '.</p>' : '');
-  if(answerFoldHTML){
-    h += foldHTML("The full answer, terms and photo credit",
-      answerFoldHTML, "answer-fold");
+  var foldExtraHTML = "";
+  function answerFoldBelowPrices(){
+    var body = answerFoldHTML + foldExtraHTML;
+    return body ? foldHTML(
+      "The full answer, was prices, terms and photo credit",
+      body, "answer-fold") : "";
   }
 
   /* Section order (Dec 12, 2026): price box, Prices by store,
@@ -5605,10 +5609,12 @@ function productHTML(skuId){
   h += '<section class="block' +
     (deliveredTie ? ' delivered-tie-stores' : '') +
     '" aria-label="Prices by store">' +
-    sectionHead("Prices by store");
+    sectionHead("Prices by store") +
+    '<p class="prices-basis">Before tax</p>';
   if(splitPending){
     h += '<p class="empty-note">' + esc(detailStatus === "failed" ? DETAIL_FAILED_LINE : DETAIL_LOADING_LINE) + '</p>';
     h += '</section>';
+    h += answerFoldBelowPrices();
     h += watchHTML;
     h += factsHTML;
   } else {
@@ -5664,8 +5670,8 @@ function productHTML(skuId){
         !(headlineFigure != null &&
           cents(row.wasPriceCad) === cents(headlineFigure));
     });
-    var showWas = hasAnyWas;
-    var showSaves = hasAnySaving;
+    var showWas = false;
+    var showSaves = false;
     var middleCols = 1 + (showWas ? 1 : 0) + (showSaves ? 1 : 0);
     /* The store column carries the name and its one short shipping
        line; the buy column only ever holds the short Buy label, so
@@ -5716,16 +5722,14 @@ function productHTML(skuId){
          at the same figure states Same price instead of printing
          the figure a fourth time; its read date, delivered line
          and Buy button stand as recorded. */
-      if(isLowest) rh += '<span class="cell-low">' + money(price) +
-        '</span><span class="lowest-tag' + (oneStoreRow ? ' only-store-tag' : '') + '">' +
-        (oneStoreRow ? 'ONLY STORE READ' : 'LOWEST') + '</span>';
+      if(isLowest) rh += '<span class="cell-low">' + money(price) + '</span>';
       else if(headlineFigure != null && cents(price) === cents(headlineFigure)){
         rh += '<span class="cell-price same-price">' +
           (panelIsDelivered && !tiedRetailers[row.retailer]
             ? 'Same listed price' : 'Same price') + '</span>';
       }
       else rh += '<span class="cell-price">' + money(price) + '</span>';
-      if(tiedRetailers[row.retailer]) rh += '<span class="tied-tag">Tied</span>';
+
       rh += '</div>';
       if(showWas){
         rh += '<div class="r-cell"><span class="rlabel">WAS</span>';
@@ -5747,8 +5751,12 @@ function productHTML(skuId){
         else rh += '<span class="cell-empty" aria-label="No saving shown">—</span>';
         rh += '</div>';
       }
-      rh += '<div class="r-cell"><span class="rlabel">READ</span>' +
-        '<span class="cell-read">' + fmtDate(row.current.readDate) + '</span>';
+      var readDiffers = row.current.readDate !==
+        (p.headlineReadDate || p.readDate);
+      rh += '<div class="r-cell">' +
+        (readDiffers ? '<span class="rlabel">READ</span>' +
+          '<span class="cell-read">' +
+          fmtDate(row.current.readDate) + '</span>' : '');
       /* Stale reads marked (Dec 11, 2026): a read date older than
          seven days from today in America/Toronto carries the plain
          Stale read marker under its date, in that fixed form on
@@ -5815,7 +5823,7 @@ function productHTML(skuId){
           parts.push(
             (delivered.free ? 'Free shipping' : 'Shipping included'));
         }
-      } else {
+      } else if(!isLowest) {
         var reason = deliveredReasonText(p, row.retailer, listed);
         parts.push(
           (reason === 'Delivered: shipping not stated'
@@ -5835,15 +5843,11 @@ function productHTML(skuId){
         row.saleEndDate >= TODAY_TORONTO){
         parts.push('Sale ends ' + fmtDay(row.saleEndDate));
       }
-      parts.push('Read ' + fmtDate(row.current.readDate));
+      if(row.current.readDate !== (p.headlineReadDate || p.readDate))
+        parts.push('Read ' + fmtDate(row.current.readDate));
       var rowPerBall = perBallText(p, listed);
       if(rowPerBall) parts.push(rowPerBall);
-      if(!isLowest && row.savingCad > 0){
-        var statedWas = row.current.wasPriceCad;
-        parts.push('Saves ' + moneyWhole(row.savingCad) +
-          (statedWas != null && cents(statedWas) > cents(listed)
-            ? ' against was' : ' against recorded high'));
-      }
+      /* Trim v2: was and saves stand in the fold below rows. */
       if(row.unsupportedWas && showUnmatchedWasNote){
         parts.push('Original price not matched at any other store');
       }
@@ -5863,15 +5867,7 @@ function productHTML(skuId){
       }
       rh += '</div><div class="dt-price">';
       rh += '<span class="' + (isLowest ? 'cell-low' : 'cell-price') +
-        '">' + money(listed) + ' <small>listed</small>' + '</span>';
-      if(isLowest){
-        rh += '<span class="lowest-tag">LOWEST</span>';
-      }
-      var isTieRival = deliveredTie && deliveredTie.rivals.some(
-        function(rival){ return rival.retailer === row.retailer; });
-      if(tiedRetailers[row.retailer] || isTieRival){
-        rh += '<span class="tied-tag">Tie</span>';
-      }
+        '">' + money(listed) + '</span>';
       rh += '</div><div class="dt-action">';
       if(row.productUrl){
         rh += '<a class="buy-pill' +
@@ -6003,22 +5999,16 @@ function productHTML(skuId){
             }).join(""), "more-stores-fold");
     }
     h += '</div>';
-    if(deliveredTie) h += deliveredTieWasLineHTML();
-    h += fullTermsFoldHTML(orderedRows);
+    foldExtraHTML = deliveredTieWasLineHTML() +
+      fullTermsFoldHTML(orderedRows);
   } else {
     h += '<p class="empty-note" style="margin-top:16px">No price reads recorded yet for this model.</p>';
   }
   /* No tie note on a one store page (Dec 12, 2026): with a single
      store row there is no tie to explain and no lowest to mark.
      Multi store pages keep the note exactly as it was. */
-  if(storeRows.length > 1){
-    h += '<p class="lowest-note">' + (deliveredTie
-      ? 'Prices before tax. Lowest listed ranks first. Delivered is the online cost where shipping is proven.'
-      : panelIsDelivered
-      ? 'Lowest is the lowest listed price we have read. Delivered is the online cost where shipping is proven.'
-      : 'Lowest listed ranks first. Online shipping is not proven at the lowest store.') + '</p>';
-  }
   h += '</section>';
+  h += answerFoldBelowPrices();
   h += watchHTML;
   h += factsHTML;
   var priceHistory = priceHistoryHTML(p, storeRows);
