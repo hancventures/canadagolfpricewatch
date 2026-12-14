@@ -106,7 +106,7 @@
     .hero img{animation:dawn 3.2s linear both;will-change:filter}
     .hero .cool{animation:coollift 3.2s cubic-bezier(.33,.4,.35,1) both}
     .hero h2{animation:focusin .8s cubic-bezier(.25,.7,.3,1) .3s both}
-    .hero .cta{animation:pop .55s cubic-bezier(.3,.8,.35,1) 3s both}
+    .hero .cta{animation:pop .55s cubic-bezier(.3,.8,.35,1) .65s both}
   }
   .hero.hero-settled img,.hero.hero-settled .cool,.hero.hero-settled h2,.hero.hero-settled .cta{animation:none}
 
@@ -1045,7 +1045,10 @@
      stated once in the section head with a short label on each
      verdict. The panel carries its own dark form under
      prefers-color-scheme dark, deep green with ivory text, while
-     the rest of the site stays light by design. */
+     the rest of the site stays light by design. Dark mode never
+     lightens brand red into pink (Dec 13, 2026): the Save accent
+     is brass soft and the pencil stays saturated true red, both
+     readable on the deep green. */
   .sc-card{--sc-bg:#FFFFFF;--sc-text:var(--text);--sc-dim:var(--dim);--sc-border:var(--border);--sc-accent:var(--red);--sc-link:var(--green);--sc-title:var(--green);--sc-low-bg:#FAF7EE;background:var(--sc-bg);color:var(--sc-text);border-color:var(--sc-border)}
   .sc-card-head{padding:16px 16px 0}
   .sc-title{color:var(--sc-title)}
@@ -1083,7 +1086,7 @@
   @media(prefers-color-scheme:dark){
     .sc-card{--sc-bg:#0B382B;--sc-text:#FAF7EE;--sc-dim:#D8D0B4;--sc-border:#2E5B4B;--sc-accent:#D3B96F;--sc-link:#D3B96F;--sc-title:#FAF7EE;--sc-low-bg:#123F31;border-top-color:var(--brass)}
     .sc-card::before{background:var(--brass)}
-    .sc-card .pencil path{stroke:#FF3B30}
+    .sc-card .pencil path{stroke:#F5222D}
   }
   @media(max-width:767px){
     .sc-card-head{padding:14px 14px 0}
@@ -1123,152 +1126,98 @@
     .scorecard .sc-read-date{min-width:50px}
   }
 
-  /* Drops v7 premium ledger (Dec 13, 2026): deep green, brass,
-     ivory, serif. Large editorial cards, one full plus a peek on
-     phone, three columns on desktop, hairlines over boxes, red
-     rationed to the saving, the was strike and Clear all. Facet
-     ledger rows with dotted leaders, 44px phone targets, 36px
-     desktop rows. No boxed chips, no red pills. */
-  .drops-wrap{max-width:1280px}
-  .drops-page{padding-top:20px}
-  .drops-title-row{display:flex;align-items:flex-end;gap:28px}
-  .drops-title-row h1{margin:0;font-size:46px;line-height:.95;font-weight:400}
-  .drops-count-total{font-size:18px;color:var(--dim);font-style:italic;margin-left:14px}
-  .drops-intro{margin-left:auto;text-align:right;color:var(--dim);font-style:italic;font-size:16px;padding-bottom:5px}
-  .drops-rule{border-top:2px solid var(--green);margin-top:12px;position:relative}
-  .drops-rule:after{content:"";position:absolute;top:3px;left:0;right:0;border-top:1px solid var(--brass)}
-  .drops-toolbar{min-height:52px;display:flex;align-items:center;gap:34px;border-bottom:1px solid var(--border);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-  .drops-toolbar button{min-height:44px;background:none;border:0;padding:0;font:inherit;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-  .drops-toolbar .drops-filters-btn{color:var(--green);border-right:1px solid var(--border);padding-right:34px}
-  .drops-toolbar button.on{color:var(--green);border-bottom:2px solid var(--brass)}
-  .drops-sort-label{color:var(--brass);font-size:10px;letter-spacing:.24em}
-  .drops-toolbar-note{margin-left:auto;color:var(--dim);font-family:var(--serif);font-size:14px;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
-  .drops-active-row{min-height:46px;display:flex;flex-wrap:wrap;align-items:center;gap:34px;border-bottom:1px solid var(--border);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
-  .drops-active-row button{min-height:44px;background:none;border:0;padding:0;font:inherit;color:var(--green);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-  .drops-active-chip{border-bottom:1px solid var(--brass)}
-  .drops-active-row .drops-clear-all{margin-left:auto;color:var(--red)}
-  .drops-result-line{margin:10px 0 0;font-family:var(--sans);font-size:13px;color:var(--dim)}
-  .drops-layout{padding-top:20px}
-  .drops-page.drops-open .drops-layout{display:grid;grid-template-columns:300px 1fr;gap:42px;align-items:start}
-  .drops-rail{border-top:2px solid var(--green);padding-top:4px}
-  .drops-rail[hidden]{display:none}
-  .drops-rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0 8px;border-bottom:1px solid var(--border)}
-  .drops-rail-head strong{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
-  .drops-rail-head span{font-style:italic;color:var(--dim);font-size:13px;text-align:right}
-  .drops-facet{padding:11px 0 5px;border-bottom:1px solid var(--border)}
-  .drops-facet h3{margin:0 0 5px;font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
-  .drops-facet h3 small{font-family:var(--serif);font-size:12.5px;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;color:var(--dim);margin-left:8px}
-  .drops-val{width:100%;min-height:36px;display:flex;align-items:center;gap:10px;padding:0;background:none;border:0;border-bottom:1px dotted #E4DCC4;font-family:var(--serif);font-size:15.5px;color:var(--text);text-align:left;cursor:pointer}
-  .drops-val:last-child{border-bottom:0}
-  .drops-dot{width:8px;height:8px;flex:none}
-  .drops-val.sel{color:var(--green);font-weight:700}
-  .drops-val.sel .drops-dot{background:var(--brass);border-radius:50%}
-  .drops-leader{flex:1 1 auto;border-bottom:1px dotted #D8CFB2;margin:0 2px}
-  .drops-count{color:var(--dim);font-size:13px;font-style:italic}
-  .drops-val-zero{color:#AAA38E;font-style:italic;font-size:14px;cursor:default}
-  .drops-val-toggle{color:var(--dim);font-style:italic}
-  .drops-brand-search{display:block;margin:6px 0}
-  .drops-brand-search span{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-  .drops-brand-search input{margin-top:4px;width:100%;border:1px solid var(--border);background:#fff;padding:9px 12px;font-family:var(--sans);font-size:16px;color:var(--text);min-height:44px;border-radius:0}
-  .drops-none{font-style:italic;color:var(--dim);font-size:14px}
-  .drops-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .drops-page.drops-open .drops-grid{grid-template-columns:repeat(2,1fr)}
-  .drops-card{background:#FFFDF6;border:1px solid var(--border);box-shadow:0 1px 0 #EFE9D6;min-width:0}
-  .drops-card-link{display:block;text-decoration:none;color:inherit}
-  .drops-photo{display:block;height:198px;background:linear-gradient(180deg,#fff,#F4EFE0);position:relative;border-bottom:1px solid var(--border);overflow:hidden}
-  .drops-photo img{display:block;width:100%;height:100%;object-fit:contain;padding:10px 10px 42px;mix-blend-mode:multiply}
-  .drops-photo-none{display:flex;height:100%;align-items:center;justify-content:center;background:var(--green);color:#F3EFDF;font-family:var(--sans);letter-spacing:.2em;text-transform:uppercase}
-  .drops-off{position:absolute;left:0;bottom:0;background:var(--green);color:var(--ivory);font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:8px 13px}
-  .drops-off b{color:var(--brass-soft)}
-  .drops-body{display:block;padding:18px 20px 19px}
-  .drops-brand{display:block;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
-  .drops-name{display:block;font-size:28px;line-height:1.12;margin-top:6px}
-  .drops-pricerow{display:flex;flex-wrap:wrap;align-items:baseline;gap:11px;margin-top:13px}
-  .drops-card .price{margin:0;font-size:35px;line-height:1;color:var(--green);white-space:nowrap}
-  .drops-card .per-ball{font-family:var(--sans);font-size:13px;color:var(--dim)}
-  .drops-was{color:var(--dim);font-size:15px;white-space:nowrap}
-  .drops-was s{text-decoration-color:var(--red)}
-  .drops-save{margin-left:auto;text-align:right}
-  .drops-card .saves{margin:0;font-family:var(--serif);font-size:17px;font-weight:400;color:var(--red)}
-  .drops-meta{display:flex;justify-content:space-between;gap:16px;margin-top:13px;padding-top:12px;border-top:1px solid var(--border);font-size:14px}
-  .drops-store{font-weight:700}
-  .drops-date{color:var(--dim);font-style:italic;white-space:nowrap}
-  .drops-see{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);border-bottom:1px solid var(--brass);padding-bottom:3px}
-  .drops-pagination{margin-top:28px}
-  .drops-seebar{display:none}
-  @media(max-width:767px){
-    .drops-page{padding-top:18px}
-    .drops-title-row{display:block}
-    .drops-title-row h1{font-size:42px}
-    .drops-count-total{font-size:15px}
-    .drops-intro{margin:8px 0 0;text-align:left}
-    .drops-toolbar{gap:18px;overflow-x:auto;white-space:nowrap}
-    .drops-toolbar .drops-filters-btn{padding-right:18px}
-    .drops-sort-label{display:none}
-    .drops-toolbar-note{display:none}
-    .drops-active-row{gap:22px}
-    .drops-page.drops-open .drops-layout{display:block}
-    .drops-rail{margin-bottom:20px}
-    .drops-val{min-height:44px}
-    .drops-grid{grid-template-columns:1fr;gap:20px}
-    .drops-page.drops-open .drops-grid{grid-template-columns:1fr}
-    .drops-photo{height:180px}
-    .drops-name{font-size:26px}
-    .drops-card .price{font-size:32px}
-    .drops-save{margin-left:0;text-align:left;flex-basis:100%}
-    .drops-page.drops-open .drops-seebar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:45;width:100%;background:var(--green);color:var(--ivory);text-align:center;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom, 0px));font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:0;cursor:pointer}
-    .drops-seebar b{color:var(--brass-soft)}
+  /* Local rules v3 (Dec 13, 2026): trust copy once, with the
+     Friday signup inside the section behind Join by email. The
+     action is a full width target, 56px on phone and 64px on
+     desktop, growing with larger text instead of clipping it. */
+  .lr-action{margin-top:36px;background:var(--green);color:#EFEAD8;padding:28px 24px}
+  .lr-action h3{margin:0;font-size:23px;font-weight:400;color:#FAF7EE}
+  .lr-action p{margin:10px 0 0;max-width:640px;font-family:var(--sans);font-size:15px;line-height:1.65;color:#D8D0B4}
+  .lr-action .fold{margin-top:20px}
+  .lr-action .fold>summary{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;padding:14px 24px;background:var(--red);color:#FFFFFF;
+    font-family:var(--sans);font-size:15px;font-weight:700;
+    letter-spacing:.08em;text-align:center;
+  }
+  .lr-action .fold>summary::after{color:#FAF7EE}
+  .lr-action .fold>summary:hover{background:#A50D26;text-decoration:none}
+  .lr-action .signup-form{margin-top:16px;max-width:640px}
+  .lr-action .signup-err{color:#D3B96F}
+  .lr-action .signup-status{color:#E7E1CB}
+  .lr-action .signup-status a{color:#D3B96F}
+  .lr-action .signup-done{max-width:640px;margin-top:16px;background:var(--ivory)}
+  @media(min-width:768px){
+    .lr-action .fold>summary{min-height:64px}
   }
 
-  /* Local rules v3 ledger (Dec 13, 2026): ivory, deep green,
-     brass hairlines, serif display, red nowhere. Join by email
-     is the signup fold summary, a 56px phone row and a 64px
-     desktop action; min-height only, so larger text grows the
-     target instead of clipping it. */
-  .local-rules{margin-top:56px}
-  .lr-head{display:block}
-  .lr-head h2{margin:0;font-size:38px;line-height:1;font-weight:400;color:var(--green)}
-  .lr-sub{font-size:15px;font-style:italic;color:var(--dim);margin:10px 0 0}
-  .lr-rulehead{border-top:2px solid var(--green);margin-top:16px;position:relative}
-  .lr-rulehead:after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid var(--brass)}
-  .lr-rule{display:grid;grid-template-columns:28px 1fr;column-gap:12px;padding:15px 0 14px;border-bottom:1px solid var(--border)}
-  .lr-num{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.18em;color:#8A6D2F;padding-top:7px}
-  .lr-rule h3{font-size:24px;line-height:1.12;font-weight:400;margin:0;color:var(--green)}
-  .lr-rule p{font-family:var(--sans);font-size:15px;line-height:1.4;color:var(--dim);margin:7px 0 0}
-  .lr-panel{background:var(--green);color:var(--ivory);margin-top:18px;padding:24px 22px 0}
-  .lr-panel h3{font-size:29px;line-height:1.12;font-weight:400;margin:0}
-  .lr-copy{font-size:16px;line-height:1.5;color:#EDE5CF;margin:12px 0 0}
-  .lr-note{font-family:var(--sans);font-size:13px;line-height:1.45;color:#CFC5A8;margin:10px 0 0}
-  .lr-action{margin-top:16px}
-  .lr-action .fold{margin:0}
-  .lr-action .fold>summary{min-height:56px;border-top:1px solid rgba(231,200,126,.45);display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--brass-soft);font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;list-style:none}
-  .lr-action .fold>summary::-webkit-details-marker{display:none}
-  .lr-action .fold>summary:after{content:"\2192";font-size:18px;letter-spacing:0}
-  .lr-action .fold-body{padding:16px 0 22px}
-  .lr-action .signup-email{border-color:#C9C3AB}
-  .lr-submit{min-height:52px;padding:12px 22px;background:var(--ivory);color:var(--green);font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:0;cursor:pointer}
-  .lr-action .signup-err{color:#F9C5CE}
-  .lr-action .signup-status{color:#E7E1CB}
-  .lr-action .signup-status a{color:var(--brass-soft)}
-  @media(min-width:768px){
-    .lr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
-    .lr-head h2{font-size:56px}
-    .lr-sub{font-size:19px;margin:0 0 7px}
-    .lr-rulehead{margin-top:34px}
-    .lr-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:54px;padding:38px 0 46px}
-    .lr-rule{display:block;border-bottom:0;border-top:1px solid var(--border);padding:22px 0 0}
-    .lr-num{font-size:12px;letter-spacing:.2em;padding-top:0}
-    .lr-rule h3{font-size:31px;margin-top:18px}
-    .lr-rule p{font-size:17px;line-height:1.55;margin-top:14px;max-width:330px}
-    .lr-panel{display:grid;grid-template-columns:1fr 360px;padding:0;margin-top:0}
-    .lr-panel-copy{padding:44px 52px}
-    .lr-panel h3{font-size:42px;line-height:1.1}
-    .lr-copy{font-size:21px;margin-top:18px}
-    .lr-note{font-size:14px;margin-top:14px}
-    .lr-action{border-left:1px solid rgba(231,200,126,.4);display:flex;align-items:center;justify-content:center;padding:44px;margin-top:0}
-    .lr-action .fold{width:300px}
-    .lr-action .fold>summary{min-height:64px;border:1px solid rgba(231,200,126,.65);padding:0 24px}
-    .lr-action .fold-body{padding:16px 0 0}
+  /* Drops v7 premium ledger (Dec 13, 2026): one editorial column
+     on phone, three on desktop, tall card photos, an editorial
+     price, and facet values as ledger rows with a dotted leader
+     to the live count, never boxed chips or pills. Red stays
+     rationed to the saving, the drop flag and Clear all. */
+  .drops-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+  .drops-controls .sort-chips{margin-top:0}
+  .drops-filters-btn{
+    min-height:44px;padding:10px 22px;background:var(--green);color:var(--ivory);
+    font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;
+  }
+  .drops-filters-btn:hover{background:var(--green-soft)}
+  .drops-active-chips{margin-top:12px}
+  .chips button.drops-clear-all{border-color:var(--red);color:var(--red);background:var(--ivory)}
+  .drops-rail{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 32px;
+    margin-top:16px;padding:22px 22px 0;background:#FFFFFF;
+    border-top:3px solid var(--brass);
+  }
+  .drops-rail[hidden]{display:none}
+  .drops-facet-group{min-width:0}
+  .drops-facet-group h3{
+    margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--green);
+    font-size:17px;font-weight:400;color:var(--green);
+  }
+  .drops-val{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    width:100%;min-height:36px;padding:7px 2px;text-align:left;
+    background:none;border:none;border-bottom:1px dotted var(--brass);
+    font-family:var(--sans);font-size:14px;line-height:1.4;color:var(--text);
+  }
+  button.drops-val:hover{background:#F3EFE0}
+  button.drops-val.active{color:var(--green);font-weight:700;background:#F3EFE0}
+  .drops-val-label{min-width:0;overflow-wrap:break-word}
+  .drops-count{flex:0 0 auto;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
+  button.drops-val.active .drops-count{color:var(--green)}
+  .drops-val-zero{color:var(--dim)}
+  .drops-val-none{flex:0 0 auto;font-size:12.5px;font-style:italic;color:var(--dim)}
+  .drops-see-bar{grid-column:1/-1;position:sticky;bottom:0;margin:14px -22px 0}
+  .drops-see-bar button{
+    display:block;width:100%;min-height:52px;padding:14px 24px;
+    background:var(--green);color:var(--ivory);font-family:var(--sans);
+    font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .drops-see-bar button:hover{background:var(--green-soft)}
+  .drops-grid{grid-template-columns:repeat(3,1fr);gap:24px}
+  .drops-photo{height:220px}
+  .drops-photo img{padding:14px}
+  .drops-card .price{font-size:32px}
+  .drops-off{
+    position:absolute;top:12px;left:12px;z-index:2;margin:0;padding:4px 8px;
+    background:var(--ivory);color:var(--green);border:1px solid var(--brass);
+    border-radius:2px;font-family:var(--sans);font-size:12px;font-weight:700;
+    letter-spacing:.06em;
+  }
+  @media(max-width:1023px){
+    .drops-grid{grid-template-columns:repeat(2,1fr)}
+    .drops-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:767px){
+    .drops-grid{grid-template-columns:1fr;gap:20px}
+    .drops-photo{height:190px}
+    .drops-rail{grid-template-columns:1fr;padding:18px 16px 0}
+    .drops-see-bar{margin:14px -16px 0}
+    .drops-val{min-height:44px}
+    .lr-action{padding:24px 16px}
   }
 
   /* Alerts v2 ledger (Troy approved Dec 13, 2026) */

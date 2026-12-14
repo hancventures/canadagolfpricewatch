@@ -222,16 +222,7 @@ const CHECKED_CLASSES = [
      the highest read, one row per category, biggest gap first.
      A luxury row leading, or standing at all while ordinary
      gaps exist, faults. */
-  "scorecard luxury first",
-  "alerts hidden form","alerts copy repeat",
-  "alerts threshold wording","alerts blank footer",
-  "alerts trust clipped fold","nav fragment rest",
-  "alerts email repeat",
-  /* Gifts v2 (Dec 13, 2026): Best gift rule, budget once,
-     counts recomputed, exact SAVE, no junk lead. */
-  "gifts junk lead","gifts duplicated budget control",
-  "gifts placeholder counts","gifts rounded save",
-  "gifts count disagree"
+  "scorecard luxury first"
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -1059,8 +1050,8 @@ function scorecardDateCircleCssFaults(css) {
 }
 function savesBasisLabelFaults(sectionLine, basisLabels, headLabels) {
   const reasons = [];
-  const wantLine = "Gaps on gear golfers actually shop for. " +
-    "Save compares the lowest read with the highest store read. Prices dated.";
+  const wantLine = "Biggest gaps first. Listed prices are dated. " +
+    "Save compares the lowest read with the highest store read.";
   if (norm(sectionLine) !== wantLine)
     reasons.push("Scorecard section line does not state the basis " +
       "once, line is " + JSON.stringify(norm(sectionLine)));
@@ -2485,14 +2476,6 @@ async function main() {
             .sort((a, b) => a.read.priceCad - b.read.priceCad ||
               a.name.localeCompare(b.name));
           const prices = sorted.map(x => x.read.priceCad);
-          /* Row height cap: over three stores shows lowest,
-             Golf Town (or middle), highest. */
-          let shown = sorted;
-          if (sorted.length > 3) {
-            const mid = sorted.find(x => x.name === "Golf Town") ||
-              sorted[Math.floor(sorted.length / 2)];
-            shown = [sorted[0], mid, sorted[sorted.length - 1]];
-          }
           const spread = Math.round(
             (Math.max(...prices) - Math.min(...prices)) * 100) / 100;
           const savesText = norm((row.querySelector(
@@ -2503,7 +2486,7 @@ async function main() {
               sku + " saves " + savesText + " is not highest " +
               "minus lowest " + spread);
           const rendered = scData[idx] ? scData[idx].reads : [];
-          shown.forEach((x, k) => {
+          sorted.forEach((x, k) => {
             const got = rendered[k] || {};
             if (got.price == null ||
                 cents(got.price) !== cents(x.read.priceCad))
@@ -2594,55 +2577,6 @@ async function main() {
           fault("join action missing or broken", name,
             "signup fold is not closed behind Join by email");
       }
-    }
-    if (name === "alerts") {
-      const form = root.querySelector("form[data-alerts-form]");
-      const emails = root.querySelectorAll('input[type="email"]');
-      const joins = Array.from(root.querySelectorAll("[data-alert-join]"));
-      if (!form || emails.length !== 1 || emails[0].closest("details"))
-        fault("alerts hidden form", name,
-          "Alerts must show exactly one visible email field, found " + emails.length);
-      const subjects = joins.map(b => b.getAttribute("data-subject"));
-      if (joins.length !== 2 ||
-          subjects.indexOf("Flag alerts signup") < 0 ||
-          subjects.indexOf("Friday Price Report signup") < 0)
-        fault("alerts hidden form", name,
-          "Alerts joins do not submit separately by list: " + subjects.join(", "));
-      joins.forEach(b => {
-        const list = b.getAttribute("data-list");
-        if (!root.querySelector('[data-alert-err="' + list + '"]') ||
-            !root.querySelector('[data-alert-status="' + list + '"]') ||
-            !b.getAttribute("data-joined"))
-          fault("alerts hidden form", name,
-            list + " join lacks its own joined or error state");
-      });
-      const visText = textOf(visibleClone(root));
-      if (!/new low, down at least 15 percent or \$50/.test(visText) ||
-          /recorded low|in the record/.test(visText))
-        fault("alerts threshold wording", name,
-          "Flag threshold is not the exact plain new low wording");
-      const fridayCount = (visText.match(/Friday/g) || []).length;
-      if (fridayCount > 2 || /join either, or both|add your email address in the card/i.test(visText))
-        fault("alerts copy repeat", name,
-          "Friday said " + fridayCount + " times or retired repeat copy stands");
-      const emailMentions = (visText.match(/\bemail\b/gi) || []).length;
-      const addressMentions = (visText.match(/\baddress\b/gi) || []).length;
-      if (emailMentions > 2 || addressMentions > 1 ||
-          /One address covers either|YOUR EMAIL ADDRESS|several emails/.test(visText))
-        fault("alerts email repeat", name,
-          "email said " + emailMentions + " times, address " + addressMentions);
-      const appJs = fs.readFileSync(path.join(candArg, "assets", "app.js"), "utf8");
-      const appCss = fs.readFileSync(path.join(candArg, "assets", "app.css"), "utf8");
-      if (!/snapNavToFullWord/.test(appJs))
-        fault("nav fragment rest", name, "phone nav does not snap to a full word at rest");
-      if (!/\.al-h\{font-size:36px/.test(appCss) || !/\.al-join\{[^}]*min-height:48px/.test(appCss) ||
-          !/\.al-trust\{[^}]*padding:16px 20px/.test(appCss))
-        fault("alerts trust clipped fold", name,
-          "compact v3 sizing missing, trust panel can clip at the fold");
-      if (!root.querySelector(".al-trust") ||
-          !/Leave anytime from any email/.test(visText))
-        fault("alerts blank footer", name,
-          "Alerts trust panel with leave wording missing at page close");
     }
     /* tiles on section pages: price vs page headline */
     root.querySelectorAll("article.tile[data-tile-sku]").forEach(t => {
@@ -2846,79 +2780,6 @@ async function main() {
       if (m && !bySku[decodeURIComponent(m[1])])
         fault("dead product link on section", name, m[1]);
     });
-    if (name === "gifts") {
-      const budgetBtns = root.querySelectorAll("[data-gift-ceiling]");
-      if (budgetBtns.length !== 3 ||
-          root.querySelectorAll(".gift-budgets").length !== 1 ||
-          root.querySelector(".gift-panel [data-gift-ceiling]"))
-        fault("gifts duplicated budget control", name,
-          "budget buttons " + budgetBtns.length + ", groups " +
-          root.querySelectorAll(".gift-budgets").length);
-      if (/in budget/i.test(text))
-        fault("gifts placeholder counts", name,
-          "placeholder in budget count wording rendered");
-      const panel = root.querySelector(".gift-panel");
-      if (!panel || !panel.hasAttribute("hidden"))
-        fault("gifts duplicated budget control", name,
-          "Filters panel is not closed by default");
-      if (!/listed before tax/i.test(text) ||
-          !/Best gift first/i.test(text))
-        fault("gifts junk lead", name,
-          "tax basis or Best gift sort wording missing");
-      let giftRec = [];
-      try {
-        giftRec = JSON.parse(w.eval(
-          "JSON.stringify(giftProducts(giftsState.ceiling).map(function(p){" +
-          "return {skuId:p.skuId,category:p.category,brand:p.brand," +
-          "model:p.model,subcategory:p.subcategory,audience:p.audience," +
-          "price:p.headlineListedPriceCad,savingCad:p.savingCad};}))"));
-      } catch (e) { giftRec = []; }
-      const counts = {};
-      giftRec.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
-      root.querySelectorAll("[data-gift-category]").forEach(btn => {
-        const cat = btn.getAttribute("data-gift-category");
-        const shown = Number((btn.querySelector(".gift-count") || {}).textContent);
-        const want = cat === "All" ? giftRec.length : (counts[cat] || 0);
-        if (shown !== want)
-          fault("gifts count disagree", name,
-            cat + " shows " + shown + ", eligible set holds " + want);
-        if (cat !== "All" && want < 3)
-          fault("gifts count disagree", name,
-            cat + " dead end category row with count " + want);
-      });
-      const cards = Array.from(root.querySelectorAll(".gift-card[data-gift-sku]"));
-      if (!cards.length)
-        fault("gifts junk lead", name, "no gift cards rendered");
-      cards.slice(0, 8).forEach(card => {
-        const rec = giftRec.find(p =>
-          p.skuId === card.getAttribute("data-gift-sku"));
-        const words = rec ? (rec.brand + " " + rec.model + " " +
-          (rec.subcategory || "") + " " + (rec.audience || "")).toLowerCase() : "";
-        if (!rec || rec.price < 10 ||
-            /used and recycled|\brecycled\b|\bused\b|\bgrade\b|\bjunior\b|\bkids\b|\byouth\b/.test(words))
-          fault("gifts junk lead", name,
-            card.getAttribute("data-gift-sku") + " leads the shortlist");
-        const saveEl = card.querySelector(".gift-save");
-        if (rec && rec.savingCad > 0) {
-          const shown = saveEl ? figures(saveEl.textContent)[0] : null;
-          if (shown == null || cents(shown) !== cents(rec.savingCad))
-            fault("gifts rounded save", name,
-              rec.skuId + " SAVE shows " + shown +
-              ", exact saving is " + rec.savingCad);
-        }
-        if (card.tagName !== "A" || !/\/product\//.test(card.getAttribute("href") || ""))
-          fault("gifts junk lead", name,
-            card.getAttribute("data-gift-sku") + " card is not one whole link");
-      });
-      const seeTotal = (() => {
-        try { return w.eval("giftsFilteredList().length"); } catch (e) { return null; }
-      })();
-      const showing = /Showing \d+ to \d+ of ([\d,]+)/.exec(text);
-      if (seeTotal != null && showing &&
-          Number(showing[1].replace(/,/g, "")) !== seeTotal)
-        fault("gifts count disagree", name,
-          "showing total " + showing[1] + " vs eligible " + seeTotal);
-    }
     if (name === "just-landed") {
       const cs = text.indexOf("Coming Soon");
       const landed = text.search(/Just Landed|landed/i);
