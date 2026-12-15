@@ -1383,3 +1383,5 @@
 .related-price{display:block;padding:6px 14px 0;font-size:20px;font-weight:700}
 .related-basis,.related-delivered{display:block;padding:2px 14px 0;font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--dim)}
 .related-tile{min-height:48px}
+
+.cart-note,.cart-line{display:block;color:var(--dim);font-size:.86em;line-height:1.35;margin-top:2px}

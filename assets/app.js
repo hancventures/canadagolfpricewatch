@@ -816,6 +816,17 @@ function enrich(p){
     ? deliveredFor({ details:details, category:p.category },
         headlinePick.retailer, headlinePick.priceCad) : null;
   var headlineProven = headlineDelivered != null;
+  /* Cart price is secondary only (Dec 14, 2026): listed price
+     headlines, ranks, saves and drops. A cart figure stands beside
+     its listed price and never becomes the headline. */
+  var cartPick = null;
+  for(name in latestByRetailer){
+    var cr = latestByRetailer[name];
+    if(cr.cartPriceCad != null && cents(cr.cartPriceCad) < cents(cr.priceCad) &&
+       !oosByRetailer[name] &&
+       (cartPick == null || cents(cr.cartPriceCad) < cents(cartPick.cartPriceCad)))
+      cartPick = cr;
+  }
   var headlineListed = headlinePick ? headlinePick.priceCad : null;
   var headlinePrice = headlineListed;
   var current = lowest ? lowest.priceCad : null;
@@ -927,6 +938,10 @@ function enrich(p){
     headlineDeliveredCad:headlineProven ? headlineDelivered.amount : null,
     headlineProven:headlineProven,
     headlineOutOfStock:headlinePick ? !!oosByRetailer[headlinePick.retailer] : false,
+    cartPriceCad:cartPick ? cartPick.cartPriceCad : null,
+    cartRetailer:cartPick ? cartPick.retailer : null,
+    cartReadDate:cartPick ? cartPick.readDate : null,
+    cartSaleEndDate:cartPick ? (cartPick.saleEndDate || "") : "",
     cheaperOosRetailer:cheaperOos ? cheaperOos.retailer : null,
     cheaperOosPriceCad:cheaperOos ? cheaperOos.priceCad : null,
     storeCount:storeCount,
@@ -1676,6 +1691,9 @@ function tileHTML(p, roundSaves, useFlag, variant){
     } else {
       h += '<p class="delivered-note">Online shipping not proven</p>';
     }
+    if(p.cartPriceCad != null)
+      h += '<p class="cart-note">' + money(p.cartPriceCad) +
+        ' in cart at ' + esc(p.cartRetailer) + '</p>';
     h += '<p class="pricenote">' + esc(p.headlineRetailer) +
       ' · Read ' + fmtDate(p.headlineReadDate || p.readDate) + '</p>';
     if(p.storeCount >= 2 && !hasRange){
@@ -4617,6 +4635,13 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
         money(nextAmount) + ".";
     }
   }
+  storeRows.forEach(function(r){
+    if(r.current.cartPriceCad != null &&
+       cents(r.current.cartPriceCad) < cents(r.current.priceCad))
+      text += " At " + r.retailer + ", " +
+        money(r.current.cartPriceCad) + " in cart, read " +
+        fmtDate(r.current.readDate) + ".";
+  });
   if(p.cheaperOosRetailer && p.cheaperOosPriceCad != null){
     text += " A lower price of " + money(p.cheaperOosPriceCad) + " at " +
       p.cheaperOosRetailer + " is recorded out of stock.";
@@ -5720,6 +5745,10 @@ function productHTML(skuId){
       if(!saleEndInBox && row.saleEndDate && isRealDate(row.saleEndDate) && row.saleEndDate >= TODAY_TORONTO){
         rh += '<span class="snote">Sale ends ' + esc(fmtDay(row.saleEndDate)) + '</span>';
       }
+      if(row.current.cartPriceCad != null &&
+         cents(row.current.cartPriceCad) < cents(price))
+        rh += '<span class="cart-line">' +
+          money(row.current.cartPriceCad) + ' in cart</span>';
       rh += '</div>';
       rh += '<div class="r-cells" ' + mobileGrid + '>';
       rh += '<div class="r-cell"><span class="rlabel">PRICE</span>';
@@ -5847,6 +5876,9 @@ function productHTML(skuId){
         row.saleEndDate >= TODAY_TORONTO){
         parts.push('Sale ends ' + fmtDay(row.saleEndDate));
       }
+      if(row.current.cartPriceCad != null &&
+         cents(row.current.cartPriceCad) < cents(listed))
+        parts.push(money(row.current.cartPriceCad) + ' in cart');
       parts.push('Read ' + fmtDate(row.current.readDate));
       var rowPerBall = perBallText(p, listed);
       if(rowPerBall) parts.push(rowPerBall);

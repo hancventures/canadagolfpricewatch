@@ -293,6 +293,12 @@ const CHECKED_CLASSES = [
   "image dimensions missing","image srcset missing",
   "brass small text contrast","skip link missing",
   "nav tap target under 44","closure label unproven",
+  /* Cart price correction (Dec 14, 2026): listed price is
+     primary, cart price secondary. Cart never headlines, ranks,
+     saves or drops, and every latest cart figure stands beside
+     its listed price in the store row. */
+  "cart price headlines","cart secondary missing",
+  "cart secondary wrong","cart drop basis",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -1985,6 +1991,50 @@ function conditionalVerdictFaults(expected, rendered) {
   return out;
 }
 
+function cartPriceFindings(p, renderedText) {
+  const out = [];
+  const latest = {};
+  (p.reads || []).forEach(r => {
+    if (r.priceCad == null) return;
+    if (!latest[r.retailer] || r.readDate >= latest[r.retailer].readDate)
+      latest[r.retailer] = r;
+  });
+  const rows = Object.values(latest);
+  const cartRows = rows.filter(r => r.cartPriceCad != null &&
+    cents(r.cartPriceCad) < cents(r.priceCad));
+  const minListed = rows.length ?
+    Math.min(...rows.map(r => cents(r.priceCad))) : null;
+  cartRows.forEach(r => {
+    if (p.headlineListedPriceCad != null &&
+        cents(p.headlineListedPriceCad) === cents(r.cartPriceCad) &&
+        cents(p.headlineListedPriceCad) !== minListed)
+      out.push({ cls:"cart price headlines",
+        example:"headline " + p.headlineListedPriceCad +
+          " is cart price at " + r.retailer +
+          ", listed there " + r.priceCad });
+    const want = moneyLint(r.cartPriceCad) + " in cart";
+    const shownCount = String(renderedText || "").split(want).length - 1;
+    if (shownCount < 2)
+      out.push({ cls:"cart secondary missing",
+        example:r.retailer + " " + want + " must stand in store row and answer, shown " + shownCount });
+    if (p.savingCad > 0 && p.highPriceCad != null &&
+        cents(p.savingCad) === cents(p.highPriceCad) - cents(r.cartPriceCad) &&
+        cents(p.savingCad) !== cents(p.highPriceCad) -
+          cents(p.headlineListedPriceCad))
+      out.push({ cls:"cart drop basis",
+        example:"saving " + p.savingCad + " rests on cart " +
+          r.cartPriceCad });
+  });
+  const shown = [...String(renderedText || "")
+    .matchAll(/\$([0-9,]+\.[0-9]{2}) in cart/g)]
+    .map(m => cents(Number(m[1].replace(/,/g, ""))));
+  shown.forEach(v => {
+    if (!cartRows.some(r => cents(r.cartPriceCad) === v))
+      out.push({ cls:"cart secondary wrong",
+        example:"rendered cart cents " + v + " not in record" });
+  });
+  return out;
+}
 function selfTest() {
   const cand = (skuId, over) => Object.assign({
     skuId, category: "Gloves", subcategory: "Golf Gloves",
@@ -2831,6 +2881,28 @@ function selfTest() {
         [], feat, "2026-12-14");
         return mk([])[0].severity === "warn" &&
           mk(["a"])[0].severity === "fault"; })()],
+    ["cart price headline faults",
+      cartPriceFindings({ headlineListedPriceCad:359.90,
+        savingCad:0, highPriceCad:499.97, reads:[
+          { retailer:"Golf Town", priceCad:449.87,
+            cartPriceCad:359.90, readDate:"2026-12-14" },
+          { retailer:"Niagara", priceCad:398.99,
+            readDate:"2026-12-14" }] },
+        "$359.90 in cart").some(x =>
+          x.cls === "cart price headlines")],
+    ["cart secondary listed primary passes",
+      cartPriceFindings({ headlineListedPriceCad:398.99,
+        savingCad:0, highPriceCad:499.97, reads:[
+          { retailer:"Golf Town", priceCad:449.87,
+            cartPriceCad:359.90, readDate:"2026-12-14" },
+          { retailer:"Niagara", priceCad:398.99,
+            readDate:"2026-12-14" }] },
+        "$359.90 in cart $359.90 in cart").length === 0],
+    ["cart secondary missing faults",
+      cartPriceFindings({ headlineListedPriceCad:398.99,
+        reads:[{ retailer:"Golf Town", priceCad:449.87,
+          cartPriceCad:359.90, readDate:"2026-12-14" }] },
+        "").some(x => x.cls === "cart secondary missing")],
     ["photo state missing faults",
       photoHealthFindings([], null, [], [], "2026-12-14")
         .length === 1]
@@ -4188,6 +4260,8 @@ async function main() {
     const text = textOf(root);
     checkCopy(sku, root);
     checkProcessWording(sku, root);
+    cartPriceFindings(p, text).forEach(f =>
+      fault(f.cls, sku, f.example));
     const box = root.querySelector(".price-box");
     const big = root.querySelector(".price-box .big");
     const bigFig = big ? figures(big.textContent)[0]
