@@ -1285,9 +1285,9 @@ var TERM_FIELD_ORDER = [
 var TERM_CARD_KEYS = ["returns", "guarantee", "priceMatch", "tradeIn", "fitting"];
 var TERM_FEATURED_KEYS = ["returns", "priceMatch"];
 /* Terms freshness (Dec 12, 2026): terms checked more than seven
-   days ago are recorded internally for the next terms check. That
-   internal record never renders: no process wording, queue wording
-   or stale mark reaches shopper text, aria, alt or title. The
+   days ago are recorded internally for the next terms check. Terms
+   checked more than fourteen days ago also carry the shopper
+   visible "Terms refresh queued." suffix on the checked line. The
    checked date itself prints exactly as recorded. */
 var TERMS_REFRESH_QUEUE = [];
 function termsCheckedAgeDays(checked){
@@ -1304,7 +1304,7 @@ function termsStaleMark(checked, retailerName){
   if(retailerName && TERMS_REFRESH_QUEUE.indexOf(retailerName) === -1){
     TERMS_REFRESH_QUEUE.push(retailerName);
   }
-  return "";
+  return age > 14 ? " These terms may be stale." : "";
 }
 function termsBlockHTML(terms, keys, retailerName){
   if(!terms) return "";
@@ -1581,7 +1581,7 @@ function fullTermsFoldHTML(storeRows){
     }
     var checked = (terms && terms.checked) || "Nov 30, 2026";
     lines += '<p class="rship term-checked">Terms checked ' +
-      esc(checked) + '.</p>';
+      esc(checked) + '.' + termsStaleMark(checked, row.retailer) + '</p>';
     return '<div class="read-card"><p class="rname">' +
       esc(row.retailer.toUpperCase()) + '</p>' + lines + '</div>';
   }).join("");
