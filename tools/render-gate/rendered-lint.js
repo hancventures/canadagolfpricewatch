@@ -299,6 +299,26 @@ const CHECKED_CLASSES = [
      its listed price in the store row. */
   "cart price headlines","cart secondary missing",
   "cart secondary wrong","cart drop basis",
+  /* Sold out anchor fault (Dec 15, 2026): a Par Tee feed row at
+     $699.99, sold out verified, headlined the Honma Beres Black
+     as a buyable anchor. A sold out read keeps its dated price
+     and Out of stock line, and never headlines, ranks, counts
+     as a Drop, sits on the Scorecard or a related tile, claims
+     the answer, or carries a Buy. Expectations recompute from
+     the record evidence, never the page's own stock function. */
+  "sold out price headlines","sold out tile headlines",
+  "sold out drop listed","sold out buy rendered",
+  "sold out scorecard ranked","sold out state unshown",
+  "sold out answer claim","sold out related tile",
+  /* Sold out everywhere plus left hand only (Dec 15, 2026
+     evening): GreenTee Honma also sold out, so no buyable
+     headline, verdict, sticky or lowest mark stands and the
+     state prints plainly on tile, page and answer. The XJ
+     Level 2 Golf Vault headline is left hand only and says
+     so on tile, page, answer, row and sticky. */
+  "sold out everywhere verdict",
+  "sold out everywhere state unshown",
+  "left hand only state unshown",
 ];
 const warnings = {};
 function warn(cls, page, example) {
@@ -930,13 +950,19 @@ function lowestListedSeries(reads) {
   while (i < priced.length) {
     const date = priced[i].r.readDate;
     while (i < priced.length && priced[i].r.readDate === date) {
-      carried[priced[i].r.retailer] = priced[i].r.priceCad;
+      carried[priced[i].r.retailer] = priced[i].r;
       i++;
     }
+    /* Sold out carried reads never set the low while a buyable
+       carried read stands (Dec 15, 2026). */
+    const names = Object.keys(carried);
+    const buyable = names.filter(name =>
+      !soldOutRecordOos({}, name, carried[name]));
+    const pool = buyable.length ? buyable : names;
     let low = null, lowStore = null;
-    Object.keys(carried).forEach(name => {
-      if (low == null || cents(carried[name]) < cents(low)) {
-        low = carried[name]; lowStore = name;
+    pool.forEach(name => {
+      if (low == null || cents(carried[name].priceCad) < cents(low)) {
+        low = carried[name].priceCad; lowStore = name;
       }
     });
     series.push({ readDate: date, low, store: lowStore });
@@ -1062,7 +1088,8 @@ function historyDetailExpected(reads) {
   priced.forEach(({ r, idx }) => {
     closing[r.retailer + "|" + r.readDate] =
       { retailer: r.retailer, priceCad: r.priceCad,
-        readDate: r.readDate, idx };
+        readDate: r.readDate, idx,
+        availability: r.availability, source: r.source };
   });
   Object.values(closing).forEach(c => {
     (byStore[c.retailer] = byStore[c.retailer] || []).push(c);
@@ -1077,7 +1104,8 @@ function historyDetailExpected(reads) {
           cents(storeReads[i - 1].priceCad))
         changes.push({ retailer: name,
           readDate: storeReads[i].readDate, idx: storeReads[i].idx,
-          from: storeReads[i - 1].priceCad, to: storeReads[i].priceCad });
+          from: storeReads[i - 1].priceCad, to: storeReads[i].priceCad,
+          soldOut: soldOutRecordOos({}, name, storeReads[i]) });
   });
   changes.sort((a, b) => a.readDate === b.readDate
     ? b.idx - a.idx : (a.readDate < b.readDate ? 1 : -1));
@@ -1090,12 +1118,14 @@ function historyDetailExpected(reads) {
       ? fmtDateLint(c.readDate).replace(/, \d{4}$/, "")
       : fmtDateLint(c.readDate);
     return {
-      text: when + " \u00b7 " + c.retailer + " " +
+      text: when + " \u00b7 " + c.retailer +
+        (c.soldOut ? " \u00b7 sold out" : "") + " " +
         moneyLint(c.from) + " \u2192 " + moneyLint(c.to),
       dir: fell ? "ph-down" : "ph-up",
       aria: c.retailer + ", " + fmtDateLint(c.readDate) +
         ", price " + (fell ? "fell" : "rose") + " from " +
-        moneyLint(c.from) + " to " + moneyLint(c.to) + "."
+        moneyLint(c.from) + " to " + moneyLint(c.to) +
+        (c.soldOut ? ", recorded sold out" : "") + "."
     };
   });
   return { rows, zero: changes.length === 0,
@@ -1938,7 +1968,8 @@ function deliveredTieFaults(expected, rendered) {
 function conditionalVerdictFaults(expected, rendered) {
   const out = { presence: [], delivered: [], trivial: [],
     fold: [], notes: [], history: [] };
-  const want = !!(expected.rivals && expected.rivals.length &&
+  const want = !expected.soldOutEverywhere &&
+    !!(expected.rivals && expected.rivals.length &&
     expected.gapCents >= 500 &&
     expected.gapCents * 100 >= 2 * cents(expected.nextAmount));
   if (want !== !!rendered.hasVerdict)
@@ -2032,6 +2063,166 @@ function cartPriceFindings(p, renderedText) {
     if (!cartRows.some(r => cents(r.cartPriceCad) === v))
       out.push({ cls:"cart secondary wrong",
         example:"rendered cart cents " + v + " not in record" });
+  });
+  return out;
+}
+/* Sold out findings, pure so synthetic Honma mutations prove each
+   class. Record evidence only: a latest read carrying availability
+   sold_out, a source line stating sold out, or a details stock
+   note read at that store on that read date. ctx carries rendered
+   facts: text, answerText, rows [{name,oos}], buyRetailers,
+   inDrops, scorecardRetailers, relatedTargets [{skuId,
+   headlineOutOfStock}], tilePrice. */
+function soldOutLatest(p) {
+  const latest = {};
+  (p.reads || []).forEach(r => {
+    if (r.priceCad == null) return;
+    if (!latest[r.retailer] || r.readDate >= latest[r.retailer].readDate)
+      latest[r.retailer] = r;
+  });
+  return latest;
+}
+function soldOutRecordOos(p, retailer, read) {
+  if (!read) return false;
+  if (read.availability === "sold_out") return true;
+  if (read.availability === "in_stock") return false;
+  if (/\bsold out\b/i.test(String(read.source || ""))) return true;
+  const d = p.details;
+  return !!(d && d.stockNote && d.sourceRetailer === retailer &&
+    d.sourceDate === read.readDate);
+}
+function soldOutFindings(p, ctx) {
+  ctx = ctx || {};
+  const out = [];
+  const latest = soldOutLatest(p);
+  const names = Object.keys(latest);
+  const oos = names.filter(n => soldOutRecordOos(p, n, latest[n]));
+  if (!oos.length && !(ctx.relatedTargets || []).length &&
+      !names.some(n => latest[n].availability === "left_hand_only"))
+    return out;
+  const buyable = names.filter(n => !oos.includes(n));
+  const add = (cls, example) => out.push({ cls, example });
+  if (p.headlineRetailer && oos.includes(p.headlineRetailer) &&
+      buyable.length)
+    add("sold out price headlines",
+      "headline " + p.headlinePriceCad + " at " + p.headlineRetailer +
+      " is recorded sold out, buyable read stands at " +
+      buyable.join(", "));
+  if (ctx.tilePrice != null && p.headlineRetailer &&
+      oos.includes(p.headlineRetailer) && buyable.length &&
+      cents(ctx.tilePrice) === cents(latest[p.headlineRetailer].priceCad))
+    add("sold out tile headlines",
+      "tile price " + ctx.tilePrice + " at " + p.headlineRetailer +
+      " is recorded sold out");
+  if (p.flagRetailer && oos.includes(p.flagRetailer))
+    add("sold out drop listed",
+      "drop flag rests on sold out read at " + p.flagRetailer +
+      " " + p.flagToCad);
+  if (p.isDrop && p.headlineRetailer &&
+      oos.includes(p.headlineRetailer))
+    add("sold out drop listed",
+      "isDrop saving " + p.savingCad + " rests on sold out headline at " +
+      p.headlineRetailer);
+  if (ctx.inDrops && ((p.flagRetailer && oos.includes(p.flagRetailer)) ||
+      (p.headlineRetailer && oos.includes(p.headlineRetailer))))
+    add("sold out drop listed", "listed in Drops on a sold out read");
+  (ctx.buyRetailers || []).forEach(n => {
+    if (oos.includes(n))
+      add("sold out buy rendered", "Buy rendered for sold out " + n);
+  });
+  (ctx.scorecardRetailers || []).forEach(n => {
+    if (oos.includes(n))
+      add("sold out scorecard ranked",
+        "Scorecard read at " + n + " is recorded sold out");
+  });
+  (ctx.rows || []).forEach(r => {
+    const rec = names.find(n =>
+      n.toLowerCase() === String(r.name || "").toLowerCase());
+    if (rec && oos.includes(rec) && !r.oos)
+      add("sold out state unshown",
+        rec + " row carries no Out of stock line");
+    if (rec && oos.includes(rec) && /saves \$/i.test(r.text || ""))
+      add("sold out drop listed",
+        rec + " sold out row carries a saves claim");
+  });
+  if (ctx.text != null && p.headlinePriceCad != null) {
+    oos.forEach(n => {
+      if (latest[n].priceCad < p.headlinePriceCad &&
+          !new RegExp("Cheaper at " + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+            ",[^.]*recorded out of stock").test(ctx.text) &&
+          !(ctx.answerText || "").includes("recorded out of stock"))
+        add("sold out state unshown",
+          "cheaper sold out price at " + n + " " + latest[n].priceCad +
+          " not stated recorded out of stock");
+    });
+  }
+  if (ctx.answerText) {
+    const first = String(ctx.answerText).split(". ")[0];
+    oos.forEach(n => {
+      if (/lowest/i.test(first) && first.includes(n) &&
+          buyable.length)
+        add("sold out answer claim",
+          "answer claims lowest at sold out " + n + ": " +
+          first.slice(0, 140));
+    });
+  }
+  const leftOnly = names.filter(n =>
+    latest[n].availability === "left_hand_only");
+  if (names.length && !buyable.length) {
+    if (ctx.verdictText && /LOWEST LISTED/.test(ctx.verdictText))
+      add("sold out everywhere verdict",
+        "buyable verdict stands with every store sold out: " +
+        String(ctx.verdictText).slice(0, 120));
+    if (ctx.stickyText)
+      add("sold out everywhere verdict",
+        "sticky Buy stands with every store sold out");
+    (ctx.rows || []).forEach(r => {
+      if (r.lowest)
+        add("sold out everywhere verdict",
+          r.name + " row carries the lowest mark sold out");
+      if (/Lowest listed|Tied lowest listed|Only store read/.test(r.text || ""))
+        add("sold out everywhere verdict",
+          r.name + " row carries a lowest claim sold out");
+    });
+    if (ctx.text != null &&
+        !/Sold out at every store we read/.test(ctx.text))
+      add("sold out everywhere state unshown",
+        "page carries no plain sold out everywhere line");
+    if (ctx.answerText &&
+        !/recorded out of stock at every store we read/.test(ctx.answerText))
+      add("sold out everywhere state unshown",
+        "answer does not state sold out at every store: " +
+        String(ctx.answerText).slice(0, 120));
+    if (ctx.tileText != null &&
+        !/Sold out at every store we read/.test(ctx.tileText))
+      add("sold out everywhere state unshown",
+        "tile carries no plain sold out everywhere line");
+  }
+  leftOnly.forEach(n => {
+    const row = (ctx.rows || []).find(r =>
+      String(r.name || "").toLowerCase() === n.toLowerCase());
+    if (row && !row.leftHand && !/Left hand only/.test(row.text || ""))
+      add("left hand only state unshown",
+        n + " row carries no Left hand only line");
+    if (p.headlineRetailer === n) {
+      if (ctx.tileText != null && !/Left hand only/.test(ctx.tileText))
+        add("left hand only state unshown",
+          "tile headlines " + n + " with no Left hand only line");
+      if (ctx.text != null && !/Left hand only/.test(ctx.text))
+        add("left hand only state unshown",
+          "page headlines " + n + " with no Left hand only line");
+      if (ctx.answerText && !/left hand only/i.test(ctx.answerText))
+        add("left hand only state unshown",
+          "answer headlines " + n + " with no left hand only line");
+      if (ctx.stickyText && !/Left hand only/.test(ctx.stickyText))
+        add("left hand only state unshown",
+          "sticky headlines " + n + " with no Left hand only line");
+    }
+  });
+  (ctx.relatedTargets || []).forEach(t => {
+    if (t.headlineOutOfStock)
+      add("sold out related tile",
+        "related tile " + t.skuId + " headlines a sold out read");
   });
   return out;
 }
@@ -2903,6 +3094,103 @@ function selfTest() {
         reads:[{ retailer:"Golf Town", priceCad:449.87,
           cartPriceCad:359.90, readDate:"2026-12-14" }] },
         "").some(x => x.cls === "cart secondary missing")],
+    ["sold out headline faults",
+      soldOutFindings({ headlineRetailer:"Par Tee Golf",
+        headlinePriceCad:699.99, flagRetailer:"Par Tee Golf",
+        flagToCad:699.99, isDrop:false, reads:[
+          { retailer:"GreenTee Golf Shop", priceCad:999.99,
+            readDate:"2026-12-03" },
+          { retailer:"Par Tee Golf", priceCad:699.99,
+            readDate:"2026-12-15", availability:"sold_out" }] },
+        { inDrops:true, buyRetailers:["Par Tee Golf"],
+          scorecardRetailers:["Par Tee Golf","GreenTee Golf Shop"],
+          rows:[{ name:"Par Tee Golf", oos:false }],
+          text:"", tilePrice:699.99,
+          answerText:"The lowest listed Canadian price is $699.99 at Par Tee Golf.",
+          relatedTargets:[{ skuId:"x", headlineOutOfStock:true }] })
+        .map(x => x.cls).join(",") ===
+        "sold out price headlines,sold out tile headlines," +
+        "sold out drop listed,sold out drop listed," +
+        "sold out buy rendered,sold out scorecard ranked," +
+        "sold out state unshown," +
+        "sold out answer claim,sold out related tile"],
+    ["sold out stated plainly passes",
+      soldOutFindings({ headlineRetailer:"GreenTee Golf Shop",
+        headlinePriceCad:999.99, flagRetailer:null, isDrop:false,
+        reads:[
+          { retailer:"GreenTee Golf Shop", priceCad:999.99,
+            readDate:"2026-12-03" },
+          { retailer:"Par Tee Golf", priceCad:699.99,
+            readDate:"2026-12-15", availability:"sold_out" }] },
+        { inDrops:false, buyRetailers:["GreenTee Golf Shop"],
+          scorecardRetailers:["GreenTee Golf Shop"],
+          rows:[{ name:"Par Tee Golf", oos:true },
+                { name:"GreenTee Golf Shop", oos:false }],
+          text:"Cheaper at Par Tee Golf, $699.99, recorded out of stock.",
+          tilePrice:999.99,
+          answerText:"The lowest listed Canadian price is $999.99 at GreenTee Golf Shop. A lower price of $699.99 at Par Tee Golf is recorded out of stock.",
+          relatedTargets:[] }).length === 0],
+    ["sold out everywhere faults",
+      soldOutFindings({ headlineRetailer:"Par Tee Golf",
+        headlinePriceCad:699.99, flagRetailer:null, isDrop:false,
+        reads:[
+          { retailer:"GreenTee Golf Shop", priceCad:999.99,
+            readDate:"2026-12-15", availability:"sold_out" },
+          { retailer:"Par Tee Golf", priceCad:699.99,
+            readDate:"2026-12-15", availability:"sold_out" }] },
+        { text:"LOWEST LISTED $699.99",
+          verdictText:"LOWEST LISTED $699.99 Par Tee Golf",
+          stickyText:"$699.99 Buy at Par Tee Golf",
+          tileText:"$699.99 Par Tee Golf",
+          answerText:"The lowest listed price is $699.99 at Par Tee Golf.",
+          rows:[{ name:"Par Tee Golf", oos:true, lowest:true,
+                  text:"Lowest listed" },
+                { name:"GreenTee Golf Shop", oos:true, text:"" }] })
+        .filter(x => x.cls.startsWith("sold out everywhere"))
+        .length >= 5],
+    ["sold out everywhere stated passes",
+      soldOutFindings({ headlineRetailer:"Par Tee Golf",
+        headlinePriceCad:699.99, flagRetailer:null, isDrop:false,
+        reads:[
+          { retailer:"GreenTee Golf Shop", priceCad:999.99,
+            readDate:"2026-12-15", availability:"sold_out" },
+          { retailer:"Par Tee Golf", priceCad:699.99,
+            readDate:"2026-12-15", availability:"sold_out" }] },
+        { text:"SOLD OUT Sold out at every store we read.",
+          verdictText:"SOLD OUT Sold out at every store we read.",
+          stickyText:"", tileText:"Sold out at every store we read.",
+          answerText:"The Honma Beres Black is recorded out of stock at every store we read.",
+          rows:[{ name:"Par Tee Golf", oos:true, text:"Out of stock" },
+                { name:"GreenTee Golf Shop", oos:true,
+                  text:"Out of stock" }] }).length === 0],
+    ["left hand only unshown faults",
+      soldOutFindings({ headlineRetailer:"Golf Vault",
+        headlinePriceCad:449.95, flagRetailer:null, isDrop:false,
+        reads:[
+          { retailer:"Golf Vault", priceCad:449.95,
+            readDate:"2026-12-15", availability:"left_hand_only" },
+          { retailer:"Canadian Pro Shop Online", priceCad:539.99,
+            readDate:"2026-12-15" }] },
+        { text:"$449.95 Golf Vault", tileText:"$449.95 Golf Vault",
+          stickyText:"$449.95 Golf Vault",
+          answerText:"The lowest listed price is $449.95 at Golf Vault.",
+          rows:[{ name:"Golf Vault", oos:false, text:"Buy" }] })
+        .filter(x => x.cls === "left hand only state unshown")
+        .length === 5],
+    ["left hand only stated passes",
+      soldOutFindings({ headlineRetailer:"Golf Vault",
+        headlinePriceCad:449.95, flagRetailer:null, isDrop:false,
+        reads:[
+          { retailer:"Golf Vault", priceCad:449.95,
+            readDate:"2026-12-15", availability:"left_hand_only" },
+          { retailer:"Canadian Pro Shop Online", priceCad:539.99,
+            readDate:"2026-12-15" }] },
+        { text:"Left hand only. Right hand recorded out of stock.",
+          tileText:"Left hand only.",
+          stickyText:"Left hand only \u00b7 Golf Vault",
+          answerText:"That price is left hand only at Golf Vault.",
+          rows:[{ name:"Golf Vault", oos:false, leftHand:true,
+                  text:"Left hand only Buy" }] }).length === 0],
     ["photo state missing faults",
       photoHealthFindings([], null, [], [], "2026-12-14")
         .length === 1]
@@ -3436,6 +3724,7 @@ async function main() {
               byRetailer[r.retailer] = r;
           });
           const sorted = Object.keys(byRetailer)
+            .filter(n => !soldOutRecordOos(p, n, byRetailer[n]))
             .map(n => ({ name:n, read:byRetailer[n] }))
             .sort((a, b) => a.read.priceCad - b.read.priceCad ||
               a.name.localeCompare(b.name));
@@ -3521,6 +3810,7 @@ async function main() {
               byRetailer[r.retailer] = r;
           });
           const sorted = Object.keys(byRetailer)
+            .filter(n => !soldOutRecordOos(p, n, byRetailer[n]))
             .map(n => ({ name:n, read:byRetailer[n] }))
             .sort((a, b) => a.read.priceCad - b.read.priceCad ||
               a.name.localeCompare(b.name));
@@ -4203,6 +4493,14 @@ async function main() {
   function checkTile(page, tileEl, p) {
     const t = textOf(tileEl);
     const figs = figures(t);
+    const tilePriceEl = tileEl.querySelector(".price");
+    soldOutFindings(p, {
+      tilePrice: tilePriceEl ? figures(tilePriceEl.textContent)[0] : null,
+      tileText: t
+    }).filter(f => ["sold out tile headlines",
+      "sold out everywhere state unshown",
+      "left hand only state unshown"].includes(f.cls))
+      .forEach(f => fault(f.cls, page, f.example));
     if (p.headlinePriceCad != null && figs.length &&
         !figs.some(f => cents(f) === cents(p.headlinePriceCad)))
       fault("tile price vs page price", page,
@@ -4268,6 +4566,39 @@ async function main() {
       : p.headlinePriceCad;
     const answer = root.querySelector(".answer-line");
     const answerText = textOf(answer);
+    {
+      let inDrops = false, scorecardRetailers = [];
+      try {
+        inDrops = !!w.eval("DROPS.some(function(x){return x.skuId===" +
+          JSON.stringify(sku) + ";})");
+        scorecardRetailers = JSON.parse(w.eval(
+          "JSON.stringify((function(){var e=scorecardEntries()" +
+          ".find(function(x){return x.product.skuId===" +
+          JSON.stringify(sku) + ";});return e?Object.keys(e.byRetailer):[];})())"));
+      } catch (e) {}
+      const buyRetailers = Array.from(root.querySelectorAll(
+        "a.buy-pill, a.buy-btn, a.sticky-buy-btn")).map(a =>
+        ((a.getAttribute("aria-label") || a.textContent || "")
+          .replace(/^Buy at /, "").trim()));
+      soldOutFindings(p, {
+        text, answerText, inDrops, scorecardRetailers, buyRetailers,
+        verdictText: textOf(root.querySelector(".price-box")),
+        stickyText: textOf(root.querySelector(".sticky-buy")),
+        rows: Array.from(root.querySelectorAll(".r-row")).map(row => ({
+          name: textOf(row.querySelector(".sname")),
+          oos: !!row.querySelector(".oos-line"),
+          leftHand: !!row.querySelector(".left-hand-line"),
+          lowest: !!row.querySelector(".cell-low"),
+          text: textOf(row)
+        })),
+        relatedTargets: Array.from(root.querySelectorAll(
+          ".related-tile[data-related-target]")).map(a => {
+          const t = bySku[a.getAttribute("data-related-target")];
+          return { skuId: a.getAttribute("data-related-target"),
+            headlineOutOfStock: !!(t && t.headlineOutOfStock) };
+        })
+      }).forEach(f => fault(f.cls, sku, f.example));
+    }
     {
       const titleEl = root.querySelector(".product-title");
       const photoEl = root.querySelector(".product-photo-wrap");
@@ -4336,7 +4667,7 @@ async function main() {
             clutter.map(el => el.getAttribute("class")).join(", ") +
             " above Prices by store");
       }
-      if (p.headlinePriceCad != null && box) {
+      if (p.headlinePriceCad != null && box && !p.headlineOutOfStock) {
         const verdict = norm(textOf(box));
         const pair = Array.from(box.querySelectorAll(
           ".headline-figure")).map(el => norm(el.textContent));
@@ -4446,11 +4777,9 @@ async function main() {
       delivered[name] = d ? d.amount : null;
     });
     const anyInStock = Object.keys(current).some(name =>
-      !w.eval("readIsOutOfStock(BY_SKU[" + JSON.stringify(sku) + "].details, " +
-        JSON.stringify(name) + ", " + JSON.stringify(current[name].readDate) + ")"));
+      !soldOutRecordOos(p, name, current[name]));
     const eligible = Object.keys(current).filter(name => !anyInStock ||
-      !w.eval("readIsOutOfStock(BY_SKU[" + JSON.stringify(sku) + "].details, " +
-        JSON.stringify(name) + ", " + JSON.stringify(current[name].readDate) + ")"));
+      !soldOutRecordOos(p, name, current[name]));
     const proven = eligible.filter(n => delivered[n] != null);
     Object.keys(current).forEach(name => {
       const cur = current[name];
@@ -4473,7 +4802,7 @@ async function main() {
           " best listed " + best / 100);
     }
     const lowestRow = rowInfo.find(r => r.lowest);
-    if (p.headlineRetailer && rows.length && !lowestRow)
+    if (p.headlineRetailer && rows.length && !lowestRow && anyInStock)
       fault("lowest mark missing", sku, "");
     if (lowestRow && p.headlineRetailer &&
         lowestRow.name.toLowerCase() !== p.headlineRetailer.toLowerCase())
@@ -4541,7 +4870,8 @@ async function main() {
       /* Order: proven delivered ascending first, then unproven
          listed ascending (Dec 11, 2026). */
       if (r.price != null) {
-        const key = [0, cents(r.price)];
+        const key = [soldOutRecordOos(p, rec, cur) ? 1 : 0,
+          cents(r.price)];
         if (prevKey && (key[0] < prevKey[0] ||
             (key[0] === prevKey[0] && key[1] < prevKey[1])))
           fault("store rows out of price order", sku, rec);
@@ -4578,14 +4908,15 @@ async function main() {
           fault("delivered equal line card", sku, rec + " " + norm(dl.textContent));
       });
       /* stock agreement */
-      const recOos = w.eval("readIsOutOfStock(BY_SKU[" + JSON.stringify(sku) +
-        "].details, " + JSON.stringify(rec) + ", " + JSON.stringify(cur.readDate) + ")");
+      const recOos = soldOutRecordOos(p, rec, cur);
       if (!!recOos !== r.oos)
         fault("stock claim disagrees row", sku, rec);
-      /* buy link */
+      /* buy link: a sold out row carries no Buy */
       const buy = r.row.querySelector("a.buy-pill");
-      if (cur.productUrl && !buy)
+      if (cur.productUrl && !buy && !recOos)
         fault("buy link missing", sku, rec);
+      if (buy && recOos)
+        fault("sold out buy rendered", sku, rec);
       if (buy && !(buy.getAttribute("aria-label") || "").includes(rec) &&
           !buy.textContent.includes(rec))
         fault("buy link retailer mismatch", sku, norm(buy.textContent));
@@ -4784,6 +5115,7 @@ async function main() {
         const histSec = root.querySelector(
           'section[aria-label="Price history"]');
         const cvFaults = conditionalVerdictFaults({
+          soldOutEverywhere: !anyInStock,
           rivals, gapCents, nextAmount: nextListed,
           headline: bigFig, featured: featuredName,
           featuredDelivered
@@ -4818,7 +5150,8 @@ async function main() {
          Buy link, never elsewhere, hidden by default, price,
          retailer and href matching the price box exactly. */
       const stickyEligible = !!(p.headlinePriceCad != null &&
-        featuredName && featuredUrl);
+        featuredName && featuredUrl &&
+        !soldOutRecordOos(p, featuredName, current[featuredName]));
       const bars = Array.from(new Set([
         ...root.querySelectorAll(".sticky-buy"),
         ...root.querySelectorAll("[data-sticky-buy]")]));

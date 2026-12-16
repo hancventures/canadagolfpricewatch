@@ -107,7 +107,7 @@
     .hero img{animation:dawn 3.2s linear both;will-change:filter}
     .hero .cool{animation:coollift 3.2s cubic-bezier(.33,.4,.35,1) both}
     .hero h2{animation:focusin .8s cubic-bezier(.25,.7,.3,1) .3s both}
-    .hero .cta{animation:pop .55s cubic-bezier(.3,.8,.35,1) .65s both}
+    .hero .cta{animation:pop .55s cubic-bezier(.3,.8,.35,1) 3s both}
   }
   .hero.hero-settled img,.hero.hero-settled .cool,.hero.hero-settled h2,.hero.hero-settled .cta{animation:none}
 
@@ -172,7 +172,7 @@
   @media(min-width:768px){.cell-saves{font-size:16px}}
   .cell-read{white-space:nowrap;font-family:var(--sans);font-size:13px}
   @media(min-width:768px){.cell-read{font-size:14px}}
-  .oos-line{display:block;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
+  .oos-line,.left-hand-line{display:block;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
   .stale-line{display:block;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
   .lowest-tag{
     font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.18em;

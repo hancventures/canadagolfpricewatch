@@ -687,6 +687,23 @@ async function main() {
   else if (!qi35) report(false, "history tm-qi35-driver", "product missing from the candidate");
   const scFirst = expected.scorecard.length ? bySku[expected.scorecard[0]] : null;
   if (scFirst && !named.includes(scFirst)) named.push(scFirst);
+  /* Sold out anchor fault (Dec 15, 2026): every product whose
+     latest read at any store is recorded sold out joins the
+     sample, so its stock rows and Buy links are gate checked
+     on every publish, never left to the random sample. */
+  for (const p of products) {
+    const latest = {};
+    (fullReads[p.skuId] || []).forEach(r => {
+      if (r.priceCad == null) return;
+      if (!latest[r.retailer] || r.readDate >= latest[r.retailer].readDate)
+        latest[r.retailer] = r;
+    });
+    const soldOut = Object.values(latest).some(r =>
+      r.availability === "sold_out" ||
+      r.availability === "left_hand_only" ||
+      /\bsold out\b/i.test(String(r.source || "")));
+    if (soldOut && !named.includes(p)) named.push(p);
+  }
   const pool = products.filter(p => expectedReads[p.skuId] >= 1 && !named.includes(p));
   const rnd = mulberry32(SEED);
   const sample = named.slice();
@@ -769,12 +786,37 @@ async function main() {
         if (!cur) continue;
         const row = rowByRetailer[name.toUpperCase()];
         if (!row) { problems.push(name + ": no store row rendered"); continue; }
-        const expectedOos = w.eval('readIsOutOfStock(DETAILS_BY_SKU[' + JSON.stringify(sku) + '], ' +
-          JSON.stringify(name) + ', ' + JSON.stringify(cur.readDate) + ')');
+        const expectedOos = cur.availability === "sold_out" ||
+          /\bsold out\b/i.test(String(cur.source || "")) ||
+          w.eval('readIsOutOfStock(DETAILS_BY_SKU[' + JSON.stringify(sku) + '], ' +
+          JSON.stringify(name) + ', ' + JSON.stringify(cur.readDate) + ', ' +
+          JSON.stringify(cur) + ')');
         const renderedOos = !!row.querySelector(".oos-line");
         if (!!expectedOos !== renderedOos) {
           problems.push(name + ": record says current read " + (expectedOos ? "is" : "is not") +
             " the recorded out of stock read, page shows " + (renderedOos ? "Out of stock" : "no stock line"));
+        }
+        if (expectedOos && row.querySelector("a.buy-pill")) {
+          problems.push(name + ": sold out row carries a Buy link");
+        }
+        if (cur.availability === "left_hand_only" &&
+            !row.querySelector(".left-hand-line")) {
+          problems.push(name + ": left hand only row carries no Left hand only line");
+        }
+      }
+      {
+        const latestReads = Object.values(byRetailer)
+          .map(x => x.priced).filter(Boolean);
+        const allSoldOut = latestReads.length > 0 &&
+          latestReads.every(cur => cur.availability === "sold_out" ||
+            /\bsold out\b/i.test(String(cur.source || "")));
+        if (allSoldOut) {
+          if (!/Sold out at every store we read/.test(appText))
+            problems.push("sold out everywhere: page carries no plain sold out line");
+          if (/LOWEST LISTED/.test(appText))
+            problems.push("sold out everywhere: buyable verdict stands");
+          if (doc.querySelector("#app a.buy-pill, #app a.buy-btn, #app a.sticky-buy-btn"))
+            problems.push("sold out everywhere: a Buy link stands");
         }
       }
       const box = doc.querySelector(".price-box");
@@ -870,7 +912,7 @@ async function main() {
       }
       const big = doc.querySelector(".price-box .big");
       const answerPara = Array.from(app.querySelectorAll("p"))
-        .find(el => /Canadian price we have read for the/.test(el.textContent));
+        .find(el => /Canadian price we have read for the|recorded out of stock at every store we read/.test(el.textContent));
       if (!answerPara) problems.push(sku + ": no answer paragraph");
       else if (big) {
         const fig = (big.textContent.match(/\$[\d,]+\.\d{2}/) || [])[0];

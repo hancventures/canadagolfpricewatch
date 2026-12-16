@@ -494,9 +494,23 @@ function conditionOf(p){
 }
 
 /* A store read counts as recorded out of stock only where the record
-   says so: the product details carry a stock note read at that store
-   on that read date. Any other read is treated as in stock. */
-function readIsOutOfStock(details, retailer, readDate){
+   says so (Dec 15, 2026 sold out anchor fault): the read itself
+   carries availability "sold_out" (feed reads carry it where the
+   feed states it, and a verified sold out read is recorded the same
+   way), its source line states sold out, or the product details
+   carry a stock note read at that store on that read date. A read
+   recorded in stock stands buyable. Any other read is treated as
+   in stock, never guessed out of stock. A sold out read keeps its
+   dated price in the history and its Out of stock line on the
+   product page, and never headlines, ranks, counts as a Drop, or
+   carries a Buy while another store read stands buyable. */
+function readLeftHandOnly(read){
+  return !!(read && read.availability === "left_hand_only");
+}
+function readIsOutOfStock(details, retailer, readDate, read){
+  if(read && read.availability === "sold_out") return true;
+  if(read && read.availability === "in_stock") return false;
+  if(read && /\bsold out\b/i.test(String(read.source || ""))) return true;
   return !!(details && details.stockNote &&
     details.sourceRetailer === retailer && details.sourceDate === readDate);
 }
@@ -754,7 +768,9 @@ function computeFlag(p, latestByRetailer, wasMatched, oosByRetailer){
     best = better(best, cand2);
     if(!oosByRetailer[retailer]) bestInStock = better(bestInStock, cand2);
   }
-  return bestInStock || best;
+  /* A fall resting only on a sold out read is no drop flag: the
+     sold out price stays in the history, unflagged. */
+  return bestInStock;
 }
 function enrich(p){
   var details = DETAILS_BY_SKU[p.skuId] || null;
@@ -770,7 +786,7 @@ function enrich(p){
   });
   var oosByRetailer = {};
   for(var oname in latestByRetailer){
-    oosByRetailer[oname] = readIsOutOfStock(details, oname, latestByRetailer[oname].readDate);
+    oosByRetailer[oname] = readIsOutOfStock(details, oname, latestByRetailer[oname].readDate, latestByRetailer[oname]);
   }
   var lowest = null, lowestAny = null, name;
   for(name in latestByRetailer){
@@ -918,6 +934,12 @@ function enrich(p){
       saving = 0;
     }
   }
+  if(headlinePick && oosByRetailer[headlinePick.retailer]){
+    /* Every current read sold out: price stands dated and marked
+       out of stock, with no drop claim or saving. */
+    isDrop = false;
+    saving = 0;
+  }
   var flag = computeFlag(p, latestByRetailer, wasMatched, oosByRetailer);
   return {
     skuId:p.skuId, category:(p.subcategory === "Single Iron" ? "Single Irons" : p.category), subcategory:p.subcategory, brand:p.brand,
@@ -938,6 +960,7 @@ function enrich(p){
     headlineDeliveredCad:headlineProven ? headlineDelivered.amount : null,
     headlineProven:headlineProven,
     headlineOutOfStock:headlinePick ? !!oosByRetailer[headlinePick.retailer] : false,
+    headlineLeftHandOnly:headlinePick ? readLeftHandOnly(headlinePick) : false,
     cartPriceCad:cartPick ? cartPick.cartPriceCad : null,
     cartRetailer:cartPick ? cartPick.retailer : null,
     cartReadDate:cartPick ? cartPick.readDate : null,
@@ -1105,12 +1128,12 @@ PRODUCTS.forEach(function(p){
     });
     var names = Object.keys(latest);
     var anyStock = names.some(function(n){
-      return !readIsOutOfStock(p.details, n, latest[n].readDate);
+      return !readIsOutOfStock(p.details, n, latest[n].readDate, latest[n]);
     });
     var pick = null;
     names.forEach(function(n){
       var r = latest[n];
-      if(anyStock && readIsOutOfStock(p.details, n, r.readDate)) return;
+      if(anyStock && readIsOutOfStock(p.details, n, r.readDate, r)) return;
       if(!pick || cents(r.priceCad) < cents(pick.priceCad) ||
         (cents(r.priceCad) === cents(pick.priceCad) &&
          (r.readDate > pick.readDate ||
@@ -1126,7 +1149,39 @@ PRODUCTS.forEach(function(p){
       p.headlineDeliveredCad = del ? del.amount : null;
       p.headlineProven = !!del;
       p.headlineOutOfStock = readIsOutOfStock(
-        p.details, pick.retailer, pick.readDate);
+        p.details, pick.retailer, pick.readDate, pick);
+      p.headlineLeftHandOnly = readLeftHandOnly(pick);
+      /* Sold out summary guard: a summary built before the stock
+         evidence landed can never resurrect a sold out headline,
+         flag, or drop at load. Cheaper sold out recomputes from
+         the latest reads the summary carries. */
+      p.cheaperOosRetailer = null;
+      p.cheaperOosPriceCad = null;
+      if(!p.headlineOutOfStock){
+        names.forEach(function(n){
+          var r = latest[n];
+          if(readIsOutOfStock(p.details, n, r.readDate, r) &&
+             r.priceCad < pick.priceCad &&
+             (p.cheaperOosPriceCad == null ||
+              r.priceCad < p.cheaperOosPriceCad)){
+            p.cheaperOosRetailer = n;
+            p.cheaperOosPriceCad = r.priceCad;
+          }
+        });
+      }
+      if(p.flagRetailer && latest[p.flagRetailer] &&
+         readIsOutOfStock(p.details, p.flagRetailer,
+           latest[p.flagRetailer].readDate, latest[p.flagRetailer])){
+        p.flagRetailer = null;
+        p.flagFromCad = null;
+        p.flagToCad = null;
+        p.flagReadDate = null;
+        p.flagSavingCad = 0;
+      }
+      if(p.headlineOutOfStock){
+        p.isDrop = false;
+        p.savingCad = 0;
+      }
     }
   } else if(p.headlinePriceCad === undefined){
     p.headlinePriceCad = p.lowestPriceCad;
@@ -1136,6 +1191,7 @@ PRODUCTS.forEach(function(p){
     p.headlineDeliveredCad = null;
     p.headlineProven = false;
     p.headlineOutOfStock = !!p.lowestOutOfStock;
+    p.headlineLeftHandOnly = false;
   }
 });
 PRODUCTS.sort(function(a,b){
@@ -1681,7 +1737,9 @@ function tileHTML(p, roundSaves, useFlag, variant){
       h += '<span class="per-ball">' + perBallCard + '</span>';
     }
     h += '</p>';
-    if(p.headlineDeliveredCad != null){
+    if(p.headlineOutOfStock){
+      h += '<p class="oos-note">Sold out at every store we read.</p>';
+    } else if(p.headlineDeliveredCad != null){
       var tileShip = (cents(p.headlineDeliveredCad) -
         cents(tileListed)) / 100;
       h += '<p class="delivered-note">' + (tileShip > 0
@@ -1691,11 +1749,17 @@ function tileHTML(p, roundSaves, useFlag, variant){
     } else {
       h += '<p class="delivered-note">Online shipping not proven</p>';
     }
-    if(p.cartPriceCad != null)
+    if(p.cartPriceCad != null && !p.headlineOutOfStock)
       h += '<p class="cart-note">' + money(p.cartPriceCad) +
         ' in cart at ' + esc(p.cartRetailer) + '</p>';
     h += '<p class="pricenote">' + esc(p.headlineRetailer) +
       ' · Read ' + fmtDate(p.headlineReadDate || p.readDate) + '</p>';
+    if(p.cheaperOosRetailer && p.cheaperOosPriceCad != null)
+      h += '<p class="oos-note">Cheaper at ' + esc(p.cheaperOosRetailer) +
+        ', ' + money(p.cheaperOosPriceCad) +
+        ', recorded out of stock.</p>';
+    if(p.headlineLeftHandOnly && !p.headlineOutOfStock)
+      h += '<p class="oos-note">Left hand only. Right hand recorded out of stock.</p>';
     if(p.storeCount >= 2 && !hasRange){
       h += '<p class="storecount">Read at ' + p.storeCount + ' stores</p>';
     }
@@ -2142,6 +2206,12 @@ function scorecardEntries(){
       if(r.priceCad == null) return;
       var cur = byRetailer[r.retailer];
       if(!cur || r.readDate >= cur.readDate) byRetailer[r.retailer] = r;
+    });
+    /* Sold out reads never rank on the Scorecard: the gap stands
+       between buyable store reads only. */
+    Object.keys(byRetailer).forEach(function(n){
+      if(readIsOutOfStock(p.details, n, byRetailer[n].readDate,
+        byRetailer[n])) delete byRetailer[n];
     });
     var names = Object.keys(byRetailer);
     if(names.length < 2) return;
@@ -4091,7 +4161,7 @@ function dayNum(iso){
    (Dec 14, 2026, winner A): the graph above is the one graph,
    and a second per store chart duplicated it with overlapping
    lines and near 6px axis text on a phone. */
-function lowestListedSpark(priced){
+function lowestListedSpark(priced, details){
   var sorted = priced.slice().sort(function(a, b){
     var byDate = a.readDate.localeCompare(b.readDate);
     return byDate !== 0 ? byDate : a.idx - b.idx;
@@ -4102,13 +4172,22 @@ function lowestListedSpark(priced){
   while(i < sorted.length){
     var date = sorted[i].readDate;
     while(i < sorted.length && sorted[i].readDate === date){
-      carried[sorted[i].retailer] = sorted[i].priceCad;
+      carried[sorted[i].retailer] = sorted[i];
       i++;
     }
+    /* Sold out reads never set the graph low while a buyable
+       carried read stands (Dec 15, 2026): the endpoint is the
+       headline lowest listed, not a sold out price. */
+    var names = Object.keys(carried);
+    var buyable = names.filter(function(name){
+      return !readIsOutOfStock(details, name,
+        carried[name].readDate, carried[name]);
+    });
+    var pool = buyable.length ? buyable : names;
     var low = null, lowStore = null;
-    Object.keys(carried).forEach(function(name){
-      if(low == null || cents(carried[name]) < cents(low)){
-        low = carried[name]; lowStore = name;
+    pool.forEach(function(name){
+      if(low == null || cents(carried[name].priceCad) < cents(low)){
+        low = carried[name].priceCad; lowStore = name;
       }
     });
     series.push({ readDate:date, low:low, store:lowStore,
@@ -4199,7 +4278,8 @@ function priceHistoryHTML(p, storeRows){
     if(r.priceCad == null) return;
     closing[r.retailer + "|" + r.readDate] = { retailer:r.retailer,
       priceCad:r.priceCad, wasPriceCad:r.wasPriceCad,
-      saleEndDate:r.saleEndDate, readDate:r.readDate, idx:idx };
+      saleEndDate:r.saleEndDate, readDate:r.readDate, idx:idx,
+      availability:r.availability, source:r.source };
   });
   Object.keys(closing).forEach(function(k){ priced.push(closing[k]); });
   if(!priced.length) return "";
@@ -4217,7 +4297,7 @@ function priceHistoryHTML(p, storeRows){
       return byDate !== 0 ? byDate : a.idx - b.idx;
     });
   });
-  var spark = lowestListedSpark(priced);
+  var spark = lowestListedSpark(priced, p.details);
   var h = '';
   if(spark) h += spark.html;
   /* Winner A (Dec 14, 2026): changes table only in the fold.
@@ -4239,7 +4319,9 @@ function priceHistoryHTML(p, storeRows){
     for(var i = 1; i < reads.length; i++){
       if(cents(reads[i].priceCad) !== cents(reads[i - 1].priceCad)){
         changes.push({ retailer:name, readDate:reads[i].readDate, idx:reads[i].idx,
-          from:reads[i - 1].priceCad, to:reads[i].priceCad });
+          from:reads[i - 1].priceCad, to:reads[i].priceCad,
+          soldOut:readIsOutOfStock(p.details, name,
+            reads[i].readDate, reads[i]) });
       }
     }
   });
@@ -4255,8 +4337,10 @@ function priceHistoryHTML(p, storeRows){
         ? fmtDay(c.readDate) : fmtDate(c.readDate);
       return '<li aria-label="' + esc(c.retailer + ", " +
           fmtDate(c.readDate) + ", price " + (fell ? "fell" : "rose") +
-          " from " + money(c.from) + " to " + money(c.to) + ".") + '">' +
-        '<span class="ph-k">' + esc(when) + " \u00b7 " + esc(c.retailer) + '</span>' +
+          " from " + money(c.from) + " to " + money(c.to) +
+          (c.soldOut ? ", recorded sold out" : "") + ".") + '">' +
+        '<span class="ph-k">' + esc(when) + " \u00b7 " + esc(c.retailer) +
+        (c.soldOut ? " \u00b7 sold out" : "") + '</span>' +
         '<span class="ph-v ' + (fell ? "ph-down" : "ph-up") + '">' +
         money(c.from) + " \u2192 " + money(c.to) + "</span></li>";
     }).join("") + "</ul>";
@@ -4271,7 +4355,8 @@ function priceHistoryHTML(p, storeRows){
   var checks = p.reads.map(function(r, idx){
     return { retailer:r.retailer, priceCad:r.priceCad,
       wasPriceCad:r.wasPriceCad, saleEndDate:r.saleEndDate,
-      readDate:r.readDate, idx:idx };
+      readDate:r.readDate, idx:idx, availability:r.availability,
+      source:r.source };
   }).filter(function(r){
     var k = r.retailer + "|" + r.readDate + "|" + r.priceCad;
     if(checksSeen[k]) return false;
@@ -4289,6 +4374,8 @@ function priceHistoryHTML(p, storeRows){
         tags += " · was " + money(r.wasPriceCad);
       if(r.saleEndDate && isRealDate(r.saleEndDate))
         tags += " · sale ends " + fmtDay(r.saleEndDate);
+      if(readIsOutOfStock(p.details, r.retailer, r.readDate, r))
+        tags += " · sold out";
       return '<li><span class="ph-k">' + fmtDate(r.readDate) + " · " + esc(r.retailer) + esc(tags) + '</span>' +
         '<span class="ph-v">' + (r.priceCad != null ? money(r.priceCad) : "Price not yet recorded") + "</span></li>";
     }).join("") + "</ul></div>";
@@ -4537,7 +4624,8 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
   }
   function amountOf(r){ return r.current.priceCad; }
   function inStock(r){
-    return !readIsOutOfStock(p.details, r.retailer, r.current.readDate);
+    return !readIsOutOfStock(p.details, r.retailer, r.current.readDate,
+      r.current);
   }
   var anyInStock = storeRows.some(inStock);
   var basisRows = storeRows.filter(function(r){
@@ -4585,7 +4673,30 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
       " is " + money(headline) + " at " + featuredRow.retailer + ", read " +
       featuredDate + ".";
   }
+  if(!anyInStock){
+    /* Sold out at every store read (Dec 15, 2026): the answer
+       states the state first and the recorded prices as history,
+       never a buyable lowest claim, shipping, or next store. */
+    var soldText = "The " + title +
+      " is recorded out of stock at every store we read. " +
+      "The lowest recorded price is " + money(headline) + " at " +
+      featuredRow.retailer + ", read " + featuredDate +
+      ", recorded out of stock.";
+    basisRows.filter(function(x){
+      return x.retailer !== featuredRow.retailer;
+    }).forEach(function(x){
+      soldText += " " + x.retailer + " read " + money(x.amount) +
+        " on " + fmtDate(x.readDate) +
+        ", also recorded out of stock.";
+    });
+    return { text:soldText, base:soldText };
+  }
   var text = base;
+  if(readLeftHandOnly(featuredRow.current)){
+    text += " That price is left hand only at " +
+      featuredRow.retailer +
+      ". Right hand is recorded out of stock there.";
+  }
   if(panelIsDelivered && featuredDeliveredCad != null){
     var listedFig = featuredRow.current.priceCad;
     var shipFig = (cents(featuredDeliveredCad) - cents(listedFig)) / 100;
@@ -4721,6 +4832,7 @@ function relatedPicks(p){
   function eligible(c){
     if(c.skuId === p.skuId) return false;
     if(c.headlinePriceCad == null || !c.headlineRetailer) return false;
+    if(c.headlineOutOfStock) return false;
     if(!photoIsClean(c)) return false;
     /* Same category and same normalized subcategory (Dec 12,
        2026): Keep comparing never crosses a category or a
@@ -5067,11 +5179,13 @@ function productHTML(skuId){
   var headlineFigure = p.headlinePriceCad;
   if(storeRows.length){
     var anyRowInStock = storeRows.some(function(r){
-      return !readIsOutOfStock(p.details, r.retailer, r.current.readDate);
+      return !readIsOutOfStock(p.details, r.retailer, r.current.readDate,
+        r.current);
     });
     var headlineRows = storeRows.filter(function(r){
       return !anyRowInStock ||
-        !readIsOutOfStock(p.details, r.retailer, r.current.readDate);
+        !readIsOutOfStock(p.details, r.retailer, r.current.readDate,
+          r.current);
     });
     headlineRows.forEach(function(r){
       if(featuredRow == null ||
@@ -5111,11 +5225,11 @@ function productHTML(skuId){
   if(featuredRow && !splitPending){
     var dtAnyInStock = storeRows.some(function(row){
       return !readIsOutOfStock(p.details, row.retailer,
-        row.current.readDate);
+        row.current.readDate, row.current);
     });
     var dtRows = storeRows.filter(function(row){
       return !dtAnyInStock || !readIsOutOfStock(p.details,
-        row.retailer, row.current.readDate);
+        row.retailer, row.current.readDate, row.current);
     });
     var dtNextAmount = null;
     dtRows.forEach(function(row){
@@ -5173,7 +5287,7 @@ function productHTML(skuId){
      Otherwise rows only, crown row carries lowest listed and any
      shipping caveat once. One store pages render rows only.
      Split pending keeps the slim verdict until rows land. */
-  var showVerdict = headlineFigure != null &&
+  var showVerdict = headlineFigure != null && !p.headlineOutOfStock &&
     (splitPending || !!(gapInfo && gapInfo.gapCents >= 500 &&
       gapInfo.gapCents * 100 >= 2 * cents(gapInfo.nextAmount)));
   var topFoldHTML = "";
@@ -5189,6 +5303,8 @@ function productHTML(skuId){
       ' · before tax</span></p>';
     if(lowestPerBall) h += '<p class="verdict-perball">' +
       esc(lowestPerBall) + '</p>';
+    if(featuredRow && readLeftHandOnly(featuredRow.current))
+      h += '<p class="verdict-delivered">Left hand only. Right hand recorded out of stock.</p>';
     if(panelIsDelivered && featuredDeliveredCad != null &&
        cents(featuredDeliveredCad) !== cents(headlineFigure))
       h += '<p class="verdict-delivered">' +
@@ -5215,7 +5331,7 @@ function productHTML(skuId){
     }
     if(featuredRow && featuredRow.productUrl &&
        !readIsOutOfStock(p.details, featuredRow.retailer,
-         featuredRow.current.readDate)){
+         featuredRow.current.readDate, featuredRow.current)){
       h += '<a class="buy-btn verdict-buy" href="' +
         esc(featuredRow.productUrl) + '" target="_blank" ' +
         'rel="noreferrer" aria-label="Buy at ' +
@@ -5223,6 +5339,16 @@ function productHTML(skuId){
         esc(featuredRow.retailer) + '</a>';
     }
     h += '</div></div>';
+  } else if(headlineFigure != null && p.headlineOutOfStock){
+    h += '<div class="price-box verdict-box sold-out-box">';
+    h += '<p class="kicker">SOLD OUT</p>';
+    h += '<p class="unpriced-big">Sold out at every store we read.</p>';
+    h += '<p class="detail">Lowest recorded price ' +
+      money(headlineFigure) + ' at ' +
+      esc(featuredRow ? featuredRow.retailer : p.headlineRetailer) +
+      ', read ' + fmtDate(featuredRow ? featuredRow.current.readDate
+        : (p.headlineReadDate || p.readDate)) +
+      ', recorded out of stock. No Buy link stands while every store read is sold out.</p>';
   } else if(headlineFigure == null){
     h += '<div class="price-box verdict-box">';
     h += '<p class="unpriced-big">Price not yet recorded</p>' +
@@ -5249,9 +5375,9 @@ function productHTML(skuId){
     var headlineStale = headlineAgeDays > 7;
     if(showVerdict && headlineStale)
       h += '<p class="freshness-line">Stale read</p>';
-    if(featuredRow){
+    if(featuredRow && !p.headlineOutOfStock){
       topFoldHTML += dedupeHeadlineFigure(featuredTermsHTML(featuredRow.retailer, featuredRow.current.priceCad, p, headlineStale));
-    } else if(headlineStale){
+    } else if(headlineStale && !p.headlineOutOfStock){
       topFoldHTML += '<div class="terms"><p class="stale-line">Stale read</p></div>';
     }
     if(p.cheaperOosRetailer){
@@ -5293,7 +5419,7 @@ function productHTML(skuId){
         money(watchLow) + '. No other mail from this watch.</p>' : ''),
       foldAfter:'<p class="watch-privacy">Your address is used only for these alerts.</p>' }) +
     '</div>';
-  if(showVerdict || headlineFigure == null) h += '</div>';
+  if(showVerdict || headlineFigure == null || p.headlineOutOfStock) h += '</div>';
   /* Nothing stands between verdict or photo and Prices by store. */
   var answerFoldHTML = (answer
     ? '<p class="answer-line">' + esc(answer.text) + '</p>' : '') +
@@ -5640,6 +5766,13 @@ function productHTML(skuId){
       return deliveredFor(p, row.retailer, row.current.priceCad);
     }
     var orderedRows = storeRows.slice().sort(function(a, b){
+      /* Buyable rows rank first; a sold out row stands after them
+         whatever its price, marked Out of stock with no Buy. */
+      var aOos = readIsOutOfStock(p.details, a.retailer,
+        a.current.readDate, a.current) ? 1 : 0;
+      var bOos = readIsOutOfStock(p.details, b.retailer,
+        b.current.readDate, b.current) ? 1 : 0;
+      if(aOos !== bOos) return aOos - bOos;
       var byAmount = cents(a.current.priceCad) -
         cents(b.current.priceCad);
       if(byAmount !== 0) return byAmount;
@@ -5651,11 +5784,13 @@ function productHTML(skuId){
        listed price where it is not, among the same in stock rows
        the answer sentence names. */
     var anyRowInStock2 = orderedRows.some(function(row){
-      return !readIsOutOfStock(p.details, row.retailer, row.current.readDate);
+      return !readIsOutOfStock(p.details, row.retailer,
+        row.current.readDate, row.current);
     });
     function headlineBasisAmount(row){
       if(anyRowInStock2 &&
-        readIsOutOfStock(p.details, row.retailer, row.current.readDate)) return null;
+        readIsOutOfStock(p.details, row.retailer, row.current.readDate,
+          row.current)) return null;
       return row.current.priceCad;
     }
     var tiedRetailers = {};
@@ -5709,16 +5844,16 @@ function productHTML(skuId){
       var rh = '<div class="r-row' + (idx > 0 ? ' bt' : '') +
         (isLowest ? ' featured-row' : '') + '" ' + grid + '>' +
         '<div class="r-first"><span class="sname">' + esc(row.retailer.toUpperCase()) + '</span>';
-      if(isLowest && !showVerdict && storeRows.length === 1)
+      if(isLowest && !showVerdict && !p.headlineOutOfStock && storeRows.length === 1)
         rh += '<span class="crown-note">Only store read</span>';
-      else if(isLowest && !showVerdict && gapInfo && gapInfo.gapCents === 0)
+      else if(isLowest && !showVerdict && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
         rh += '<span class="crown-note">Tied lowest listed</span>';
-      else if(isLowest && !showVerdict && storeRows.length > 1)
+      else if(isLowest && !showVerdict && !p.headlineOutOfStock && storeRows.length > 1)
         rh += '<span class="crown-note">Lowest listed' +
           (gapInfo && gapInfo.gapCents < 500
             ? ', ' + money(gapInfo.gapCents / 100) + ' under ' +
               esc(gapInfo.rivals[0].retailer) : '') + '</span>';
-      if(isLowest && !showVerdict && headlineAgeDays > 3 &&
+      if(isLowest && !showVerdict && !p.headlineOutOfStock && headlineAgeDays > 3 &&
         hasFresherStoreRead)
         rh += '<span class="crown-note">Read ' +
           fmtDate(headlineReadDate) + '. Fresher reads below.</span>';
@@ -5729,7 +5864,9 @@ function productHTML(skuId){
          own line. */
       if(!omitTermsLine) rh += dedupeHeadlineFigure(rowTermsLineHTML(row.retailer));
       if(row.wasPriceCad != null &&
-         cents(row.wasPriceCad) > cents(price) && row.savingCad > 0)
+         cents(row.wasPriceCad) > cents(price) && row.savingCad > 0 &&
+         !readIsOutOfStock(p.details, row.retailer,
+           row.current.readDate, row.current))
         rh += '<span class="was-saves-line">Was ' +
           money(row.wasPriceCad) + ', saves ' +
           moneyWhole(row.savingCad) + '</span>';
@@ -5757,7 +5894,8 @@ function productHTML(skuId){
          at the same figure states Same price instead of printing
          the figure a fourth time; its read date, delivered line
          and Buy button stand as recorded. */
-      if(isLowest) rh += '<span class="cell-low">' + money(price) + '</span>';
+      if(isLowest && p.headlineOutOfStock) rh += '<span class="cell-price">' + money(price) + '</span>';
+      else if(isLowest) rh += '<span class="cell-low">' + money(price) + '</span>';
       else if(headlineFigure != null && cents(price) === cents(headlineFigure)){
         rh += '<span class="cell-price same-price">' +
           (panelIsDelivered && !tiedRetailers[row.retailer]
@@ -5798,12 +5936,19 @@ function productHTML(skuId){
         dayNum(TODAY_TORONTO) - dayNum(row.current.readDate) > 7){
         rh += '<span class="stale-line">Stale read</span>';
       }
-      if(readIsOutOfStock(p.details, row.retailer, row.current.readDate)){
+      if(readIsOutOfStock(p.details, row.retailer, row.current.readDate,
+        row.current)){
         rh += '<span class="oos-line">Out of stock</span>';
+      }
+      if(readLeftHandOnly(row.current)){
+        rh += '<span class="left-hand-line">Left hand only</span>';
       }
       rh += '</div>';
       rh += '<div class="r-cell buy-cell">';
-      if(row.productUrl){
+      if(readIsOutOfStock(p.details, row.retailer, row.current.readDate,
+        row.current)){
+        rh += '<span class="no-buy-line">Out of stock</span>';
+      } else if(row.productUrl){
         /* Short Buy label on one line at every width: the store is
            named in the row itself, and the aria label carries the
            full "Buy at store" form. A long store name in the pill
@@ -5885,17 +6030,19 @@ function productHTML(skuId){
       var dtReturns = shortReturnsText(row.retailer);
       if(dtReturns) parts.push(dtReturns);
       if(row.wasPriceCad != null &&
-         cents(row.wasPriceCad) > cents(listed) && row.savingCad > 0)
+         cents(row.wasPriceCad) > cents(listed) && row.savingCad > 0 &&
+         !readIsOutOfStock(p.details, row.retailer,
+           row.current.readDate, row.current))
         parts.push('Was ' + money(row.wasPriceCad) + ', saves ' +
           moneyWhole(row.savingCad));
       if(row.unsupportedWas && showUnmatchedWasNote){
         parts.push('Original price not matched at any other store');
       }
-      if(isLowest && storeRows.length === 1)
+      if(isLowest && !p.headlineOutOfStock && storeRows.length === 1)
         parts.unshift('Only store read');
-      else if(isLowest && gapInfo && gapInfo.gapCents === 0)
+      else if(isLowest && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
         parts.unshift('Tied lowest listed');
-      else if(isLowest && storeRows.length > 1)
+      else if(isLowest && !p.headlineOutOfStock && storeRows.length > 1)
         parts.unshift('Lowest listed' + (gapInfo && gapInfo.gapCents < 500
           ? ', ' + money(gapInfo.gapCents / 100) + ' under ' +
             gapInfo.rivals[0].retailer : ''));
@@ -5913,15 +6060,18 @@ function productHTML(skuId){
         rh += '<span class="stale-line">Stale read</span>';
       }
       if(readIsOutOfStock(p.details, row.retailer,
-        row.current.readDate)){
+        row.current.readDate, row.current)){
         rh += '<span class="oos-line">Out of stock</span>';
       }
+      if(readLeftHandOnly(row.current)){
+        rh += '<span class="left-hand-line">Left hand only</span>';
+      }
       rh += '</div><div class="dt-price">';
-      rh += '<span class="' + (isLowest ? 'cell-low' : 'cell-price') +
+      rh += '<span class="' + (isLowest && !p.headlineOutOfStock ? 'cell-low' : 'cell-price') +
         '">' + money(listed) + '</span>';
       rh += '</div><div class="dt-action">';
       if(readIsOutOfStock(p.details, row.retailer,
-           row.current.readDate)){
+           row.current.readDate, row.current)){
         rh += '<span class="no-buy-line">Out of stock</span>';
       } else if(row.productUrl){
         rh += '<a class="buy-pill' +
@@ -6153,7 +6303,9 @@ function productHTML(skuId){
      store, and the Buy href is the price box Buy href exactly.
      One bar per page, inside the app root, so a route change
      removes it with the page. */
-  if(headlineFigure != null && featuredRow && featuredRow.productUrl){
+  if(headlineFigure != null && featuredRow && featuredRow.productUrl &&
+     !readIsOutOfStock(p.details, featuredRow.retailer,
+       featuredRow.current.readDate, featuredRow.current)){
     h += '<div class="sticky-buy" data-sticky-buy role="region" hidden' +
       ' aria-label="Buy ' + esc(productTitle(p.brand, p.model)) + '">' +
       '<div class="sticky-buy-in">' +
@@ -6166,9 +6318,12 @@ function productHTML(skuId){
       (lowestPerBall ? ' · ' + esc(lowestPerBall) : '') +
       (panelIsDelivered && featuredDeliveredCad != null
         ? '<span class="sticky-buy-store">' +
+          (readLeftHandOnly(featuredRow.current) ? 'Left hand only · ' : '') +
           money(featuredDeliveredCad) + ' delivered online · ' +
           esc(featuredRow.retailer) + '</span>'
-        : '<span class="sticky-buy-store">Online shipping not proven · ' +
+        : '<span class="sticky-buy-store">' +
+          (readLeftHandOnly(featuredRow.current) ? 'Left hand only · ' : '') +
+          'Online shipping not proven · ' +
           esc(featuredRow.retailer) + '</span>') + '</span>' +
       '<a class="sticky-buy-btn" href="' + esc(featuredRow.productUrl) +
       '" target="_blank" rel="noreferrer">Buy at ' + esc(featuredRow.retailer) +
