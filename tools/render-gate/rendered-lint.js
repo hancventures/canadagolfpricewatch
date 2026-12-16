@@ -548,6 +548,11 @@ function strictRelatedPool(host, products, audienceOfSku) {
     q.category === host.category &&
     relatedNormSub(q.subcategory) === hostSub &&
     q.headlinePriceCad != null && q.headlineRetailer && q.photo &&
+    /* Sold out everywhere never tiles (Dec 15, 2026 stock rule;
+       Dec 16, 2026: the pool counted sold out Jones bags the
+       app correctly excludes, faulting short blocks that were
+       correct). The pool matches app relatedPicks eligible(). */
+    !q.headlineOutOfStock &&
     (audienceOfSku(q.skuId) || null) === hostAudience &&
     relatedGenerationOf(q) === hostGeneration &&
     relatedExtraEligible(host, q));
@@ -2180,7 +2185,11 @@ function soldOutFindings(p, ctx) {
       if (r.lowest)
         add("sold out everywhere verdict",
           r.name + " row carries the lowest mark sold out");
-      if (/Lowest listed|Tied lowest listed|Only store read/.test(r.text || ""))
+      /* Only store read is a coverage fact, not a lowest claim
+         (Dec 16, 2026): a sold out single store page must carry
+         it, whole page only store unlabelled requires it, so it
+         is not banned here. Lowest and Tied stay banned. */
+      if (/Lowest listed|Tied lowest listed/.test(r.text || ""))
         add("sold out everywhere verdict",
           r.name + " row carries a lowest claim sold out");
     });
@@ -2482,6 +2491,14 @@ function selfTest() {
           foldBeforePrices: true }).length === 6],
     ["avoidable short faults",
       relatedShortPoolFault(host, 1, strictFour, audJunior) === 4],
+    ["sold out candidate leaves strict pool",
+      relatedShortPoolFault(host, 3,
+        [host, cand("a"), cand("b"), cand("c"),
+         cand("d", { headlineOutOfStock: true })], audJunior) === 0 &&
+      strictRelatedPool(host,
+        [host, cand("a"), cand("b"), cand("c"),
+         cand("d", { headlineOutOfStock: true })],
+        audJunior).length === 3],
     ["strict short passes",
       relatedShortPoolFault(host, 2, strictTwo, audMixed) === 0 &&
       strictRelatedPool(host, strictTwo, audMixed).length === 2],
@@ -3163,6 +3180,18 @@ function selfTest() {
           rows:[{ name:"Par Tee Golf", oos:true, text:"Out of stock" },
                 { name:"GreenTee Golf Shop", oos:true,
                   text:"Out of stock" }] }).length === 0],
+    ["sold out only store read passes",
+      soldOutFindings({ headlineRetailer:"Golf Town",
+        headlinePriceCad:99.87, flagRetailer:null, isDrop:false,
+        reads:[
+          { retailer:"Golf Town", priceCad:99.87,
+            readDate:"2026-12-16", availability:"sold_out" }] },
+        { text:"SOLD OUT Sold out at every store we read.",
+          verdictText:"SOLD OUT Sold out at every store we read.",
+          stickyText:"", tileText:"Sold out at every store we read.",
+          answerText:"The bag is recorded out of stock at every store we read.",
+          rows:[{ name:"Golf Town", oos:true,
+                  text:"Only store read Out of stock" }] }).length === 0],
     ["left hand only unshown faults",
       soldOutFindings({ headlineRetailer:"Golf Vault",
         headlinePriceCad:449.95, flagRetailer:null, isDrop:false,
@@ -6039,6 +6068,7 @@ async function main() {
         if (ratio < 0.5 || ratio > 2) {
           const inBand = products.filter(q => q.skuId !== sku &&
             q.category === p.category && q.headlinePriceCad && q.photo &&
+            !q.headlineOutOfStock &&
             relatedNormSub(q.subcategory) === relatedNormSub(p.subcategory) &&
             (audienceMap[q.skuId] || null) === (audienceMap[sku] || null) &&
             relatedGenerationOf(q) === relatedGenerationOf(p) &&
@@ -6061,6 +6091,7 @@ async function main() {
     function eligibleFor(q) {
       return q.skuId !== sku && q.category === p.category &&
         q.headlinePriceCad != null && q.headlineRetailer && q.photo &&
+        !q.headlineOutOfStock &&
         !(audienceMap[sku] && audienceMap[q.skuId] &&
           audienceMap[sku] !== audienceMap[q.skuId]) &&
         !(!audienceMap[sku] &&

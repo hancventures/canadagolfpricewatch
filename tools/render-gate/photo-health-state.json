@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-15",
+"generated_date": "2026-12-16",
 "max_age_days": 7,
 "products": {
 "adidas-adichill-mule-shoes": {
@@ -2087,6 +2087,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cal-chrome-soft-2024-360-stripe-balls": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/2024-chrome-soft-360-stripe-golf-balls-1-dozen-1.jpg?v=1796917801",
+"page_url": "https://ernies.ca/products/2024-chrome-soft-360-stripe-golf-balls-1-dozen",
+"photo_date": "2026-12-15",
+"retailer": "Ernie's Sports Experts",
+"verdict": "alive"
+},
 "cal-chrome-soft-2024-tt-overrun-balls": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -2416,6 +2427,39 @@
 "photo_date": "2026-12-14",
 "retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
+},
+"cal-elyte-max-fast-womens-driver": {
+"checked_date": "2026-12-16",
+"content_type": "application/xml",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://image.globalgolf.com/dynamic/1083127/aac/hero/callaway-elyte-max-fast-ladies-driver.jpg?s=350",
+"page_url": "https://www.globalgolf.ca/golf-clubs/1083127-callaway-elyte-max-fast-ladies-driver-ladies/",
+"photo_date": "2026-12-15",
+"retailer": "GlobalGolf Canada",
+"verdict": "unproven_refused"
+},
+"cal-elyte-night-edition-driver": {
+"checked_date": "2026-12-16",
+"content_type": "application/xml",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://image.globalgolf.com/dynamic/1086545/aab/hero/callaway-elyte-night-edition-driver.jpg?s=350",
+"page_url": "https://www.globalgolf.ca/golf-clubs/1086545-callaway-elyte-night-edition-driver-left-hand/",
+"photo_date": "2026-12-15",
+"retailer": "GlobalGolf Canada",
+"verdict": "unproven_refused"
+},
+"cal-elyte-sandstorm-driver": {
+"checked_date": "2026-12-16",
+"content_type": "application/xml",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://image.globalgolf.com/dynamic/1085773/aaa/hero/callaway-elyte-sandstorm-driver.jpg?s=350",
+"page_url": "https://www.globalgolf.ca/golf-clubs/1085773-callaway-elyte-sandstorm-driver/",
+"photo_date": "2026-12-15",
+"retailer": "GlobalGolf Canada",
+"verdict": "unproven_refused"
 },
 "cal-elyte-td-driver": {
 "checked_date": "2026-12-14",
@@ -2901,6 +2945,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"cal-paradym-triple-diamond-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/callaway-paradym-triple-diamond-driver-callaway-paradym-series-right-9deg-stiffmitsubishi-kaili-white-60-graphite-681849.jpg?v=1678392951",
+"page_url": "https://www.golfstuff.ca/products/callaway-paradym-triple-diamond-driver",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cal-premium-cart-bag-costco": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -3175,6 +3230,17 @@
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
+},
+"cal-quantum-mini-womens-driver": {
+"checked_date": "2026-12-16",
+"content_type": "application/xml",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://image.globalgolf.com/dynamic/1088040/aab/hero/callaway-quantum-mini-driver.jpg?s=350",
+"page_url": "https://www.globalgolf.ca/golf-clubs/1088040-callaway-quantum-mini-driver-ladies/",
+"photo_date": "2026-12-15",
+"retailer": "GlobalGolf Canada",
+"verdict": "unproven_refused"
 },
 "cal-quantum-td-driver": {
 "checked_date": "2026-12-14",
@@ -3770,6 +3836,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cal-xr-26-steel-set": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/51153-home_default/callaway-xr-26-package-set-steel-shafts.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34914-51153-callaway-xr-26-package-set-steel-shafts.html#/1422-flex-regular/1717-hand-right",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "cal-xr-complete-13-set": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -3869,6 +3946,39 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"clev-cbx-full-face-2-graphite-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/11697-home_default/cleveland-golf-cbx-tour-satin-full-face-2-wedge-graphite.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34942-51283-cleveland-golf-cbx-tour-satin-full-face-2-wedge-graphite.html#/1717-hand-right/1921-wedge_specs-50_12",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"clev-cbx-full-face-2-steel-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/11712-home_default/cleveland-golf-cbx-fullface-2-tour-satin-wedge-steel-shaft.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34943-51286-cleveland-golf-cbx-fullface-2-tour-satin-wedge-steel-shaft.html#/1717-hand-right/1921-wedge_specs-50_12",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"clev-cbx4-zipcore-graphite-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/11752-home_default/cleveland-golf-cbx-4-zipcore-tour-satin-wedge-graphite.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34949-51317-cleveland-golf-cbx-4-zipcore-tour-satin-wedge-graphite.html#/1718-hand-left/1906-wedge_specs-56_14",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "clev-cbx4-zipcore-wedge": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -3879,6 +3989,17 @@
 "photo_date": "2026-11-25",
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
+},
+"clev-cbx4-zipcore-womens-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/11690-home_default/woemen-s-cleveland-golf-cbx-4-zipcore-tour-satin-wedge.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34941-51274-woemen-s-cleveland-golf-cbx-4-zipcore-tour-satin-wedge.html#/1717-hand-right/1920-wedge_specs-54_14",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "clev-cbz-full-face-graphite-wedge": {
 "checked_date": "2026-12-14",
@@ -4628,6 +4749,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"clev-launcher-xl-2-driver": {
+"checked_date": "2026-12-16",
+"content_type": "application/xml",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://image.globalgolf.com/dynamic/1072057/aab/hero/cleveland-launcher-xl-2-driver.jpg?s=350",
+"page_url": "https://www.globalgolf.ca/golf-clubs/1072057-cleveland-launcher-xl-2-driver/",
+"photo_date": "2026-12-15",
+"retailer": "GlobalGolf Canada",
+"verdict": "unproven_refused"
+},
 "clev-launcher-xl-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5046,6 +5178,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cobra-air-x-2-offset-draw-womens-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/cobra-air-x-2-offset-draw-womens-driver-right-15deg-womens-cobra-ultralite-40-womens-graphite-121060.jpg?v=1711247682",
+"page_url": "https://www.golfstuff.ca/products/copy-of-cobra-air-x-2-offset-draw-driver",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cobra-air-x-2-offset-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5067,6 +5210,17 @@
 "photo_date": "2026-11-28",
 "retailer": "Golf Vault",
 "verdict": "alive"
+},
+"cobra-air-x-2-womens-set": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/20975-home_default/women-s-cobra-air-x-2-complet-set-887996172573.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/3529-20975-women-s-cobra-air-x-2-complet-set-887996172573.html#/1435-flex-women/1719-mainfemme-right_handed",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "cobra-air-x-combo-irons": {
 "checked_date": "2026-12-14",
@@ -5244,6 +5398,28 @@
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
+"cobra-darkspeed-ls-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/2189-home_default/bois-d-allee-cobra-darkspeed-ls.jpg",
+"page_url": "https://bulzaigolf.com/en/mens-fairway-woods/3837-51134-bois-d-allee-cobra-darkspeed-ls.html#/1423-flex-stiff/1717-hand-right/2102-degres-3_145",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"cobra-darkspeed-max-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/cobra-darkspeed-max-adjustable-draw-driver-right-120deg-regular-project-x-hzrdus-cb-50-red-graphite-504783.jpg?v=1711247686",
+"page_url": "https://www.golfstuff.ca/products/cobra-darkspeed-max-adjustable-draw-driver",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cobra-darkspeed-max-fairway": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5255,6 +5431,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"cobra-darkspeed-womens-combo-irons": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/52269-home_default/cobra-darkspeed-combo-set-hybrid-5-6-irons-7-to-sw.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35357-52269-cobra-darkspeed-combo-set-hybrid-5-6-irons-7-to-sw.html#/1194-composition-5h6h_7_pw_sw/1435-flex-women/1717-hand-right",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "cobra-darkspeed-x-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5265,6 +5452,17 @@
 "photo_date": "2026-11-22",
 "retailer": "Golf Town",
 "verdict": "alive"
+},
+"cobra-darkspeed-x-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/2185-home_default/bois-d-allee-cobra-darkspeed-x.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/3836-51132-bois-d-allee-cobra-darkspeed-x.html#/1422-flex-regular/1717-hand-right/2079-degres-3_15",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "cobra-ds-adapt-combo-irons": {
 "checked_date": "2026-12-14",
@@ -5420,6 +5618,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cobra-ds-adapt-max-womens-combo-irons": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/51093-home_default/women-s-cobra-ds-adapt-max-combo-set.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34870-51093-women-s-cobra-ds-adapt-max-combo-set.html#/1192-composition-5h_6h_7_pw_sw/1435-flex-women/1717-hand-right",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "cobra-ds-adapt-max-womens-fairway": {
 "checked_date": "2026-12-15",
 "content_type": "image/jpeg",
@@ -5475,6 +5684,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cobra-f-max-3s-womens-set": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/24861-home_default/cobra-f-max-3s-package-set-women-s.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34356-24861-cobra-f-max-3s-package-set-women-s.html#/1425-flex-lady/1717-hand-right",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "cobra-f-max-airspeed-hybrid": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5507,6 +5727,17 @@
 "photo_date": "2026-11-27",
 "retailer": "Golf Vault",
 "verdict": "alive"
+},
+"cobra-f-max-womens-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/3785-home_default/bois-d-allee-cobra-f-max.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/4826-51127-bois-d-allee-cobra-f-max.html#/1435-flex-women/1718-hand-left/2087-degres-3_19",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "cobra-f-max3-s-complete-set": {
 "checked_date": "2026-12-15",
@@ -5552,6 +5783,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cobra-fly-xl-combo-irons": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/cobra-fly-xl-combo-iron-hybrid-set-steel-4h-5h-6-pw-combo-sets-left-regular-125587.jpg?v=1790040245",
+"page_url": "https://www.golfstuff.ca/products/cobra-fly-xl-combo-iron-hybrid-set-steel-4h-5h-6-pw",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cobra-fly-xl-set": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5584,6 +5826,17 @@
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
+},
+"cobra-fly-z-xl-womens-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/4697-home_default/bois-d-allee-w-cobra-fly-z-xl-5-22.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/5657-51129-bois-d-allee-w-cobra-fly-z-xl-5-22.html#/1435-flex-women/1717-hand-right/2117-degres-5_22",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "cobra-junior-7-9-set": {
 "checked_date": "2026-12-14",
@@ -5694,6 +5947,17 @@
 "photo_date": "2026-11-23",
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
+},
+"cobra-king-max-lady-combo-irons": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/54215-home_default/cobra-king-max-combo-set-graphite-lady-shaft.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35672-54215-cobra-king-max-combo-set-graphite-lady-shaft.html#/1192-composition-5h_6h_7_pw_sw/1435-flex-women/1717-hand-right/2282-shaft_selection-kbs_pgi_bk_sv",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "cobra-king-max-womens-irons": {
 "checked_date": "2026-12-15",
@@ -7983,6 +8247,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"golf-trends-deadeye-2way-chipper": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/10833-home_default/chipper-deadeye-2way.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/6686-chipper-deadeye-2way-285924002027.html",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "golf-trends-deadeye-chipper": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -8003,6 +8278,50 @@
 "page_url": "https://justgolfstuff.ca/products/golf-trends-sidekick-combo-cart-ranger-bag",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"golf-trends-striker-mens-set": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/golf-trends-striker-mens-package-setbag-492001.jpg?v=1665541264",
+"page_url": "https://www.golfstuff.ca/products/golf-trends-striker-mens-package-set-bag",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"golf-trends-striker-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/6764-home_default/golf-trends-striker-wedges.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/5303-18144-golf-trends-striker-wedges.html#/1385-degres-56/1717-hand-right",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"golf-trends-striker-womens-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/golf-trends-striker-driver-womens-womens-drivers-right-145deg-ladies-771774.jpg?v=1772219462",
+"page_url": "https://www.golfstuff.ca/products/golf-trends-striker-driver-womens",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"golf-trends-striker-womens-set": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/golf-trends-striker-womens-package-setbag-980750.jpg?v=1665541270",
+"page_url": "https://www.golfstuff.ca/products/golf-trends-striker-womens-package-set-bag",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "golfballs-1-grade-white-range-25-dozen": {
@@ -15529,6 +15848,28 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"nobull-ripstop-mens-shoes": {
+"checked_date": "2026-12-16",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://nobullproject.com/cdn/shop/files/nobull-footwear-men-s-ripstop-golf-shoe-1194034845.png?v=1760765041&width=1946",
+"page_url": "https://nobullproject.com/products/mens-stadium-white-ripstop-golf-shoe?country=CA",
+"photo_date": "2026-12-15",
+"retailer": "NOBULL Canada",
+"verdict": "alive"
+},
+"nobull-ripstop-womens-shoes": {
+"checked_date": "2026-12-16",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://nobullproject.com/cdn/shop/files/nobull-footwear-men-s-ripstop-golf-shoe-1194034845.png?v=1760765041&width=1946",
+"page_url": "https://nobullproject.com/products/womens-stadium-white-ripstop-golf-shoe?country=CA",
+"photo_date": "2026-12-15",
+"retailer": "NOBULL Canada",
+"verdict": "alive"
+},
 "noodle-mix-white-recycled-balls": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -16420,6 +16761,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"ping-g-le4-womens-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/9973-home_default/ping-ping-g-le4-fairway-wood.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34544-26539-ping-ping-g-le4-fairway-wood.html#/1353-degres-3_18/1717-hand-right/2054-flex-wedge_flex",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "ping-g430-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -17165,6 +17517,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/adult-tpx-golf-cart-bag-1.jpg?v=1788254718",
 "page_url": "https://ernies.ca/products/adult-tpx-golf-cart-bag",
 "photo_date": "2026-11-23",
+"retailer": "Ernie's Sports Experts",
+"verdict": "alive"
+},
+"powerbilt-tpx-distance-balls": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/powerbilt-tpx-distance-box-of-12-golf-balls-1.jpg?v=1788390721",
+"page_url": "https://ernies.ca/products/powerbilt-tpx-distance-box-of-12-golf-balls",
+"photo_date": "2026-12-15",
 "retailer": "Ernie's Sports Experts",
 "verdict": "alive"
 },
@@ -20600,6 +20963,28 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"tit-vokey-sm11-jet-black-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/10604-home_default/titleist-sm11-jet-black-wedge.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34655-50245-titleist-sm11-jet-black-wedge.html#/1717-hand-right/1912-wedge_specs-56_10",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tit-vokey-sm11-nickel-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/10592-home_default/titleist-sm11-nickel-wedge.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34654-50177-titleist-sm11-nickel-wedge.html#/1717-hand-right/1910-wedge_specs-50_8",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "tit-vokey-sm11-wedge": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -20842,6 +21227,39 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"tm-kalea-gold-womens-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/9415-home_default/taylormade-kalea-gold-fairway-wood.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34437-26206-taylormade-kalea-gold-fairway-wood.html#/1425-flex-lady/1717-hand-right/2074-degres-3_16",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-kalea-gold-womens-hybrid": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/10759-home_default/taylormade-kalea-gold-hybrid.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34693-50449-taylormade-kalea-gold-hybrid.html#/1717-hand-right/2202-degres-6_31",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-kalea-gold-womens-irons": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/50448-home_default/taylormade-kalea-gold-irons-set.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34694-50448-taylormade-kalea-gold-irons-set.html#/1717-hand-right/2073-composition-7_pwsw",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "tm-mg4-wedge": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -20852,6 +21270,28 @@
 "photo_date": "2026-11-22",
 "retailer": "Golf Town",
 "verdict": "alive"
+},
+"tm-mg5-satin-chrome-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/11103-home_default/taylormade-mg-5-satin-chrome-wedge.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34766-53074-taylormade-mg-5-satin-chrome-wedge.html#/1423-flex-stiff/1717-hand-right/1912-wedge_specs-56_10/2255-wedge_grind-sc",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-mg5-tw-grind-satin-chrome-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12938-home_default/taylormade-mg-5-satin-chrome-tiger-woods-grind-wedge.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35528-53141-taylormade-mg-5-satin-chrome-tiger-woods-grind-wedge.html#/1423-flex-stiff/1717-hand-right/1984-wedge_specs-56_12/2256-wedge_grind-tw",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "tm-mg5-wedge": {
 "checked_date": "2026-12-14",
@@ -21095,6 +21535,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"tm-qi-max-hl-womens-graphite-irons": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/50545-home_default/women-s-qi-max-hl-taylor-made-graphite-iron-set.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34703-50545-women-s-qi-max-hl-taylor-made-graphite-iron-set.html#/1184-composition-5_pwaw/1435-flex-women/1717-hand-right",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "tm-qi-max-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -21203,6 +21654,28 @@
 "page_url": "https://shop.greenteegolfshop.com/products/taylormade-qi35-max-lite-mens-driver",
 "photo_date": "2026-11-23",
 "retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"tm-qi35-qi-graphite-combo-irons": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-qi35qi-combo-iron-set-iron-sets-476753.jpg?v=1739056662",
+"page_url": "https://www.golfstuff.ca/products/taylormade-qi35-qi-combo-iron-set",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tm-qi35-qi-steel-combo-irons": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-qi35qi-combo-iron-set-iron-sets-476753.jpg?v=1739056662",
+"page_url": "https://www.golfstuff.ca/products/taylormade-qi35-qi-steel-combo-iron-set",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "tm-qi35-rescue": {
@@ -21314,6 +21787,28 @@
 "photo_date": "2026-11-23",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
+},
+"tm-qi4d-max-lite-womens-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/7672-home_default/qi4d-max-lite-lady-fairway-wood.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34154-23673-qi4d-max-lite-lady-fairway-wood.html#/1329-degres-15/1435-flex-women/1717-hand-right",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-qi4d-max-lite-womens-hybrid": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/9423-home_default/women-s-taylor-made-qi4d-max-lite-hybrid.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34438-26236-women-s-taylor-made-qi4d-max-lite-hybrid.html#/1425-flex-lady/1717-hand-right/2093-degres-4_23",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "tm-qi4d-max-rescue": {
 "checked_date": "2026-12-14",
@@ -22206,6 +22701,17 @@
 "retailer": "Bulzai Golf",
 "verdict": "alive"
 },
+"tour-edge-hot-launch-max-d-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/11584-home_default/tour-edge-hot-launch-max-d-fairway-wood.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34931-51216-tour-edge-hot-launch-max-d-fairway-wood.html#/1422-flex-regular/1717-hand-right/2076-degres-5_20",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "tour-edge-hot-launch-max-d-graphite-irons": {
 "checked_date": "2026-12-15",
 "content_type": "text/html",
@@ -22225,6 +22731,28 @@
 "image_url": "https://bulzaigolf.com/14767-home_default/tour-edge-hot-launch-max-d-iron-set-steel-shaft-customizable.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/36028-57290-tour-edge-hot-launch-max-d-iron-set-steel-shaft-customizable.html",
 "photo_date": "2026-12-14",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tour-edge-hot-launch-max-d-womens-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/tour-edge-hot-launch-max-d-offset-driver-drivers-right-105deg-regularaldila-ascent-50-197653.jpg?v=1778966470",
+"page_url": "https://www.golfstuff.ca/products/tour-edge-hot-launch-max-d-womens-offset-driver",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tour-edge-hot-launch-max-d-womens-fairway": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/11593-home_default/women-s-tour-edge-hot-launch-max-d-fairway-wood.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34932-51252-women-s-tour-edge-hot-launch-max-d-fairway-wood.html#/1435-flex-women/1717-hand-right/2074-degres-3_16",
+"photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
@@ -22249,6 +22777,17 @@
 "photo_date": "2026-12-14",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
+},
+"tour-edge-hot-launch-x525-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/tour-edge-hot-launch-x525-driver-drivers-right-105deg-regularhelium-55r-640569.jpg?v=1743175688",
+"page_url": "https://www.golfstuff.ca/products/tour-edge-hot-launch-x525-driver",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
 },
 "tour-edge-te-200-set": {
 "checked_date": "2026-12-14",
@@ -22281,6 +22820,17 @@
 "page_url": "https://www.golfvault.com/products/tour-edge-hot-launch-x525-fairway-woods",
 "photo_date": "2026-11-27",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tour-edge-x525-womens-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/tour-edge-x525-womens-driver-offset-womens-drivers-right-120-566301.jpg?v=1746823178",
+"page_url": "https://www.golfstuff.ca/products/golf-trends-x525-driver-offset-l-fle",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "travis-mathew-the-modern-cup-shoe-shoes": {
@@ -23097,6 +23647,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"warrior-pro-edge-wedge": {
+"checked_date": "2026-12-16",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12893-home_default/warrior-pro-edge-wedge.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35507-53062-warrior-pro-edge-wedge.html#/1717-hand-right/2248-wedge_specs-52",
+"photo_date": "2026-12-15",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "wilson-1914-carry-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -23150,6 +23711,28 @@
 "page_url": "https://www.golfvault.com/products/wilson-d7-xs-iron-set-5-pw-gw-graphite",
 "photo_date": "2026-11-26",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"wilson-d7-xs-womens-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-staff-d7-xs-womens-driver-drivers-right-13deg-a-flex-senior-ust-mamiya-helium-806537.jpg?v=1761768263",
+"page_url": "https://www.golfstuff.ca/products/wilson-staff-d7-xs-womens-driver",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"wilson-d7-xs-womens-irons": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-staff-d7-xs-graphite-shaft-womens-iron-set-6-pw-sw-womens-iron-sets-675391.jpg?v=1783975909",
+"page_url": "https://www.golfstuff.ca/products/wilson-staff-d7-xs-graphite-shaft-womens-iron-set-6-pw-sw",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "wilson-deep-red-tour-set": {
@@ -23249,6 +23832,17 @@
 "page_url": "https://justgolfstuff.ca/products/wilson-dynapwr-carbon-lite-driver",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"wilson-dynapwr-driver": {
+"checked_date": "2026-12-16",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-staff-dynapwr-titanium-driver-drivers-right-9deg-regular-858223.webp?v=1752503203",
+"page_url": "https://www.golfstuff.ca/products/wilson-staff-dynapwr-driver",
+"photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "wilson-dynapwr-fairway": {
@@ -23714,7 +24308,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-16",
 "get_status": null,
 "head_status": null,
 "image_url": "",

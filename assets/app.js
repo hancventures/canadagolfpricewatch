@@ -508,7 +508,8 @@ function readLeftHandOnly(read){
   return !!(read && read.availability === "left_hand_only");
 }
 function readIsOutOfStock(details, retailer, readDate, read){
-  if(read && read.availability === "sold_out") return true;
+  if(read && (read.availability === "sold_out" ||
+      read.availability === "out_of_stock")) return true;
   if(read && read.availability === "in_stock") return false;
   if(read && /\bsold out\b/i.test(String(read.source || ""))) return true;
   return !!(details && details.stockNote &&
@@ -573,6 +574,7 @@ var SHIPPING_TABLE = {
   "Under Armour Canada": { fee:7.99, freeOver:75 },
   "ECCO Canada": { freeOver:200 },
   "Liquidagolf": { fee:20 },
+  "NOBULL Canada": { fee:12, freeOver:200 },
   "Costco": { included:true }
 };
 
@@ -5844,7 +5846,7 @@ function productHTML(skuId){
       var rh = '<div class="r-row' + (idx > 0 ? ' bt' : '') +
         (isLowest ? ' featured-row' : '') + '" ' + grid + '>' +
         '<div class="r-first"><span class="sname">' + esc(row.retailer.toUpperCase()) + '</span>';
-      if(isLowest && !showVerdict && !p.headlineOutOfStock && storeRows.length === 1)
+      if(isLowest && !showVerdict && storeRows.length === 1)
         rh += '<span class="crown-note">Only store read</span>';
       else if(isLowest && !showVerdict && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
         rh += '<span class="crown-note">Tied lowest listed</span>';
@@ -6038,7 +6040,7 @@ function productHTML(skuId){
       if(row.unsupportedWas && showUnmatchedWasNote){
         parts.push('Original price not matched at any other store');
       }
-      if(isLowest && !p.headlineOutOfStock && storeRows.length === 1)
+      if(isLowest && storeRows.length === 1)
         parts.unshift('Only store read');
       else if(isLowest && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
         parts.unshift('Tied lowest listed');
