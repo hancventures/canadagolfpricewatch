@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-16",
+"generated_date": "2026-12-17",
 "max_age_days": 7,
 "products": {
 "adidas-adichill-mule-shoes": {
@@ -2923,6 +2923,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"cal-paradym-ai-smoke-max-d-womens-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/callaway-womens-paradym-ai-smoke-max-d-driver-4111829.png?v=1767651560",
+"page_url": "https://www.golfvault.com/products/callaway-womens-paradym-ai-smoke-max-driver-stock-pre-order",
+"photo_date": "2026-12-16",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "cal-paradym-ai-smoke-max-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -2934,6 +2945,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"cal-paradym-star-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/callaway-paradym-star-driver-9731785.jpg?v=1767651811",
+"page_url": "https://www.golfvault.com/products/callaway-paradym-star-driver",
+"photo_date": "2026-12-16",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "cal-paradym-star-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -2942,6 +2964,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/callaway-paradym-star-iron-set-6-pwaw-6385315.jpg?v=1767651810",
 "page_url": "https://www.golfvault.com/products/callaway-paradym-star-iron-set-6-pw-aw",
 "photo_date": "2026-11-26",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cal-paradym-star-womens-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/callaway-womens-paradym-star-driver-8734067.jpg?v=1767651811",
+"page_url": "https://www.golfvault.com/products/callaway-womens-paradym-star-driver",
+"photo_date": "2026-12-16",
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
@@ -13450,6 +13483,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-09-3-star-ladies-set": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-09-3-Star-Ladies-11-piece-Club-Package-Set.png?v=1770158438",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-09-3-star-ladies-11-piece-club-package-set-clubs-only",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-09-3-star-mens-set": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -13491,6 +13535,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-09-4-Star-Men_s-Iron-Set-5-11.AS.jpg?v=1762452371",
 "page_url": "https://shop.greenteegolfshop.com/products/honma-be-09-4-star-mens-iron-set-5-11-as",
 "photo_date": "2026-11-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-10-2-star-mens-set": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Image__-_-_____11.png?v=1793312895",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-10-2-star-men-14-piece-package-set-golf-bag-included",
+"photo_date": "2026-12-16",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
@@ -13560,6 +13615,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-10-4-star-mens-set": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-10-4-Star-Men-14-piece-Package-Set-_Golf-Bag-Included__1.png?v=1770235445",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-10-4-star-men-14-piece-package-set-golf-bag-included",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-5-star-ladies-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -13593,6 +13659,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-aizu-5-star-mens-individual-iron": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-Beres-Aizu-5-Star-Men_s-Iron-_7.jpg?v=1762449290",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-beres-aizu-5-star-mens-iron-7",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-black-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -13623,6 +13700,39 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/TW777-PCB-MAX-Irons_1.png?v=1770233877",
 "page_url": "https://shop.greenteegolfshop.com/products/honma-tw777-pcb-max-men-iron-set-steel",
 "photo_date": "2026-11-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-x-bugatti-mens-set": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/HonmaxBugattiPremiumMen14-piecePackageSet_GolfBagIncluded__1.png?v=1784654066",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-x-bugatti-premium-men-14-piece-package-set-golf-bag-included",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-x-malbon-mens-set": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-X-Malbon-Golf-Men-Premium-14-piece-Full-Set-_Golf-bag-Included__3.png?v=1770851104",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-x-malbon-golf-men-premium-13-piece-package-set-golf-bag-included",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-x-malbon-womens-set": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-X-Malbon-Golf-Women-Premium-13-piece-Full-Set_2.png?v=1770851182",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-x-malbon-golf-women-premium-13-piece-full-set-golf-bag-included",
+"photo_date": "2026-12-16",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
@@ -14185,6 +14295,17 @@
 "page_url": "https://www.costco.ca/p/-/kirkland-signature-v30-golf-ball-24-count/4000338553",
 "photo_date": "2026-11-22",
 "retailer": "Costco",
+"verdict": "alive"
+},
+"kyoei-dual-weighted-irons": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Kyoei-Men-Dual-Weighted-Prebuilt-Iron-Set.jpg?v=1762455573",
+"page_url": "https://shop.greenteegolfshop.com/products/kyoei-men-dual-weighted-prebuilt-iron-set-5-p-with-fujikura-mci-60r",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
 "lab-df-21-putter": {
@@ -15120,6 +15241,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/mizuno-st-x-230-driver",
 "photo_date": "2026-11-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"miz-st-z-230-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/mizuno-st-z-230-driver-9269922.jpg?v=1767652289",
+"page_url": "https://www.golfvault.com/products/mizuno-st-z-230-driver",
+"photo_date": "2026-12-16",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "miz-st-z-230-fairway": {
@@ -16409,6 +16541,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"ody-tri-hot-black-square-2-square-7-putter": {
+"checked_date": "2026-12-17",
+"content_type": "text/html",
+"get_status": 403,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/2/6/4/2/5/26425-home_default.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34532-26425-odyssey-tri-hot-black-square-2-square-7-putter-may-2026.html#/1700-lenght-34/1717-hand-right",
+"photo_date": "2026-12-16",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "ody-trtl-ch-putter": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -17575,6 +17718,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"proto-concept-c05-forged-irons": {
+"checked_date": "2026-12-17",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/golf-clubs-iron-protoconcept-C05_1_fdae381d-2df9-4d08-9051-37ae478f151c.png?v=1735603877",
+"page_url": "https://shop.greenteegolfshop.com/products/proto-concept-c05-forged-men-prebuilt-iron-set-5-p-with-steelfiber-i60r",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "puma-arnold-palmer-avant-2-0-shoes": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18268,6 +18422,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"pxg-secret-weapon-mini-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PXGSecretWeaponMiniDriver_1.png?v=1785114368",
+"page_url": "https://shop.greenteegolfshop.com/products/pxg-secret-weapon-mini-driver",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "pxg-sugar-daddy-iii-wedge": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18499,6 +18664,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"sc-phantom-2026-55-putter": {
+"checked_date": "2026-12-17",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/5/1/1/0/1/51101-home_default.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34877-51101-scotty-cameron-phantom-2026-55-putter.html#/1701-lenght-35/1717-hand-right",
+"photo_date": "2026-12-16",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "sc-phantom-5-putter": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18542,6 +18718,17 @@
 "photo_date": "2026-11-29",
 "retailer": "Golf Vault",
 "verdict": "alive"
+},
+"sc-studio-style-2026-santa-fe-putter": {
+"checked_date": "2026-12-17",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/5/1/2/5/9/51259-home_default.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34939-51259-scotty-cameron-studio-style-2026-santa-fe-putter.html#/1701-lenght-35/1717-hand-right",
+"photo_date": "2026-12-16",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "sc-studio-style-fastback-putter": {
 "checked_date": "2026-12-14",
@@ -20622,6 +20809,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"tit-t100-black-vapor-irons": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/TitleistLimitedEditionT1004GBlackVaporIronSet4-P_2026__9.png?v=1783548046",
+"page_url": "https://shop.greenteegolfshop.com/products/titleist-t100-4g-black-vapor-iron-set-4-p-steel-shaft-2026",
+"photo_date": "2026-12-16",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "tit-t100-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -21579,6 +21777,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"tm-qi10-ls-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/taylormade-qi10-ls-driver-2139756.jpg?v=1767651560",
+"page_url": "https://www.golfvault.com/products/taylormade-qi10-ls-driver-stock-pre-order",
+"photo_date": "2026-12-16",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "tm-qi10-rescue": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -21654,6 +21863,17 @@
 "page_url": "https://shop.greenteegolfshop.com/products/taylormade-qi35-max-lite-mens-driver",
 "photo_date": "2026-11-23",
 "retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"tm-qi35-max-lite-womens-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/taylormade-womens-qi35-max-lite-driver-8786002.jpg?v=1767649658",
+"page_url": "https://www.golfvault.com/products/taylormade-womens-qi35-max-lite-driver",
+"photo_date": "2026-12-16",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "tm-qi35-qi-graphite-combo-irons": {
@@ -22162,6 +22382,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"tm-spider-zt-silver-black-center-shaft-putter": {
+"checked_date": "2026-12-17",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/2/6/1/9/4/26194-home_default.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34435-26194-taylor-made-spider-zt-silver-black-center-shaft-putter.html#/1700-lenght-34/1717-hand-right",
+"photo_date": "2026-12-16",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "tm-stealth-2-fairway": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -22359,6 +22590,17 @@
 "photo_date": "2026-11-27",
 "retailer": "Golf Vault",
 "verdict": "alive"
+},
+"tm-tp5-2026-pix-canada-balls": {
+"checked_date": "2026-12-17",
+"content_type": "text/html",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/5/1/0/1/7/51017-home_default.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-accessories/34818-taylor-made-tp5-26-pix-canada-golf-balls-dozen.html",
+"photo_date": "2026-12-16",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "tm-tp5-balls": {
 "checked_date": "2026-12-14",
@@ -22602,6 +22844,39 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"tour-edge-exotics-c725-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/tour-edge-exotics-c725-driver-1681474.jpg?v=1767649709",
+"page_url": "https://www.golfvault.com/products/tour-edge-exotics-c725-driver",
+"photo_date": "2026-12-16",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tour-edge-exotics-e725-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/tour-edge-exotics-e725-driver-2787247.jpg?v=1767648324",
+"page_url": "https://www.golfvault.com/products/tour-edge-exotics-e725-driver-1",
+"photo_date": "2026-12-16",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tour-edge-exotics-max-driver": {
+"checked_date": "2026-12-17",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/tour-edge-exotics-max-driver-7238108.png?v=1773337507",
+"page_url": "https://www.golfvault.com/products/tour-edge-exotics-max-driver",
+"photo_date": "2026-12-16",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "tour-edge-exotics-xtreme-70-stand-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -22788,6 +23063,28 @@
 "photo_date": "2026-12-15",
 "retailer": "Golf Stuff",
 "verdict": "alive"
+},
+"tour-edge-hp-series-4-putter": {
+"checked_date": "2026-12-17",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/1/3/8/7/5/13875-home_default.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/3722-13875-putter-tour-edge-hp-series-4.html#/1701-lenght-35/1717-hand-right",
+"photo_date": "2026-12-16",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tour-edge-striker-elite-se002-putter": {
+"checked_date": "2026-12-17",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/2/3/3/2/3/23323-home_default.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/9576-23323-putter-tour-edge-striker-elite-se002-mrh-35-285924006005.html#/1699-lenght-33/1717-hand-right",
+"photo_date": "2026-12-16",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "tour-edge-te-200-set": {
 "checked_date": "2026-12-14",
@@ -24308,7 +24605,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-17",
 "get_status": null,
 "head_status": null,
 "image_url": "",
@@ -24710,6 +25007,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/XXIO-14-Ladies-Premium-Complete-10-Piece-Package-Set-_Golf-Bag-Included__2_a48aa56e-0379-421e-9986-53e29dfb36a4.png?v=1778793662",
 "page_url": "https://shop.greenteegolfshop.com/products/xxio-14-ladies-premium-complete-10-piece-package-set-golf-bag-included",
 "photo_date": "2026-11-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"xxio-14-mens-package-set-8pc": {
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/XXIO-14-Men-Package-Set-8PC-_Golf-Bag-Excluded__1.png?v=1771612516",
+"page_url": "https://shop.greenteegolfshop.com/products/xxio-14-men-package-set-8pc",
+"photo_date": "2026-12-16",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
