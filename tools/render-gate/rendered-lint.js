@@ -227,12 +227,16 @@ const CHECKED_CLASSES = [
      404 Troy flagged by screenshot. tools/photo-health.py probes
      every latest photos.csv address before the lint and writes
      photo-health-state.json beside this file. A confirmed dead
-     photo (GET 404 or 410) faults when it is new against the
+     photo faults when it is new against the
      legacy baseline or sits on a featured surface (would-be Drops
      or Scorecard); legacy baseline dead photos warn and stay out
      of Drops through DROPS_DEAD_PHOTO_SKUS, which must equal the
      confirmed dead set exactly. Refused or unreadable hosts are
-     unproven, never dead. */
+     unproven, never dead. The dead definition lives in
+     tools/photo-health.py (verdicts starting "dead": GET 404 or
+     410, GET 403, or GET 200 with non image content, widened
+     Dec 17, 2026 for the Bulzai Odyssey fault); this lint consumes
+     that state file and holds no second copy of the logic. */
   "photo url confirmed dead","photo url stale",
   "photo dead list stale","photo record differs",
   "delivered tie layout missing",
@@ -370,7 +374,7 @@ function photoHealthFindings(products, state, dropsDeadSkus,
         (photo.photoDate || "") + " " + (photo.imageUrl || "none") +
         " vs record " + (rec.retailer || "none") + " " +
         (rec.photo_date || "") + " " + (rec.image_url || "none"));
-    if (rec.verdict === "dead_404_410") {
+    if (rec.verdict && rec.verdict.indexOf("dead") === 0) {
       dead.add(p.skuId);
       const hard = featured.has(p.skuId) || !baseline.has(p.skuId);
       add("photo url confirmed dead", hard ? "fault" : "warn", p.skuId,

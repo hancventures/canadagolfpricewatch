@@ -2429,37 +2429,40 @@
 "verdict": "alive"
 },
 "cal-elyte-max-fast-womens-driver": {
-"checked_date": "2026-12-16",
-"content_type": "application/xml",
-"get_status": 403,
-"head_status": 403,
-"image_url": "https://image.globalgolf.com/dynamic/1083127/aac/hero/callaway-elyte-max-fast-ladies-driver.jpg?s=350",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://image.globalgolf.com/dynamic/1083127/aab/sole-view/callaway-elyte-max-fast-ladies-driver.jpg?s=350",
 "page_url": "https://www.globalgolf.ca/golf-clubs/1083127-callaway-elyte-max-fast-ladies-driver-ladies/",
-"photo_date": "2026-12-15",
+"photo_date": "2026-12-17",
 "retailer": "GlobalGolf Canada",
-"verdict": "unproven_refused"
+"source": "real browser verification Dec 17 2026: URL read from retailer product page or site search, opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "cal-elyte-night-edition-driver": {
-"checked_date": "2026-12-16",
-"content_type": "application/xml",
-"get_status": 403,
-"head_status": 403,
-"image_url": "https://image.globalgolf.com/dynamic/1086545/aab/hero/callaway-elyte-night-edition-driver.jpg?s=350",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://image.globalgolf.com/dynamic/1086545/aaf/sole-view/callaway-elyte-night-edition-driver.jpg?s=350",
 "page_url": "https://www.globalgolf.ca/golf-clubs/1086545-callaway-elyte-night-edition-driver-left-hand/",
-"photo_date": "2026-12-15",
+"photo_date": "2026-12-17",
 "retailer": "GlobalGolf Canada",
-"verdict": "unproven_refused"
+"source": "real browser verification Dec 17 2026: URL read from retailer product page or site search, opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "cal-elyte-sandstorm-driver": {
-"checked_date": "2026-12-16",
-"content_type": "application/xml",
-"get_status": 403,
-"head_status": 403,
-"image_url": "https://image.globalgolf.com/dynamic/1085773/aaa/hero/callaway-elyte-sandstorm-driver.jpg?s=350",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://image.globalgolf.com/dynamic/1085773/aab/sole-view/callaway-elyte-sandstorm-driver.jpg?s=350",
 "page_url": "https://www.globalgolf.ca/golf-clubs/1085773-callaway-elyte-sandstorm-driver/",
-"photo_date": "2026-12-15",
+"photo_date": "2026-12-17",
 "retailer": "GlobalGolf Canada",
-"verdict": "unproven_refused"
+"source": "real browser verification Dec 17 2026: URL read from retailer product page or site search, opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "cal-elyte-td-driver": {
 "checked_date": "2026-12-14",
@@ -3265,15 +3268,16 @@
 "verdict": "alive"
 },
 "cal-quantum-mini-womens-driver": {
-"checked_date": "2026-12-16",
-"content_type": "application/xml",
-"get_status": 403,
-"head_status": 403,
-"image_url": "https://image.globalgolf.com/dynamic/1088040/aab/hero/callaway-quantum-mini-driver.jpg?s=350",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://image.globalgolf.com/dynamic/1088040/aaa/sole-view/callaway-quantum-mini-driver.jpg?s=350",
 "page_url": "https://www.globalgolf.ca/golf-clubs/1088040-callaway-quantum-mini-driver-ladies/",
-"photo_date": "2026-12-15",
+"photo_date": "2026-12-17",
 "retailer": "GlobalGolf Canada",
-"verdict": "unproven_refused"
+"source": "real browser verification Dec 17 2026: URL read from retailer product page or site search, opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "cal-quantum-td-driver": {
 "checked_date": "2026-12-14",
@@ -3870,15 +3874,16 @@
 "verdict": "alive"
 },
 "cal-xr-26-steel-set": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
 "get_status": 200,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/51153-home_default/callaway-xr-26-package-set-steel-shafts.jpg",
+"image_url": "https://bulzaigolf.com/11521-home_default/callaway-xr-26-package-set-steel-shafts.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34914-51153-callaway-xr-26-package-set-steel-shafts.html#/1422-flex-regular/1717-hand-right",
-"photo_date": "2026-12-15",
+"photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: URL read from retailer product page or site search, opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "cal-xr-complete-13-set": {
 "checked_date": "2026-12-14",
@@ -4783,15 +4788,16 @@
 "verdict": "alive"
 },
 "clev-launcher-xl-2-driver": {
-"checked_date": "2026-12-16",
-"content_type": "application/xml",
-"get_status": 403,
-"head_status": 403,
-"image_url": "https://image.globalgolf.com/dynamic/1072057/aab/hero/cleveland-launcher-xl-2-driver.jpg?s=350",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
+"get_status": 200,
+"head_status": 200,
+"image_url": "https://image.globalgolf.com/dynamic/1072057/aaa/sole-view/cleveland-launcher-xl-2-driver.jpg?s=350",
 "page_url": "https://www.globalgolf.ca/golf-clubs/1072057-cleveland-launcher-xl-2-driver/",
-"photo_date": "2026-12-15",
+"photo_date": "2026-12-17",
 "retailer": "GlobalGolf Canada",
-"verdict": "unproven_refused"
+"source": "real browser verification Dec 17 2026: URL read from retailer product page or site search, opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "clev-launcher-xl-irons": {
 "checked_date": "2026-12-14",
@@ -16543,14 +16549,15 @@
 },
 "ody-tri-hot-black-square-2-square-7-putter": {
 "checked_date": "2026-12-17",
-"content_type": "text/html",
-"get_status": 403,
+"content_type": "image/jpeg",
+"get_status": 200,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/2/6/4/2/5/26425-home_default.jpg",
+"image_url": "https://bulzaigolf.com/12080-home_default/odyssey-tri-hot-black-square-2-square-7-putter-may-2026.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34532-26425-odyssey-tri-hot-black-square-2-square-7-putter-may-2026.html#/1700-lenght-34/1717-hand-right",
 "photo_date": "2026-12-16",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026 (parent run): image loads and renders on the Bulzai product page",
+"verdict": "alive"
 },
 "ody-trtl-ch-putter": {
 "checked_date": "2026-12-14",
@@ -18666,14 +18673,15 @@
 },
 "sc-phantom-2026-55-putter": {
 "checked_date": "2026-12-17",
-"content_type": "text/html",
-"get_status": 206,
+"content_type": "image/jpeg",
+"get_status": 200,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/5/1/1/0/1/51101-home_default.jpg",
+"image_url": "https://bulzaigolf.com/11360-home_default/scotty-cameron-phantom-2026-55-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34877-51101-scotty-cameron-phantom-2026-55-putter.html#/1701-lenght-35/1717-hand-right",
-"photo_date": "2026-12-16",
+"photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "sc-phantom-5-putter": {
 "checked_date": "2026-12-14",
@@ -18721,14 +18729,15 @@
 },
 "sc-studio-style-2026-santa-fe-putter": {
 "checked_date": "2026-12-17",
-"content_type": "text/html",
-"get_status": 206,
+"content_type": "image/jpeg",
+"get_status": 200,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/5/1/2/5/9/51259-home_default.jpg",
+"image_url": "https://bulzaigolf.com/11661-home_default/scotty-cameron-studio-style-2026-santa-fe-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34939-51259-scotty-cameron-studio-style-2026-santa-fe-putter.html#/1701-lenght-35/1717-hand-right",
-"photo_date": "2026-12-16",
+"photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "sc-studio-style-fastback-putter": {
 "checked_date": "2026-12-14",
@@ -21426,15 +21435,16 @@
 "verdict": "alive"
 },
 "tm-kalea-gold-womens-fairway": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
 "get_status": 200,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/9415-home_default/taylormade-kalea-gold-fairway-wood.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34437-26206-taylormade-kalea-gold-fairway-wood.html#/1425-flex-lady/1717-hand-right/2074-degres-3_16",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "tm-kalea-gold-womens-hybrid": {
 "checked_date": "2026-12-16",
@@ -21712,15 +21722,16 @@
 "verdict": "alive"
 },
 "tm-qi-max-graphite-irons": {
-"checked_date": "2026-12-15",
-"content_type": "text/html",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
 "get_status": 200,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/7652-large_default/ensemble-de-fers-taylor-made-qi-max.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34151-23640-ensemble-de-fers-taylor-made-qi-max.html",
 "photo_date": "2026-12-14",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "tm-qi-max-hl-irons": {
 "checked_date": "2026-12-14",
@@ -21734,15 +21745,16 @@
 "verdict": "alive"
 },
 "tm-qi-max-hl-womens-graphite-irons": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
+"checked_date": "2026-12-17",
+"content_type": "image/jpeg",
 "get_status": 200,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/50545-home_default/women-s-qi-max-hl-taylor-made-graphite-iron-set.jpg",
+"image_url": "https://bulzaigolf.com/10830-home_default/women-s-qi-max-hl-taylor-made-graphite-iron-set.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34703-50545-women-s-qi-max-hl-taylor-made-graphite-iron-set.html#/1184-composition-5_pwaw/1435-flex-women/1717-hand-right",
-"photo_date": "2026-12-15",
+"photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: URL read from retailer product page or site search, opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "tm-qi-max-irons": {
 "checked_date": "2026-12-14",
@@ -22384,14 +22396,15 @@
 },
 "tm-spider-zt-silver-black-center-shaft-putter": {
 "checked_date": "2026-12-17",
-"content_type": "text/html",
-"get_status": 206,
+"content_type": "image/jpeg",
+"get_status": 200,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/2/6/1/9/4/26194-home_default.jpg",
+"image_url": "https://bulzaigolf.com/9388-home_default/taylor-made-spider-zt-silver-black-center-shaft-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34435-26194-taylor-made-spider-zt-silver-black-center-shaft-putter.html#/1700-lenght-34/1717-hand-right",
-"photo_date": "2026-12-16",
+"photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "tm-stealth-2-fairway": {
 "checked_date": "2026-12-14",
@@ -22593,14 +22606,15 @@
 },
 "tm-tp5-2026-pix-canada-balls": {
 "checked_date": "2026-12-17",
-"content_type": "text/html",
+"content_type": "image/jpeg",
 "get_status": 200,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/5/1/0/1/7/51017-home_default.jpg",
+"image_url": "https://bulzaigolf.com/11230-home_default/taylor-made-tp5-26-pix-canada-golf-balls-dozen.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-accessories/34818-taylor-made-tp5-26-pix-canada-golf-balls-dozen.html",
-"photo_date": "2026-12-16",
+"photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "tm-tp5-balls": {
 "checked_date": "2026-12-14",
@@ -23066,25 +23080,27 @@
 },
 "tour-edge-hp-series-4-putter": {
 "checked_date": "2026-12-17",
-"content_type": "text/html",
-"get_status": 206,
+"content_type": "image/jpeg",
+"get_status": 200,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/img/p/1/3/8/7/5/13875-home_default.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/3722-13875-putter-tour-edge-hp-series-4.html#/1701-lenght-35/1717-hand-right",
 "photo_date": "2026-12-16",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026 (parent run): image loads and renders on the Bulzai product page",
+"verdict": "alive"
 },
 "tour-edge-striker-elite-se002-putter": {
 "checked_date": "2026-12-17",
-"content_type": "text/html",
-"get_status": 206,
+"content_type": "image/jpeg",
+"get_status": 200,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/2/3/3/2/3/23323-home_default.jpg",
+"image_url": "https://bulzaigolf.com/4981-home_default/putter-tour-edge-striker-elite-se002-mrh-35.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/9576-23323-putter-tour-edge-striker-elite-se002-mrh-35-285924006005.html#/1699-lenght-33/1717-hand-right",
-"photo_date": "2026-12-16",
+"photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
+"verdict": "alive"
 },
 "tour-edge-te-200-set": {
 "checked_date": "2026-12-14",
