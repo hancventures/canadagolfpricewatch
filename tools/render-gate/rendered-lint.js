@@ -81,6 +81,12 @@ const CHECKED_CLASSES = [
   "store terms repeated","repeated text share",
   /* Judgement audit measurable classes (Dec 11, 2026). */
   "tile saves basis missing","lowest note false","empty was column",
+  /* Apex MB page pass (Dec 18, 2026): the crown note and the
+     answer sentence must not claim "lowest listed" while a lower
+     listing on the same page is recorded sold out, and the history
+     graph Low label must not sit unstacked in the edge zones where
+     it glues into the Start or Now label. */
+  "crown lowest claim false","graph low label overlap",
   "related tile store unnamed","thumbnail alt missing",
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
@@ -1908,7 +1914,19 @@ function deliveredTieFaults(expected, rendered) {
       verdict.slice(0, 140));
   const crown = rendered.rows.find(r =>
     r.retailer === expected.featured);
-  if (!crown || !/(Lowest listed|Tied lowest listed|Only store read)/.test(norm(crown.text)))
+  const crownText = crown ? norm(crown.text) : "";
+  /* Crown words follow the record state (Dec 18, 2026, Apex MB
+     pass): in the cheaper sold out state (expected.cheaperOos,
+     computed by crownCheaperOos exactly as crownLowestFindings
+     computes it) the crown must read lowest in stock; in every
+     other state it must read lowest listed and the in stock
+     words fault, so the two crown checks can never disagree. */
+  if (expected.cheaperOos) {
+    if (!crown || !/(Lowest in stock|Tied lowest in stock)/.test(crownText))
+      out.verdict.push("crown row does not carry lowest in stock once");
+  } else if (!crown ||
+      !/(Lowest listed|Tied lowest listed|Only store read)/.test(crownText) ||
+      /(Lowest in stock|Tied lowest in stock)/.test(crownText))
     out.verdict.push("crown row does not carry lowest listed once");
   if (rendered.dividerBeforeFirstUnproven)
     out.unproven.push("listed ranking must not divider off unproven rows");
@@ -2099,6 +2117,68 @@ function soldOutRecordOos(p, retailer, read) {
   const d = p.details;
   return !!(d && d.stockNote && d.sourceRetailer === retailer &&
     d.sourceDate === read.readDate);
+}
+/* Crown lowest claim truth (Dec 18, 2026, Apex MB page pass):
+   pure so synthetic cases prove it. When a buyable latest read
+   stands and another store's latest read is recorded sold out at
+   a lower price, no rendered surface on the product page may call
+   the buyable price "lowest listed": the crown note must read
+   lowest in stock, and the answer sentence must read lowest in
+   stock. ctx carries crownTexts (every .crown-note text on the
+   page) and answerText. */
+/* The cheaper sold out state, shared by crownLowestFindings
+   and the delivered tie crown check so the two always agree:
+   the names of stores whose latest read is recorded sold out
+   below the lowest buyable latest read. */
+function crownCheaperOosList(p) {
+  const latest = soldOutLatest(p);
+  const names = Object.keys(latest);
+  const oos = names.filter(n => soldOutRecordOos(p, n, latest[n]));
+  const buyable = names.filter(n => !oos.includes(n));
+  if (!buyable.length || !oos.length) return [];
+  const lowestBuyable = Math.min.apply(null,
+    buyable.map(n => latest[n].priceCad));
+  return oos.filter(n => latest[n].priceCad < lowestBuyable);
+}
+function crownCheaperOos(p) {
+  return crownCheaperOosList(p).length > 0;
+}
+function crownLowestFindings(p, ctx) {
+  ctx = ctx || {};
+  const out = [];
+  const cheaperOos = crownCheaperOosList(p);
+  if (!cheaperOos.length) return out;
+  const add = (cls, example) => out.push({ cls, example });
+  (ctx.crownTexts || []).forEach(t => {
+    if (/\bLowest listed\b/.test(t) || /\bTied lowest listed\b/.test(t))
+      add("crown lowest claim false",
+        "crown note \"" + String(t).slice(0, 80) + "\" while " +
+        cheaperOos.join(", ") + " lists lower recorded sold out");
+  });
+  if (ctx.answerText &&
+      /lowest listed Canadian price we have read/.test(ctx.answerText))
+    add("crown lowest claim false",
+      "answer sentence claims lowest listed while " +
+      cheaperOos.join(", ") + " lists lower recorded sold out: " +
+      String(ctx.answerText).slice(0, 120));
+  return out;
+}
+/* Graph Low label overlap (Dec 18, 2026, Apex MB page pass): pure
+   so synthetic cases prove it. The Low label centred on its date
+   in the edge zones (55 percent or more, 35 percent or less of
+   the span, after the build's 16 to 84 clamp) collides with the
+   Now or Start label on the same line; the build must render the
+   stacked form there. ctx carries lowPct (the rendered left
+   percent, or null when no Low label renders) and stacked. */
+function graphLabelFindings(ctx) {
+  ctx = ctx || {};
+  const out = [];
+  if (ctx.lowPct == null || ctx.stacked) return out;
+  if (ctx.lowPct >= 55 || ctx.lowPct <= 35)
+    out.push({ cls:"graph low label overlap",
+      example:"Low label centred at " + ctx.lowPct +
+        "% unstacked, in the Start/Now collision zone" });
+  return out;
 }
 function soldOutFindings(p, ctx) {
   ctx = ctx || {};
@@ -2422,6 +2502,28 @@ function selfTest() {
       (() => { const f = deliveredTieFaults(DT_EXPECTED, DT_GOOD);
         return !f.layout.length && !f.verdict.length &&
           !f.unproven.length && !f.rows.length; })()],
+    ["delivered tie cheaper sold out crown in stock passes",
+      (() => { const exp = Object.assign(
+          JSON.parse(JSON.stringify(DT_EXPECTED)),
+          { cheaperOos: true });
+        const r = dtClone();
+        r.rows[0].text = r.rows[0].text.replace(
+          "Lowest listed", "Lowest in stock");
+        const f = deliveredTieFaults(exp, r);
+        return !f.layout.length && !f.verdict.length &&
+          !f.unproven.length && !f.rows.length; })()],
+    ["delivered tie cheaper sold out crown listed faults",
+      (() => { const exp = Object.assign(
+          JSON.parse(JSON.stringify(DT_EXPECTED)),
+          { cheaperOos: true });
+        return deliveredTieFaults(exp, dtClone())
+          .verdict.length === 1; })()],
+    ["delivered tie in stock crown on true listed faults",
+      (() => { const r = dtClone();
+        r.rows[0].text = r.rows[0].text.replace(
+          "Lowest listed", "Lowest in stock");
+        return deliveredTieFaults(DT_EXPECTED, r)
+          .verdict.length === 1; })()],
     ["delivered tie verdict box faults layout",
       deliveredTieFaults(DT_EXPECTED,
         Object.assign(dtClone(), { hasBox: true }))
@@ -3226,7 +3328,44 @@ function selfTest() {
                   text:"Left hand only Buy" }] }).length === 0],
     ["photo state missing faults",
       photoHealthFindings([], null, [], [], "2026-12-14")
-        .length === 1]
+        .length === 1],
+    ["crown lowest claim false faults",
+      crownLowestFindings({ reads:[
+          { retailer:"Golf Vault", priceCad:2029.95,
+            readDate:"2026-12-14" },
+          { retailer:"Par Tee Golf", priceCad:1623.99,
+            readDate:"2026-12-18", availability:"sold_out" }] },
+        { crownTexts:["Lowest listed",
+            "Read Dec 14, 2026. Fresher reads below."],
+          answerText:"The lowest listed Canadian price we have read for the Apex MB is $2,029.95 at Golf Vault, read Dec 14, 2026." })
+        .filter(x => x.cls === "crown lowest claim false").length === 2],
+    ["crown lowest in stock passes",
+      crownLowestFindings({ reads:[
+          { retailer:"Golf Vault", priceCad:2029.95,
+            readDate:"2026-12-14" },
+          { retailer:"Par Tee Golf", priceCad:1623.99,
+            readDate:"2026-12-18", availability:"sold_out" }] },
+        { crownTexts:["Lowest in stock"],
+          answerText:"The lowest in stock Canadian price we have read for the Apex MB is $2,029.95 at Golf Vault, read Dec 14, 2026." })
+        .length === 0],
+    ["crown lowest listed true passes",
+      crownLowestFindings({ reads:[
+          { retailer:"Golf Vault", priceCad:2029.95,
+            readDate:"2026-12-14" },
+          { retailer:"Par Tee Golf", priceCad:2199.99,
+            readDate:"2026-12-18", availability:"sold_out" }] },
+        { crownTexts:["Lowest listed"],
+          answerText:"The lowest listed Canadian price we have read." })
+        .length === 0],
+    ["graph low label overlap faults",
+      graphLabelFindings({ lowPct:84, stacked:false })
+        .filter(x => x.cls === "graph low label overlap").length === 1 &&
+      graphLabelFindings({ lowPct:16, stacked:false })
+        .filter(x => x.cls === "graph low label overlap").length === 1],
+    ["graph low label stacked passes",
+      graphLabelFindings({ lowPct:84, stacked:true }).length === 0 &&
+      graphLabelFindings({ lowPct:50, stacked:false }).length === 0 &&
+      graphLabelFindings({ lowPct:null, stacked:false }).length === 0]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -4633,6 +4772,25 @@ async function main() {
       }).forEach(f => fault(f.cls, sku, f.example));
     }
     {
+      /* Apex MB page pass (Dec 18, 2026): crown claim truth and
+         graph Low label overlap, from the rendered page plus the
+         record, through the pure findings above. */
+      crownLowestFindings(p, {
+        crownTexts: Array.from(root.querySelectorAll(".crown-note"))
+          .map(e => textOf(e)),
+        answerText
+      }).forEach(f => fault(f.cls, sku, f.example));
+      const lowEl = root.querySelector(".ph-spark-low");
+      if (lowEl) {
+        const m = /left:\s*([0-9.]+)%/.exec(lowEl.getAttribute("style") || "");
+        const spark = lowEl.closest(".ph-spark");
+        graphLabelFindings({
+          lowPct: m ? Number(m[1]) : null,
+          stacked: !!(spark && spark.classList.contains("ph-spark-stacked"))
+        }).forEach(f => fault(f.cls, sku, f.example));
+      }
+    }
+    {
       const titleEl = root.querySelector(".product-title");
       const photoEl = root.querySelector(".product-photo-wrap");
       const foldEl = root.querySelector("details.answer-fold");
@@ -5100,6 +5258,7 @@ async function main() {
         const expected = {
           qualifies, headline: bigFig, featured: featuredName,
           rivals, gapCents,
+          cheaperOos: crownCheaperOos(p),
           cheaperUnprovenCount: cheaperUnproven.length,
           rows: orderedNames.map(name => ({
             retailer: name,

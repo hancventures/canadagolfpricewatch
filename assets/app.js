@@ -4247,9 +4247,13 @@ function lowestListedSpark(priced, details){
   if(cents(loP) !== cents(last.low)) markers += tick(lowPoint.readDate, loP, "#C8102E", 2);
   markers += tick(last.readDate, last.low, "#0B382B", 3);
   var lowPct = Math.max(16, Math.min(84, X(lowPoint.readDate) / W * 100));
+  /* A low near either edge stacks onto its own line (Dec 18, 2026):
+     centred on its date it otherwise glues into the Start or Now
+     label on the same line. Mid graph lows render as before. */
+  var sparkStacked = lowShown && (lowPct >= 55 || lowPct <= 35);
   return {
     latestReadDate:last.readDate,
-    html:'<div class="ph-spark">' +
+    html:'<div class="ph-spark' + (sparkStacked ? ' ph-spark-stacked' : '') + '">' +
       '<svg class="ph-spark-svg" viewBox="0 0 ' + W + ' ' + H + '"' +
       ' preserveAspectRatio="none" role="img" data-points="' + series.length + '"' +
       ' aria-label="' + esc(label +
@@ -4617,6 +4621,12 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
      it. Unpriced products get no sentence. */
   if(splitPending || p.headlinePriceCad == null || !featuredRow) return null;
   var headline = featuredRow.current.priceCad;
+  /* Same cheaper sold out state as the crown row (Dec 18, 2026):
+     a lower latest read recorded sold out makes the headline the
+     lowest in stock, never the lowest listed. */
+  var cheaperOosState = !!(p.cheaperOosRetailer &&
+    p.cheaperOosPriceCad != null &&
+    cents(p.cheaperOosPriceCad) < cents(headline));
   var featuredDate = fmtDate(featuredRow.current.readDate);
   if(!featuredDate) return null;
   var title = productTitle(p.brand, p.model);
@@ -4668,10 +4678,12 @@ function answerSentence(p, storeRows, featuredRow, panelIsDelivered, featuredDel
     base = "The only Canadian price we have read for the " + title + " is " +
       money(headline) + " at " + featuredRow.retailer + ", read " + featuredDate + ".";
   } else if(headTie.length >= 2){
-    base = "The lowest listed Canadian price we have read for the " + title +
+    base = "The lowest " + (cheaperOosState ? "in stock" : "listed") +
+      " Canadian price we have read for the " + title +
       " is " + money(headline) + ", read " + readAtList(headTie) + ".";
   } else {
-    base = "The lowest listed Canadian price we have read for the " + title +
+    base = "The lowest " + (cheaperOosState ? "in stock" : "listed") +
+      " Canadian price we have read for the " + title +
       " is " + money(headline) + " at " + featuredRow.retailer + ", read " +
       featuredDate + ".";
   }
@@ -5254,6 +5266,15 @@ function productHTML(skuId){
     gapInfo = dtRivals.length ? { rivals:dtRivals,
       gapCents:dtGapCents, nextAmount:dtNextAmount } : null;
   }
+  /* Cheaper sold out state (Dec 18, 2026): when another store's
+     latest read is recorded sold out below the featured row price,
+     "lowest listed" is false on the crown row and in the answer;
+     both say "lowest in stock" and the crown drops its under
+     suffix. Enrichment computes the state as cheaperOosRetailer
+     and cheaperOosPriceCad. */
+  var cheaperOosBelow = !!(featuredRow && p.cheaperOosRetailer &&
+    p.cheaperOosPriceCad != null &&
+    cents(p.cheaperOosPriceCad) < cents(featuredRow.current.priceCad));
   var lowestPerBall = perBallText(p, headlineFigure);
   var answer = answerSentence(p, storeRows, featuredRow, panelIsDelivered,
     featuredDeliveredCad, splitPending);
@@ -5849,12 +5870,14 @@ function productHTML(skuId){
       if(isLowest && !showVerdict && storeRows.length === 1)
         rh += '<span class="crown-note">Only store read</span>';
       else if(isLowest && !showVerdict && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
-        rh += '<span class="crown-note">Tied lowest listed</span>';
+        rh += '<span class="crown-note">Tied lowest ' +
+          (cheaperOosBelow ? 'in stock' : 'listed') + '</span>';
       else if(isLowest && !showVerdict && !p.headlineOutOfStock && storeRows.length > 1)
-        rh += '<span class="crown-note">Lowest listed' +
-          (gapInfo && gapInfo.gapCents < 500
-            ? ', ' + money(gapInfo.gapCents / 100) + ' under ' +
-              esc(gapInfo.rivals[0].retailer) : '') + '</span>';
+        rh += '<span class="crown-note">' +
+          (cheaperOosBelow ? 'Lowest in stock'
+            : 'Lowest listed' + (gapInfo && gapInfo.gapCents < 500
+              ? ', ' + money(gapInfo.gapCents / 100) + ' under ' +
+                esc(gapInfo.rivals[0].retailer) : '')) + '</span>';
       if(isLowest && !showVerdict && !p.headlineOutOfStock && headlineAgeDays > 3 &&
         hasFresherStoreRead)
         rh += '<span class="crown-note">Read ' +
@@ -6043,11 +6066,12 @@ function productHTML(skuId){
       if(isLowest && storeRows.length === 1)
         parts.unshift('Only store read');
       else if(isLowest && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
-        parts.unshift('Tied lowest listed');
+        parts.unshift(cheaperOosBelow ? 'Tied lowest in stock' : 'Tied lowest listed');
       else if(isLowest && !p.headlineOutOfStock && storeRows.length > 1)
-        parts.unshift('Lowest listed' + (gapInfo && gapInfo.gapCents < 500
-          ? ', ' + money(gapInfo.gapCents / 100) + ' under ' +
-            gapInfo.rivals[0].retailer : ''));
+        parts.unshift(cheaperOosBelow ? 'Lowest in stock'
+          : 'Lowest listed' + (gapInfo && gapInfo.gapCents < 500
+            ? ', ' + money(gapInfo.gapCents / 100) + ' under ' +
+              gapInfo.rivals[0].retailer : ''));
       if(isLowest && headlineAgeDays > 3 && hasFresherStoreRead)
         parts.push('Read ' + fmtDate(headlineReadDate) +
           '. Fresher reads below');

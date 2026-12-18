@@ -521,6 +521,8 @@
   .ph-spark-ends span:last-child{text-align:right}
   .ph-spark-low{position:absolute;transform:translateX(-50%);color:#C8102E;font-weight:700;white-space:nowrap}
   .ph-spark-now{color:var(--green);font-weight:700;white-space:nowrap}
+  .ph-spark-stacked .ph-spark-ends{flex-wrap:wrap}
+  .ph-spark-stacked .ph-spark-low{position:static;transform:none;width:100%;flex:0 0 100%;order:3}
   .ph-toggle{
     margin-top:20px;display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;
     border:1px solid var(--green);color:var(--green);
