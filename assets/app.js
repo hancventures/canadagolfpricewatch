@@ -5864,9 +5864,21 @@ function productHTML(skuId){
          delivered price, or the lowest listed price where no
          delivered price is proven. */
       var isLowest = featuredRow != null && row.retailer === featuredRow.retailer;
+      /* Sold out rows keep a link (Dec 18, 2026): an out of stock
+         row has no Buy pill, so where its read carries a product
+         address the store name itself links to that page, as a
+         plain text link in the name's own type, never a button.
+         In stock rows and addressless rows keep the plain name. */
+      var rowOos = readIsOutOfStock(p.details, row.retailer,
+        row.current.readDate, row.current);
+      var snameHTML = (rowOos && row.productUrl)
+        ? '<a href="' + esc(row.productUrl) +
+          '" target="_blank" rel="noreferrer">' +
+          esc(row.retailer.toUpperCase()) + '</a>'
+        : esc(row.retailer.toUpperCase());
       var rh = '<div class="r-row' + (idx > 0 ? ' bt' : '') +
         (isLowest ? ' featured-row' : '') + '" ' + grid + '>' +
-        '<div class="r-first"><span class="sname">' + esc(row.retailer.toUpperCase()) + '</span>';
+        '<div class="r-first"><span class="sname">' + snameHTML + '</span>';
       if(isLowest && !showVerdict && storeRows.length === 1)
         rh += '<span class="crown-note">Only store read</span>';
       else if(isLowest && !showVerdict && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
@@ -6075,11 +6087,18 @@ function productHTML(skuId){
       if(isLowest && headlineAgeDays > 3 && hasFresherStoreRead)
         parts.push('Read ' + fmtDate(headlineReadDate) +
           '. Fresher reads below');
+      var rowOos = readIsOutOfStock(p.details, row.retailer,
+        row.current.readDate, row.current);
+      var snameHTML = (rowOos && row.productUrl)
+        ? '<a href="' + esc(row.productUrl) +
+          '" target="_blank" rel="noreferrer">' +
+          esc(row.retailer) + '</a>'
+        : esc(row.retailer);
       var rh = '<div class="r-row dt-row' + (idx > 0 ? ' bt' : '') +
         (isLowest ? ' dt-featured featured-row' : '') +
         (!delivered ? ' dt-online-unproven' : '') + '">' +
         '<div class="dt-main"><span class="sname dt-store">' +
-        esc(row.retailer) + '</span>' +
+        snameHTML + '</span>' +
         '<span class="dt-sub">' + esc(parts.join(' \u00b7 ')) + '</span>';
       if(isRealDate(row.current.readDate) &&
         dayNum(TODAY_TORONTO) - dayNum(row.current.readDate) > 7){

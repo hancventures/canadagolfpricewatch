@@ -87,6 +87,11 @@ const CHECKED_CLASSES = [
      graph Low label must not sit unstacked in the edge zones where
      it glues into the Start or Now label. */
   "crown lowest claim false","graph low label overlap",
+  /* Sold out row link pass (Dec 18, 2026): a sold out store row
+     keeps a way through: where the record holds a product
+     address for that row, the store name links to it, plain,
+     never a Buy pill. */
+  "sold out store link missing",
   "related tile store unnamed","thumbnail alt missing",
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
@@ -2180,6 +2185,25 @@ function graphLabelFindings(ctx) {
         "% unstacked, in the Start/Now collision zone" });
   return out;
 }
+/* Sold out store link (Dec 18, 2026): pure so synthetic cases
+   prove it. A store row recorded sold out carries no Buy pill
+   (the "sold out buy rendered" class), and where the record
+   holds a product address for that row's read, the store name
+   on the row must link to that exact address, so a sold out
+   listing still leaves the shopper a way through. ctx carries
+   oos (the record state for the row), productUrl (the recorded
+   address, or null) and nameHref (the href of the anchor inside
+   the row's store name, or null). */
+function soldOutStoreLinkFindings(ctx) {
+  ctx = ctx || {};
+  const out = [];
+  if (!ctx.oos || !ctx.productUrl) return out;
+  if (ctx.nameHref !== ctx.productUrl)
+    out.push({ cls:"sold out store link missing",
+      example:"sold out row store name href " +
+        (ctx.nameHref || "none") + ", record " + ctx.productUrl });
+  return out;
+}
 function soldOutFindings(p, ctx) {
   ctx = ctx || {};
   const out = [];
@@ -3365,7 +3389,23 @@ function selfTest() {
     ["graph low label stacked passes",
       graphLabelFindings({ lowPct:84, stacked:true }).length === 0 &&
       graphLabelFindings({ lowPct:50, stacked:false }).length === 0 &&
-      graphLabelFindings({ lowPct:null, stacked:false }).length === 0]
+      graphLabelFindings({ lowPct:null, stacked:false }).length === 0],
+    ["sold out store link missing faults",
+      soldOutStoreLinkFindings({ oos:true,
+        productUrl:"https://parteegolf.ca/products/callaway-2024-apex-mb-irons",
+        nameHref:null }).length === 1 &&
+      soldOutStoreLinkFindings({ oos:true,
+        productUrl:"https://parteegolf.ca/products/callaway-2024-apex-mb-irons",
+        nameHref:"https://example.ca/other" }).length === 1],
+    ["sold out store link present passes",
+      soldOutStoreLinkFindings({ oos:true,
+        productUrl:"https://parteegolf.ca/products/callaway-2024-apex-mb-irons",
+        nameHref:"https://parteegolf.ca/products/callaway-2024-apex-mb-irons" })
+        .length === 0 &&
+      soldOutStoreLinkFindings({ oos:true, productUrl:null,
+        nameHref:null }).length === 0 &&
+      soldOutStoreLinkFindings({ oos:false,
+        productUrl:"https://example.ca/p", nameHref:null }).length === 0]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -5111,6 +5151,13 @@ async function main() {
       if (buy && !(buy.getAttribute("aria-label") || "").includes(rec) &&
           !buy.textContent.includes(rec))
         fault("buy link retailer mismatch", sku, norm(buy.textContent));
+      /* sold out row link: the store name links to the recorded
+         product page where the record holds one (Dec 18, 2026) */
+      const nameLink = r.row.querySelector(".sname a");
+      soldOutStoreLinkFindings({ oos: recOos,
+        productUrl: cur.productUrl || null,
+        nameHref: nameLink ? nameLink.getAttribute("href") : null })
+        .forEach(f => fault(f.cls, sku, rec + " " + f.example));
     });
 
     /* box lines */

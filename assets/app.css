@@ -127,6 +127,10 @@
   .r-first .pname{font-size:17px}
   .r-first .psub{display:block;font-family:var(--sans);font-size:12px;color:var(--dim)}
   .r-first .sname{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.08em}
+  /* Sold out store name link (Dec 18, 2026): the plain text link
+     inside a sold out row's store name, in the name's own type,
+     underlined like the site's other plain text links. */
+  .r-first .sname a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   .r-first .snote{display:block;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
   .buy-btn{
     display:flex;width:100%;align-items:center;justify-content:center;background:var(--red);color:#fff;
