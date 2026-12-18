@@ -262,13 +262,14 @@
 "verdict": "alive"
 },
 "adidas-codechaos-27-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40163450_0/Mens-Codechaos-27-Spikeless-Golf-Shoe---Black?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/adidas/mens-codechaos-27-spikeless-golf-shoe---black-40163450.html",
 "photo_date": "2026-12-14",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -317,13 +318,14 @@
 "verdict": "alive"
 },
 "adidas-gazelle-lux-spikeless-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40163210_0/Mens-Gazelle-LUX-Spikeless-Golf-Shoe---Brown/Red?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/adidas/mens-gazelle-lux-spikeless-golf-shoe---brownorred-40163210.html",
 "photo_date": "2026-12-02",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -658,13 +660,14 @@
 "verdict": "alive"
 },
 "adidas-s2g-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158768_0/Mens-S2G-26-Spikeless-Golf-Shoe---White/Black?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/adidas/mens-s2g-26-spikeless-golf-shoe---whiteorblack-40158768.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -823,13 +826,14 @@
 "verdict": "alive"
 },
 "adidas-tour360-25-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40163127_0/Mens-Tour360-25-Spikeless-Golf-Shoe---Black?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/adidas/mens-tour360-25-spikeless-golf-shoe---black-40163127.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -845,13 +849,14 @@
 "verdict": "alive"
 },
 "adidas-tour360-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158673_0/Mens-Tour360-Spiked-Golf-Shoe---White/Blue/Red?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/adidas/mens-tour360-spiked-golf-shoe---whiteorblueorred-40158673.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1285,35 +1290,38 @@
 "verdict": "alive"
 },
 "bettinardi-antidote-sb1-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40152046_0/Antidote-SB1-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/bettinardi/antidote-sb1-putter-40152046.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bettinardi-bb8w-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160844_0/BB-Series-BB-8W-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/bettinardi/bb-series-bb-8w-putter-40160844.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bettinardi-queen-b6-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40152041_0/2025-Queen-B6-Slotblack-Slant-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/bettinardi/2025-queen-b6-slotblack-slant-putter-40152041.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1362,13 +1370,14 @@
 "verdict": "alive"
 },
 "bluetees-player-pro": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40161150_0/Player-Pro-GPS-Speaker?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/speakers/blue-tees-golf/player-pro-gps-speaker-40161150.html?dwvar_40161150_color=BLACK",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1395,46 +1404,50 @@
 "verdict": "alive"
 },
 "bluetees-ringer": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40156288_BLACK_0/Ringer-GPS-Handheld-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/handheld-gps/blue-tees-golf/ringer-gps-handheld-40156288.html?dwvar_40156288_color=BLACK",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bluetees-series-3-max-plus": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143219_BLACK_0/Series-3-MAX-Rangefinder-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/blue-tees-golf/series-3-maxplus-rangefinder-40143219.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bluetees-series-4-ultra": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149219_0/Series-4-Ultra-Rangefinder?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/blue-tees-golf/series-4-ultra-rangefinder-40149219.html?dwvar_40149219_color=BLACK",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bridgestone-e12-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148588_0/e12-Speed-Golf-Balls?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/bridgestone/e12-speed-golf-balls-40148588.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1494,13 +1507,14 @@
 "verdict": "alive"
 },
 "bridgestone-e6-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148590_WHITE_0/e6-Soft-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/bridgestone/e6-soft-golf-balls-40148590.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1593,13 +1607,14 @@
 "verdict": "alive"
 },
 "bridgestone-tour-b-rxs-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159911_WHITE_0/Tour-B-RXS-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/bridgestone/tour-b-rxs-golf-balls-40159911.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1615,13 +1630,14 @@
 "verdict": "alive"
 },
 "bridgestone-tour-b-x-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159912_WHITE_0/Tour-B-X-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/bridgestone/tour-b-x-golf-balls-40159912.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1659,13 +1675,14 @@
 "verdict": "alive"
 },
 "bridgestone-tour-b-xs-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159914_WHITE_0/Tour-B-XS-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/bridgestone/tour-b-xs-golf-balls-40159914.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1714,13 +1731,14 @@
 "verdict": "alive"
 },
 "bushnell-launch-pro": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160599_0/Launch-Pro-Launch-Monitor?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/launch-monitors/bushnell/launch-pro-launch-monitor-40160599.html?dwvar_40160599_color=BLACKORANGE",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1736,57 +1754,62 @@
 "verdict": "alive"
 },
 "bushnell-phantom-3-slope": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40143176_BLACK_0/Phantom-3-Slope-GPS-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/handheld-gps/bushnell/phantom-3-slope-gps-40143176.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bushnell-pro-x3-plus": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40144263_0/Pro-X3-Rangefinder?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/bushnell/pro-x3plus-rangefinder-40144263.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bushnell-tour-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149822_GREYBLUE_0/Tour-Hybrid-Rangefinder-GREYBLUE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/bushnell/tour-hybrid-rangefinder-40149822.html?dwvar_40149822_color=GREYBLUE",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bushnell-tour-v6-shift": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151558_BLACK_0/Tour-V6-Shift-Rangefinder-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/bushnell/tour-v6-shift-rangefinder-4015155801.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "bushnell-tour-v7-shift": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40161175_BLACK_0/Tour-V7-Shift-Rangefinder-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/bushnell/tour-v7-shift-rangefinder-4016117501.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -1802,13 +1825,14 @@
 "verdict": "alive"
 },
 "bushnell-wingman-hd": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40157024_0/WingMan-HD-GPS-Speaker-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/speakers/bushnell/wingman-hd-gps-speaker-4015702401.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2066,13 +2090,14 @@
 "verdict": "alive"
 },
 "cal-cb12-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40155631_0/CB12-Wedge-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/callaway/cb12-wedge-with-steel-shafts-40155631.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2132,13 +2157,14 @@
 "verdict": "alive"
 },
 "cal-chrome-soft-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158468_WHITE_0/Chrome-Soft-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/callaway/chrome-soft-golf-balls-40158468.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2187,13 +2213,14 @@
 "verdict": "alive"
 },
 "cal-chrome-tour-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158470_WHITE_0/Chrome-Tour-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/callaway/chrome-tour-golf-balls-40158470.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2242,13 +2269,14 @@
 "verdict": "alive"
 },
 "cal-chrome-tour-td-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40162013_WHITE_0/Chrome-Tour-Triple-Diamond-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/callaway/chrome-tour-triple-diamond-golf-balls-40162013.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2363,24 +2391,26 @@
 "verdict": "alive"
 },
 "cal-elyte-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151124_0/Elyte-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/callaway/elyte-driver-40151124.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cal-elyte-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151136_0/Elyte-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/callaway/elyte-fairway-wood-40151136.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2396,13 +2426,14 @@
 "verdict": "alive"
 },
 "cal-elyte-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151154_0/Elyte-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/hybrids/callaway/elyte-hybrid-40151154.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2553,24 +2584,26 @@
 "verdict": "alive"
 },
 "cal-elyte-x-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151191_0/Elyte-X-5-PW-AW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/callaway/elyte-x-5-pw-aw-iron-set-with-steel-shafts-40151191.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cal-erc-soft-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151182_WHITE_0/ERC-Soft-Golf-Balls---Truvis-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/callaway/erc-soft-golf-balls---truvis-40151182.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2630,13 +2663,14 @@
 "verdict": "alive"
 },
 "cal-fairway-14-stand-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158484_BLACK_0/Fairway-14-Stand-Bag-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/callaway/fairway-14-stand-bag-40158484.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2663,13 +2697,14 @@
 "verdict": "alive"
 },
 "cal-fairway-c-hd-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158485_BLACKCAMO_0/Fairway-C-Stand-Bag-BLACKCAMO?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/callaway/fairway-c-stand-bag-40158485.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2861,24 +2896,26 @@
 "verdict": "alive"
 },
 "cal-opus-sp-plus-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40161848_0/OPUS-SP-Plus-Chrome-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/callaway/opus-sp-plus-chrome-wedge-with-steel-shaft-40161848.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cal-opus-sp-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40156658_0/Opus-SP-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/callaway/opus-sp-wedge-with-steel-shaft-40156658.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -2960,13 +2997,14 @@
 "verdict": "alive"
 },
 "cal-paradym-ai-smoke-max-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40161445_0/Paradym-Ai-Smoke-Max-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/callaway/paradym-ai-smoke-max-driver-40161445.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3059,13 +3097,14 @@
 "verdict": "alive"
 },
 "cal-quantum-max-d-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159712_0/Quantum-Max-D-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/callaway/quantum-max-d-driver-40159712.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3103,35 +3142,38 @@
 "verdict": "alive"
 },
 "cal-quantum-max-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159711_0/Quantum-Max-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/callaway/quantum-max-driver-40159711.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cal-quantum-max-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160058_0/Quantum-Max-Fairway?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/callaway/quantum-max-fairway-40160058.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cal-quantum-max-fast-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159715_0/Quantum-Max-Fast-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/callaway/quantum-max-fast-driver-40159715.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3213,24 +3255,26 @@
 "verdict": "unproven_not_image"
 },
 "cal-quantum-max-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160065_0/Quantum-Max-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/hybrids/callaway/quantum-max-hybrid-40160065.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cal-quantum-max-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160819_0/Quantum-Max-5-PW-AW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/callaway/quantum-max-5-pw-aw-iron-set-with-steel-shafts-40160819.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3246,13 +3290,14 @@
 "verdict": "alive"
 },
 "cal-quantum-max-os-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160143_0/Quantum-Max-OS-5-PW-AW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/callaway/quantum-max-os-5-pw-aw-iron-set-with-steel-shafts-40160143.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3335,13 +3380,14 @@
 "verdict": "alive"
 },
 "cal-quantum-td-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159713_0/Quantum-Triple-Diamond-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/callaway/quantum-triple-diamond-driver-40159713.html",
 "photo_date": "2026-12-10",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3357,13 +3403,14 @@
 "verdict": "alive"
 },
 "cal-quantum-td-max-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40159714_0/Quantum-Triple-Diamond-Max-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/callaway/quantum-triple-diamond-max-driver-40159714.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3379,13 +3426,14 @@
 "verdict": "alive"
 },
 "cal-reva-11-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40161853_0/Womens-Reva-26-11-Piece-Black-Cart-Bag-Package-Set-with-Graphite-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/callaway/womens-reva-26-11-piece-black-cart-bag-package-set-with-graphite-shafts-40161853.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3676,13 +3724,14 @@
 "verdict": "alive"
 },
 "cal-tour-authentic-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148667_WHITE_0/Mens-Tour-Authentic-Golf-Glove-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/callaway/mens-tour-authentic-golf-glove-40148667.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3797,13 +3846,14 @@
 "verdict": "alive"
 },
 "cal-weather-spann-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40138888_0/Mens-Weather-Spann-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/callaway/mens-weather-spann-golf-glove-40138888.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3819,13 +3869,14 @@
 "verdict": "alive"
 },
 "cal-weather-spann-womens-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40138309_0/Womens-Weather-Spann-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/callaway/womens-weather-spann-golf-glove-40138309.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -3896,13 +3947,14 @@
 "verdict": "alive"
 },
 "cal-x-tech-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40139195_0/Mens-X-Tech-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/callaway/mens-x-tech-golf-glove-40139195.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -4095,13 +4147,14 @@
 "verdict": "alive"
 },
 "clev-bloom-10-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40140246_0/Womens-Bloom-10-Piece-Package-Set-with-Graphite-Shafts---Grey/Blue?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/cleveland/womens-bloom-10-piece-package-set-with-graphite-shafts---greyorblue-40140246.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -4227,35 +4280,38 @@
 "verdict": "alive"
 },
 "clev-halo-xl-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143836_0/HALO-XL-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/cleveland/halo-xl-fairway-wood-40143836.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "clev-halo-xl-full-face-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143841_0/HALO-XL-Full-Face-5-PW-GW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/cleveland/halo-xl-full-face-5-pw-gw-iron-set-with-steel-shafts-40143841.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "clev-halo-xl-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143837_0/HALO-XL-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/hybrids/cleveland/halo-xl-hybrid-40143837.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -4887,13 +4943,14 @@
 "verdict": "alive"
 },
 "clev-launcher-xl-11-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40131370_0/Launcher-XL-11-Piece-Package-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/cleveland/launcher-xl-11-piece-package-set-with-steel-shafts-40131370.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -5075,13 +5132,14 @@
 "verdict": "alive"
 },
 "clev-rtz2-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40165538_0/RTZ-2-Tour-Stain-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/cleveland/rtz-2-tour-stain-wedge-with-steel-shaft-40165538.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -5130,13 +5188,14 @@
 "verdict": "alive"
 },
 "clev-zipcore-xl-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143839_0/Zipcore-XL-5-PW-GW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/cleveland/zipcore-xl-5-pw-gw-iron-set-with-steel-shafts-40143839.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -5460,13 +5519,14 @@
 "verdict": "alive"
 },
 "cobra-air-x-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40141239_0/AIR-X-Package-Set-with-Graphite-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/cobra/air-x-package-set-with-graphite-shafts-40141239.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -5614,13 +5674,14 @@
 "verdict": "unproven_not_image"
 },
 "cobra-darkspeed-x-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40142839_0/Darkspeed-X-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/cobra/darkspeed-x-driver-40142839.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -5647,24 +5708,26 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151310_0/DS-ADAPT-X-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/cobra-ds-adapt/cobra/ds-adapt-x-fairway-wood-40151310.html?cgid=2025-cobra-adpt-1",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cobra-ds-adapt-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151326_0/Womens-DS-ADAPT-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/cobra-ds-adapt/cobra/womens-ds-adapt-hybrid-40151326.html?cgid=2025-cobra-adpt-1",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -5757,13 +5820,14 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-max-k-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151305_0/DS-ADAPT-Max-K-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/cobra/ds-adapt-max-k-driver-40151305.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -5834,13 +5898,14 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-x-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151304_0/DS-ADAPT-X-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/cobra/ds-adapt-x-driver-40151304.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6010,13 +6075,14 @@
 "verdict": "unproven_not_image"
 },
 "cobra-junior-7-9-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160020_0/Cobra-Junior-Package-Set-Ages-7-9?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/junior-golf-clubs/cobra/cobra-junior-package-set-ages-7-9-40160020.html",
 "photo_date": "2026-11-23",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6032,13 +6098,14 @@
 "verdict": "alive"
 },
 "cobra-king-cb-mb-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40137490_0/KING-CBMB-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/cobra/king-cbmb-4-pw-iron-set-with-steel-shafts-40137490.html",
 "photo_date": "2026-11-26",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6186,24 +6253,26 @@
 "verdict": "alive"
 },
 "cobra-king-tec-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149665_0/KING-Tec-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/cobra/king-tec-4-pw-iron-set-with-steel-shafts-40149665.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cobra-king-tec-mini-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160853_0/KING-TEC-Mini-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/cobra/king-tec-mini-driver-40160853.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6230,13 +6299,14 @@
 "verdict": "alive"
 },
 "cobra-king-tour-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40137491_0/KING-Tour-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/cobra/king-tour-4-pw-iron-set-with-steel-shafts-40137491.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6417,24 +6487,26 @@
 "verdict": "alive"
 },
 "cobra-optm-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159939_0/OPTM-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2026-launches/clubs/new-cobra-clubs/cobra-optm/cobra/optm-hybrid-40159939.html?cgid=optm",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "cobra-optm-ls-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159929_0/OPTM-LS-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2026-launches/clubs/new-cobra-clubs/cobra-optm/cobra/optm-ls-driver-40159929.html?cgid=optm",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6450,13 +6522,14 @@
 "verdict": "alive"
 },
 "cobra-optm-max-d-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159930_0/OPTM-Max-D-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/cobra/optm-max-d-driver-40159930.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6604,13 +6677,14 @@
 "verdict": "alive"
 },
 "cobra-radspeed-s-12-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40142006_0/RADSPEED-S-12-Piece-Package-Set-with-Graphite-Shafts?$default$&w=637&h=1062",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/cobra/radspeed-s-12-piece-package-set-with-graphite-shafts-40142006.html",
 "photo_date": "2026-12-11",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6659,13 +6733,14 @@
 "verdict": "alive"
 },
 "cobra-radspeed-s-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40145952_0/Radspeed-S-2024-5-GW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/cobra/radspeed-s-2024-5-gw-iron-set-with-steel-shafts-40145952.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -6681,13 +6756,14 @@
 "verdict": "alive"
 },
 "cobra-snakebite-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40147148_0/SNAKEBITE-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/cobra/snakebite-wedge-with-steel-shaft-40147148.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7088,13 +7164,14 @@
 "verdict": "alive"
 },
 "ecco-biom-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151582_0/Mens-BIOM-C4-Spikeless-Golf-Shoe---Grey/Orange?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/ecco/mens-biom-c4-spikeless-golf-shoe---greyororange-40151582.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7187,13 +7264,14 @@
 "verdict": "alive"
 },
 "ecco-s-three-boa-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40154897_0/Prior-Generation---Womens-S-Three-BOA-Spikeless-Golf-Shoe---White/Pink?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/womens-golf-shoes/ecco/prior-generation---womens-s-three-boa-spikeless-golf-shoe---whiteorpink-40154897.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7242,13 +7320,14 @@
 "verdict": "alive"
 },
 "evnroll-neo-classic-er5-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40145902_0/Neo-Classic-5-Hatchback-Mallet-Putter-with-TourTac-Grip?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/evnroll/neo-classic-5-hatchback-mallet-putter-with-tourtac-grip-40145902.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7319,13 +7398,14 @@
 "verdict": "alive"
 },
 "fj-f3-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40005646_0/Mens-F3-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/footjoy/mens-f3-golf-glove-40005646.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7396,13 +7476,14 @@
 "verdict": "dead_404_410"
 },
 "fj-fuel-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40156195_0/Mens-Fuel-Spikeless-Golf-Shoe---White?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/footjoy/mens-fuel-spikeless-golf-shoe---white-40156195.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7418,13 +7499,14 @@
 "verdict": "alive"
 },
 "fj-fuel-womens-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149824_0/Womens-Fuel-Spikeless-Golf-Shoe---White/Grey/Mint?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/womens-golf-shoes/footjoy/womens-fuel-spikeless-golf-shoe---whiteorgreyormint-40149824.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7462,13 +7544,14 @@
 "verdict": "unproven_refused"
 },
 "fj-hyperflex-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160031_0/Prior-Generation---Mens-Hyperflex-Spiked-Golf-Shoe---White/Black/Light-Blue?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/footjoy/prior-generation---mens-hyperflex-spiked-golf-shoe---whiteorblackorlight-blue-40160031.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7495,13 +7578,14 @@
 "verdict": "alive"
 },
 "fj-junior-fit-colour-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/30149004_0/Prior-Generation---Junior-Fit-Colour-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/footjoy/prior-generation---junior-fit-colour-golf-glove-30149004.html",
 "photo_date": "2026-11-23",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7517,13 +7601,14 @@
 "verdict": "unproven_refused"
 },
 "fj-junior-fuel-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149828_0/Junior-Fuel-Spikeless-Golf-Shoe---WhiteorBlackorBlue?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/kids-golf-shoes/footjoy/junior-fuel-spikeless-golf-shoe---whiteorblackorblue-40149828.html",
 "photo_date": "2026-12-14",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7550,24 +7635,26 @@
 "verdict": "alive"
 },
 "fj-junior-traditions-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151003_0/Junior-Traditions-Spiked-Golf-Shoe---White?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/kids-golf-shoes/footjoy/junior-traditions-spiked-golf-shoe---white-40151003.html",
 "photo_date": "2026-11-23",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "fj-originals-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160030_0/Mens-FJ-Originals-Spiked-Golf-Shoe---White/Navy?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/footjoy/mens-fj-originals-spiked-golf-shoe---whiteornavy-40160030.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7737,13 +7824,14 @@
 "verdict": "dead_404_410"
 },
 "fj-pro-sl-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160047_0/Mens-Pro/SL-Spikeless-Golf-Shoe---White/Blue?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/footjoy/mens-proorsl-spikeless-golf-shoe---whiteorblue-40160047.html",
 "photo_date": "2026-12-14",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7781,13 +7869,14 @@
 "verdict": "alive"
 },
 "fj-pro-slx-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143294_0/Prior-Generation---Mens-Pro-SLX-Carbon-Spikeless-Golf-Shoe---White/Black?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/footjoy/prior-generation---mens-pro-slx-carbon-spikeless-golf-shoe---whiteorblack-40143294.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7869,13 +7958,14 @@
 "verdict": "alive"
 },
 "fj-quantum-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160052_0/Prior-Generation---Mens-FJ-Quantum-Spikeless-Golf-Shoe---White/Blue?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/footjoy/prior-generation---mens-fj-quantum-spikeless-golf-shoe---whiteorblue-40160052.html",
 "photo_date": "2026-12-14",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7924,13 +8014,14 @@
 "verdict": "unproven_refused"
 },
 "fj-sofjoy-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40150227_WHITE_0/Mens-SofJoy-Golf-Glove-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/footjoy/mens-sofjoy-golf-glove-40150227.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -7968,13 +8059,14 @@
 "verdict": "unproven_refused"
 },
 "fj-stasof-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40137864_0/Mens-StaSof-Golf-Glove---Left-Hand?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/footjoy/mens-stasof-golf-glove---left-hand-40137864.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -8089,13 +8181,14 @@
 "verdict": "unproven_refused"
 },
 "fj-traditions-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40163932_0/Mens-Traditions-Spiked-Golf-Shoe---White/Navy?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/footjoy/mens-traditions-spiked-golf-shoe---whiteornavy-40163932.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -8133,35 +8226,38 @@
 "verdict": "alive"
 },
 "fj-weathersof-2pack-gloves": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143823_WHITE_0/Mens-WeatherSof-Golf-Gloves---2-Pack-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/footjoy/mens-weathersof-golf-gloves---2-pack-40143823.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "fj-weathersof-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143824_WHITE_0/Mens-WeatherSof-Golf-Glove-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/footjoy/mens-weathersof-golf-glove-40143824.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "fj-weathersof-womens-2pack-gloves": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143601_WHITE_0/Womens-WeatherSof-Golf-Gloves---2-Pack-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/footjoy/womens-weathersof-golf-gloves---2-pack-40143601.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -8243,24 +8339,26 @@
 "verdict": "alive"
 },
 "garmin-approach-g80": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40011296_0/Approach-G80-GPS?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/handheld-gps/garmin/approach-g80-gps-40011296.html?dwvar_40011296_color=BLACK",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "garmin-approach-g82": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40161288_0/Approach-G82-GPS-&-Launch-Monitor?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/handheld-gps/garmin/approach-g82-gps-and-launch-monitor-40161288.html?dwvar_40161288_color=BLACK",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -8364,13 +8462,14 @@
 "verdict": "alive"
 },
 "garmin-approach-z10": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40165205_0/?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/garmin/approach-z10-rangefinder-40165205.html?dwvar_40165205_color=BLACK%2FWHITE",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -13633,13 +13732,14 @@
 "verdict": "alive"
 },
 "golfbuddy-laser-2s-pro": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151012_BLACK_0/Laser-2S-Pro-Rangefinder-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/golf-buddy/laser-2s-pro-rangefinder-40151012.html?dwvar_40151012_color=BLACK",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -14348,13 +14448,14 @@
 "verdict": "alive"
 },
 "jones-original-carry-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40004201_BLACK_1/Orginal-Carry-Bag-BLK?$default$&w=1274&h=1274",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/sunday-bags/jones/orginal-carry-bag-4000420101.html",
 "photo_date": "2026-12-08",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -14381,24 +14482,26 @@
 "verdict": "alive"
 },
 "jones-raptors-champ-original-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40111674_0/Raptors-Champ-Original-Bag?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/sunday-bags/jones/raptors-champ-original-bag-4011167401.html",
 "photo_date": "2026-12-08",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "jones-raptors-stand-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40111492_BLACK_0/Limited-Edition-Raptors-Stand-Bag-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/jones/limited-edition-raptors-stand-bag-4011149201.html",
 "photo_date": "2026-12-08",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -14502,13 +14605,14 @@
 "verdict": "alive"
 },
 "lab-df3-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40144868_0/DF-3-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/labgolf/df-3-putter-40144868.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -14524,24 +14628,26 @@
 "verdict": "alive"
 },
 "lab-mezz1-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40139075_0/MEZZ.1-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/labgolf/mezz.1-putter-40139075.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "lab-oz1-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40152907_0/OZ.1-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/labgolf/oz.1-putter-40152907.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -14557,13 +14663,14 @@
 "verdict": "alive"
 },
 "lab-oz1i-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40152908_0/OZ.1i-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/labgolf/oz.1i-putter-40152908.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -14865,35 +14972,38 @@
 "verdict": "alive"
 },
 "miz-jpx-one-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159629_0/JPX-ONE-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/mizuno-golf/mizuno/jpx-one-driver-40159629.html?cgid=shop-mizuno",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "miz-jpx-one-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160220_0/JPX-One-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/mizuno-golf/mizuno/jpx-one-fairway-wood-40160220.html?cgid=shop-mizuno",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "miz-jpx-one-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160224_0/JPX-ONE-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/mizuno-golf/mizuno/jpx-one-hybrid-40160224.html?cgid=shop-mizuno",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -14964,13 +15074,14 @@
 "verdict": "alive"
 },
 "miz-jpx925-forged-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40152087_0/JPX-925-Forged-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/mizuno/jpx-925-forged-4-pw-iron-set-with-steel-shafts-40152087.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -14997,24 +15108,26 @@
 "verdict": "alive"
 },
 "miz-jpx925-hm-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148522_0/JPX-925-Hot-Metal-5-PW-GW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/mizuno-golf/mizuno/jpx-925-hot-metal-5-pw-gw-iron-set-with-steel-shafts-40148522.html?cgid=shop-mizuno",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "miz-jpx925-hm-pro-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149177_0/JPX-925-Hot-Metal-Pro-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/mizuno/jpx-925-hot-metal-pro-4-pw-iron-set-with-steel-shafts-40149177.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -15195,13 +15308,14 @@
 "verdict": "alive"
 },
 "miz-pro-241-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40142989_0/PRO-241-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/mizuno/pro-241-4-pw-iron-set-with-steel-shafts-40142989.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -15305,24 +15419,26 @@
 "verdict": "alive"
 },
 "miz-pro-t1-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40152093_0/Pro-T1-White-Satin-Wedge-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/mizuno/pro-t1-white-satin-wedge-with-steel-shafts-40152093.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "miz-pro-t3-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40152096_0/Pro-T3-White-Satin-Wedge-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/mizuno/pro-t3-white-satin-wedge-with-steel-shafts-40152096.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -15635,13 +15751,14 @@
 "verdict": "alive"
 },
 "nb-480-golf-sl-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158915_0/Mens-480-Golf-SL-Spikeless-Golf-Shoe---Black/Grey?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/new-balance/mens-480-golf-sl-spikeless-golf-shoe---blackorgrey-40158915.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -15921,13 +16038,14 @@
 "verdict": "alive"
 },
 "nike-infinity-g-2-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143243_0/Infinity-G-2-Spikeless-Golf-Shoe---White?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/nike/infinity-g-2-spikeless-golf-shoe---white-40143243.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16075,13 +16193,14 @@
 "verdict": "alive"
 },
 "nike-roshe-g-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159571_0/Roshe-G-PRM-Spikeless-Golf-Shoe---Black?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/nike/roshe-g-prm-spikeless-golf-shoe---black-40159571.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16097,13 +16216,14 @@
 "verdict": "alive"
 },
 "nike-tour-classic-iv-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40138556_0/Mens-Tour-Classic-IV-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/nike/mens-tour-classic-iv-golf-glove-40138556.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16141,24 +16261,26 @@
 "verdict": "alive"
 },
 "nikon-coolshot-20i-g2": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40011579_0/Coolshot-20i-G2-Rangefinder?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/nikon/coolshot-20i-g2-rangefinder-40011579.html?dwvar_40011579_color=WHITE",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "nikon-coolshot-lite-stabilized": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40129343_0/Coolshot-Lite-Stabilized-Rangefinder?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/nikon/coolshot-lite-stabilized-rangefinder-4012934301.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16383,13 +16505,14 @@
 "verdict": "unproven_network"
 },
 "ody-ai-dual-s2s-7-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40157163_0/Ai-DUAL-Square-2-Square-7-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/ai-dual-square-2-square-7-putter-40157163.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16427,57 +16550,62 @@
 "verdict": "alive"
 },
 "ody-ai-one-7-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40141193_0/Ai-ONE-Seven-S-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/ai-one-seven-s-putter-40141193.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ody-ai-one-ch-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40141185_0/Ai-ONE-One-CH-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/ai-one-one-ch-putter-40141185.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ody-ai-one-double-wide-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40141187_0/Ai-ONE-Double-Wide-CH-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/ai-one-double-wide-ch-putter-40141187.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ody-ai-one-milled-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40150742_0/Ai-ONE-Milled-Jailbird-Mini-T-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/ai-one-milled-jailbird-mini-t-putter-40150742.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ody-ai-one-rossie-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40141189_0/Ai-ONE-Rossie-DB-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/ai-one-rossie-db-putter-40141189.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16559,13 +16687,14 @@
 "verdict": "alive"
 },
 "ody-dfx-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151064_0/DFX-25-Ten-Slant-Putter-with-Pistol-Grip?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/dfx-25-ten-slant-putter-with-pistol-grip-40151064.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16636,24 +16765,26 @@
 "verdict": "alive"
 },
 "ody-s2s-jailbird-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40157165_0/Ai-DUAL-Square-2-Square-Jailbird-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/ai-dual-square-2-square-jailbird-putter-40157165.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ody-s2s-max-1-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40154054_0/Square-2-Square-Max-1-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/square-2-square-max-1-putter-40154054.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16736,35 +16867,38 @@
 "verdict": "alive"
 },
 "ody-trtl-ch-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40166023_0/TRTL-CH-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/odyssey/trtl-ch-putter-40166023.html",
 "photo_date": "2026-12-08",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ody-trtl-db-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40166024_0/TRTL-DB-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/trtl-db-putter-40166024.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ody-trtl-s-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40166025_0/TRTL-S-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/odyssey/trtl-s-putter-40166025.html",
 "photo_date": "2026-12-08",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -16978,13 +17112,14 @@
 "verdict": "alive"
 },
 "ping-bunkr-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40153713_0/BUNKR-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/ping/bunkr-wedge-with-steel-shaft-40153713.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17033,13 +17168,14 @@
 "verdict": "alive"
 },
 "ping-g-le4-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159455_0/Womens-G-Le4-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/ping/womens-g-le4-driver-40159455.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17110,79 +17246,86 @@
 "verdict": "alive"
 },
 "ping-g430-max-10k-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40142770_0/G430-MAX-10K-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/ping/g430-max-10k-driver-40142770.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-g430-max-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40134762_0/G430-MAX-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/ping/g430-max-driver-40134762.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-g440-hl-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149946_0/G440-HL-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/ping-g440-family-and-pld-putters/ping-g440/ping/g440-hl-hybrid-40149946.html?cgid=2025-ping-g440-1",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-g440-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40149945_0/G440-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/ping-g440-family-and-pld-putters/ping-g440/ping/g440-hybrid-40149945.html?cgid=2025-ping-g440-1",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-g440-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149947_0/G440-5-PW-UW-Iron-Set-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/ping-g440-family-and-pld-putters/ping-g440/ping/g440-5-pw-uw-iron-set-with-steel-shaft-40149947.html?cgid=2025-ping-g440-1",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-g440-k-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159751_0/G440-K-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/ping/g440-k-driver-40159751.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-g440-k-hl-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40159752_0/G440-K-HL-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/ping-g440-family-and-pld-putters/ping-g440/ping/g440-k-hl-driver-40159752.html?cgid=2025-ping-g440-1",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17209,24 +17352,26 @@
 "verdict": "alive"
 },
 "ping-g440-max-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149936_0/G440-MAX-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/ping-g440-family-and-pld-putters/ping-g440/ping/g440-max-driver-40149936.html?cgid=2025-ping-g440-1",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-g440-max-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149941_0/G440-Max-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/ping-g440-family-and-pld-putters/ping-g440/ping/g440-max-fairway-wood-40149941.html?cgid=2025-ping-g440-1",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17297,13 +17442,14 @@
 "verdict": "unproven_not_image"
 },
 "ping-g740-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159741_0/G740-5-PW-UW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/ping/g740-5-pw-uw-iron-set-with-steel-shafts-40159741.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17352,13 +17498,14 @@
 "verdict": "alive"
 },
 "ping-hoofer-stand-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40137679_BLACK_0/Hoofer-Stand-Bag-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/ping/hoofer-stand-bag-40137679.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17385,13 +17532,14 @@
 "verdict": "alive"
 },
 "ping-i240-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40156247_0/i240-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/ping/i240-4-pw-iron-set-with-steel-shafts-40156247.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17407,13 +17555,14 @@
 "verdict": "unproven_not_image"
 },
 "ping-i540-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159742_0/i540-5-PW-UW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/ping/i540-5-pw-uw-iron-set-with-steel-shafts-40159742.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17440,24 +17589,26 @@
 "verdict": "alive"
 },
 "ping-pld-anser-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149959_3/PLD-Milled-2025-Anser-4D-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/ping/pld-milled-2025-anser-4d-putter-40149959.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-pld-ds72-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40130853_0/PLD-Milled-DS72-Raw-Satin-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/ping/pld-milled-ds72-raw-satin-putter-40130853.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -17561,57 +17712,62 @@
 "verdict": "alive"
 },
 "ping-s259-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159335_0/s259-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/ping/s259-wedge-with-steel-shaft-40159335.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-scottsdale-ally-blue-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40164967_0/Scottsdale-Tec-Ally-Blue-H-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/ping/scottsdale-tec-ally-blue-h-putter-40164967.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-scottsdale-anser-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149949_0/Scottsdale-Anser-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/ping/scottsdale-anser-putter-40149949.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-scottsdale-hayden-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159367_0/Scottsdale-Tec-Hayden-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/ping/scottsdale-tec-hayden-putter-40159367.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "ping-scottsdale-ketsch-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40164969_0/Scottsdale-Tec-Ketsch-4-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/ping/scottsdale-tec-ketsch-4-putter-40164969.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18188,13 +18344,14 @@
 "verdict": "alive"
 },
 "puma-ignite-elevate-2-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159559_0/Mens-Ignite-Elevate-2-Spikeless-Golf-Shoe---White/Black?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/puma/mens-ignite-elevate-2-spikeless-golf-shoe---whiteorblack-40159559.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18221,13 +18378,14 @@
 "verdict": "alive"
 },
 "puma-ignite-elevate-shoes": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40146949_0/Prior-Generation---Mens-Ignite-Elevate-Spikeless-Golf-Shoe---Black?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/puma/prior-generation---mens-ignite-elevate-spikeless-golf-shoe---black-40146949.html",
 "photo_date": "2026-12-14",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18507,13 +18665,14 @@
 "verdict": "alive"
 },
 "pxg-black-ops-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40144574_0/Black-Ops-Fairway?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/pxg/black-ops-fairway-40144574.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18628,35 +18787,38 @@
 "verdict": "alive"
 },
 "pxg-lightning-max-10k-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159116_0/Lightning-MAX-10K-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/pxg/lightning-max-10k-driver-40159116.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "pxg-lightning-tour-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159118_0/Lightning-Tour-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/pxg/lightning-tour-driver-40159118.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "pxg-lightning-tour-mid-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159117_0/Lightning-Tour-MID-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/pxg/lightning-tour-mid-driver-40159117.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18683,13 +18845,14 @@
 "verdict": "alive"
 },
 "pxg-sugar-daddy-iii-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40162940_0/Sugar-Daddy-III-Chrome-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/pxg/sugar-daddy-iii-chrome-wedge-with-steel-shaft-40162940.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18749,13 +18912,14 @@
 "verdict": "alive"
 },
 "pxg-xtreme-tour-x-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148614_0/Xtreme-Tour-X-Golf-Balls?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/pxg/xtreme-tour-x-golf-balls-40148614.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18771,13 +18935,14 @@
 "verdict": "alive"
 },
 "rapsodo-mlm2pro": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151283_0/MLM2PRO-Mobile-Launch-Monitor---Titleist-Ball?$default$&w=637&h=1062",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/launch-monitors/rapsodo/mlm2pro-mobile-launch-monitor---titleist-ball-40151283.html",
 "photo_date": "2026-12-11",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18914,13 +19079,14 @@
 "verdict": "alive"
 },
 "sc-newport-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151724_0/Studio-Style-Newport-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/scotty-cameron/studio-style-newport-putter-40151724.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -18992,35 +19158,38 @@
 "verdict": "unproven_not_image"
 },
 "sc-phantom-5-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160432_0/Phantom-5-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/scotty-cameron/phantom-5-putter-40160432.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "sc-phantom-7-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160436_0/Phantom-7-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/scotty-cameron/phantom-7-putter-40160436.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "sc-phantom-9-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160440_0/Phantom-9R-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/scotty-cameron/phantom-9r-putter-40160440.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19048,24 +19217,26 @@
 "verdict": "alive"
 },
 "sc-studio-style-fastback-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151729_0/Studio-Style-Fastback-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/scotty-cameron/studio-style-fastback-putter-40151729.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "sc-studio-style-newport-2-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151725_0/Studio-Style-Newport-2-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/scotty-cameron/studio-style-newport-2-putter-40151725.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19081,24 +19252,26 @@
 "verdict": "alive"
 },
 "shotscope-l2": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40150158_BLUE_0/L2-Slope-Rangefinder-BLUE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/rangefinders/shot-scope/l2-slope-rangefinder-40150158.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "shotscope-lm1": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160338_0/LM1-Launch-Monitor?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/launch-monitors/shot-scope/lm1-launch-monitor-40160338.html?dwvar_40160338_color=BLACK",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19378,13 +19551,14 @@
 "verdict": "alive"
 },
 "skytrak-st-plus": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40139393_0/ST-Mobile-Launch-Monitor?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/launch-monitors/skytrak/stplus-mobile-launch-monitor-40139393.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19554,24 +19728,26 @@
 "verdict": "alive"
 },
 "sm-45-vlo-canada-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151223_BLACKRED_0/4.5-VLO-14-Way-Stand-Bag---Canada-Edition-BLACKRED?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/sun-mountain/4.5-vlo-14-way-stand-bag---canada-edition-40151223.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "sm-45ls-14way-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40155993_DARKBLUE_0/E-4.5-VLO-Stand-Bag---14-Way-DARKBLUE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/sun-mountain/e-4.5-vlo-stand-bag---14-way-40155993.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19587,24 +19763,26 @@
 "verdict": "alive"
 },
 "sm-c130-cart-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40155998_BLACK_0/C-130-Cart-Bag-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/sun-mountain/c-130-cart-bag-40155998.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "sm-c130-hybrid-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40155994_SNOWCAMO_0/C-130-Hybrid-Stand-Bag-SNOWCAMO?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/sun-mountain/c-130-hybrid-stand-bag-40155994.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19631,13 +19809,14 @@
 "verdict": "alive"
 },
 "sm-matchplay-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40155995_WHITE_0/Matchplay-Stand-Bag-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/sun-mountain/matchplay-stand-bag-40155995.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19807,24 +19986,26 @@
 "verdict": "alive"
 },
 "srixon-q-star-tour-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158331_WHITE_0/Q-Star-Tour-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/srixon/q-star-tour-golf-balls-40158331.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "srixon-q-star-tour-divide-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40158332_YELLOWRED_0/Q-Star-Tour-Golf-Balls---Divide-YELLOWRED?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/srixon/q-star-tour-golf-balls---divide-40158332.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19884,13 +20065,14 @@
 "verdict": "alive"
 },
 "srixon-soft-feel-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149221_WHITE_0/Soft-Feel-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/srixon/soft-feel-golf-balls-40149221.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19961,24 +20143,26 @@
 "verdict": "alive"
 },
 "srixon-z-srx-stand-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40150596_WHITE_0/SRX-Premium-Stand-Bag-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/srixon/srx-premium-stand-bag-40150596.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "srixon-z-star-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149224_WHITE_0/Z-Star-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/srixon/z-star-golf-balls-40149224.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -19994,13 +20178,14 @@
 "verdict": "alive"
 },
 "srixon-z-star-diamond-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40149225_0/Z-Star-Diamond-Golf-Balls?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/srixon/z-star-diamond-golf-balls-40149225.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20049,13 +20234,14 @@
 "verdict": "alive"
 },
 "srixon-z-star-xv-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149228_WHITE_0/Z-Star-XV-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/srixon/z-star-xv-golf-balls-40149228.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20192,24 +20378,26 @@
 "verdict": "alive"
 },
 "srixon-zxi-rkt-ls-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40166085_0/ZXi-RKT-LS-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/srixon/zxi-rkt-ls-driver-40166085.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "srixon-zxi-rkt-max-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40166086_0/ZXi-RKT-Max-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/srixon/zxi-rkt-max-driver-40166086.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20390,13 +20578,14 @@
 "verdict": "alive"
 },
 "srixon-zxir-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160332_0/ZXiR-5-PW-AW-Iron-Set-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/srixon/zxir-5-pw-aw-iron-set-with-steel-shaft-40160332.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20522,13 +20711,14 @@
 "verdict": "alive"
 },
 "tit-cart-14-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40129391_BLACKRED_0/Cart-14-Bag-BLACK/RED?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/cart-bags/titleist/cart-14-bag-40129391.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20544,13 +20734,14 @@
 "verdict": "alive"
 },
 "tit-cart-15-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40137267_0/Cart-15-Bag-NAVY?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/cart-bags/titleist/cart-15-bag-40137267.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20588,13 +20779,14 @@
 "verdict": "alive"
 },
 "tit-gt1-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151700_0/GT1-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/titleist/gt1-fairway-wood-40151700.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20621,35 +20813,38 @@
 "verdict": "alive"
 },
 "tit-gt2-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148271_0/GT2-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/titleist/gt2-driver-40148271.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-gt2-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148277_0/GT2-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/titleist/gt2-fairway-wood-40148277.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-gt2-hybrid": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40151702_0/GT2-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/hybrids/titleist/gt2-hybrid-40151702.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20698,79 +20893,86 @@
 "verdict": "alive"
 },
 "tit-gts2-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40162891_0/GTS2-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/titleist/gts2-driver-40162891.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-gts2-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40162882_0/GTS2-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/titleist/gts2-fairway-wood-40162882.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-gts3-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40162892_0/GTS3-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/titleist/gts3-driver-40162892.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-gts3-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40162883_0/GTS3-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/titleist/gts3-fairway-wood-40162883.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-gts300-mini-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40164189_0/GTS300-Mini-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/titleist/gts300-mini-driver-40164189.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-gts4-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40162893_0/GTS4-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/titleist/gts4-driver-40162893.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-hybrid-14-stand-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40157268_BLACKRED_0/Hybrid-14-Stand-Bag-BLACKRED?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/titleist/hybrid-14-stand-bag-40157268.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20863,24 +21065,26 @@
 "verdict": "alive"
 },
 "tit-players-4-stadry-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40137261_BLACK_0/Players-4-StaDry-Stand-Bag-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/titleist/players-4-stadry-stand-bag-40137261.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tit-players-4-stand-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160290_BLACKRED_0/Player-4-Stand-Bag-BLACKRED?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/titleist/player-4-stand-bag-40160290.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20918,13 +21122,14 @@
 "verdict": "alive"
 },
 "tit-premium-carry-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40137269_0/Premium-Carry-Bag?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/sunday-bags/titleist/premium-carry-bag-40137269.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -20962,13 +21167,14 @@
 "verdict": "alive"
 },
 "tit-pro-v1-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148809_WHITE_0/Pro-V1-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/titleist/pro-v1-golf-balls-40148809.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21226,13 +21432,14 @@
 "verdict": "alive"
 },
 "tit-t150-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40155617_0/T150-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/titleist/t150-4-pw-iron-set-with-steel-shafts-40155617.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21270,13 +21477,14 @@
 "verdict": "alive"
 },
 "tit-t250-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40155618_0/T250-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/titleist/t250-4-pw-iron-set-with-steel-shafts-40155618.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21303,13 +21511,14 @@
 "verdict": "alive"
 },
 "tit-t350-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40155620_0/T350-5-PW-GW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/titleist/t350-5-pw-gw-iron-set-with-steel-shafts-40155620.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21534,13 +21743,14 @@
 "verdict": "alive"
 },
 "tit-vokey-sm10-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40144017_0/SM10-Tour-Chrome-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/vokey-wedges/titleist/sm10-tour-chrome-wedge-with-steel-shaft-40144017.html?cgid=vokeywedges",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21567,13 +21777,14 @@
 "verdict": "unproven_not_image"
 },
 "tit-vokey-sm11-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160460_0/SM11-Tour-Chrome-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/vokey-wedges/titleist/sm11-tour-chrome-wedge-with-steel-shaft-40160460.html?cgid=vokeywedges",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21611,24 +21822,26 @@
 "verdict": "alive"
 },
 "titleist-perma-soft-womens-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40114405_0/Womens-Perma-Soft-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/titleist/womens-perma-soft-golf-glove-40114405.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "titleist-players-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40114401_0/Mens-Players-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/titleist/mens-players-golf-glove-40114401.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21776,13 +21989,14 @@
 "verdict": "alive"
 },
 "tm-flextech-crossover-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40142828_BLACK_0/Flextech-Crossover-Stand-Bag-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/taylormade/flextech-crossover-stand-bag-40142828.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21798,13 +22012,14 @@
 "verdict": "alive"
 },
 "tm-flextech-stand-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40142829_BLACK_0/Flextech-Stand-Bag-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/taylormade/flextech-stand-bag-40142829.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21820,35 +22035,38 @@
 "verdict": "alive"
 },
 "tm-hi-toe-4-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148419_0/Hi-Toe-4-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/taylormade/hi-toe-4-wedge-with-steel-shaft-40148419.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-hi-toe-5-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40165404_0/Hi-Toe-5-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/taylormade/hi-toe-5-wedge-with-steel-shaft-40165404.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-kalea-gold-10-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148521_0/Womens-Kalea-Gold-10-Piece-Blue/White-Stand-Package-Set-with-Graphite-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/taylormade/womens-kalea-gold-10-piece-blueorwhite-stand-package-set-with-graphite-shafts-40148521.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21898,13 +22116,14 @@
 "verdict": "unproven_not_image"
 },
 "tm-mg4-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40140369_0/Milled-Grind-4-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/taylormade/milled-grind-4-wedge-with-steel-shaft-40140369.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21931,13 +22150,14 @@
 "verdict": "unproven_not_image"
 },
 "tm-mg5-wedge": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40156622_0/Milled-Grind-5-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/taylormade/milled-grind-5-wedge-with-steel-shaft-40156622.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -21964,13 +22184,14 @@
 "verdict": "alive"
 },
 "tm-noodle-long-soft-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40134001_0/Long-&-Soft-Golf-Balls---15-Pack?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/noodle/long-and-soft-golf-balls---15-pack-40134001.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22107,13 +22328,14 @@
 "verdict": "alive"
 },
 "tm-p7tw-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40110046_0/P7TW-3-PW-Iron-Set-With-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/taylormade/p7tw-3-pw-iron-set-with-steel-shaft-40110046.html",
 "photo_date": "2026-12-11",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22174,13 +22396,14 @@
 "verdict": "alive"
 },
 "tm-qi-max-hl-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159954_0/QI-Max-HL-5-PW-AW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/taylormade/qi-max-hl-5-pw-aw-iron-set-with-steel-shafts-40159954.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22197,35 +22420,38 @@
 "verdict": "alive"
 },
 "tm-qi-max-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159951_0/QI-Max-5-PW-AW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/taylormade/qi-max-5-pw-aw-iron-set-with-steel-shafts-40159951.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi10-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143096_0/Qi10-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi10-driver-40143096.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi10-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143099_0/Qi10-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/taylormade/qi10-fairway-wood-40143099.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22241,68 +22467,74 @@
 "verdict": "alive"
 },
 "tm-qi10-rescue": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143102_0/Qi10-Rescue?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/hybrids/taylormade/qi10-rescue-40143102.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi35-designer-gold-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40154968_0/Qi35-Designer-Series-Gold-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi35-designer-series-gold-driver-40154968.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi35-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151616_0/Qi35-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi35-driver-40151616.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi35-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151598_0/Qi35-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/taylormade/qi35-fairway-wood-40151598.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi35-ls-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151615_0/Qi35-LS-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi35-ls-driver-40151615.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi35-max-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151617_0/Qi35-Max-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi35-max-driver-40151617.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22351,13 +22583,14 @@
 "verdict": "alive"
 },
 "tm-qi35-rescue": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151605_0/Qi35-Rescue?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/hybrids/taylormade/qi35-rescue-40151605.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22373,46 +22606,50 @@
 "verdict": "alive"
 },
 "tm-qi4d-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159887_0/Qi4D-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi4d-driver-40159887.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi4d-fairway": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159894_0/Qi4D-Fairway-Wood?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/taylormade/qi4d-fairway-wood-40159894.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi4d-ls-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159890_0/Qi4D-LS-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi4d-ls-driver-40159890.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-qi4d-max-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159888_0/Qi4D-Max-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi4d-max-driver-40159888.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22428,13 +22665,14 @@
 "verdict": "alive"
 },
 "tm-qi4d-max-lite-driver": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159889_0/Qi4D-Max-Lite-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/taylormade/qi4d-max-lite-driver-40159889.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22505,13 +22743,14 @@
 "verdict": "alive"
 },
 "tm-qi4d-rescue": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159925_0/Qi4D-Rescue?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/hybrids/taylormade/qi4d-rescue-40159925.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22549,13 +22788,14 @@
 "verdict": "alive"
 },
 "tm-rbz-11-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40153062_0/RBZ-11-Piece-Full-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/taylormade/rbz-11-piece-full-set-with-steel-shafts-40153062.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22681,24 +22921,26 @@
 "verdict": "alive"
 },
 "tm-sim2-max-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40120762_0/SIM2-Max-5-PW-AW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/taylormade/sim2-max-5-pw-aw-iron-set-with-steel-shafts-40120762.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-sim2-max-package-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40140879_0/SIM2-Max-Package-Set-with-Graphite-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/taylormade/sim2-max-package-set-with-graphite-shafts-40140879.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22714,13 +22956,14 @@
 "verdict": "alive"
 },
 "tm-speedsoft-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40142790_WHITE_0/Speed-Soft-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/taylormade/speed-soft-golf-balls-40142790.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -22758,13 +23001,14 @@
 "verdict": "alive"
 },
 "tm-spider-5k-zt-putter": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40154964_0/Spider-5K-ZT-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/taylormade/spider-5k-zt-putter-40154964.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -23133,24 +23377,26 @@
 "verdict": "alive"
 },
 "tm-tp-flex-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148513_0/Mens-TP-Flex-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/taylormade/mens-tp-flex-golf-glove-40148513.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tm-tp-glove": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40148512_0/Mens-TP-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/taylormade/mens-tp-golf-glove-40148512.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -23664,24 +23910,26 @@
 "verdict": "alive"
 },
 "tour-edge-te-200-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160863_0/Mens-TE-200-Package-Set-with-Steel-Shafts-and-Stand-Bag?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/tour-edge/mens-te-200-package-set-with-steel-shafts-and-stand-bag-40160863.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
 "tour-edge-te-400-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40160871_0/Mens-TE-400-Package-Set-with-Steel-Shafts-with-Cart-Bag?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/tour-edge/mens-te-400-package-set-with-steel-shafts-with-cart-bag-4016087101.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -24269,13 +24517,14 @@
 "verdict": "alive"
 },
 "vessel-player-v-stand-bag": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149979_WHITE_0/Player-V-Stand-Bag---14-Way-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/bags-and-carts/golf-bags/stand-bags/vessel/player-v-stand-bag---14-way-40149979.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -24368,13 +24617,14 @@
 "verdict": "alive"
 },
 "vice-drive-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40147611_WHITE_0/DRIVE-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/vice/drive-golf-balls-40147611.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -24412,13 +24662,14 @@
 "verdict": "alive"
 },
 "vice-pro-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40147609_REDBLUE_0/PRO-Golf-Balls-REDBLUE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/vice/pro-golf-balls-40147609.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -24621,13 +24872,14 @@
 "verdict": "alive"
 },
 "wilson-deep-red-tour-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40163217_0/Deep-Red-Tour-Package-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/wilson/deep-red-tour-package-set-with-steel-shafts-40163217.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -24654,24 +24906,25 @@
 "verdict": "alive"
 },
 "wilson-duo-soft-balls": {
-"checked_date": "2026-12-14",
-"content_type": "image/jpeg",
+"checked_date": "2026-12-18",
+"content_type": null,
 "get_status": null,
-"head_status": 200,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40150291_WHITE_0/Duo-Soft-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/wilson/duo-soft-golf-balls-40150291.html",
 "photo_date": "2026-11-22",
 "retailer": "Golf Town",
-"verdict": "alive"
+"verdict": "unproven_network"
 },
 "wilson-dynapower-forged-irons": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40161390_0/DYNAPWR-Forged-5-PW-GW-Iron-Set-With-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/wilson/dynapwr-forged-5-pw-gw-iron-set-with-steel-shafts-40161390.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -25127,13 +25380,14 @@
 "verdict": "alive"
 },
 "wilson-player-fit-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40145350_0/Player-Fit-Package-Set-with-Steel-Shafts-and-Stand-Bag?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/package-sets/wilson/player-fit-package-set-with-steel-shafts-and-stand-bag-40145350.html",
 "photo_date": "2026-11-20",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -25182,13 +25436,14 @@
 "verdict": "alive"
 },
 "wilson-profile-junior-set": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40161527_0/Profile-Junior-Small-Package-Set-with-Carry-Bag?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/junior-golf-clubs/wilson/profile-junior-small-package-set-with-carry-bag-40161527.html",
 "photo_date": "2026-11-23",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -25280,13 +25535,14 @@
 "verdict": "alive"
 },
 "wilson-staff-model-x-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159803_WHITE_0/Staff-Model-X-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/wilson/staff-model-x-golf-balls-40159803.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },
@@ -25335,13 +25591,14 @@
 "verdict": "alive"
 },
 "wilson-triad-balls": {
-"checked_date": "2026-12-14",
+"checked_date": "2026-12-18",
 "content_type": "image/jpeg",
-"get_status": null,
-"head_status": 200,
+"get_status": 206,
+"head_status": null,
 "image_url": "https://i1.adis.ws/i/golftown/40150289_WHITE_0/Triad-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/wilson/triad-golf-balls-40150289.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
 "verdict": "alive"
 },

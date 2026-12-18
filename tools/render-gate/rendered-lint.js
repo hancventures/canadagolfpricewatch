@@ -92,6 +92,16 @@ const CHECKED_CLASSES = [
      address for that row, the store name links to it, plain,
      never a Buy pill. */
   "sold out store link missing",
+  /* Per iron pass (Dec 18, 2026): a per iron variant price
+     ($436.67 at Niagara Golf Warehouse) was recorded as the
+     Callaway Apex Ti Fusion set price and crowned Lowest
+     listed while every other carrier sat near $2,600. For
+     Iron Sets, a carrier latest price under 45 percent of
+     the product's carrier median can never be a set price
+     beside its peers, in stock or sold out (a sold out price
+     still stands visible on the page, Dec 18, 2026 Apex MB
+     rule), so it faults before publish. */
+  "carrier price far under set peers",
   "related tile store unnamed","thumbnail alt missing",
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
@@ -2204,6 +2214,37 @@ function soldOutStoreLinkFindings(ctx) {
         (ctx.nameHref || "none") + ", record " + ctx.productUrl });
   return out;
 }
+/* Carrier price far under set peers (Dec 18, 2026, per iron
+   pass): pure so synthetic cases prove it. Record evidence
+   only: for an Iron Sets product, each carrier's latest
+   listed price (soldOutLatest, the same latest per retailer
+   recomputation the sold out classes use, which counts sold
+   out carriers because their price still stands visible on
+   the page). With at least two carriers, a latest price
+   under 45 percent of the median of the product's carrier
+   latest prices is not a set price beside its peers: the
+   Apex Ti Fusion fault, a $436.67 per iron variant price
+   recorded as the set price against a $2,599.95 median. */
+function carrierPriceFarUnderFindings(p) {
+  const out = [];
+  if (!p || p.category !== "Iron Sets") return out;
+  const latest = soldOutLatest(p);
+  const names = Object.keys(latest);
+  if (names.length < 2) return out;
+  const prices = names.map(n => latest[n].priceCad)
+    .sort((a, b) => a - b);
+  const median = prices.length % 2
+    ? prices[(prices.length - 1) / 2]
+    : (prices[prices.length / 2 - 1] + prices[prices.length / 2]) / 2;
+  names.forEach(n => {
+    if (latest[n].priceCad < median * 0.45)
+      out.push({ cls:"carrier price far under set peers",
+        example:n + " latest " + moneyLint(latest[n].priceCad) +
+          " is under 45 percent of the carrier median " +
+          moneyLint(median) + " for this Iron Sets product" });
+  });
+  return out;
+}
 function soldOutFindings(p, ctx) {
   ctx = ctx || {};
   const out = [];
@@ -3405,7 +3446,49 @@ function selfTest() {
       soldOutStoreLinkFindings({ oos:true, productUrl:null,
         nameHref:null }).length === 0 &&
       soldOutStoreLinkFindings({ oos:false,
-        productUrl:"https://example.ca/p", nameHref:null }).length === 0]
+        productUrl:"https://example.ca/p", nameHref:null }).length === 0],
+    ["carrier price far under set peers faults",
+      (() => { const f = carrierPriceFarUnderFindings({
+        category:"Iron Sets", reads:[
+          { retailer:"Golf Vault", priceCad:2599.95,
+            readDate:"2026-12-14" },
+          { retailer:"Par Tee Golf", priceCad:2799.99,
+            readDate:"2026-12-18" },
+          { retailer:"Niagara Golf Warehouse", priceCad:436.67,
+            readDate:"2026-12-18", availability:"in_stock" }] });
+        return f.length === 1 &&
+          f[0].cls === "carrier price far under set peers" &&
+          f[0].example.includes("Niagara Golf Warehouse") &&
+          f[0].example.includes("$436.67") &&
+          f[0].example.includes("$2,599.95"); })()],
+    ["carrier price far under set peers sold out still faults",
+      carrierPriceFarUnderFindings({ category:"Iron Sets", reads:[
+          { retailer:"Golf Vault", priceCad:2599.95,
+            readDate:"2026-12-14" },
+          { retailer:"Par Tee Golf", priceCad:2799.99,
+            readDate:"2026-12-18" },
+          { retailer:"Niagara Golf Warehouse", priceCad:436.67,
+            readDate:"2026-12-18", availability:"sold_out" }] })
+        .filter(x => x.cls === "carrier price far under set peers")
+        .length === 1],
+    ["carrier tight spread passes",
+      carrierPriceFarUnderFindings({ category:"Iron Sets", reads:[
+          { retailer:"Golf Vault", priceCad:2599.95,
+            readDate:"2026-12-14" },
+          { retailer:"Canadian Pro Shop Online", priceCad:2599.95,
+            readDate:"2026-12-18" },
+          { retailer:"GlobalGolf Canada", priceCad:2599.99,
+            readDate:"2026-12-18" },
+          { retailer:"Par Tee Golf", priceCad:2799.99,
+            readDate:"2026-12-18" }] }).length === 0 &&
+      carrierPriceFarUnderFindings({ category:"Drivers", reads:[
+          { retailer:"Golf Vault", priceCad:2599.95,
+            readDate:"2026-12-14" },
+          { retailer:"Niagara Golf Warehouse", priceCad:436.67,
+            readDate:"2026-12-18" }] }).length === 0 &&
+      carrierPriceFarUnderFindings({ category:"Iron Sets", reads:[
+          { retailer:"Niagara Golf Warehouse", priceCad:436.67,
+            readDate:"2026-12-18" }] }).length === 0]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -4771,6 +4854,8 @@ async function main() {
     checkCopy(sku, root);
     checkProcessWording(sku, root);
     cartPriceFindings(p, text).forEach(f =>
+      fault(f.cls, sku, f.example));
+    carrierPriceFarUnderFindings(p).forEach(f =>
       fault(f.cls, sku, f.example));
     const box = root.querySelector(".price-box");
     const big = root.querySelector(".price-box .big");
