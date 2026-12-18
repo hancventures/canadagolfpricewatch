@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-17",
+"generated_date": "2026-12-18",
 "max_age_days": 7,
 "products": {
 "adidas-adichill-mule-shoes": {
@@ -1955,6 +1955,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"cal-apex-pro-24-steel-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/irons-2024-apex-pro___1.png?v=1791166527",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-apex-pro-24-iron-set-with-steel-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "cal-apex-pro-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -1964,6 +1975,17 @@
 "page_url": "https://justgolfstuff.ca/products/callaway-apex-pro-24-iron-set-steel-shaft-stock",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cal-apex-ti-fusion-250-plated-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/1280_geLkG1nsvW73UqQP.png?v=1791163301",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-apex-ti-fusion-250-plated-iron-set-with-graphite-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
 "cal-apex-ti-fusion-irons": {
@@ -2948,6 +2970,39 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"cal-paradym-ai-smoke-max-fast-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/1280_wJKpT5EebV791gAo_504c1451-2fb2-4d00-af3b-0e93406af0dd.png?v=1791163302",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-paradym-ai-smoke-max-fast-iron-set-with-graphite-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"cal-paradym-ai-smoke-steel-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/irons-2024-paradym-ai-smoke___1_2f522341-924d-4871-9366-1a05f648ceb6.png?v=1791166651",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-paradym-ai-smoke-iron-set-with-steel-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"cal-paradym-graphite-lh-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/irons-2023-paradym___1_23b0ecd7-c997-48cc-9f3c-e880df103de9.png?v=1791166629",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-paradym-iron-set-with-graphite-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "cal-paradym-star-driver": {
 "checked_date": "2026-12-17",
 "content_type": "image/jpeg",
@@ -3774,6 +3829,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"cal-womens-quantum-max-fast-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/1280_El7g3h3iNg216piR.png?v=1791163302",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-womens-quantum-max-fast-iron-set-with-graphite-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "cal-womens-reva-balls": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -3783,6 +3849,17 @@
 "page_url": "https://www.golfvault.com/products/callaway-womens-reva-golf-ball-1",
 "photo_date": "2026-12-04",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cal-womens-reva-rise-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/1280_M7kImitLpu101s3v.png?v=1791163303",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-womens-reva-rise-iron-set-with-graphite-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
 "cal-x-forged-irons": {
@@ -3870,6 +3947,50 @@
 "image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/imgi_164_compsets-2026-xr-plus-1_176___1_4c6a7218-f85b-466c-b319-64ba1a53610e.png?v=1772469240",
 "page_url": "https://justgolfstuff.ca/products/callaway-xr-26-13-piece-package-set-steel",
 "photo_date": "2026-12-02",
+"retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cal-xr-13pc-mens-set": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/compsets-2026-xr_176___1.png?v=1774464518",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-mens-xr-13-piece-complete-set",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"cal-xr-24-13pc-long-graphite-package": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/imgi_404_compsets-2023-xr-plus-1_6232___1.png?v=1772468558",
+"page_url": "https://justgolfstuff.ca/products/callaway-xr-13-piece-long-length-package-set-graphite",
+"photo_date": "2026-12-17",
+"retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cal-xr-26-13pc-graphite-package": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/imgi_164_compsets-2026-xr-plus-1_176___1_5d15a908-312f-4c1d-8080-d19b5dfd19fc.png?v=1772468770",
+"page_url": "https://justgolfstuff.ca/products/callaway-xr-26-13-piece-package-set-graphite",
+"photo_date": "2026-12-17",
+"retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cal-xr-26-13pc-long-graphite-package": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/imgi_71_compsets-2026-xr_6224___1.png?v=1772468626",
+"page_url": "https://justgolfstuff.ca/products/callaway-xr-26-13-piece-long-length-package-set-graphite",
+"photo_date": "2026-12-17",
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
@@ -5239,6 +5360,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cobra-air-x-2-offset-fairway": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/cobra-m-air-x2-3-fairway-wood-426--2f5045a3-15b6-4f2c-a0b2-fa2e66fe1fc3-jpgrendition.avif?v=1794240420",
+"page_url": "https://justgolfstuff.ca/products/cobra-air-x-2-offset-fairway-wood",
+"photo_date": "2026-12-17",
+"retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
 "cobra-air-x-2-set": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5954,6 +6086,28 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cobra-king-ladies-radspeed-s-2024-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/Womens-Radspeed-S-2024-5-PW-SW-Iron-Set-with-Graphite-Shafts.jpg?v=1784730869",
+"page_url": "https://justgolfstuff.ca/products/cobra-ladies-radspeed-s-2024-5-pw-sw-iron-set",
+"photo_date": "2026-12-17",
+"retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cobra-king-max-combo-5h-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_30782d51-c053-4144-a1c1-eabf5477b120.jpg?v=1787877629",
+"page_url": "https://www.niagaragolfwarehouse.com/products/king-max-5h-6-pw-gw-combo-iron-set-with-graphite-shaft",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "cobra-king-max-combo-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -6007,6 +6161,17 @@
 "page_url": "https://canadianproshoponline.com/products/cobra-king-max-iron-sets-womens",
 "photo_date": "2026-12-14",
 "retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"cobra-king-radspeed-s-package-set": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/ChatGPT_Image_Aug_16_2026_09_27_28_PM_1.png?v=1793110900",
+"page_url": "https://justgolfstuff.ca/products/cobra-king-radspeed-s-package-set",
+"photo_date": "2026-12-17",
+"retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
 "cobra-king-steel-irons": {
@@ -6094,6 +6259,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/w9701_hero.jpg?v=1795029280",
 "page_url": "https://justgolfstuff.ca/products/cobra-king-x-wedge",
 "photo_date": "2026-12-02",
+"retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cobra-ladies-fly-xl-2-set": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/88799619514-e1741482653911.jpg?v=1743446891",
+"page_url": "https://justgolfstuff.ca/products/cobra-ladies-fly-xl-2-complete-golf-set",
+"photo_date": "2026-12-17",
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
@@ -17494,6 +17670,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"ping-womens-g-le4-driver": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/Womens-G-Le4-Driver_4a6253b9-6176-49c0-b322-332a42cc5fc6.jpg?v=1773148944",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-womens-g-le4-driver",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "pinnacle-distance-15-pack": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18275,6 +18462,50 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"pxg-black-ops-0311-driver": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0901/9221/6364/files/BlackOps-0311-Driver-Beauty.jpg?v=1764952159",
+"page_url": "https://ca.pxg.com/products/black-ops-drivers",
+"photo_date": "2026-12-17",
+"retailer": "PXG Canada",
+"verdict": "alive"
+},
+"pxg-black-ops-0311-hybrid": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0901/9221/6364/files/Black-Ops-Hybrid-Beauty.jpg?v=1764952478",
+"page_url": "https://ca.pxg.com/products/black-ops-hybrids",
+"photo_date": "2026-12-17",
+"retailer": "PXG Canada",
+"verdict": "alive"
+},
+"pxg-black-ops-0311-tour-1-driver": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://ca.pxg.com/cdn/shop/files/Black_Ops-0311-Tour-Driver-Beauty.jpg?v=1781636131&width=1200",
+"page_url": "https://ca.pxg.com/products/black-ops-0311-tour-1-lh-9-driver",
+"photo_date": "2026-12-17",
+"retailer": "PXG Canada",
+"verdict": "alive"
+},
+"pxg-black-ops-0311-ultra-lite-driver": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://ca.pxg.com/cdn/shop/files/Ultra-Lite-Driver-Beauty_89c894ff-3ad9-4e23-9d53-f0d5a9f0c005.webp?v=1742415645&width=1200",
+"page_url": "https://ca.pxg.com/products/black-ops-0311-ultra-lite-rh-10-5-driver",
+"photo_date": "2026-12-17",
+"retailer": "PXG Canada",
+"verdict": "alive"
+},
 "pxg-black-ops-fairway": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18284,6 +18515,17 @@
 "page_url": "https://www.golftown.com/en-CA/clubs/fairway-woods/pxg/black-ops-fairway-40144574.html",
 "photo_date": "2026-11-22",
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"pxg-darkness-deluxe-hybrid-stand-bag": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0901/9221/6364/files/B-PG-173-DRKBLK-Deluxe-Hybrid-Stand-Bag-Darkness-Black-Listing-6.jpg?v=1769727915",
+"page_url": "https://ca.pxg.com/products/darkness-deluxe-hybrid-stand-bag",
+"photo_date": "2026-12-17",
+"retailer": "PXG Canada",
 "verdict": "alive"
 },
 "pxg-deluxe-2-cart-bag": {
@@ -18449,6 +18691,28 @@
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/pxg/sugar-daddy-iii-chrome-wedge-with-steel-shaft-40162940.html",
 "photo_date": "2026-11-22",
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"pxg-wildcat-driver": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0901/9221/6364/files/Wildcat-Driver-Beauty_f2906e04-8250-4caa-803d-3ad4bc599b8b.jpg?v=1764952494",
+"page_url": "https://ca.pxg.com/products/wildcat-drivers",
+"photo_date": "2026-12-17",
+"retailer": "PXG Canada",
+"verdict": "alive"
+},
+"pxg-wildcat-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0901/9221/6364/files/Wildcat-Irons-Beauty.jpg?v=1764952590",
+"page_url": "https://ca.pxg.com/products/wildcat-irons",
+"photo_date": "2026-12-17",
+"retailer": "PXG Canada",
 "verdict": "alive"
 },
 "pxg-wildcat-set": {
@@ -18638,6 +18902,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"sc-h26-limited-newport-2-putter": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://www.golfvault.com/cdn/shop/files/Holiday_Watch_Ad_1_1200x.png?v=1797529682",
+"page_url": "https://www.golfvault.com/products/scotty-cameron-h26-limited-release-putter",
+"photo_date": "2026-12-18",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "sc-newport-putter": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18671,6 +18946,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"sc-phantom-2026-11r-oc-putter": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12157-home_default/scotty-cameron-phantom-2026-11r-oc-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35197-51792-scotty-cameron-phantom-2026-11r-oc-putter.html",
+"photo_date": "2026-12-18",
+"retailer": "Bulzai Golf",
+"verdict": "alive"
+},
 "sc-phantom-2026-55-putter": {
 "checked_date": "2026-12-17",
 "content_type": "image/jpeg",
@@ -18682,6 +18968,28 @@
 "retailer": "Bulzai Golf",
 "source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
 "verdict": "alive"
+},
+"sc-phantom-2026-7db-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/11961-home_default/-scotty-cameron-phantom-2026-7db-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35199-51794--scotty-cameron-phantom-2026-7db-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"sc-phantom-2026-92r-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/11868-home_default/scotty-cameron-phantom-2026-92r-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35029-51460-scotty-cameron-phantom-2026-92r-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "sc-phantom-5-putter": {
 "checked_date": "2026-12-14",
@@ -19762,6 +20070,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"srixon-zx4-mkii-steel-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/products/ZX4-MKII-4-PW-Iron-Set-with-Steel-Shafts-978535.jpg?v=1762461989",
+"page_url": "https://www.niagaragolfwarehouse.com/products/srixon-zx4-mkii-4-pw-iron-set-with-steel-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "srixon-zxi-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -20091,6 +20410,61 @@
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
+},
+"te-hp-series-01-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/7394-home_default/tour-edge-putter-hp-series-01.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34073-23298-tour-edge-putter-hp-series-01.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"te-hp-series-06-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/7841-home_default/tour-edge-putter-hp-series-06.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34075-23304-tour-edge-putter-hp-series-06.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"te-hp-series-3-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/4635-home_default/putter-tour-edge-hp-series-3.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/5607-19101-putter-tour-edge-hp-series-3.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"te-striker-elite-se003-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/7433-home_default/putter-tour-edge-striker-elite-se-003.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34096-23319-putter-tour-edge-striker-elite-se-003.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"te-striker-elite-se201-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/4964-home_default/striker-elite-putters-elite-se201.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/9579-23286-striker-elite-putters-elite-se201-285924006008.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "tit-avx-aim-360-balls": {
 "checked_date": "2026-12-14",
@@ -21280,6 +21654,61 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"titleist-t100-4g-steel-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_a111f50a-e356-4917-beff-77348a1f061e.jpg?v=1787877717",
+"page_url": "https://www.niagaragolfwarehouse.com/products/titleist-t100-4g-iron-set-with-steel-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"titleist-t150-4g-steel-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_d8db1668-961f-4f1e-95bf-2a5ef2bcc941.jpg?v=1787877717",
+"page_url": "https://www.niagaragolfwarehouse.com/products/titleist-t150-iron-set-with-steel-shafts-1",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"titleist-t250-4g-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_8944f6af-8a9f-44bc-84c6-8f4547cd9444.jpg?v=1787877626",
+"page_url": "https://www.niagaragolfwarehouse.com/products/titleist-t350-4g-iron-set-with-graphite-shafts-copy",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"titleist-t350-4g-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_6b8df0c5-f8cb-40fd-9594-12cb86cbf6fb.jpg?v=1787877716",
+"page_url": "https://www.niagaragolfwarehouse.com/products/titleist-t350-iron-set-with-graphite-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"titleist-womens-t350-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/products/Womens-T350-6-PW-AW-W2-Iron-Set-with-Graphite-Shafts-683320.jpg?v=1762463860",
+"page_url": "https://www.niagaragolfwarehouse.com/products/titleist-womens-t350-6-pw-aw-w2-iron-set-with-graphite-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "tm-2025-heritage-staff-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -21609,6 +22038,17 @@
 "page_url": "https://www.golfvault.com/products/taylormade-2023-p790-iron-set-4-pw",
 "photo_date": "2026-11-26",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tm-p790-2025-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/TC635_zoom_D_aea4556c-9797-45fe-bdaa-e24d991123bf.jpg?v=1795644541",
+"page_url": "https://justgolfstuff.ca/products/taylormade-p-790-iron-set-graphite-shaft",
+"photo_date": "2026-12-17",
+"retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
 "tm-p790-2025-irons": {
@@ -22339,6 +22779,50 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"tm-spider-tour-black-short-slant-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/9354-home_default/taylor-made-spider-tour-black-short-slant-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34432-26172-taylor-made-spider-tour-black-short-slant-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-spider-tour-f-true-path-db-2026-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/12771-home_default/taylor-made-spider-tour-f-true-path-double-bend-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35488-52734-taylor-made-spider-tour-f-true-path-double-bend-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-spider-tour-f-true-path-l-neck-2026-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/12767-home_default/taylor-made-spider-tour-f-true-path-l-neck-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35487-52730-taylor-made-spider-tour-f-true-path-l-neck-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-spider-tour-gunmetal-short-slant-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/9300-home_default/taylor-made-spider-tour-gunmetal-short-slant-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34427-26146-taylor-made-spider-tour-gunmetal-short-slant-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "tm-spider-tour-putter": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -22349,6 +22833,28 @@
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
+},
+"tm-spider-tour-red-3-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/8654-home_default/taylor-made-spider-red-3-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34350-24831-taylor-made-spider-red-3-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-spider-tour-s-counter-balance-db-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/9322-home_default/taylor-made-spider-tour-s-counter-balance-double-bend-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/34429-26166-taylor-made-spider-tour-s-counter-balance-double-bend-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "tm-spider-tour-s-counterbalance-putter": {
 "checked_date": "2026-12-14",
@@ -22361,6 +22867,39 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"tm-spider-tour-true-path-db-2026-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/12757-home_default/taylor-made-spider-tour-true-path-double-bend-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35485-52720-taylor-made-spider-tour-true-path-double-bend-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-spider-tour-true-path-l-neck-2026-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/12763-home_default/taylor-made-spider-tour-true-path-l-neck-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35486-52726-taylor-made-spider-tour-true-path-l-neck-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-spider-tour-v-true-path-l-neck-2026-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/12755-home_default/taylor-made-spider-tour-v-l-neck-2026-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35484-52718-taylor-made-spider-tour-v-l-neck-2026-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "tm-spider-tour-x-putter": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -22371,6 +22910,28 @@
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
+},
+"tm-spider-tour-x-true-path-db-2026-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/12751-home_default/taylor-made-spider-tour-x-true-path-double-bend-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35483-52714-taylor-made-spider-tour-x-true-path-double-bend-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-spider-tour-x-true-path-l-neck-2026-putter": {
+"checked_date": "2026-12-18",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/img/p/12744-home_default/taylor-made-spider-tour-x-true-path-l-neck-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35482-52707-taylor-made-spider-tour-x-true-path-l-neck-putter.html",
+"photo_date": "2026-12-17",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "tm-spider-zt-counterbalance-putter": {
 "checked_date": "2026-12-14",
@@ -23154,6 +23715,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/TMA41109___TravisMathewTheModernCupShoe_main____1_1.jpg?v=1788965632",
 "page_url": "https://justgolfstuff.ca/products/the-modern-cup-shoe",
 "photo_date": "2026-12-04",
+"retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"travismathew-daily-pro-hybrid-shoes": {
+"checked_date": "2026-12-18",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/1280_g8DGitqaLY85skd9.png?v=1738246926",
+"page_url": "https://justgolfstuff.ca/products/travis-mathew-the-daily-pro-hybrid-golf-shoe-black",
+"photo_date": "2026-12-17",
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
@@ -24510,6 +25082,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"wilson-launch-pad-2-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/1530/9909/files/WG1P026301__831a04c79c6918d6317c24370bb6edbc.webp?v=1772566368",
+"page_url": "https://justgolfstuff.ca/products/copy-of-wilson-launch-pad-2-irons-graphite-shaft-5-pw-gw",
+"photo_date": "2026-12-17",
+"retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
 "wilson-mens-x31-set": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -24621,7 +25204,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-17",
+"checked_date": "2026-12-18",
 "get_status": null,
 "head_status": null,
 "image_url": "",
@@ -24793,6 +25376,17 @@
 "page_url": "https://justgolfstuff.ca/products/6-pack-x-performance-mens-tour-soft-cabretta-golf-gloves",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"xxio-12-graphite-irons": {
+"checked_date": "2026-12-18",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_6ba02b0d-a55a-423c-b67a-82bf7522d494.jpg?v=1787877689",
+"page_url": "https://www.niagaragolfwarehouse.com/products/xxio-12-6-pw-iron-set-with-graphite-shafts",
+"photo_date": "2026-12-17",
+"retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
 "xxio-12-package-set": {
