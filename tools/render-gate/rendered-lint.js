@@ -102,6 +102,34 @@ const CHECKED_CLASSES = [
      still stands visible on the page, Dec 18, 2026 Apex MB
      rule), so it faults before publish. */
   "carrier price far under set peers",
+  /* Condition fault pass (Dec 18, 2026): GlobalGolf Canada
+     pages mix conditions on one page (New beside Certified
+     Preowned and used grades), and the Dec 17, 2026 carrier
+     discovery run recorded used grade prices against new
+     products, the XXIO Prime 12 at $532.49 against a $1,199.99
+     new price the clearest case. For a club product, a
+     GlobalGolf Canada latest price under 70 percent of the
+     lowest other carrier latest price cannot be the new
+     price beside its peers, so it faults before publish.
+     Scoped to club categories: GlobalGolf does not mix
+     conditions on balls, shoes or soft goods, where its own
+     discounting legitimately runs deeper. */
+  "globalgolf price far under peers",
+  /* Featured proof gate (Dec 18, 2026): the featured surfaces
+     (Scorecard, Drops, and every surface the Drops list feeds)
+     draw only from prices with live verification on file: the
+     latest read at that store names a live read (live browser
+     read, live page read, page read, correction live read, or a
+     price audit correction live read) dated within the last
+     14 days. A feed read never qualifies, and a carrier
+     discovery read names none of the live forms. The class
+     recomputes featured standing from the record, independently
+     of the site's own gate, so a build that loses the gate
+     faults here instead of shipping a false featured row: the
+     Dec 17 carrier reads that crowned a per iron price and a
+     used grade price on the Scorecard are the fault it exists
+     to catch. */
+  "featured row lacks live verification",
   "related tile store unnamed","thumbnail alt missing",
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
@@ -2110,8 +2138,9 @@ function cartPriceFindings(p, renderedText) {
 }
 /* Sold out findings, pure so synthetic Honma mutations prove each
    class. Record evidence only: a latest read carrying availability
-   sold_out, a source line stating sold out, or a details stock
-   note read at that store on that read date. ctx carries rendered
+   sold_out (or the out_of_stock variant token app.js also reads as
+   sold out, Dec 18, 2026), a source line stating sold out, or a
+   details stock note read at that store on that read date. ctx carries rendered
    facts: text, answerText, rows [{name,oos}], buyRetailers,
    inDrops, scorecardRetailers, relatedTargets [{skuId,
    headlineOutOfStock}], tilePrice. */
@@ -2126,7 +2155,16 @@ function soldOutLatest(p) {
 }
 function soldOutRecordOos(p, retailer, read) {
   if (!read) return false;
-  if (read.availability === "sold_out") return true;
+  /* Mirrors app.js readIsOutOfStock exactly (Dec 18, 2026 lintfix):
+     the renderer treats availability "out_of_stock" as sold out
+     evidence alongside the canonical "sold_out", so this check must
+     too, or it faults pages for rendering the record's stock fact.
+     The canonical record token stays "sold_out"; the 46 rows that
+     carried the variant token were normalized in the record the same
+     day, and this leg stands so the two computations cannot drift
+     apart on the token again. */
+  if (read.availability === "sold_out" ||
+      read.availability === "out_of_stock") return true;
   if (read.availability === "in_stock") return false;
   if (/\bsold out\b/i.test(String(read.source || ""))) return true;
   const d = p.details;
@@ -2243,6 +2281,110 @@ function carrierPriceFarUnderFindings(p) {
           " is under 45 percent of the carrier median " +
           moneyLint(median) + " for this Iron Sets product" });
   });
+  return out;
+}
+/* GlobalGolf price far under peers (Dec 18, 2026, condition
+   fault pass): pure so synthetic cases prove it. Record
+   evidence only: for a club category product, GlobalGolf
+   Canada's latest listed price (soldOutLatest, the same
+   latest per retailer recomputation the sold out classes
+   use) against the lowest latest price among the product's
+   other carriers. GlobalGolf pages mix New with Certified
+   Preowned and used grades, so a GlobalGolf figure under
+   70 percent of the lowest peer is a condition variant
+   price recorded against the new product until a live read
+   proves it the New price for the record build: the XXIO
+   Prime 12 fault, $532.49 recorded against Niagara Golf
+   Warehouse at $1,199.99. Club categories only; balls,
+   shoes and soft goods are exempt because GlobalGolf does
+   not mix conditions there. */
+const GLOBALGOLF_CLUB_CATEGORIES = ["Drivers",
+  "Fairways and Hybrids", "Iron Sets", "Wedges",
+  "Putters", "Single Irons", "Package Sets"];
+function globalgolfFarUnderFindings(p) {
+  const out = [];
+  if (!p || GLOBALGOLF_CLUB_CATEGORIES.indexOf(p.category) === -1)
+    return out;
+  const latest = soldOutLatest(p);
+  const gg = latest["GlobalGolf Canada"];
+  if (!gg) return out;
+  const others = Object.keys(latest)
+    .filter(n => n !== "GlobalGolf Canada")
+    .map(n => latest[n].priceCad);
+  if (!others.length) return out;
+  const lowestOther = Math.min.apply(null, others);
+  if (gg.priceCad < lowestOther * 0.70)
+    out.push({ cls:"globalgolf price far under peers",
+      example:"GlobalGolf Canada latest " +
+        moneyLint(gg.priceCad) + " is under 70 percent of " +
+        "the lowest other carrier latest " +
+        moneyLint(lowestOther) + " for this club product" });
+  return out;
+}
+/* Featured proof gate (Dec 18, 2026): pure so synthetic cases
+   prove it. lintReadLiveVerified mirrors the rule exactly: the
+   read is dated within the last 14 days of the cutoff's today
+   (ctx.cutoff is today minus 14 days as YYYY-MM-DD) and its
+   source names a live read, with a feed read excluded first so
+   it can never qualify. featuredLiveFindings judges only the
+   rows the candidate actually features (ctx.inScorecard,
+   ctx.inDrops, both read off the rendered candidate's own
+   computations): for a Scorecard row, every buyable latest read
+   standing at the lowest price and every one standing at the
+   highest price must be live verified; for a Drops row, the
+   flag read itself (flag retailer, flag date, flag price) must
+   be live verified. Record evidence only. */
+function lintReadLiveVerified(read, cutoff) {
+  if (!read || !/^\d{4}-\d{2}-\d{2}$/.test(read.readDate || "")) return false;
+  if (cutoff && read.readDate < cutoff) return false;
+  const s = String(read.source || "").toLowerCase();
+  if (s.includes("feed read")) return false;
+  if (s.includes("live browser read")) return true;
+  if (s.includes("live page read")) return true;
+  if (s.includes("correction live read")) return true;
+  if (s.includes("page read")) return true;
+  if (s.includes("audit") && s.includes("live read")) return true;
+  return false;
+}
+function featuredLiveFindings(p, ctx) {
+  ctx = ctx || {};
+  const out = [];
+  const add = example => out.push({
+    cls:"featured row lacks live verification", example });
+  if (ctx.inScorecard) {
+    const latest = soldOutLatest(p);
+    const names = Object.keys(latest).filter(n =>
+      !soldOutRecordOos(p, n, latest[n]));
+    if (names.length >= 2) {
+      const prices = names.map(n => latest[n].priceCad);
+      const lowest = Math.min.apply(null, prices);
+      const highest = Math.max.apply(null, prices);
+      names.forEach(n => {
+        const r = latest[n];
+        if (r.priceCad !== lowest && r.priceCad !== highest) return;
+        if (!lintReadLiveVerified(r, ctx.cutoff))
+          add("Scorecard row: " + n + " latest " +
+            moneyLint(r.priceCad) + " rests on \"" +
+            String(r.source || "no source") + "\" read " +
+            (r.readDate || "undated") +
+            ", not a live verified read within 14 days");
+      });
+    }
+  }
+  if (ctx.inDrops) {
+    const flagRead = (p.reads || []).find(r =>
+      r.retailer === p.flagRetailer && r.readDate === p.flagReadDate &&
+      r.priceCad != null && cents(r.priceCad) === cents(p.flagToCad));
+    if (!flagRead)
+      add("Drops row: flag read at " + (p.flagRetailer || "none") +
+        " on " + (p.flagReadDate || "undated") + " at " +
+        moneyLint(p.flagToCad) + " not found in the record");
+    else if (!lintReadLiveVerified(flagRead, ctx.cutoff))
+      add("Drops row: flag read at " + flagRead.retailer +
+        " rests on \"" + String(flagRead.source || "no source") +
+        "\" read " + (flagRead.readDate || "undated") +
+        ", not a live verified read within 14 days");
+  }
   return out;
 }
 function soldOutFindings(p, ctx) {
@@ -3318,6 +3460,24 @@ function selfTest() {
           tilePrice:999.99,
           answerText:"The lowest listed Canadian price is $999.99 at GreenTee Golf Shop. A lower price of $699.99 at Par Tee Golf is recorded out of stock.",
           relatedTargets:[] }).length === 0],
+    ["sold out out_of_stock token stated plainly passes",
+      soldOutFindings({ headlineRetailer:"GreenTee Golf Shop",
+        headlinePriceCad:999.99, flagRetailer:null, isDrop:false,
+        reads:[
+          { retailer:"GreenTee Golf Shop", priceCad:999.99,
+            readDate:"2026-12-03" },
+          { retailer:"Par Tee Golf", priceCad:699.99,
+            readDate:"2026-12-15", availability:"out_of_stock" }] },
+        { inDrops:false, buyRetailers:["GreenTee Golf Shop"],
+          scorecardRetailers:["GreenTee Golf Shop"],
+          rows:[{ name:"Par Tee Golf", oos:true },
+                { name:"GreenTee Golf Shop", oos:false }],
+          text:"Cheaper at Par Tee Golf, $699.99, recorded out of stock.",
+          tilePrice:999.99,
+          answerText:"The lowest listed Canadian price is $999.99 at GreenTee Golf Shop. A lower price of $699.99 at Par Tee Golf is recorded out of stock.",
+          relatedTargets:[] }).length === 0 &&
+      soldOutRecordOos({}, "Par Tee Golf",
+        { availability:"out_of_stock", source:"Live browser read" }) === true],
     ["sold out everywhere faults",
       soldOutFindings({ headlineRetailer:"Par Tee Golf",
         headlinePriceCad:699.99, flagRetailer:null, isDrop:false,
@@ -3488,7 +3648,100 @@ function selfTest() {
             readDate:"2026-12-18" }] }).length === 0 &&
       carrierPriceFarUnderFindings({ category:"Iron Sets", reads:[
           { retailer:"Niagara Golf Warehouse", priceCad:436.67,
-            readDate:"2026-12-18" }] }).length === 0]
+            readDate:"2026-12-18" }] }).length === 0],
+    ["globalgolf price far under peers faults",
+      (() => { const f = globalgolfFarUnderFindings({
+        category:"Drivers", reads:[
+          { retailer:"Niagara Golf Warehouse", priceCad:1199.99,
+            readDate:"2026-12-15" },
+          { retailer:"GlobalGolf Canada", priceCad:532.49,
+            readDate:"2026-12-17", availability:"in_stock" }] });
+        return f.length === 1 &&
+          f[0].cls === "globalgolf price far under peers" &&
+          f[0].example.includes("$532.49") &&
+          f[0].example.includes("$1,199.99"); })()],
+    ["globalgolf price in line and exempt categories pass",
+      globalgolfFarUnderFindings({ category:"Drivers", reads:[
+          { retailer:"Golf Vault", priceCad:649.95,
+            readDate:"2026-12-18" },
+          { retailer:"GlobalGolf Canada", priceCad:649.99,
+            readDate:"2026-12-18" }] }).length === 0 &&
+      globalgolfFarUnderFindings({ category:"Balls", reads:[
+          { retailer:"Golf Town", priceCad:74.99,
+            readDate:"2026-12-18" },
+          { retailer:"GlobalGolf Canada", priceCad:49.98,
+            readDate:"2026-12-18" }] }).length === 0 &&
+      globalgolfFarUnderFindings({ category:"Drivers", reads:[
+          { retailer:"GlobalGolf Canada", priceCad:532.49,
+            readDate:"2026-12-17" }] }).length === 0],
+    ["featured row lacks live verification faults a feed only drop",
+      featuredLiveFindings({
+        flagRetailer:"Par Tee Golf", flagReadDate:"2026-12-18",
+        flagToCad:699.99, reads:[
+          { retailer:"Par Tee Golf", priceCad:699.99,
+            readDate:"2026-12-18",
+            source:"Shopify feed read Dec 18 2026" }] },
+        { inDrops:true, cutoff:"2026-12-04" })
+        .filter(x => x.cls ===
+          "featured row lacks live verification").length === 1],
+    ["featured row lacks live verification passes a live verified drop",
+      featuredLiveFindings({
+        flagRetailer:"Par Tee Golf", flagReadDate:"2026-12-18",
+        flagToCad:699.99, reads:[
+          { retailer:"Par Tee Golf", priceCad:699.99,
+            readDate:"2026-12-18",
+            source:"Live browser read Dec 18 2026" }] },
+        { inDrops:true, cutoff:"2026-12-04" }).length === 0],
+    ["featured row lacks live verification faults a stale live drop",
+      featuredLiveFindings({
+        flagRetailer:"Par Tee Golf", flagReadDate:"2026-11-20",
+        flagToCad:699.99, reads:[
+          { retailer:"Par Tee Golf", priceCad:699.99,
+            readDate:"2026-11-20",
+            source:"Live browser read Nov 20 2026" }] },
+        { inDrops:true, cutoff:"2026-12-04" })
+        .filter(x => x.cls ===
+          "featured row lacks live verification").length === 1],
+    ["featured row lacks live verification faults a carrier discovery scorecard end",
+      featuredLiveFindings({ reads:[
+          { retailer:"Golf Vault", priceCad:2599.95,
+            readDate:"2026-12-14",
+            source:"Live browser read Dec 14 2026" },
+          { retailer:"Niagara Golf Warehouse", priceCad:436.67,
+            readDate:"2026-12-17",
+            source:"Carrier discovery live read Dec 17 2026" }] },
+        { inScorecard:true, cutoff:"2026-12-04" })
+        .filter(x => x.cls ===
+          "featured row lacks live verification").length === 1],
+    ["featured row lacks live verification faults a feed priced scorecard high end",
+      featuredLiveFindings({ reads:[
+          { retailer:"Golf Vault", priceCad:2599.95,
+            readDate:"2026-12-14",
+            source:"Live browser read Dec 14 2026" },
+          { retailer:"Par Tee Golf", priceCad:2799.99,
+            readDate:"2026-12-18",
+            source:"Shopify feed read Dec 18 2026" }] },
+        { inScorecard:true, cutoff:"2026-12-04" })
+        .filter(x => x.cls ===
+          "featured row lacks live verification").length === 1],
+    ["featured row lacks live verification passes verified scorecard ends",
+      featuredLiveFindings({ reads:[
+          { retailer:"Golf Vault", priceCad:2599.95,
+            readDate:"2026-12-14",
+            source:"Live browser read Dec 14 2026" },
+          { retailer:"Par Tee Golf", priceCad:2799.99,
+            readDate:"2026-12-18",
+            source:"Price audit correction, live read Dec 18 2026" },
+          { retailer:"Golf Town", priceCad:2699.99,
+            readDate:"2026-11-01",
+            source:"Shopify feed read Nov 1 2026" }] },
+        { inScorecard:true, cutoff:"2026-12-04" }).length === 0 &&
+      featuredLiveFindings({ reads:[
+          { retailer:"Golf Vault", priceCad:2599.95,
+            readDate:"2026-12-14",
+            source:"Live browser read Dec 14 2026" }] },
+        { inScorecard:false, inDrops:false,
+          cutoff:"2026-12-04" }).length === 0]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -3564,6 +3817,14 @@ async function main() {
   const TODAY = todayArg || w.eval("TODAY_TORONTO");
   globalThis.__LINT_TODAY = TODAY;
   const todayN = dayNum(TODAY);
+  /* Featured proof gate (Dec 18, 2026): the live verification
+     window is the last 14 days, the same window the site's own
+     gate applies, counted back from the candidate's today. */
+  const FEATURED_LIVE_CUTOFF = (() => {
+    const t = new Date(TODAY + "T00:00:00Z");
+    t.setUTCDate(t.getUTCDate() - 14);
+    return t.toISOString().slice(0, 10);
+  })();
   /* Settle every product: full detail reads in, load state complete,
      so productHTML renders the settled page a shopper sees. */
   w.__LINT_DETAIL = detail;
@@ -4857,6 +5118,8 @@ async function main() {
       fault(f.cls, sku, f.example));
     carrierPriceFarUnderFindings(p).forEach(f =>
       fault(f.cls, sku, f.example));
+    globalgolfFarUnderFindings(p).forEach(f =>
+      fault(f.cls, sku, f.example));
     const box = root.querySelector(".price-box");
     const big = root.querySelector(".price-box .big");
     const bigFig = big ? figures(big.textContent)[0]
@@ -4894,6 +5157,16 @@ async function main() {
           return { skuId: a.getAttribute("data-related-target"),
             headlineOutOfStock: !!(t && t.headlineOutOfStock) };
         })
+      }).forEach(f => fault(f.cls, sku, f.example));
+      /* Featured proof gate (Dec 18, 2026): the rows this
+         candidate features, read off its own DROPS and
+         Scorecard computations above, must rest on live
+         verified reads, recomputed from the record here so a
+         build that loses the site gate faults at publish. */
+      featuredLiveFindings(p, {
+        inDrops,
+        inScorecard: scorecardRetailers.length > 0,
+        cutoff: FEATURED_LIVE_CUTOFF
       }).forEach(f => fault(f.cls, sku, f.example));
     }
     {

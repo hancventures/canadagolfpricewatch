@@ -697,6 +697,32 @@ function deriveAnchorGrade(product){
    retailer qualifies, the largest fall flags, one card per product;
    a retailer recorded out of stock is passed over while any
    in-stock retailer qualifies. */
+/* Featured proof gate (Troy, approved Dec 18, 2026): the featured
+   surfaces, the Scorecard, Drops, and every surface the Drops list
+   feeds, draw only from prices with live verification on file. A
+   price carries live verification when its read's source names a
+   live read (a live browser read, a live page read, a page read, a
+   correction live read, or a price audit correction live read) and
+   the read is dated within the last 14 days. A feed read is never
+   live verification, however the source line is worded, and a
+   carrier discovery read names none of the live forms, so a new
+   carrier earns featured standing only when a qualifying live read
+   lands at that store. The catalogue itself is not gated: product
+   pages, tiles, prices by store, crowns and graphs keep the full
+   record. Only featured membership narrows, and fewer featured
+   rows is correct over false ones. */
+function readIsLiveVerified(r){
+  if(!r || !isRealDate(r.readDate)) return false;
+  if(r.readDate < torontoDateDaysAgo(14)) return false;
+  var s = String(r.source || "").toLowerCase();
+  if(s.indexOf("feed read") !== -1) return false;
+  if(s.indexOf("live browser read") !== -1) return true;
+  if(s.indexOf("live page read") !== -1) return true;
+  if(s.indexOf("correction live read") !== -1) return true;
+  if(s.indexOf("page read") !== -1) return true;
+  if(s.indexOf("audit") !== -1 && s.indexOf("live read") !== -1) return true;
+  return false;
+}
 function computeFlag(p, latestByRetailer, wasMatched, oosByRetailer){
   function better(a, b){
     if(!a) return b;
@@ -943,6 +969,18 @@ function enrich(p){
     saving = 0;
   }
   var flag = computeFlag(p, latestByRetailer, wasMatched, oosByRetailer);
+  /* Featured proof gate: the flag read itself must carry live
+     verification for the drop to feature. The read is the one the
+     flag rests on, at the flag retailer, on the flag date, at the
+     flag price. */
+  var flagRead = null;
+  if(flag){
+    p.reads.forEach(function(r){
+      if(r.retailer === flag.retailer && r.readDate === flag.readDate &&
+        r.priceCad != null && cents(r.priceCad) === cents(flag.toCad))
+        flagRead = r;
+    });
+  }
   return {
     skuId:p.skuId, category:(p.subcategory === "Single Iron" ? "Single Irons" : p.category), subcategory:p.subcategory, brand:p.brand,
     model:p.model, generation:p.generation, audience:audienceOf(p), anchorRetailer:p.anchorRetailer,
@@ -978,6 +1016,7 @@ function enrich(p){
     flagToCad:flag ? flag.toCad : null,
     flagReadDate:flag ? flag.readDate : null,
     flagSavingCad:flag ? flag.savingCad : 0,
+    flagLiveVerified:flagRead ? readIsLiveVerified(flagRead) : false,
     unsupportedWasRetailers:unsupported
   };
 }
@@ -1313,6 +1352,9 @@ var DROPS = PRODUCTS.filter(function(p){
   if(DROPS_DEAD_PHOTO_SKUS[p.skuId]) return false;
   if(!isRealDate(p.flagReadDate) || p.flagReadDate < DROPS_FRESH_FROM) return false;
   if(!(p.savingCad > 0) || !p.isDrop) return false;
+  /* Featured proof gate (Dec 18, 2026): a drop features only
+     when its current price read carries live verification. */
+  if(!p.flagLiveVerified) return false;
   return true;
 });
 DROPS.sort(function(a,b){ return b.savingCad - a.savingCad; });
@@ -2230,8 +2272,21 @@ function scorecardEntries(){
     return a.product.model.localeCompare(b.product.model);
   });
   var qualifying = entries.filter(function(e){
-    return e.lowest <= 2500 && e.spread >= 100 &&
-      e.spread / e.highest >= 0.10;
+    if(!(e.lowest <= 2500 && e.spread >= 100 &&
+      e.spread / e.highest >= 0.10)) return false;
+    /* Featured proof gate (Dec 18, 2026): both ends of the Save
+       rest on live verified reads. Every store read standing at
+       the lowest price and every store read standing at the
+       highest price must carry live verification on file, or the
+       row does not stand. */
+    var names = Object.keys(e.byRetailer);
+    var endsVerified = names.every(function(n){
+      var r = e.byRetailer[n];
+      if(cents(r.priceCad) !== cents(e.lowest) &&
+        cents(r.priceCad) !== cents(e.highest)) return true;
+      return readIsLiveVerified(r);
+    });
+    return endsVerified;
   });
   var seenCategories = {};
   var rows = [];

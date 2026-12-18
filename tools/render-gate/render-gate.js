@@ -620,6 +620,10 @@ async function main() {
       if (DROPS_DEAD_PHOTO_SKUS[p.skuId]) return false;
       if (!isRealDate(p.flagReadDate) || p.flagReadDate < DROPS_FRESH_FROM) return false;
       if (!(p.savingCad > 0) || !p.isDrop) return false;
+      /* Featured proof gate (Dec 18, 2026): the expected Drops
+         set carries the same live verification condition as the
+         page, computed by enrich() onto every product. */
+      if (!p.flagLiveVerified) return false;
       return true;
     }).length;
     var sc = scorecardEntries().map(function (e) { return e.product.skuId; });
