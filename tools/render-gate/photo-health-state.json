@@ -24907,14 +24907,15 @@
 },
 "wilson-duo-soft-balls": {
 "checked_date": "2026-12-18",
-"content_type": null,
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40150291_WHITE_0/Duo-Soft-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/wilson/duo-soft-golf-balls-40150291.html",
 "photo_date": "2026-11-22",
+"placeholder_checked": true,
 "retailer": "Golf Town",
-"verdict": "unproven_network"
+"verdict": "alive"
 },
 "wilson-dynapower-forged-irons": {
 "checked_date": "2026-12-18",
