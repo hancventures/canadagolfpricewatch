@@ -882,6 +882,28 @@
 "retailer": "Golf Vault",
 "verdict": "dead_404_410"
 },
+"akira-2023-adr-vintage-24k-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/products/img20b5a4053_1.jpg?v=1678147567",
+"page_url": "https://parteegolf.ca/products/akira-2023-adr-vintage-24k-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"akira-2023-ladies-adr-vintage-24k-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/products/WeChatImage_20230312121518.png?v=1678648584",
+"page_url": "https://parteegolf.ca/products/akira-2023-ladies-adr-vintage-24k-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
 "alphard-club-booster-v2pro": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -3891,6 +3913,28 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"cal-womens-reva-11pc-long-set": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Callaway-Womens-REVA-11-Piece-Cart-Bag-Long-Length-Complete-Set-Package-Set.jpg?v=1796385001",
+"page_url": "https://canadianproshoponline.com/products/callaway-womens-reva-11-piece-cart-bag-long-length-complete-set",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"cal-womens-reva-11pc-petite-set": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Callaway-Womens-REVA-11-Piece-Cart-Bag-Long-Length-Complete-Set-Package-Set.jpg?v=1796385001",
+"page_url": "https://canadianproshoponline.com/products/callaway-womens-reva-11-piece-cart-bag-petite-complete-set",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "cal-womens-reva-balls": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -5552,6 +5596,17 @@
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
+"cobra-air-x-womens-package-set": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Womens-AIR-X-Package-Set-with-Graphite-Shafts.jpg?v=1784295946",
+"page_url": "https://canadianproshoponline.com/products/cobra-air-x-complete-package-set-womens",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "cobra-baffler-combo-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5918,6 +5973,17 @@
 "page_url": "https://justgolfstuff.ca/products/cobra-ds-adapt-x-fairway-wood-1",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cobra-f-max-3-package-set": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Cobra-F-MAX-3-Complete-Package-Set-Steel.jpg?v=1769164589",
+"page_url": "https://canadianproshoponline.com/products/cobra-f-max-superlite-complete-package-set-2023",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "cobra-f-max-3s-womens-set": {
@@ -13754,6 +13820,28 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"honma-2-star-be-09-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/B09_2S_1W_MainHirokoAsami.jpg?v=1706121669",
+"page_url": "https://parteegolf.ca/products/honma-driver-be-09-2fx-09-brown-45-76",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"honma-3-star-be-09-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/B09_3S_1W_MainHirokoAsami.jpg?v=1706121947",
+"page_url": "https://parteegolf.ca/products/honma-3-star-be-09-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
 "honma-beres-09-3-star-ladies-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -13908,6 +13996,28 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-10-4s-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/B10_3S_1W_1024x1024_d3b2901e-e34c-47b2-bb74-9ef656c2fafc.jpg?v=1771610092",
+"page_url": "https://parteegolf.ca/products/honma-beres-10-4s-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"honma-beres-10-ladies-4s-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/B10_4S_1W_1024x1024_f4f8fa20-56ea-4619-9241-941246bda154.jpg?v=1771610094",
+"page_url": "https://parteegolf.ca/products/honma-beres-10-ladies-4s-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
 "honma-beres-5-star-ladies-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -13961,6 +14071,61 @@
 "page_url": "https://shop.greenteegolfshop.com/products/honma-beres-black-driver",
 "photo_date": "2026-11-23",
 "retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-ladies-2-star-be-09-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/B09LA_2S_1W_Main_grande_88c415db-c91d-47c8-9e61-967eb1cd8c86.webp?v=1721975470",
+"page_url": "https://parteegolf.ca/products/honma-ladies-2-star-be-09-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"honma-tw757-type-d-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/products/TW757_1W_D_grande_d87350ca-2480-4f00-9abd-5d5e480162a2.webp?v=1664404766",
+"page_url": "https://parteegolf.ca/products/honma-tw757-type-d-driver-vz757-45-50",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"honma-tw767-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/honma_tworld_tw767_driver_1.webp?v=1729665071",
+"page_url": "https://parteegolf.ca/products/honma-t-world-tw767-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"honma-tw767-ls-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/honma_tworld_tw767_ls_driver_1.webp?v=1729637625",
+"page_url": "https://parteegolf.ca/products/honma-t-world-tw767-ls-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"honma-tw767-max-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/honma_tworld_tw767_max_driver_1.webp?v=1729665070",
+"page_url": "https://parteegolf.ca/products/honma-t-world-tw767-max-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
 "verdict": "alive"
 },
 "honma-tw777-driver": {
@@ -14694,6 +14859,105 @@
 "page_url": "https://justgolfstuff.ca/products/3-pack-lpga-performance-ladies-fit-all-golf-gloves",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"majesty-2025-ladies-royale-gold-conforming-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/GF1210101237_1.webp?v=1750693732",
+"page_url": "https://parteegolf.ca/products/majesty-2025-ladies-royale-gold-conforming-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"majesty-2025-ladies-royale-gold-non-conforming-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/GF1210101237_1_9f32cb64-3e12-4c59-aa7d-cf4fceec81c1.webp?v=1750693855",
+"page_url": "https://parteegolf.ca/products/majesty-2025-ladies-royale-gold-non-conforming-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"majesty-22-conquest-conforming-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/11_504db876-de20-45f2-b212-23bf984de37e.png?v=1684518465",
+"page_url": "https://parteegolf.ca/products/majesty-conquest-conforming-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"majesty-55th-anniversary-nc-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/800x_74efb817-e359-431e-9eb1-c4c4962487f5.webp?v=1793641262",
+"page_url": "https://parteegolf.ca/products/majesty-55th-anniversary-nc-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"majesty-prestigio-14-conforming-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/majesty_prestigio_14_driver_1_8daa5361-d0eb-463a-ab6d-da150d3f2792.webp?v=1770225651",
+"page_url": "https://parteegolf.ca/products/majesty-prestigio-14-conforming-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"majesty-prestigio-14-non-conforming-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/majesty_prestigio_14_driver_1.webp?v=1770225597",
+"page_url": "https://parteegolf.ca/products/majesty-prestigio-14-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"majesty-prestigio-xii-conforming-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/1_51ee4565-d75c-42dd-bad3-b93cdf941321.jpg?v=1693946777",
+"page_url": "https://parteegolf.ca/products/majesty-prestigio-xii-co-driver",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"majesty-prestigio-xiii-conforming-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/majesty_prestigio_13_driver_1.webp?v=1723185069",
+"page_url": "https://parteegolf.ca/products/majesty-prestigio-xiii-driver-conforming-46",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"majesty-prestigio-xiii-non-conforming-driver": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/majesty_prestigio_13_driver_1.webp?v=1723185069",
+"page_url": "https://parteegolf.ca/products/majesty-prestigio-xiii-driver-non-conforming",
+"photo_date": "2026-12-18",
+"retailer": "Par Tee Golf",
 "verdict": "alive"
 },
 "malbon-manuela-womens-glove": {
@@ -15771,6 +16035,94 @@
 "page_url": "https://www.golfvault.com/products/new-balance-womens-fresh-foam-contend-v3-golf-shoes",
 "photo_date": "2026-12-11",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"nc-reserve-nc-contrast-model-1-putter": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/NC23-1-Black-Grey-1.jpg?v=1706817499",
+"page_url": "https://ca.dunlopsports.com/products/never-compromise-reserve-nc-contrast-putter-model-1",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"nc-reserve-nc-contrast-model-2-putter": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/NC23-2-Black-Grey-1.jpg?v=1706817633",
+"page_url": "https://ca.dunlopsports.com/products/never-compromise-reserve-nc-contrast-putter-model-2",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"nc-reserve-nc-contrast-model-4-putter": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/NC23-4-Black-Grey-1.jpg?v=1706818446",
+"page_url": "https://ca.dunlopsports.com/products/never-compromise-reserve-nc-contrast-putter-model-4",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"nc-reserve-nc-contrast-model-4s-putter": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/NC23-4S-Black-Grey-1.jpg?v=1706818676",
+"page_url": "https://ca.dunlopsports.com/products/never-compromise-reserve-nc-contrast-putter-model-4s",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"nc-reserve-tour-satin-model-1-putter": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/NC23-1-Satin-1.jpg?v=1706817316",
+"page_url": "https://ca.dunlopsports.com/products/never-compromise-reserve-tour-satin-putter-model",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"nc-reserve-tour-satin-model-2-putter": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/NC23-2-Satin-1.jpg?v=1706817798",
+"page_url": "https://ca.dunlopsports.com/products/never-compromise-reserve-tour-satin-putter-model-2",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"nc-reserve-tour-satin-model-4-putter": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/NC23-4-Satin-1.jpg?v=1706818324",
+"page_url": "https://ca.dunlopsports.com/products/never-compromise-reserve-tour-satin-putter-model-4",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"nc-reserve-tour-satin-model-4s-putter": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/NC23-4S-Satin-1.jpg?v=1706818538",
+"page_url": "https://ca.dunlopsports.com/products/never-compromise-reserve-tour-satin-putter-model-4s",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
 "new-balance-fresh-foam-contend-v3-spikeless-shoes": {
@@ -19528,6 +19880,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"skytrak-launch-monitor-original": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0840/4621/7510/files/OriginalLMPDP3.png?v=1796687181",
+"page_url": "https://skytrakgolf.ca/products/skytrak-launch-monitor",
+"photo_date": "2026-12-18",
+"retailer": "SkyTrak Canada",
+"verdict": "alive"
+},
 "skytrak-plus-shield": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -19941,6 +20304,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"srixon-marathon-balls": {
+"checked_date": "2026-12-19",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/unnamed-2023-08-02T141002.727.png?v=1690999825",
+"page_url": "https://ca.dunlopsports.com/products/srixon-marathon-golf-ball",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
 "srixon-mix-white-recycled-balls": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -19961,6 +20335,17 @@
 "page_url": "https://justgolfstuff.ca/products/srixon-premium-cart-bag",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"srixon-q-star-balls": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/SX22-Balls-Q-Star-Pure-White-1_b969177f-5de5-4a5e-8e5e-4cc6b74ca684.jpg?v=1689347950",
+"page_url": "https://ca.dunlopsports.com/products/srixon-q-star-golf-balls",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
 "srixon-q-star-recycled-balls": {
@@ -20109,6 +20494,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"srixon-travel-cover": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/SRX25-Travel-Gear-Travel-Cover-Black-1.jpg?v=1737407200",
+"page_url": "https://ca.dunlopsports.com/products/srixon-travel-cover",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
 "srixon-ultra-light-stand-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -20187,6 +20583,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"srixon-z-star-diamond-getaway-balls": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/SI-ZS-D3-HWI-WHG_D-top_ol_FLIP.jpg?v=1796744194",
+"page_url": "https://ca.dunlopsports.com/products/srixon-z-star-diamond-limited-edition-hawaii-golf-balls",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
 "srixon-z-star-divide-balls": {
@@ -20409,6 +20816,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/ZXi_20RKT_20Max-2_c7083883-9fb7-434e-bbbe-b12fe01cdeac.jpg?v=1790093863",
 "page_url": "https://ca.dunlopsports.com/products/srixon-womens-zxi-rkt-max-driver",
 "photo_date": "2026-11-25",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"srixon-zxi-staff-bag": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/ZXi-Gen-2-Staff-Bag_20-_20Hero.jpg?v=1795726165",
+"page_url": "https://ca.dunlopsports.com/products/srixon-zxi-staff-bag-2026",
+"photo_date": "2026-12-18",
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
@@ -20654,6 +21072,28 @@
 "photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
+},
+"tit-620-cb-iron-set-steel": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Titleist-620-CB-Iron-Set.webp?v=1781452274",
+"page_url": "https://canadianproshoponline.com/products/titleist-620-cb-iron-set-steel",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"tit-620-mb-iron-set-steel": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Titleist-620-MB-Iron-Set.webp?v=1781452279",
+"page_url": "https://canadianproshoponline.com/products/titleist-620-mb-iron-set-steel",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
 },
 "tit-avx-aim-360-balls": {
 "checked_date": "2026-12-14",
@@ -22810,6 +23250,17 @@
 "retailer": "Canadian Tire",
 "verdict": "alive"
 },
+"tm-rbz-ladies-package-set": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/TaylorMade-RBZ-Ladies-Package-Set.jpg?v=1769175800",
+"page_url": "https://canadianproshoponline.com/products/taylormade-rbz-ladies-package-set",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "tm-rbz-soft-balls": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -24561,6 +25012,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"vice-booster-package-set": {
+"checked_date": "2026-12-19",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Vice-Booster-Complete-Golf-Package-Set.webp?v=1781458048",
+"page_url": "https://canadianproshoponline.com/products/vice-booster-package-set",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "vice-cart-bag-drive": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -25248,6 +25710,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"wilson-ladies-aurora-stand-set": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/wilson-ladies-aurora-premium-golf-package-set-with-stand-bag-package-set.webp?v=1786825284",
+"page_url": "https://canadianproshoponline.com/products/wilson-ladies-aurora-premium-golf-package-set-with-stand-bag",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "wilson-ladies-infinite-bean-putter": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -25468,6 +25941,17 @@
 "photo_date": "",
 "retailer": "",
 "verdict": "missing"
+},
+"wilson-staff-blade-irons-2026": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/wilson-staff-blade-individual-irons-graphite-free-custom-options-irons.jpg?v=1783343930",
+"page_url": "https://canadianproshoponline.com/products/wilson-staff-blade-irons",
+"photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
 },
 "wilson-staff-fit-all-glove": {
 "checked_date": "2026-12-14",
@@ -25933,6 +26417,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"xxio-limited-edition-lady-stand-bag": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/XXIO-LE-Ladies-Bag-Blue-Navy-Hero.jpg?v=1777486705",
+"page_url": "https://ca.dunlopsports.com/products/xxio-limited-edition-lady-stand-bag",
+"photo_date": "2026-12-18",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
 "xxio-mens-lightweight-caddy-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -26073,6 +26568,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/XO24-Clubs-FW-RE6-Wmn-1.jpg?v=1759940660",
 "page_url": "https://ca.dunlopsports.com/products/xxio-prime-royal-edition-ladies-fairway-woods",
 "photo_date": "2026-12-14",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"xxio-prime-royal-edition-ladies-hybrid": {
+"checked_date": "2026-12-19",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/XO24-Clubs-HB-RE6-Wmn-1.jpg?v=1759940961",
+"page_url": "https://ca.dunlopsports.com/products/xxio-prime-royal-edition-ladies-hybrid-1",
+"photo_date": "2026-12-18",
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },

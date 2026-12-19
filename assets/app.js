@@ -117,7 +117,37 @@ function cleanPublicNote(note){
   var raw = String(note == null ? "" : note).trim();
   if(!raw) return "";
   var hadPeriod = raw.endsWith(".");
-  var kept = raw.split(/;\s+|\.\s+/)
+  /* Clause splits never break a dotted abbreviation such as
+     H.O.T. Face: a period after a single capital letter that
+     starts the word or follows another dot is not a split
+     point, so the clause rejoins exactly as recorded. */
+  function splitClauses(text){
+    var parts = [], start = 0, i = 0;
+    while(i < text.length){
+      var ch = text.charAt(i);
+      if(ch === ";" || ch === "."){
+        var j = i + 1;
+        if(j < text.length && /\s/.test(text.charAt(j))){
+          while(j < text.length && /\s/.test(text.charAt(j))) j++;
+          if(j < text.length){
+            var dotted = ch === "." && i >= 1 &&
+              /[A-Z]/.test(text.charAt(i - 1)) &&
+              (i - 1 === 0 || !/[A-Za-z0-9]/.test(text.charAt(i - 2)));
+            if(!dotted){
+              parts.push(text.slice(start, i));
+              start = j;
+              i = j;
+              continue;
+            }
+          }
+        }
+      }
+      i++;
+    }
+    parts.push(text.slice(start));
+    return parts;
+  }
+  var kept = splitClauses(raw)
     .map(function(part){ return part.trim().replace(/\.+$/, ""); })
     .filter(function(part){ return !!part && !isInternalNoteClause(part); });
   if(kept.length === 0) return "";
@@ -984,7 +1014,7 @@ function enrich(p){
   return {
     skuId:p.skuId, category:(p.subcategory === "Single Iron" ? "Single Irons" : p.category), subcategory:p.subcategory, brand:p.brand,
     model:p.model, generation:p.generation, audience:audienceOf(p),
-    audienceRec:(p.audienceRec === "womens" ? "womens" : ""), anchorRetailer:p.anchorRetailer,
+    audienceRec:(p.audienceRec === "womens" ? "womens" : ""), gradeRec:(p.gradeRec || ""), anchorRetailer:p.anchorRetailer,
     priceCad:p.priceCad, wasPriceCad:p.wasPriceCad,
     readDate:(/^\d{4}-\d{2}-\d{2}$/.test(p.readDate || "") ? p.readDate : ""),
     notes:cleanPublicNote(p.notes),
@@ -1350,6 +1380,10 @@ var TODAY_TORONTO = torontoDateDaysAgo(0);
 var DROPS_FRESH_FROM = torontoDateDaysAgo(4);
 var DROPS = PRODUCTS.filter(function(p){
   if(!p.flagRetailer) return false;
+  /* Grade guard bar (Dec 18, 2026): Used and Recycled products
+     never feature, however clean the read. The bar covers every
+     surface this list feeds. */
+  if(p.subcategory === "Used and Recycled") return false;
   if(DROPS_DEAD_PHOTO_SKUS[p.skuId]) return false;
   if(!isRealDate(p.flagReadDate) || p.flagReadDate < DROPS_FRESH_FROM) return false;
   if(!(p.savingCad > 0) || !p.isDrop) return false;
@@ -1739,6 +1773,9 @@ function panelDescriptor(p){
     p.subcategory.toLowerCase() !== singular.toLowerCase()){
     parts.push(p.subcategory);
   }
+  if(p.subcategory === "Used and Recycled" && p.gradeRec){
+    parts.push(p.gradeRec);
+  }
   if(p.generation) parts.push(p.generation);
   return parts.map(function(x){ return esc(x); }).join(" · ");
 }
@@ -1868,10 +1905,50 @@ function splitNotStatedItems(text, splitCommas){
 /* Product facts (deferred sample winner A, Troy approved
    Dec 14, 2026): recorded note segments split into facts, top
    four visible in a ruled list, the rest behind See N more
-   facts. No wording rewritten, segments split only. A single
-   not stated item stands as one plain line under the list. */
+   facts. No wording rewritten, segments split only. Unstated
+   fields collect into one labelled line inside the list
+   (Dec 18, 2026): every Not stated item, in record order,
+   renders as a single "Not stated: ..." fact. Sentence splits
+   never break a dotted abbreviation such as H.O.T. Face: a
+   period after a single capital letter that starts the word
+   or follows another dot is not a split point. */
 function noteFactsFromSegments(segments){
-  var facts = [], plain = [];
+  var facts = [], notStated = [];
+  function isDottedAbbrevEnd(text, dotIndex){
+    if(dotIndex < 1) return false;
+    if(!/[A-Z]/.test(text.charAt(dotIndex - 1))) return false;
+    if(dotIndex - 1 === 0) return true;
+    return !/[A-Za-z0-9]/.test(text.charAt(dotIndex - 2));
+  }
+  function splitFactItems(text){
+    var parts = [], start = 0, i = 0;
+    while(i < text.length){
+      var ch = text.charAt(i);
+      if(ch === ";"){
+        parts.push(text.slice(start, i));
+        i++;
+        while(i < text.length && /\s/.test(text.charAt(i))) i++;
+        start = i;
+        continue;
+      }
+      if(ch === "."){
+        var j = i + 1;
+        if(j < text.length && /\s/.test(text.charAt(j))){
+          while(j < text.length && /\s/.test(text.charAt(j))) j++;
+          if(j < text.length && /[A-Z0-9]/.test(text.charAt(j)) &&
+            !isDottedAbbrevEnd(text, i)){
+            parts.push(text.slice(start, i));
+            start = j;
+            i = j;
+            continue;
+          }
+        }
+      }
+      i++;
+    }
+    parts.push(text.slice(start));
+    return parts;
+  }
   (segments || []).forEach(function(seg){
     var text = String(seg || "").trim();
     if(!text) return;
@@ -1880,43 +1957,38 @@ function noteFactsFromSegments(segments){
       : text.indexOf("Not stated:") === 0 ? "Not stated:" : null;
     var body = label ? text.slice(label.length).trim() : text;
     if(label === "Not stated:"){
-      plain.push(body.replace(/\.+$/, "") + " not stated.");
+      splitNotStatedItems(body, true).forEach(function(item){
+        notStated.push(item);
+      });
       return;
     }
-    var items = body.replace(/\.+$/, "").split(/;\s*|\.\s+(?=[A-Z0-9])/)
+    var items = splitFactItems(body.replace(/\.+$/, ""))
       .map(function(item){ return item.trim(); })
       .filter(function(item){ return !!item && !isNoneWording(item); });
     items.forEach(function(item){
       if(/^Not stated:/i.test(item)){
-        plain.push(item.replace(/^Not stated:\s*/i, "")
-          .replace(/\.+$/, "") + " not stated.");
+        splitNotStatedItems(item.replace(/^Not stated:\s*/i, ""), true)
+          .forEach(function(nsItem){ notStated.push(nsItem); });
         return;
       }
       facts.push(label === "Not included:"
         ? "Not included: " + item : item);
     });
   });
-  return { facts:facts, plain:plain };
+  return { facts:facts, notStated:notStated };
 }
-function productFactsHTML(segments, decisionLine, notStatedItems){
+function productFactsHTML(segments, decisionLine, notStatedItems, gradeLine){
   var split = noteFactsFromSegments(segments);
   var facts = split.facts;
-  var foldedNotStated = (notStatedItems || []).slice();
-  split.plain = split.plain.filter(function(line){
-    var body = line.replace(/ not stated\.$/, "");
-    var items = body.split(/[;,]/).map(function(x){ return x.trim(); })
-      .filter(function(x){ return !!x; });
-    if(items.length > 1){
-      items.forEach(function(item){
-        if(foldedNotStated.indexOf(item) === -1)
-          foldedNotStated.push(item);
-      });
-      return false;
-    }
-    return true;
+  var allNotStated = split.notStated.slice();
+  (notStatedItems || []).forEach(function(item){
+    if(allNotStated.indexOf(item) === -1) allNotStated.push(item);
   });
-  if(!facts.length && !split.plain.length && !decisionLine &&
-     !foldedNotStated.length) return "";
+  /* Grade guard (Dec 18, 2026): a Used and Recycled product with a
+     pinned grade carries it as a fact, first in the list, in the
+     recorded wording. */
+  if(gradeLine) facts.unshift(gradeLine);
+  if(!facts.length && !allNotStated.length && !decisionLine) return "";
   function factList(list){
     return '<ul class="product-facts-list">' + list.map(function(fact){
       var formatted = fact.replace(/\$(\d{4,})(\.\d{2})/g,
@@ -1928,17 +2000,22 @@ function productFactsHTML(segments, decisionLine, notStatedItems){
   }
   var visible = facts.slice(0, 4);
   var rest = facts.slice(4);
+  var restCount = rest.length;
+  var notStatedLine = allNotStated.length
+    ? "Not stated: " + allNotStated.join(", ") : null;
+  if(notStatedLine){
+    if(restCount) rest.push(notStatedLine);
+    else visible.push(notStatedLine);
+  }
+  /* The fold label counts every item inside the fold, the Not
+     stated line included when it sits there (Dec 18, 2026). */
   return '<section class="block product-facts" aria-label="Product facts">' +
     sectionHead("Product facts") +
     (decisionLine ? '<p class="fold-note decision-line">' +
       esc(decisionLine) + '</p>' : '') +
     (visible.length ? factList(visible) : '') +
-    (rest.length ? foldHTML("See " + rest.length + " more facts",
+    (restCount ? foldHTML("See " + rest.length + " more facts",
       factList(rest), "facts-more-fold") : '') +
-    split.plain.map(function(line){
-      return '<p class="notes-text not-stated-plain">' + esc(line) + '</p>';
-    }).join("") +
-    notStatedFoldHTML(foldedNotStated) +
     '</section>';
 }
 function notStatedFoldHTML(items){
@@ -2184,6 +2261,41 @@ function structuredNoteParts(p, segments, buildLine, hasFeatures){
   var bodySegments = [];
   var notStatedItems = [];
   var includedText = "";
+  /* Sentence splits never break a dotted abbreviation such as
+     H.O.T. Face: a period after a single capital letter that
+     starts the word or follows another dot is not a split
+     point. */
+  function splitStructuredItems(text){
+    var parts = [], start = 0, i = 0;
+    while(i < text.length){
+      var ch = text.charAt(i);
+      if(ch === ";"){
+        parts.push(text.slice(start, i));
+        i++;
+        while(i < text.length && /\s/.test(text.charAt(i))) i++;
+        start = i;
+        continue;
+      }
+      if(ch === "."){
+        var j = i + 1;
+        if(j < text.length && /\s/.test(text.charAt(j))){
+          while(j < text.length && /\s/.test(text.charAt(j))) j++;
+          var before = text.charAt(i - 1);
+          var dotted = i >= 1 && /[A-Z]/.test(before) &&
+            (i - 1 === 0 || !/[A-Za-z0-9]/.test(text.charAt(i - 2)));
+          if(!dotted){
+            parts.push(text.slice(start, i));
+            start = j;
+            i = j;
+            continue;
+          }
+        }
+      }
+      i++;
+    }
+    parts.push(text.slice(start));
+    return parts;
+  }
   segments.forEach(function(seg){
     var label = seg.indexOf("Included:") === 0 ? "Included:"
       : seg.indexOf("Not included:") === 0 ? "Not included:"
@@ -2206,7 +2318,7 @@ function structuredNoteParts(p, segments, buildLine, hasFeatures){
       return;
     }
     if(label === "Included:") includedText = body;
-    var items = body.replace(/\.$/, "").split(/;\s*|\.\s+/)
+    var items = splitStructuredItems(body.replace(/\.$/, ""))
       .map(function(item){ return item.trim(); })
       .filter(function(item){ return !!item && !isNoneWording(item); });
     var seen = {};
@@ -2246,6 +2358,9 @@ function scorecardEntries(){
   var entries = [];
   PRODUCTS.forEach(function(p){
     if(SCORECARD_HOLD.indexOf(p.skuId) !== -1) return;
+    /* Grade guard bar (Dec 18, 2026): Used and Recycled products
+       never stand on the Scorecard. */
+    if(p.subcategory === "Used and Recycled") return;
     var byRetailer = {};
     p.reads.forEach(function(r){
       if(r.priceCad == null) return;
@@ -5664,6 +5779,8 @@ function productHTML(skuId){
     }))
     ? structuredNoteParts(p, displaySegments, buildLine, hasFeatures)
     : null;
+  var gradeFactLine = (p.subcategory === "Used and Recycled" && p.gradeRec)
+    ? "Grade: " + p.gradeRec : null;
   var notesHTML = "";
   if(structuredParts){
     var structuredBody = structuredParts.bodySegments.slice();
@@ -5691,7 +5808,7 @@ function productHTML(skuId){
     if(structuredBody.length || structuredFoldItems.length ||
       structuredDecision){
       notesHTML = productFactsHTML(structuredBody, structuredDecision,
-        structuredFoldItems);
+        structuredFoldItems, gradeFactLine);
     }
   } else if(displayNote && !hasFeatures){
     var noteSegments = splitNoteSegments(displayNote);
@@ -5750,7 +5867,7 @@ function productHTML(skuId){
       notesDecisionLine || notesNotStatedItems.length){
       notesHTML = productFactsHTML(
         noteSegments || [displayNote], notesDecisionLine,
-        notesNotStatedItems);
+        notesNotStatedItems, gradeFactLine);
     }
   }
 

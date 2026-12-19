@@ -624,6 +624,9 @@ async function main() {
          set carries the same live verification condition as the
          page, computed by enrich() onto every product. */
       if (!p.flagLiveVerified) return false;
+      /* Grade guard (Dec 18, 2026): the Used and Recycled
+         section is barred from featured surfaces. */
+      if (p.subcategory === "Used and Recycled") return false;
       return true;
     }).length;
     var sc = scorecardEntries().map(function (e) { return e.product.skuId; });

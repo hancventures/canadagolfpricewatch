@@ -148,6 +148,12 @@ const CHECKED_CLASSES = [
      used grade price on the Scorecard are the fault it exists
      to catch. */
   "featured row lacks live verification",
+  /* Grade guard pass (Dec 18, 2026): no Used and Recycled
+     product stands on a featured surface (Drops, Scorecard,
+     or any list computed from them) while the section is
+     barred; recycled prices are pinned grade prices and a
+     grade switch otherwise reads as a false drop. */
+  "recycled product in featured surface",
   /* Women's filter pass (Dec 18, 2026): Shop carries a For row
      whose only value is Women's, driven by the record's own
      audience field (audienceRec, "womens" where proven in
@@ -193,6 +199,22 @@ const CHECKED_CLASSES = [
      the measurable CSS form and the weekly audit carries
      the headless scroll probe by name. */
   "shop sticky pin changes layout",
+  /* Not stated facts line pass (Dec 18, 2026): the Product
+     facts block must carry its unstated fields as ONE list
+     line, "Not stated: " plus the fields joined with ", "
+     in record order, last in its list and inside the See
+     more facts fold when the page has one. The single field
+     form used to print as a stray lowercase fragment under
+     the fold ("grip not stated.", 352 pages, the Cobra
+     OPTM X page Troy flagged) and the several field form
+     as a separate count fold inside the block (1,159
+     pages). The class faults the fragment anywhere on the
+     page, the count fold inside the facts block, a missing
+     or wrong labelled line against the items the record
+     holds for the block, and a labelled line out of place.
+     The Features section's own count fold is a designed
+     element on another surface and is not this class. */
+  "not stated facts line wrong",
   "related tile store unnamed","thumbnail alt missing",
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
@@ -2640,6 +2662,127 @@ function shopStickyPinFindings(css) {
   }
   return out;
 }
+/* Not stated facts line findings, pure so the self test can
+   pin them. Takes what the product page loop extracted from
+   one rendered product page: the stray fragment lines
+   (.not-stated-plain) anywhere on the page, whether the
+   Product facts block still carries its own not stated
+   count fold, the labelled lines found in the facts lists
+   with their placement, and the unstated items the record
+   holds for the block (computed in the page context from
+   the product's own note with the site's segment splitter,
+   deduped against the Features card's stated source
+   exactly as the site's merge does). */
+function notStatedFactsFindings(input) {
+  const out = [];
+  const add = example => out.push({
+    cls:"not stated facts line wrong", example });
+  (input.plains || []).forEach(t => add(
+    "stray not stated fragment printed outside the facts " +
+    "list: " + t));
+  if (input.factsFoldInFacts)
+    add("Product facts still carries a separate not stated " +
+      "count fold instead of the labelled list line");
+  const expected = input.expected || [];
+  const labelled = input.labelled || [];
+  if (expected.length && !labelled.length)
+    add("record holds unstated fields (" +
+      expected.join(", ") + ") but the facts list carries " +
+      "no Not stated line");
+  if (labelled.length > 1)
+    add("facts list carries " + labelled.length +
+      " Not stated lines instead of one");
+  if (labelled.length === 1) {
+    const line = labelled[0];
+    if (expected.length &&
+        line.text !== "Not stated: " + expected.join(", "))
+      add("Not stated line reads \"" + line.text +
+        "\" but the record holds \"" +
+        expected.join(", ") + "\"");
+    if (!expected.length)
+      add("facts list carries a Not stated line but the " +
+        "record holds no unstated fields for the block");
+    if (!line.isLast)
+      add("Not stated line is not the last item of its " +
+        "facts list");
+    if (line.hasMoreFold && !line.inFold)
+      add("Not stated line stands outside the See more " +
+        "facts fold the page carries");
+  }
+  return out;
+}
+/* Not stated open list findings, pure so the self test can pin
+   them. Amended Dec 18, 2026 under the parent ruling on the
+   Dec 18 approved form: a labelled "Not stated: a, b" line may
+   stand visible as the last facts line on a page with NO facts
+   fold, so a visible line faults only when the page HAS a
+   facts fold it should sit inside. The old open list forms
+   fault at full strength, unchanged: a read card named NOT
+   STATED faults anywhere, and the amendment touches nothing
+   else in this class. obs.cards holds the body text of every
+   read card named NOT STATED; obs.lines holds one entry per
+   labelled Not stated line with its item count, whether it
+   sits inside a closed fold, and whether the page carries a
+   facts fold. */
+function notStatedOpenListFindings(obs) {
+  obs = obs || {};
+  const out = [];
+  const add = example => out.push({
+    cls:"not stated open list", example });
+  (obs.cards || []).forEach(body => add(body));
+  (obs.lines || []).forEach(l => {
+    if (l.itemCount > 1 && !l.inClosedFold && l.pageHasFactsFold)
+      add(l.text);
+  });
+  return out;
+}
+/* Notes fact lost, top four leg, pure so the self test can
+   pin it. Amended Dec 18, 2026 under the parent ruling: the
+   Dec 14 top four leg counts record facts. The labelled
+   "Not stated: ..." line is a completeness label, not a
+   record fact, and per Ruling A it may stand as an extra
+   visible line on a page with no facts fold, so it never
+   counts toward the four. Every other leg of "notes fact
+   lost" stands unchanged, including the fold label count
+   leg exactly as Ruling B left it. obs.visible holds the
+   text of every visible facts list item outside the fold. */
+function notesFactTopFourFindings(obs) {
+  obs = obs || {};
+  const out = [];
+  const recordFacts = (obs.visible || []).filter(
+    t => !/^Not stated:/.test(t || ""));
+  if (recordFacts.length > 4)
+    out.push({ cls: "notes fact lost",
+      example: recordFacts.length +
+        " facts visible, top four only" });
+  return out;
+}
+/* Grade guard pass (Dec 18, 2026, Troy approved): the whole
+   Used and Recycled section is barred from every featured
+   surface until Troy lifts the bar on audit evidence, because
+   a recycled ball price is only meaningful for its one pinned
+   grade and a grade switch reads as a false drop (the TP5 Pix
+   Recycled Mint to Grade A switch that led Drops on Dec 18,
+   2026). The featured surfaces on this site are the DROPS list
+   (the Drops page, the home flagged drops, and every list
+   computed from DROPS) and the home Scorecard, both read off
+   the candidate's own computations in ctx, the same evidence
+   the featured proof gate class judges. A recycled product
+   standing in either faults, whatever its figures prove. */
+function recycledFeaturedFindings(p, ctx) {
+  ctx = ctx || {};
+  const out = [];
+  if (!p || p.subcategory !== "Used and Recycled") return out;
+  const surfaces = [];
+  if (ctx.inDrops) surfaces.push("Drops");
+  if (ctx.inScorecard) surfaces.push("Scorecard");
+  surfaces.forEach(s => out.push({
+    cls:"recycled product in featured surface",
+    example: s + " row: Used and Recycled product stands on a " +
+      "featured surface while the section is barred (grade " +
+      "guard, Dec 18, 2026)" }));
+  return out;
+}
 function featuredLiveFindings(p, ctx) {
   ctx = ctx || {};
   const out = [];
@@ -4099,6 +4242,25 @@ function selfTest() {
             source:"Live browser read Dec 14 2026" }] },
         { inScorecard:false, inDrops:false,
           cutoff:"2026-12-04" }).length === 0],
+    ["recycled product in featured surface faults a recycled drop",
+      recycledFeaturedFindings(
+        { subcategory:"Used and Recycled" },
+        { inDrops:true, inScorecard:false })
+        .filter(x => x.cls ===
+          "recycled product in featured surface").length === 1],
+    ["recycled product in featured surface faults a recycled scorecard row",
+      recycledFeaturedFindings(
+        { subcategory:"Used and Recycled" },
+        { inDrops:false, inScorecard:true })
+        .filter(x => x.cls ===
+          "recycled product in featured surface").length === 1],
+    ["recycled product in featured surface passes new products and unfeatured recycled",
+      recycledFeaturedFindings(
+        { subcategory:"Dozen" },
+        { inDrops:true, inScorecard:true }).length === 0 &&
+      recycledFeaturedFindings(
+        { subcategory:"Used and Recycled" },
+        { inDrops:false, inScorecard:false }).length === 0],
     ["womens facet count wrong faults a wrong chip count",
       womensFacetFindings({ expected:8, rowPresent:true, chipCount:7,
         filteredTotal:8, filteredSkus:["a"], markedBySku:{ a:"womens" } })
@@ -4177,7 +4339,107 @@ function selfTest() {
       photoCentreFindings(".product-photo img{display:block;" +
         "margin:0 auto;object-fit:contain}").length === 0 &&
       photoCentreFindings(".product-photo img{display:block;" +
-        "margin-inline:auto;object-fit:contain}").length === 0]
+        "margin-inline:auto;object-fit:contain}").length === 0],
+    ["not stated facts line wrong passes clean pages",
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: false,
+        labelled: [{ text: "Not stated: grip, headcover",
+          isLast: true, inFold: true, hasMoreFold: true }],
+        expected: ["grip", "headcover"] }).length === 0 &&
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: false,
+        labelled: [{ text: "Not stated: grip",
+          isLast: true, inFold: false, hasMoreFold: false }],
+        expected: ["grip"] }).length === 0 &&
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: false,
+        labelled: [], expected: [] }).length === 0],
+    ["not stated facts line wrong faults the fragment",
+      notStatedFactsFindings({
+        plains: ["grip not stated."], factsFoldInFacts: false,
+        labelled: [], expected: ["grip"] })
+        .filter(f => f.cls === "not stated facts line wrong")
+        .length === 2],
+    ["not stated facts line wrong faults the count fold in facts",
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: true,
+        labelled: [], expected: ["grip"] })
+        .filter(f => f.cls === "not stated facts line wrong")
+        .length === 2],
+    ["not stated facts line wrong faults a missing line",
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: false,
+        labelled: [], expected: ["grip"] })
+        .filter(f => f.cls === "not stated facts line wrong")
+        .length === 1],
+    ["not stated facts line wrong faults wrong fields",
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: false,
+        labelled: [{ text: "Not stated: wrench",
+          isLast: true, inFold: false, hasMoreFold: false }],
+        expected: ["grip"] })
+        .filter(f => f.cls === "not stated facts line wrong")
+        .length === 1],
+    ["not stated facts line wrong faults a line outside the fold",
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: false,
+        labelled: [{ text: "Not stated: grip",
+          isLast: true, inFold: false, hasMoreFold: true }],
+        expected: ["grip"] })
+        .filter(f => f.cls === "not stated facts line wrong")
+        .length === 1],
+    ["not stated facts line wrong faults a line not last",
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: false,
+        labelled: [{ text: "Not stated: grip",
+          isLast: false, inFold: false, hasMoreFold: false }],
+        expected: ["grip"] })
+        .filter(f => f.cls === "not stated facts line wrong")
+        .length === 1],
+    ["not stated facts line wrong faults a line without record",
+      notStatedFactsFindings({
+        plains: [], factsFoldInFacts: false,
+        labelled: [{ text: "Not stated: grip",
+          isLast: true, inFold: false, hasMoreFold: false }],
+        expected: [] })
+        .filter(f => f.cls === "not stated facts line wrong")
+        .length === 1],
+    ["not stated open list faults the open list card anywhere",
+      notStatedOpenListFindings({
+        cards: ["grip; headcover; wrench"], lines: [] })
+        .filter(f => f.cls === "not stated open list")
+        .length === 1],
+    ["not stated open list faults a visible line on a fold page",
+      notStatedOpenListFindings({ cards: [], lines: [{
+        text: "Not stated: grip, headcover", itemCount: 2,
+        inClosedFold: false, pageHasFactsFold: true }] })
+        .filter(f => f.cls === "not stated open list")
+        .length === 1],
+    ["not stated open list passes a visible line on a no fold page",
+      notStatedOpenListFindings({ cards: [], lines: [{
+        text: "Not stated: grip, headcover", itemCount: 2,
+        inClosedFold: false, pageHasFactsFold: false }] })
+        .length === 0],
+    ["not stated open list passes a line inside a closed fold and a single item line",
+      notStatedOpenListFindings({ cards: [], lines: [{
+        text: "Not stated: grip, headcover", itemCount: 2,
+        inClosedFold: true, pageHasFactsFold: true }, {
+        text: "Not stated: grip", itemCount: 1,
+        inClosedFold: false, pageHasFactsFold: true }] })
+        .length === 0],
+    ["notes fact lost faults five visible record facts",
+      notesFactTopFourFindings({ visible: [
+        "Loft: 10.5 degrees", "Shaft: graphite",
+        "Flex: regular", "Grip: standard",
+        "Length: 45.5 inches"] })
+        .filter(f => f.cls === "notes fact lost")
+        .length === 1],
+    ["notes fact lost passes four record facts plus the labelled line",
+      notesFactTopFourFindings({ visible: [
+        "Loft: 10.5 degrees", "Shaft: graphite",
+        "Flex: regular", "Grip: standard",
+        "Not stated: headcover"] })
+        .length === 0]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -5658,6 +5920,79 @@ async function main() {
     walk(root);
   }
 
+  /* Not stated facts line (Dec 18, 2026): the unstated
+     items the record holds for each product's Product facts
+     block, computed in the page context from the product's
+     own note with the site's segment splitter, deduped
+     against the Features card's stated source exactly as
+     the site's merge (structuredNoteParts) does, so the
+     rendered line can be held to the record. A collector
+     failure faults the class rather than passing pages
+     unchecked. */
+  try {
+    globalThis.__NS_EXPECTED = JSON.parse(w.eval(`(function(){
+      function hasFeat(p){
+        return !!(p.details && (
+          (p.details.included || []).some(featureHasContent) ||
+          featureHasContent(p.details.notIncluded) ||
+          featureHasContent(p.details.notStated)));
+      }
+      var out = {};
+      PRODUCTS.forEach(function(p){
+        var segs = splitNoteSegments(p.notes || "");
+        var segList = segs || [String(p.notes || "")];
+        var feat = hasFeat(p);
+        var statedNS = feat
+          ? splitNotStatedItems(p.details.notStated, false) : [];
+        var statedItems = [];
+        if (feat) {
+          statedItems = (p.details.included || [])
+            .filter(featureHasContent);
+          if (featureHasContent(p.details.notIncluded))
+            statedItems = statedItems.concat(
+              String(p.details.notIncluded).split(/;\\s*/)
+                .map(function(x){ return x.trim(); })
+                .filter(function(x){ return !!x; }));
+        }
+        var items = [];
+        function pushItem(item, cover){
+          item = String(item || "").trim()
+            .replace(/\\.+$/, "").trim();
+          if (!featureHasContent(item)) return;
+          if (noteFactCovered(item, statedNS)) return;
+          if (cover && noteFactCovered(item, statedItems)) return;
+          var key = noteFactTokens(item).join(" ");
+          if (items.some(function(k){
+            return noteFactTokens(k).join(" ") === key; })) return;
+          items.push(item);
+        }
+        segList.forEach(function(seg){
+          var label = seg.indexOf("Included:") === 0 ? "Included:"
+            : seg.indexOf("Not included:") === 0 ? "Not included:"
+            : seg.indexOf("Not stated:") === 0 ? "Not stated:" : null;
+          var body = label ? seg.slice(label.length).trim() : seg;
+          if (label === "Not stated:") {
+            splitNotStatedItems(body, true)
+              .forEach(function(it){ pushItem(it, false); });
+            return;
+          }
+          body.replace(/\\.+$/, "")
+            .split(/;\\s*|\\.\\s+(?=[A-Z0-9])/)
+            .forEach(function(it){
+              it = it.trim();
+              if (/^Not stated:/i.test(it))
+                pushItem(it.replace(/^Not stated:\\s*/i, ""), feat);
+            });
+        });
+        if (items.length) out[p.skuId] = items;
+      });
+      return JSON.stringify(out);
+    })()`));
+  } catch (e) {
+    fault("not stated facts line wrong", "products",
+      "expectation collector failed: " + e.message.slice(0, 120));
+  }
+
   /* ---------- product pages ---------- */
   const visualCounts = { sticky: 0, chip: 0, sparkline: 0 };
   const visualExpected = { sticky: 0, chip: 0, sparkline: 0 };
@@ -5672,6 +6007,27 @@ async function main() {
     checkProcessWording(sku, root);
     cartPriceFindings(p, text).forEach(f =>
       fault(f.cls, sku, f.example));
+    notStatedFactsFindings({
+      plains: Array.from(root.querySelectorAll(".not-stated-plain"))
+        .map(e => textOf(e)),
+      factsFoldInFacts: !!root.querySelector(
+        "section.product-facts details.not-stated-fold"),
+      labelled: (() => {
+        const sec = root.querySelector("section.product-facts");
+        if (!sec) return [];
+        const moreFold = sec.querySelector("details.facts-more-fold");
+        return Array.from(sec.querySelectorAll(
+          "ul.product-facts-list li"))
+          .filter(li => /^Not stated:/.test(textOf(li)))
+          .map(li => ({
+            text: textOf(li),
+            isLast: !!(li.parentElement &&
+              li.parentElement.lastElementChild === li),
+            inFold: !!(moreFold && moreFold.contains(li)),
+            hasMoreFold: !!moreFold }));
+      })(),
+      expected: (globalThis.__NS_EXPECTED || {})[sku] || []
+    }).forEach(f => fault(f.cls, sku, f.example));
     carrierPriceFarUnderFindings(p).forEach(f =>
       fault(f.cls, sku, f.example));
     globalgolfFarUnderFindings(p).forEach(f =>
@@ -5723,6 +6079,13 @@ async function main() {
         inDrops,
         inScorecard: scorecardRetailers.length > 0,
         cutoff: FEATURED_LIVE_CUTOFF
+      }).forEach(f => fault(f.cls, sku, f.example));
+      /* Grade guard pass (Dec 18, 2026): the same featured
+         membership evidence bars the whole Used and Recycled
+         section from Drops and the Scorecard. */
+      recycledFeaturedFindings(p, {
+        inDrops,
+        inScorecard: scorecardRetailers.length > 0
       }).forEach(f => fault(f.cls, sku, f.example));
     }
     {
@@ -6697,9 +7060,9 @@ async function main() {
           .filter(li => !li.closest("details.fold"));
         const foldedFacts = Array.from(factsSec.querySelectorAll(
           ".facts-more-fold .product-fact"));
-        if (visibleFacts.length > 4)
-          fault("notes fact lost", sku,
-            visibleFacts.length + " facts visible, top four only");
+        notesFactTopFourFindings({
+          visible: visibleFacts.map(li => norm(textOf(li))) })
+          .forEach(f => fault(f.cls, sku, f.example));
         const moreSummary = norm(textOf(factsSec.querySelector(
           ".facts-more-fold > summary")));
         if (foldedFacts.length &&
@@ -6786,6 +7149,9 @@ async function main() {
        a visible one faults again as visible empty section. Notes
        segments carrying only none wording fault the same way. */
     const noneWording = t => /^(none|none stated|none noted|none recorded|nothing stated|nothing noted|not stated|not noted|not recorded|no exclusions stated|n\/a|na)\.?$/i.test(norm(t));
+    const openListObs = { cards: [], lines: [] };
+    const pageHasFactsFold = !!root.querySelector(
+      "section.product-facts details.fold");
     root.querySelectorAll(".read-card").forEach(card => {
       const name = textOf(card.querySelector(".rname"));
       const body = textOf(card).replace(name, "").trim();
@@ -6796,7 +7162,7 @@ async function main() {
           fault("visible empty section", sku, name + ": " + body);
       }
       if (/^NOT STATED$/i.test(name))
-        fault("not stated open list", sku, body.slice(0, 90));
+        openListObs.cards.push(body.slice(0, 90));
     });
     root.querySelectorAll(".notes-text").forEach(n => {
       const m = /^(Not included|Not stated):\s*(.+)$/i.exec(norm(n.textContent));
@@ -6806,13 +7172,22 @@ async function main() {
         if (!fold || fold.hasAttribute("open"))
           fault("visible empty section", sku, norm(n.textContent).slice(0, 90));
       }
-      if (m && /^Not stated$/i.test(m[1]) &&
-          m[2].split(/[;,]/).filter(x => x.trim()).length > 1) {
+      if (m && /^Not stated$/i.test(m[1])) {
         const fold = n.closest("details.fold");
-        if (!fold || fold.hasAttribute("open"))
-          fault("not stated open list", sku, norm(n.textContent).slice(0, 90));
+        openListObs.lines.push({
+          text: norm(n.textContent).slice(0, 90),
+          itemCount: m[2].split(/[;,]/)
+            .filter(x => x.trim()).length,
+          inClosedFold: !!fold && !fold.hasAttribute("open"),
+          pageHasFactsFold });
       }
     });
+    /* Not stated open list (Dec 11, 2026, amended Dec 18, 2026
+       under the parent ruling): the Dec 18 form lets the
+       labelled line stand visible on a page with no facts fold;
+       the pure findings hold the old forms at full strength. */
+    notStatedOpenListFindings(openListObs)
+      .forEach(f => fault(f.cls, sku, f.example));
     /* Not Stated display (Dec 11, 2026): real not stated details
        collapse to one folded line naming the count, list behind
        the tap. The fold summary carries the count. */
