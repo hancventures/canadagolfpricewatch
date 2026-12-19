@@ -92,6 +92,24 @@ const CHECKED_CLASSES = [
      address for that row, the store name links to it, plain,
      never a Buy pill. */
   "sold out store link missing",
+  /* Single store price pass (Dec 18, 2026): a product with one
+     store row never rendered the crown box (the verdict needs a
+     rival to measure a gap against), so its only price was the
+     phone store table's shrunken lowest cell at 12.5px, low in a
+     tall stack of row notes: the MGI Zip Navigator page Troy
+     flagged. A single store in stock page must carry the crown
+     box with its headline figure, and the phone price cells must
+     stand at the base cell size, never the shrink. */
+  "single store price undersized",
+  /* Crown crowd pass (Dec 18, 2026): the slim verdict's price
+     and store name share one flex line in a narrow column, so a
+     long right column (a two store tie for next, a long rival
+     name, or a long featured store name) wraps the store name
+     word over word and crowds the Next line: the Titleist T400
+     page Troy flagged as "Crowded text." A crown in that state
+     must carry the crown-crowded class, whose CSS stacks the
+     phone form and gives the store name its own line. */
+  "crown crowd unstacked",
   /* Per iron pass (Dec 18, 2026): a per iron variant price
      ($436.67 at Niagara Golf Warehouse) was recorded as the
      Callaway Apex Ti Fusion set price and crowned Lowest
@@ -2042,7 +2060,18 @@ function conditionalVerdictFaults(expected, rendered) {
     !!(expected.rivals && expected.rivals.length &&
     expected.gapCents >= 500 &&
     expected.gapCents * 100 >= 2 * cents(expected.nextAmount));
-  if (want !== !!rendered.hasVerdict)
+  /* Single crown form (Dec 18, 2026): a one store page carries
+     its price in the single crown box, which is a price
+     presentation, not a gap verdict, so gap presence logic does
+     not apply; the box must be the single crown form, and its
+     absence is owned by the single store price undersized
+     class. */
+  if (expected.singleCrown) {
+    if (rendered.hasVerdict && !rendered.hasSingleCrown)
+      out.presence.push("verdict present on a one store page " +
+        "but not in the single crown form: " +
+        norm(rendered.verdictText).slice(0, 120));
+  } else if (want !== !!rendered.hasVerdict)
     out.presence.push("verdict " + (rendered.hasVerdict
       ? "present" : "absent") + ", gap " + expected.gapCents +
       " cents against next " + expected.nextAmount);
@@ -2250,6 +2279,65 @@ function soldOutStoreLinkFindings(ctx) {
     out.push({ cls:"sold out store link missing",
       example:"sold out row store name href " +
         (ctx.nameHref || "none") + ", record " + ctx.productUrl });
+  return out;
+}
+/* Single store crown (Dec 18, 2026, MGI Zip Navigator page
+   pass): pure so synthetic cases prove it. A product with
+   exactly one store row, a priced headline and a headline that
+   is not out of stock must carry a price box holding the
+   headline figure: the crown is the page's full size price
+   presentation, and without it the only price on the page is
+   the store row's cell. Sold out headlines keep the SOLD OUT
+   box and unpriced pages the unpriced box; both are judged by
+   their own classes, so this one stays out of their way.
+   ctx carries storeCount (distinct retailers in the record's
+   latest reads), hasPrice, headlineOos, boxPresent and
+   boxCarriesFigure (the rendered price box text names the
+   headline figure). */
+function singleStoreCrownFindings(p, ctx) {
+  ctx = ctx || {};
+  const out = [];
+  if (ctx.storeCount !== 1 || !ctx.hasPrice || ctx.headlineOos)
+    return out;
+  if (!ctx.boxPresent)
+    out.push({ cls:"single store price undersized",
+      example:"single store page renders no crown box; the only " +
+        "price is the store row cell" });
+  else if (!ctx.boxCarriesFigure)
+    out.push({ cls:"single store price undersized",
+      example:"single store crown box does not carry the " +
+        "headline figure" });
+  return out;
+}
+/* Crown crowd state (Dec 18, 2026, Titleist T400 page pass):
+   pure so synthetic cases prove it. The crowded state is a
+   property of the crown's own text: the gap names two or more
+   rival stores (a tie for next), or any rival named in the gap
+   or Next line runs 20 or more characters, or the featured
+   store name runs 20 or more characters. A slim verdict in
+   that state must carry the crown-crowded class, whose CSS
+   gives the store name its own line and stacks the phone
+   form; without the class the store name wraps word over
+   word beside the price and crowds the Next line.
+   ctx carries hasSlimVerdict, rivalCount, rivalNames,
+   featuredStore and boxCrowded. */
+function crownCrowdState(ctx) {
+  ctx = ctx || {};
+  if ((ctx.rivalCount || 0) >= 2) return true;
+  if ((ctx.rivalNames || []).some(n => String(n).length >= 20))
+    return true;
+  return String(ctx.featuredStore || "").length >= 20;
+}
+function crownCrowdFindings(ctx) {
+  ctx = ctx || {};
+  const out = [];
+  if (!ctx.hasSlimVerdict || !crownCrowdState(ctx)) return out;
+  if (!ctx.boxCrowded)
+    out.push({ cls:"crown crowd unstacked",
+      example:"crown in the crowded state (rivals " +
+        (ctx.rivalNames || []).join(" and ") + ", featured " +
+        (ctx.featuredStore || "") + ") carries no crown-crowded " +
+        "class, so the store name wraps beside the price" });
   return out;
 }
 /* Carrier price far under set peers (Dec 18, 2026, per iron
@@ -2777,6 +2865,25 @@ function selfTest() {
           nextAmount: 100, headline: 94, featured: "Store A",
           featuredDelivered: 94 },
         { hasVerdict: false, verdictText: "",
+          foldLabel: "Full answer" })
+        .presence.length === 1],
+    ["conditional verdict single crown passes",
+      conditionalVerdictFaults(
+        { rivals: [], gapCents: null, nextAmount: undefined,
+          headline: 1599.20, featured: "Just Golf Stuff",
+          featuredDelivered: null, singleCrown: true },
+        { hasVerdict: true, hasSingleCrown: true,
+          verdictText: "ONLY STORE READ $1,599.20 " +
+            "Just Golf Stuff before tax Was $1,999.00, saves $400",
+          foldLabel: "Full answer" })
+        .presence.length === 0],
+    ["conditional verdict single crown wrong form faults",
+      conditionalVerdictFaults(
+        { rivals: [], gapCents: null, nextAmount: undefined,
+          headline: 1599.20, featured: "Just Golf Stuff",
+          featuredDelivered: null, singleCrown: true },
+        { hasVerdict: true, hasSingleCrown: false,
+          verdictText: "LOWEST LISTED $1,599.20 Just Golf Stuff",
           foldLabel: "Full answer" })
         .presence.length === 1],
     ["delivered tie unproven ranked faults",
@@ -3607,6 +3714,50 @@ function selfTest() {
         nameHref:null }).length === 0 &&
       soldOutStoreLinkFindings({ oos:false,
         productUrl:"https://example.ca/p", nameHref:null }).length === 0],
+    ["single store crown missing faults",
+      singleStoreCrownFindings({}, { storeCount:1, hasPrice:true,
+        headlineOos:false, boxPresent:false,
+        boxCarriesFigure:false }).length === 1 &&
+      singleStoreCrownFindings({}, { storeCount:1, hasPrice:true,
+        headlineOos:false, boxPresent:true,
+        boxCarriesFigure:false }).length === 1],
+    ["single store crown present passes",
+      singleStoreCrownFindings({}, { storeCount:1, hasPrice:true,
+        headlineOos:false, boxPresent:true,
+        boxCarriesFigure:true }).length === 0 &&
+      singleStoreCrownFindings({}, { storeCount:2, hasPrice:true,
+        headlineOos:false, boxPresent:false,
+        boxCarriesFigure:false }).length === 0 &&
+      singleStoreCrownFindings({}, { storeCount:1, hasPrice:true,
+        headlineOos:true, boxPresent:true,
+        boxCarriesFigure:false }).length === 0 &&
+      singleStoreCrownFindings({}, { storeCount:1, hasPrice:false,
+        headlineOos:false, boxPresent:false,
+        boxCarriesFigure:false }).length === 0],
+    ["crown crowd unstacked faults",
+      crownCrowdFindings({ hasSlimVerdict:true, rivalCount:2,
+        rivalNames:["Niagara Golf Warehouse",
+          "Canadian Pro Shop Online"], featuredStore:"Golf Town",
+        boxCrowded:false }).length === 1 &&
+      crownCrowdFindings({ hasSlimVerdict:true, rivalCount:1,
+        rivalNames:["Niagara Golf Warehouse"],
+        featuredStore:"Golf Town", boxCrowded:false }).length === 1 &&
+      crownCrowdFindings({ hasSlimVerdict:true, rivalCount:1,
+        rivalNames:["Golf Town"],
+        featuredStore:"Canadian Pro Shop Online",
+        boxCrowded:false }).length === 1],
+    ["crown crowd stacked passes",
+      crownCrowdFindings({ hasSlimVerdict:true, rivalCount:2,
+        rivalNames:["Niagara Golf Warehouse",
+          "Canadian Pro Shop Online"], featuredStore:"Golf Town",
+        boxCrowded:true }).length === 0 &&
+      crownCrowdFindings({ hasSlimVerdict:true, rivalCount:1,
+        rivalNames:["Golf Town"], featuredStore:"Golf Town",
+        boxCrowded:false }).length === 0 &&
+      crownCrowdFindings({ hasSlimVerdict:false, rivalCount:2,
+        rivalNames:["Niagara Golf Warehouse",
+          "Canadian Pro Shop Online"], featuredStore:"Golf Town",
+        boxCrowded:false }).length === 0],
     ["carrier price far under set peers faults",
       (() => { const f = carrierPriceFarUnderFindings({
         category:"Iron Sets", reads:[
@@ -3986,6 +4137,37 @@ async function main() {
       fault("photo price first screen", "site css",
         "product photo heights " + (heights.join(",") || "none") +
         ", no phone height at or under 180px");
+  }
+  /* Single store price size and crown stack forms (Dec 18,
+     2026): measurable CSS forms. The phone store table must
+     not shrink its price cells under the base cell size: any
+     store-ruled price cell rule declaring a font-size under
+     15px faults. And the crown-crowded stack must exist: a
+     crown-crowded rule setting the verdict grid to one
+     column, or the crowded crown has no stacked form to
+     render. */
+  {
+    const cssPath = path.join(baseDir, "assets", "app.css");
+    const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, "utf8") : "";
+    const shrunk = [];
+    for (const m of css.matchAll(/([^{}]*\.store-ruled[^{}]*)\{([^}]*)\}/g)) {
+      if (!/\.cell-(low|price|saves)\b/.test(m[1])) continue;
+      const fs2 = /font-size:\s*([0-9.]+)px/.exec(m[2]);
+      if (fs2 && Number(fs2[1]) < 15)
+        shrunk.push(m[1].trim().slice(0, 60) + " at " + fs2[1] + "px");
+    }
+    if (shrunk.length)
+      fault("single store price undersized", "site css",
+        "phone store table price cells under the 15px base size: " +
+        shrunk.join("; "));
+    let stacked = false;
+    for (const m of css.matchAll(/([^{}]*\.crown-crowded[^{}]*)\{([^}]*)\}/g)) {
+      if (/grid-template-columns:\s*minmax\(0,\s*1fr\)/.test(m[2]))
+        stacked = true;
+    }
+    if (!stacked)
+      fault("crown crowd unstacked", "site css",
+        "no crown-crowded rule stacks the verdict grid to one column");
   }
 
   /* Builder CSS forms verified once at site level and reused
@@ -5189,6 +5371,48 @@ async function main() {
       }
     }
     {
+      /* Single store crown and crown crowd (Dec 18, 2026):
+         from the rendered page plus the record, through the
+         pure findings above. The crowded state's rivals are
+         the buyable stores standing at the next price above
+         the lowest buyable latest read, the same rivals the
+         crown's gap line names. */
+      const latestByStore = soldOutLatest(p);
+      const storeNames = Object.keys(latestByStore);
+      const buyableNames = storeNames.filter(n =>
+        !soldOutRecordOos(p, n, latestByStore[n]));
+      let rivalNames = [];
+      if (buyableNames.length >= 2) {
+        const prices = buyableNames.map(n =>
+          latestByStore[n].priceCad);
+        const lowest = Math.min.apply(null, prices);
+        const above = prices.filter(x => x > lowest);
+        if (above.length) {
+          const next = Math.min.apply(null, above);
+          rivalNames = buyableNames.filter(n =>
+            latestByStore[n].priceCad === next);
+        }
+      }
+      const boxEl = root.querySelector(".price-box");
+      singleStoreCrownFindings(p, {
+        storeCount: storeNames.length,
+        hasPrice: p.headlinePriceCad != null ||
+          p.lowestPriceCad != null,
+        headlineOos: !!p.headlineOutOfStock,
+        boxPresent: !!boxEl,
+        boxCarriesFigure: !!(boxEl && bigFig != null &&
+          textOf(boxEl).includes(moneyLint(bigFig)))
+      }).forEach(f => fault(f.cls, sku, f.example));
+      crownCrowdFindings({
+        hasSlimVerdict: !!root.querySelector(".dt-verdict-slim"),
+        rivalCount: rivalNames.length,
+        rivalNames,
+        featuredStore: p.headlineRetailer || "",
+        boxCrowded: !!(boxEl &&
+          boxEl.classList.contains("crown-crowded"))
+      }).forEach(f => fault(f.cls, sku, f.example));
+    }
+    {
       const titleEl = root.querySelector(".product-title");
       const photoEl = root.querySelector(".product-photo-wrap");
       const foldEl = root.querySelector("details.answer-fold");
@@ -5715,9 +5939,13 @@ async function main() {
           soldOutEverywhere: !anyInStock,
           rivals, gapCents, nextAmount: nextListed,
           headline: bigFig, featured: featuredName,
-          featuredDelivered
+          featuredDelivered,
+          singleCrown: Object.keys(soldOutLatest(p)).length === 1 &&
+            anyInStock && bigFig != null
         }, {
           hasVerdict: !!root.querySelector(".price-box .dt-verdict"),
+          hasSingleCrown: !!root.querySelector(
+            ".price-box.single-crown"),
           verdictText: textOf(root.querySelector(".dt-verdict")),
           foldLabel: norm(textOf(root.querySelector(
             "details.answer-fold > summary"))),
@@ -5999,11 +6227,24 @@ async function main() {
       const crownText = crownEl ? norm(textOf(crownEl)) : "";
       const storeCount = root.querySelectorAll(
         ".r-row:not(.r-head)").length;
+      /* The only store label may stand in the featured row or,
+         since the Dec 18, 2026 single crown, in the crown box
+         kicker, which is where the in stock one store form
+         carries it after the row dedupe. */
       if (storeCount === 1 && crownEl &&
-          !/Only store read/.test(crownText))
-        fault("whole page only store unlabelled", sku, crownText.slice(0, 100));
+          !/Only store read/.test(crownText)) {
+        const priceBoxEl = root.querySelector(".price-box");
+        if (!priceBoxEl ||
+            !/only store read/i.test(textOf(priceBoxEl)))
+          fault("whole page only store unlabelled", sku, crownText.slice(0, 100));
+      }
+      /* A verdict must carry the Buy when the featured store
+         has one to carry; a featured row with no product
+         address has no Buy anywhere, so its crown has none
+         either (Wilson Profile SGI form). */
       const verdictEl = root.querySelector(".price-box .dt-verdict");
-      if (verdictEl && !verdictEl.querySelector("a.buy-btn, a.verdict-buy"))
+      if (verdictEl && !verdictEl.querySelector("a.buy-btn, a.verdict-buy") &&
+          crownEl && crownEl.querySelector("a.buy-pill"))
         fault("whole page verdict buy missing", sku, norm(textOf(verdictEl)).slice(0, 100));
       const watchText = norm(textOf(root.querySelector(".product-watch")));
       if (watchText && !/recorded low of \$/.test(watchText))

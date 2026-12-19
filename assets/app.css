@@ -921,9 +921,9 @@
       position:absolute;width:1px;height:1px;overflow:hidden;
       clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
     }
-    .store-ruled .cell-low{padding:2px 3px;font-size:12.5px}
+    .store-ruled .cell-low{padding:2px 8px;font-size:15px}
     .store-ruled .cell-price,
-    .store-ruled .cell-saves{font-size:13px}
+    .store-ruled .cell-saves{font-size:15px}
     .store-ruled .cell-read{font-size:11.5px;line-height:1.35;white-space:normal}
     .store-ruled .cell-empty{
       display:inline;font-family:var(--sans);font-size:13px;color:var(--dim);
@@ -1359,6 +1359,16 @@
   @media(max-width:767px){
     .dt-verdict-slim .verdict-store{font-size:19px}
     .dt-verdict-slim .dt-verdict-side{font-size:14px}
+  }
+  /* Crown crowding: a long featured or rival name wraps clear */
+  @media(max-width:1023px){
+    .price-box.crown-crowded .big.headline-figure{flex-wrap:wrap}
+    .price-box.crown-crowded .verdict-store{flex:1 1 100%;width:100%}
+  }
+  @media(max-width:767px){
+    .price-box.crown-crowded .dt-verdict-slim{grid-template-columns:minmax(0,1fr)}
+    .price-box.crown-crowded .dt-verdict-slim .dt-verdict-side{text-align:left}
+    .price-box.crown-crowded .dt-verdict-slim .dt-verdict-side span{text-align:left}
   }
 
 /* Whole product page audit Dec 14, 2026 */

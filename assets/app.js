@@ -5368,10 +5368,28 @@ function productHTML(skuId){
   var showVerdict = headlineFigure != null && !p.headlineOutOfStock &&
     (splitPending || !!(gapInfo && gapInfo.gapCents >= 500 &&
       gapInfo.gapCents * 100 >= 2 * cents(gapInfo.nextAmount)));
+  var showSingleCrown = headlineFigure != null && !p.headlineOutOfStock &&
+    !splitPending && storeRows.length === 1 && !!featuredRow;
+  var crownCrowded = false;
+  var crownFeaturedName = featuredRow ? featuredRow.retailer : p.headlineRetailer;
+  if(crownFeaturedName && crownFeaturedName.length >= 20) crownCrowded = true;
+  if(gapInfo && gapInfo.rivals){
+    if(gapInfo.rivals.length >= 2) crownCrowded = true;
+    gapInfo.rivals.forEach(function(rivalRow){
+      if(rivalRow.retailer && rivalRow.retailer.length >= 20) crownCrowded = true;
+    });
+  }
+  /* A single crown's side carries its was, sale end and Buy with
+     no rival column to balance it, so at phone and tablet widths
+     it takes the crowded form too: the store name gets its own
+     line and the side stacks under the price instead of the Buy
+     pill crowding over the store name. Desktop form is unchanged. */
+  if(showSingleCrown) crownCrowded = true;
   var topFoldHTML = "";
   if(headlineFigure != null && showVerdict){
     h += '<div class="price-box verdict-box' +
-      (deliveredTie ? ' delivered-tie-box' : '') + '">';
+      (deliveredTie ? ' delivered-tie-box' : '') +
+      (crownCrowded ? ' crown-crowded' : '') + '">';
     h += '<div class="dt-verdict dt-verdict-slim"><div>';
     h += '<p class="kicker">LOWEST LISTED</p>';
     h += '<p class="big headline-figure"><span>' +
@@ -5406,6 +5424,50 @@ function productHTML(skuId){
         money(gapInfo.nextAmount) + ' at ' +
         esc(gapInfo.rivals[0].retailer) + ', read ' +
         fmtDate(gapInfo.rivals[0].current.readDate) + '</span>';
+    }
+    if(featuredRow && featuredRow.productUrl &&
+       !readIsOutOfStock(p.details, featuredRow.retailer,
+         featuredRow.current.readDate, featuredRow.current)){
+      h += '<a class="buy-btn verdict-buy" href="' +
+        esc(featuredRow.productUrl) + '" target="_blank" ' +
+        'rel="noreferrer" aria-label="Buy at ' +
+        esc(featuredRow.retailer) + '">Buy at ' +
+        esc(featuredRow.retailer) + '</a>';
+    }
+    h += '</div></div>';
+  } else if(headlineFigure != null && showSingleCrown){
+    h += '<div class="price-box verdict-box single-crown' +
+      (crownCrowded ? ' crown-crowded' : '') + '">';
+    h += '<div class="dt-verdict dt-verdict-slim"><div>';
+    h += '<p class="kicker">ONLY STORE READ</p>';
+    h += '<p class="big headline-figure"><span>' +
+      money(headlineFigure) + '</span>' +
+      '<span class="verdict-store">' +
+      esc(featuredRow ? featuredRow.retailer : p.headlineRetailer) +
+      ' · before tax</span></p>';
+    if(lowestPerBall) h += '<p class="verdict-perball">' +
+      esc(lowestPerBall) + '</p>';
+    if(featuredRow && readLeftHandOnly(featuredRow.current))
+      h += '<p class="verdict-delivered">Left hand only. Right hand recorded out of stock.</p>';
+    if(panelIsDelivered && featuredDeliveredCad != null &&
+       cents(featuredDeliveredCad) !== cents(headlineFigure))
+      h += '<p class="verdict-delivered">' +
+        money(featuredDeliveredCad) + ' delivered online</p>';
+    h += '</div><div class="dt-verdict-side">';
+    if(featuredRow && featuredRow.wasPriceCad != null &&
+       cents(featuredRow.wasPriceCad) > cents(featuredRow.current.priceCad) &&
+       featuredRow.savingCad > 0 &&
+       !readIsOutOfStock(p.details, featuredRow.retailer,
+         featuredRow.current.readDate, featuredRow.current)){
+      h += '<span class="verdict-was">Was ' +
+        money(featuredRow.wasPriceCad) + ', saves ' +
+        moneyWhole(featuredRow.savingCad) + '</span>';
+    }
+    if(featuredRow && featuredRow.saleEndDate &&
+       isRealDate(featuredRow.saleEndDate) &&
+       featuredRow.saleEndDate >= TODAY_TORONTO){
+      h += '<span class="verdict-sale-end">Sale ends ' +
+        fmtDay(featuredRow.saleEndDate) + '</span>';
     }
     if(featuredRow && featuredRow.productUrl &&
        !readIsOutOfStock(p.details, featuredRow.retailer,
@@ -5497,7 +5559,7 @@ function productHTML(skuId){
         money(watchLow) + '. No other mail from this watch.</p>' : ''),
       foldAfter:'<p class="watch-privacy">Your address is used only for these alerts.</p>' }) +
     '</div>';
-  if(showVerdict || headlineFigure == null || p.headlineOutOfStock) h += '</div>';
+  if(showVerdict || showSingleCrown || headlineFigure == null || p.headlineOutOfStock) h += '</div>';
   /* Nothing stands between verdict or photo and Prices by store. */
   var answerFoldHTML = (answer
     ? '<p class="answer-line">' + esc(answer.text) + '</p>' : '') +
@@ -5934,7 +5996,7 @@ function productHTML(skuId){
       var rh = '<div class="r-row' + (idx > 0 ? ' bt' : '') +
         (isLowest ? ' featured-row' : '') + '" ' + grid + '>' +
         '<div class="r-first"><span class="sname">' + snameHTML + '</span>';
-      if(isLowest && !showVerdict && storeRows.length === 1)
+      if(isLowest && !showVerdict && !showSingleCrown && storeRows.length === 1)
         rh += '<span class="crown-note">Only store read</span>';
       else if(isLowest && !showVerdict && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
         rh += '<span class="crown-note">Tied lowest ' +
@@ -5957,6 +6019,7 @@ function productHTML(skuId){
       if(!omitTermsLine) rh += dedupeHeadlineFigure(rowTermsLineHTML(row.retailer));
       if(row.wasPriceCad != null &&
          cents(row.wasPriceCad) > cents(price) && row.savingCad > 0 &&
+         !(showSingleCrown && isLowest) &&
          !readIsOutOfStock(p.details, row.retailer,
            row.current.readDate, row.current))
         rh += '<span class="was-saves-line">Was ' +
@@ -5966,7 +6029,7 @@ function productHTML(skuId){
          featured store's row drops its sale ends line when that
          same sale end already stands in the box for that store. A
          different store row with its own sale end keeps its line. */
-      var saleEndInBox = showVerdict && featuredRow != null &&
+      var saleEndInBox = (showVerdict || showSingleCrown) && featuredRow != null &&
         row.retailer === featuredRow.retailer &&
         row.saleEndDate && row.saleEndDate === featuredRow.saleEndDate &&
         isRealDate(featuredRow.saleEndDate) &&
@@ -6103,7 +6166,7 @@ function productHTML(skuId){
             ? 'Fee under the free shipping threshold not stated'
             : 'Shipping terms do not state a fee we can add'));
       }
-      var saleEndInBox = showVerdict && featuredRow != null &&
+      var saleEndInBox = (showVerdict || showSingleCrown) && featuredRow != null &&
         row.retailer === featuredRow.retailer &&
         row.saleEndDate && row.saleEndDate === featuredRow.saleEndDate &&
         isRealDate(featuredRow.saleEndDate) &&
@@ -6123,6 +6186,7 @@ function productHTML(skuId){
       if(dtReturns) parts.push(dtReturns);
       if(row.wasPriceCad != null &&
          cents(row.wasPriceCad) > cents(listed) && row.savingCad > 0 &&
+         !(showSingleCrown && isLowest) &&
          !readIsOutOfStock(p.details, row.retailer,
            row.current.readDate, row.current))
         parts.push('Was ' + money(row.wasPriceCad) + ', saves ' +
@@ -6130,7 +6194,7 @@ function productHTML(skuId){
       if(row.unsupportedWas && showUnmatchedWasNote){
         parts.push('Original price not matched at any other store');
       }
-      if(isLowest && storeRows.length === 1)
+      if(isLowest && !showSingleCrown && storeRows.length === 1)
         parts.unshift('Only store read');
       else if(isLowest && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
         parts.unshift(cheaperOosBelow ? 'Tied lowest in stock' : 'Tied lowest listed');
