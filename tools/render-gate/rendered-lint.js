@@ -159,6 +159,20 @@ const CHECKED_CLASSES = [
      the filter on, the grid's stated total must equal that count
      and every tile shown must be a marked product. */
   "womens facet count wrong",
+  /* Photo centre pass (Dec 18, 2026): on phone widths the tall
+     product photo (Bags, Package Sets) is a fixed 220px img
+     inside a frame the caption's one line width stretches
+     wider, and with no centring the img sat hard left with a
+     wide empty grey field on the right: the XXIO Ladies
+     Transport page Troy flagged, measured 1px left gap against
+     100.8px right at 390px, on 319 of 323 tall pages. The
+     shipped CSS must centre the product photo img in its
+     frame: a .product-photo img rule carrying auto side
+     margins. True rendered geometry cannot be measured in
+     this harness (jsdom lays nothing out), so the class holds
+     the measurable CSS form, and the weekly audit carries the
+     rendered phone spot check by name. */
+  "product photo off centre in frame",
   "related tile store unnamed","thumbnail alt missing",
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
@@ -2480,6 +2494,43 @@ function womensFacetFindings(input) {
       add("For filter shows unmarked product " + sku);
   return out;
 }
+/* Photo centre findings, pure so the self test can pin them.
+   Takes the candidate's app.css text. The product photo img
+   is a fixed width box in its tall states (220px at phone
+   width) inside a frame that can stand wider, so the shipped
+   CSS must centre it: some .product-photo img rule carrying
+   auto side margins (margin-left and margin-right auto, the
+   margin-inline pair, or a margin shorthand with auto in the
+   horizontal slots). Rendered geometry itself is beyond this
+   harness; this holds the CSS form the fix stands on. */
+function photoCentreFindings(css) {
+  const out = [];
+  const add = example => out.push({
+    cls:"product photo off centre in frame", example });
+  let sawRule = false, centred = false;
+  for (const m of String(css || "").matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+    if (!/\.product-photo[^{}]*\bimg\b/.test(m[1])) continue;
+    sawRule = true;
+    const body = m[2];
+    if ((/margin-left\s*:\s*auto/.test(body) &&
+         /margin-right\s*:\s*auto/.test(body)) ||
+        /margin-inline\s*:\s*auto/.test(body) ||
+        (/margin-inline-start\s*:\s*auto/.test(body) &&
+         /margin-inline-end\s*:\s*auto/.test(body)) ||
+        /margin\s*:\s*auto\s*(;|$)/.test(body) ||
+        /margin\s*:\s*\S+\s+auto\s*(;|$)/.test(body) ||
+        /margin\s*:\s*\S+\s+auto\s+\S+\s*(;|$)/.test(body) ||
+        /margin\s*:\s*\S+\s+auto\s+\S+\s+auto\s*(;|$)/.test(body))
+      centred = true;
+  }
+  if (!centred)
+    add(sawRule
+      ? "no .product-photo img rule carries auto side margins, " +
+        "so a fixed width product photo sits at the frame's " +
+        "left edge wherever the frame stands wider"
+      : "no .product-photo img rule found in the candidate CSS");
+  return out;
+}
 function featuredLiveFindings(p, ctx) {
   ctx = ctx || {};
   const out = [];
@@ -3961,7 +4012,29 @@ function selfTest() {
         filteredTotal:8, filteredSkus:["a"],
         markedBySku:{ a:"womens" } }).length === 0 &&
       womensFacetFindings({ expected:0, rowPresent:false, chipCount:null,
-        filteredTotal:null, filteredSkus:[], markedBySku:{} }).length === 0]
+        filteredTotal:null, filteredSkus:[], markedBySku:{} }).length === 0],
+    ["product photo off centre in frame faults uncentred css",
+      photoCentreFindings(".product-photo img{display:block;" +
+        "width:520px;max-width:100%;height:300px;" +
+        "object-fit:contain;object-position:center;" +
+        "padding:12px;background:#fff}")
+        .filter(x => x.cls ===
+          "product photo off centre in frame").length === 1 &&
+      photoCentreFindings("")
+        .filter(x => x.cls ===
+          "product photo off centre in frame").length === 1 &&
+      photoCentreFindings(".product-photo--tall img{" +
+        "width:min(220px,62vw);height:230px;padding:6px}")
+        .filter(x => x.cls ===
+          "product photo off centre in frame").length === 1],
+    ["product photo off centre in frame passes centred css",
+      photoCentreFindings(".product-photo img{display:block;" +
+        "width:520px;margin-left:auto;margin-right:auto;" +
+        "object-fit:contain}").length === 0 &&
+      photoCentreFindings(".product-photo img{display:block;" +
+        "margin:0 auto;object-fit:contain}").length === 0 &&
+      photoCentreFindings(".product-photo img{display:block;" +
+        "margin-inline:auto;object-fit:contain}").length === 0]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -4237,6 +4310,15 @@ async function main() {
     if (!stacked)
       fault("crown crowd unstacked", "site css",
         "no crown-crowded rule stacks the verdict grid to one column");
+  }
+  /* Product photo centred in its frame (Dec 18, 2026, photo
+     centre pass): measurable CSS form, held by the pure
+     photoCentreFindings so the self test pins it both ways. */
+  {
+    const cssPath = path.join(baseDir, "assets", "app.css");
+    const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, "utf8") : "";
+    photoCentreFindings(css).forEach(f =>
+      fault(f.cls, "site css", f.example));
   }
 
   /* Builder CSS forms verified once at site level and reused

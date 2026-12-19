@@ -433,7 +433,7 @@
      photo, tile, related tile, Scorecard thumb and Coming Soon
      photo alike. The dawn hero keeps its approved cover. */
   .product-photo{margin-bottom:16px;border:1px solid var(--border);background:#fff;overflow:hidden}
-  .product-photo img{display:block;width:520px;max-width:100%;height:300px;object-fit:contain;object-position:center;padding:12px;background:#fff}
+  .product-photo img{display:block;margin-left:auto;margin-right:auto;width:520px;max-width:100%;height:300px;object-fit:contain;object-position:center;padding:12px;background:#fff}
   @media(min-width:768px){.product-photo img{height:340px}}
   .product-photo .cap{margin:0;padding:6px 10px;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
   .product-title{margin:20px 0 0;font-size:30px;font-weight:400}
