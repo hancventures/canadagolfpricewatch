@@ -1054,7 +1054,7 @@ async function main() {
   await sleep(60);
   const ironWrap = doc.querySelector("#shop-filters-panel");
   const labels = ironWrap ? Array.from(ironWrap.querySelectorAll(".build-label")).map(el => el.textContent.trim()) : [];
-  const ironLabels = labels.filter(l => l !== "Generation" && l !== "Current or prior model");
+  const ironLabels = labels.filter(l => l !== "Generation" && l !== "Current or prior model" && l !== "For");
   const rightChip = doc.querySelector('[data-filter-key="Iron Sets|hand"][data-filter-value="Right"]');
   const leftChip = doc.querySelector('[data-filter-key="Iron Sets|hand"][data-filter-value="Left"]');
   function chipCount(btn) {

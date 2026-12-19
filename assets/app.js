@@ -983,7 +983,8 @@ function enrich(p){
   }
   return {
     skuId:p.skuId, category:(p.subcategory === "Single Iron" ? "Single Irons" : p.category), subcategory:p.subcategory, brand:p.brand,
-    model:p.model, generation:p.generation, audience:audienceOf(p), anchorRetailer:p.anchorRetailer,
+    model:p.model, generation:p.generation, audience:audienceOf(p),
+    audienceRec:(p.audienceRec === "womens" ? "womens" : ""), anchorRetailer:p.anchorRetailer,
     priceCad:p.priceCad, wasPriceCad:p.wasPriceCad,
     readDate:(/^\d{4}-\d{2}-\d{2}$/.test(p.readDate || "") ? p.readDate : ""),
     notes:cleanPublicNote(p.notes),
@@ -2616,7 +2617,7 @@ function homeHTML(){
 
 /* Shop */
 var shopState = {
-  category:"All", generation:"All", audience:"All",
+  category:"All", generation:"All", audience:"All", forAudience:"All",
   /* Biggest saving is the default sort across the Shop All view
      and every category (Troy, Dec 12, 2026). */
   catSort:"saving", hideUnpriced:false, filtersOpen:false, activeCategory:null,
@@ -3239,6 +3240,44 @@ function audienceChipsHTML(){
     alwaysShow:GENDER_FACET_ALWAYS_SHOW,
     allCount:audienceBaseProducts().length });
 }
+/* For row (Dec 18, 2026): the record marked women's products only,
+   read from the record field audienceRec on each product, never
+   from names, addresses or the heuristic audience above. The row
+   stands in every view whose category holds at least one marked
+   product in the current base set, the All view included, where it
+   stands on the whole catalogue; a category holding none (Push
+   Carts, Tech) shows no row. The Women's count recomputes inside
+   the current category and every other active filter, the For
+   filter itself aside. */
+function forScopeProducts(){
+  var base = shopBaseProducts();
+  if(shopState.category === "All") return base;
+  return base.filter(function(p){ return p.category === shopState.category; });
+}
+function forRowStands(){
+  return forScopeProducts().some(function(p){
+    return p.audienceRec === "womens";
+  });
+}
+function forWomensCount(){
+  var query = normalizeSearchText(shopState.search);
+  return forScopeProducts().filter(function(p){
+    if(p.audienceRec !== "womens") return false;
+    if(query && !productSearchMatch(p, query)) return false;
+    if(shopState.generation !== "All" && p.generation !== shopState.generation) return false;
+    if(shopState.audience !== "All" && genderValueOf(p) !== shopState.audience) return false;
+    if(shopState.hideUnpriced && p.headlinePriceCad == null) return false;
+    if(shopState.category !== "All" &&
+      !matchesCategoryFacets(p, shopState.category, null)) return false;
+    return true;
+  }).length;
+}
+function forChipsHTML(){
+  return facetRowHTML({ id:"for", label:"For", stateKey:"forAudience",
+    ariaLabel:"For",
+    values:[{ name:"womens", label:"Women's", count:forWomensCount() }],
+    alwaysShow:["womens"] });
+}
 /* Catalogue search text: the product title, brand, model, category
    and subcategory, plus the recorded shaft models and set makeups
    from the build record, so an exact shaft or a set makeup finds
@@ -3294,6 +3333,7 @@ function shopFiltered(){
     if(query && !productSearchMatch(p, query)) return false;
     if(shopState.generation !== "All" && p.generation !== shopState.generation) return false;
     if(shopState.audience !== "All" && genderValueOf(p) !== shopState.audience) return false;
+    if(shopState.forAudience === "womens" && p.audienceRec !== "womens") return false;
     if(shopState.hideUnpriced && p.headlinePriceCad == null) return false;
     if(shopState.category !== "All" && p.category === shopState.category &&
       !matchesCategoryFacets(p, shopState.category, null)) return false;
@@ -3421,6 +3461,7 @@ function facetsPanelHTML(){
   var h = "";
   if(shopState.category !== "All") h += categoryFiltersHTML(shopState.category);
   if(!audienceChipsHidden()) h += audienceChipsHTML();
+  if(forRowStands()) h += forChipsHTML();
   h += '<div class="chips facet-row" role="group" ' +
     'aria-label="Filter by current or prior model and recorded price">' +
     '<span class="build-label">Current or prior model</span>' +
@@ -3447,6 +3488,7 @@ function activeFilterList(){
     });
   }
   if(shopState.audience !== "All") add("audience", "Audience: " + shopState.audience);
+  if(shopState.forAudience === "womens") add("forAudience", "For: Women's");
   if(shopState.generation !== "All") add("generation", "Current or prior model: " + shopState.generation);
   if(shopState.hideUnpriced) add("hideUnpriced", "Hide unpriced");
   return list;
@@ -3474,6 +3516,7 @@ function clearFilterKey(key){
 function clearAllFilters(){
   shopState.facetSel = {};
   shopState.audience = "All";
+  shopState.forAudience = "All";
   shopState.generation = "All";
   shopState.hideUnpriced = false;
 }
@@ -8687,6 +8730,7 @@ function route(){
       shopState.brandSearch = "";
       shopState.generation = "All";
       shopState.audience = "All";
+      shopState.forAudience = "All";
       shopState.hideUnpriced = false;
       shopState.facetSel = {};
       shopState.page = 1;

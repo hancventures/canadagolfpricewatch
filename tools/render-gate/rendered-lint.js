@@ -148,6 +148,17 @@ const CHECKED_CLASSES = [
      used grade price on the Scorecard are the fault it exists
      to catch. */
   "featured row lacks live verification",
+  /* Women's filter pass (Dec 18, 2026): Shop carries a For row
+     whose only value is Women's, driven by the record's own
+     audience field (audienceRec, "womens" where proven in
+     inventory.csv, blank elsewhere), never by the name and URL
+     heuristic the Gender facet uses. For each category the
+     rendered Women's chip count must equal the record's marked
+     count in that category, the row must stand exactly where the
+     category holds marked products and nowhere else, and with
+     the filter on, the grid's stated total must equal that count
+     and every tile shown must be a marked product. */
+  "womens facet count wrong",
   "related tile store unnamed","thumbnail alt missing",
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
@@ -2434,6 +2445,41 @@ function lintReadLiveVerified(read, cutoff) {
   if (s.includes("audit") && s.includes("live read")) return true;
   return false;
 }
+/* Women's facet findings, pure so the self test can pin them.
+   input: { expected, rowPresent, chipCount, filteredTotal,
+   filteredSkus, markedBySku } where expected is the record's
+   marked count in the rendered scope, chipCount the rendered
+   Women's chip count (null when no chip), filteredTotal the
+   grid's stated total with the For filter on (null when the
+   filtered render was not taken), filteredSkus the skus of the
+   tiles the filtered render shows, and markedBySku the record's
+   audienceRec value per sku. */
+function womensFacetFindings(input) {
+  const out = [];
+  const add = example => out.push({
+    cls:"womens facet count wrong", example });
+  if (input.expected === 0) {
+    if (input.rowPresent)
+      add("For row renders where the record marks no products");
+    return out;
+  }
+  if (!input.rowPresent) {
+    add("For row missing with " + input.expected +
+      " record marked products");
+    return out;
+  }
+  if (input.chipCount !== input.expected)
+    add("Women's chip count " + input.chipCount +
+      " against record marked " + input.expected);
+  if (input.filteredTotal != null &&
+      input.filteredTotal !== input.expected)
+    add("For filter grid total " + input.filteredTotal +
+      " against record marked " + input.expected);
+  for (const sku of input.filteredSkus || [])
+    if (input.markedBySku[sku] !== "womens")
+      add("For filter shows unmarked product " + sku);
+  return out;
+}
 function featuredLiveFindings(p, ctx) {
   ctx = ctx || {};
   const out = [];
@@ -3892,7 +3938,30 @@ function selfTest() {
             readDate:"2026-12-14",
             source:"Live browser read Dec 14 2026" }] },
         { inScorecard:false, inDrops:false,
-          cutoff:"2026-12-04" }).length === 0]
+          cutoff:"2026-12-04" }).length === 0],
+    ["womens facet count wrong faults a wrong chip count",
+      womensFacetFindings({ expected:8, rowPresent:true, chipCount:7,
+        filteredTotal:8, filteredSkus:["a"], markedBySku:{ a:"womens" } })
+        .filter(x => x.cls === "womens facet count wrong").length === 1],
+    ["womens facet count wrong faults a row with no marks",
+      womensFacetFindings({ expected:0, rowPresent:true, chipCount:0,
+        filteredTotal:null, filteredSkus:[], markedBySku:{} })
+        .filter(x => x.cls === "womens facet count wrong").length === 1],
+    ["womens facet count wrong faults a missing row",
+      womensFacetFindings({ expected:8, rowPresent:false, chipCount:null,
+        filteredTotal:null, filteredSkus:[], markedBySku:{} })
+        .filter(x => x.cls === "womens facet count wrong").length === 1],
+    ["womens facet count wrong faults an unmarked tile and a wrong grid total",
+      womensFacetFindings({ expected:8, rowPresent:true, chipCount:8,
+        filteredTotal:9, filteredSkus:["a", "b"],
+        markedBySku:{ a:"womens", b:"" } })
+        .filter(x => x.cls === "womens facet count wrong").length === 2],
+    ["womens facet count wrong passes the clean states",
+      womensFacetFindings({ expected:8, rowPresent:true, chipCount:8,
+        filteredTotal:8, filteredSkus:["a"],
+        markedBySku:{ a:"womens" } }).length === 0 &&
+      womensFacetFindings({ expected:0, rowPresent:false, chipCount:null,
+        filteredTotal:null, filteredSkus:[], markedBySku:{} }).length === 0]
   ];
   let failed = 0;
   cases.forEach(([name, ok]) => {
@@ -4928,6 +4997,64 @@ async function main() {
 
   /* Correction pass facet checks, shared by the shop loop and the
      extra category renders below. */
+  /* Women's facet: the For row's Women's chip count against the
+     record's audienceRec marks in this scope, the row's presence
+     exactly where marks exist, and the filtered grid (stated
+     total and every tile shown) against the same marks. */
+  function checkWomensFacet(page, root, cat) {
+    const data = JSON.parse(w.eval(`JSON.stringify((function(){
+      var marked = {}, counts = {};
+      PRODUCTS.forEach(function(p){
+        marked[p.skuId] = p.audienceRec || "";
+        if (p.audienceRec === "womens")
+          counts[p.category] = (counts[p.category] || 0) + 1;
+      });
+      return { marked: marked, counts: counts };
+    })())`));
+    const expected = cat === "All"
+      ? Object.values(data.counts).reduce((a, b) => a + b, 0)
+      : (data.counts[cat] || 0);
+    const rows = Array.from(root.querySelectorAll(".facet-row, .build-chips"));
+    const forRow = rows.find(r => {
+      const el = r.querySelector(".build-label");
+      return el && el.textContent.trim() === "For";
+    });
+    let chipCount = null;
+    if (forRow) {
+      const b = Array.from(forRow.querySelectorAll("button"))
+        .find(x => /^Women's/.test(x.textContent.trim()));
+      if (b) {
+        const m = /·\s*([\d,]+)/.exec(b.textContent);
+        chipCount = m ? Number(m[1].replace(/,/g, "")) : null;
+      }
+    }
+    let filteredTotal = null, filteredSkus = [];
+    if (expected > 0 && forRow) {
+      try {
+        const h = w.eval(`(function(){
+          shopState.forAudience = "womens"; shopState.page = 1;
+          var out = shopHTML();
+          shopState.forAudience = "All"; shopState.page = 1;
+          return out;
+        })()`);
+        const froot = render(h);
+        const showM = /Showing \d+ to \d+ of ([\d,]+)/.exec(textOf(froot));
+        filteredTotal = showM ? Number(showM[1].replace(/,/g, "")) : null;
+        filteredSkus = Array.from(froot.querySelectorAll("article.tile"))
+          .map(t => {
+            const a = t.querySelector("a[href*='/product/']");
+            const m = a ? /\/product\/([^/?#]+)/.exec(
+              a.getAttribute("href") || "") : null;
+            return m ? m[1] : null;
+          }).filter(Boolean);
+      } catch (e) {
+        fault("section render error", page, e.message.slice(0, 120));
+      }
+    }
+    womensFacetFindings({ expected, rowPresent: !!forRow, chipCount,
+      filteredTotal, filteredSkus, markedBySku: data.marked })
+      .forEach(f => fault(f.cls, page, f.example));
+  }
   function checkCorrectionFacets(page, root, cat) {
     const rows = Array.from(root.querySelectorAll(".facet-row, .build-chips"));
     for (const row of rows) {
@@ -5127,6 +5254,7 @@ async function main() {
       }
     }
     checkCorrectionFacets(page, root, cat);
+    checkWomensFacet(page, root, cat);
     /* Iron Sets facet set: Brand, Gender, Price, Flex, Hand, and
        no Shaft or Set makeup facet group. The words shaft and set
        makeup in the search placeholder are search, not a facet,
@@ -5134,7 +5262,7 @@ async function main() {
     if (cat === "Iron Sets") {
       const labels = Array.from(root.querySelectorAll(".build-label"))
         .map(el => el.textContent.trim());
-      const ironLabels = labels.filter(l => l !== "Generation" && l !== "Current or prior model");
+      const ironLabels = labels.filter(l => l !== "Generation" && l !== "Current or prior model" && l !== "For");
       if (JSON.stringify(ironLabels) !==
           JSON.stringify(["Brand", "Gender", "Price", "Flex", "Hand"]))
         fault("exact shaft facet iron sets", page,
