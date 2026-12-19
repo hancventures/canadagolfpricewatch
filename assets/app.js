@@ -3715,7 +3715,7 @@ function paintJumpChips(){
    moves, so the reader always sees where they are in the catalogue. */
 function keepActiveChipVisible(){
   var sticky = document.getElementById("shop-sticky");
-  if(!sticky || !sticky.classList.contains("pinned")) return;
+  if(!sticky) return;
   var activeBtn = sticky.querySelector("[data-jump].active");
   if(!activeBtn) return;
   var cr = sticky.getBoundingClientRect();
@@ -7865,6 +7865,11 @@ function bindRetailers(){
    the Email field, plus any extra fields the form carries. The
    visitor sends no email and never leaves the page. ---- */
 var SIGNUP_ENDPOINT = "https://formsubmit.co/ajax/hancventures@gmail.com";
+/* One validity rule for every signup form: the typing tick and the
+   submit handler both test against this same expression, so the
+   tick never promises what submit would refuse. */
+var SIGNUP_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+var SIGNUP_TICK_SVG = '<svg viewBox="0 0 16 16" width="18" height="18" focusable="false" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ---- Reliable sending to the form endpoint: the endpoint is slow
    and sometimes drops a submission entirely, so every send through it
    goes through this helper. A failed or timed out attempt is retried
@@ -7927,7 +7932,7 @@ function signupFormHtml(opts){
   }
   h += '<div class="signup-row">' +
     '<label class="signup-sr" for="' + uid + '">Email address</label>' +
-    '<input class="signup-email" id="' + uid + '" type="email" name="email" autocomplete="email" placeholder="you@example.ca">' +
+    '<span class="signup-field"><input class="signup-email" id="' + uid + '" type="email" name="email" autocomplete="email" placeholder="you@example.ca"><span class="signup-tick" data-signup-tick aria-hidden="true" hidden>' + SIGNUP_TICK_SVG + '</span></span>' +
     '<button type="submit" class="' + esc(opts.buttonClass) + '">' + esc(opts.buttonLabel) + '</button>' +
     '</div>' +
     '<p class="signup-err" role="alert" hidden></p>' +
@@ -7943,10 +7948,25 @@ function signupFormHtml(opts){
   }
   return h;
 }
+/* Typing tick (Dec 18, 2026): while the reader types, the field
+   shows a tick the moment the address passes the same validity
+   rule submit runs, and no tick while it does not. No error text
+   appears while typing; submit validation is unchanged. */
+document.addEventListener("input", function(e){
+  var el = e.target;
+  if (!el || !el.closest || !el.matches) return;
+  if (!el.matches('form[data-signup-form] [name="email"]')) return;
+  var form = el.closest("form[data-signup-form]");
+  if (!form) return;
+  var tick = form.querySelector("[data-signup-tick]");
+  if (tick) tick.hidden = !SIGNUP_EMAIL_RE.test(el.value.trim());
+});
 document.addEventListener("submit", function(e){
   var form = e.target && e.target.closest ? e.target.closest("form[data-signup-form]") : null;
   if (!form) return;
   e.preventDefault();
+  if (form.getAttribute("data-signup-sent") === "1") return;
+  if (form.getAttribute("data-signup-sending") === "1") return;
   var emailEl = form.querySelector('[name="email"]');
   var errEl = form.querySelector(".signup-err");
   var statusEl = form.querySelector(".signup-status");
@@ -7954,7 +7974,8 @@ document.addEventListener("submit", function(e){
   function fail(msg){ if (errEl){ errEl.textContent = msg; errEl.hidden = false; } }
   var originalText = btn ? btn.textContent : "";
   function sendFailed(){
-    if (btn){ btn.disabled = false; btn.textContent = originalText; }
+    form.removeAttribute("data-signup-sending");
+    if (btn){ btn.disabled = false; btn.classList.remove("signup-sent"); btn.textContent = originalText; }
     if (statusEl){
       if (form.getAttribute("data-fail") === "watch"){
         statusEl.innerHTML = 'That signup did not send. Try again, or email <a href="mailto:hancventures@gmail.com">hancventures@gmail.com</a> with the product name, and the watch will be set up the same day.';
@@ -7965,9 +7986,10 @@ document.addEventListener("submit", function(e){
     }
   }
   var email = emailEl ? emailEl.value.trim() : "";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ fail("Add a full email address so the signup has somewhere to go."); return; }
+  if (!SIGNUP_EMAIL_RE.test(email)){ fail("Add a full email address so the signup has somewhere to go."); return; }
   if (errEl) errEl.hidden = true;
   if (statusEl) statusEl.hidden = true;
+  form.setAttribute("data-signup-sending", "1");
   if (btn){ btn.disabled = true; btn.textContent = "Sending…"; }
   var payload = {
     "_subject": form.getAttribute("data-subject"),
@@ -7980,11 +8002,18 @@ document.addEventListener("submit", function(e){
   var successText = form.getAttribute("data-success") || "";
   postAlertWithRetry(payload, function(ok){
     if (ok){
-      var done = document.createElement("div");
-      done.className = "signup-done";
-      done.setAttribute("role", "status");
-      done.innerHTML = "<b>Signup received.</b> " + esc(successText);
-      form.replaceWith(done);
+      form.setAttribute("data-signup-sent", "1");
+      form.removeAttribute("data-signup-sending");
+      if (emailEl) emailEl.disabled = true;
+      if (btn){
+        btn.disabled = true;
+        btn.classList.add("signup-sent");
+        btn.innerHTML = SIGNUP_TICK_SVG + "<span>Signup received.</span>";
+      }
+      if (statusEl){
+        statusEl.textContent = successText;
+        statusEl.hidden = false;
+      }
     } else {
       sendFailed();
     }

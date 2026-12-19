@@ -173,6 +173,26 @@ const CHECKED_CLASSES = [
      the measurable CSS form, and the weekly audit carries the
      rendered phone spot check by name. */
   "product photo off centre in frame",
+  /* Signup tick pass (Dec 18, 2026): the signup form field
+     tick and the submit button tick state, held in their
+     measurable shipped code form. */
+  "signup tick missing",
+  /* Scroll pop pass (Dec 18, 2026): the Shop category bar
+     #shop-sticky is position:sticky, and a scroll listener
+     adds a .pinned class when it sticks. The pinned styles
+     once collapsed the bar from its wrapped rest height
+     (238px at 390px) to a single 48px row, so the whole
+     page jumped by the collapse the moment a scroll began:
+     measured in headless Chrome, the first tile leapt 190px
+     on a 40px scroll step. A sticky element whose height
+     changes when it sticks will always pop the page, so
+     the shipped CSS must give .shop-sticky one layout with
+     and without .pinned: no layout property the pinned
+     rule sets may differ from the base rule. True rendered
+     geometry is beyond this harness, so the class holds
+     the measurable CSS form and the weekly audit carries
+     the headless scroll probe by name. */
+  "shop sticky pin changes layout",
   "related tile store unnamed","thumbnail alt missing",
   "retailer own grammar","stale headline unmarked",
   /* Quantum page pass (Dec 11, 2026). */
@@ -2531,6 +2551,95 @@ function photoCentreFindings(css) {
       : "no .product-photo img rule found in the candidate CSS");
   return out;
 }
+/* Signup tick findings, pure so the self test can pin them.
+   Takes the candidate's app.js and app.css text. The signup
+   form carries two tick behaviours (Dec 18, 2026): a field
+   tick shown while the typed address passes the form's own
+   validity rule, and a submit button tick state that holds
+   on success. Neither behaviour can be exercised inside
+   this harness (no live endpoint, no layout), so the class
+   holds the measurable shipped code form: the tick element
+   in the form markup, the input wiring that toggles it on
+   the shared validity rule, the success state that marks
+   the button, and the tick styles. The behaviour itself is
+   proven in the build's jsdom test with a stubbed endpoint,
+   recorded in the pass findings. */
+function signupTickFindings(js, css) {
+  const out = [];
+  const add = example => out.push({
+    cls:"signup tick missing", example });
+  const j = String(js || ""), c = String(css || "");
+  if (!/data-signup-tick/.test(j) ||
+      !/signup-tick/.test(j))
+    add("app.js signup form markup carries no signup tick " +
+      "element, so the email field can never show the tick");
+  if (!/addEventListener\("input"/.test(j) ||
+      !/SIGNUP_EMAIL_RE/.test(j) ||
+      !/tick\.hidden\s*=/.test(j))
+    add("app.js carries no input wiring toggling the signup " +
+      "tick on the shared validity rule");
+  if (!/signup-sent/.test(j) ||
+      !/data-signup-sent/.test(j))
+    add("app.js success path sets no signup-sent tick state " +
+      "on the submit button");
+  if (!/\.signup-tick\s*\{/.test(c))
+    add("app.css carries no .signup-tick rule, so the field " +
+      "tick has no shipped style");
+  return out;
+}
+/* Shop sticky pin findings, pure so the self test can pin
+   them. Takes the candidate's app.css text. #shop-sticky is
+   position:sticky and a scroll listener toggles a .pinned
+   class on it as it sticks; if any layout property the
+   .pinned rule sets computes differently from the base
+   .shop-sticky rule, the bar's in flow height changes at
+   the pin moment and the page below it jumps (Dec 18, 2026:
+   238px wrapped at rest to 48px pinned at 390px, a 190px
+   jump on the first scroll). The fix stands on the base
+   rule carrying the single row layout itself, so this
+   class holds that CSS form: for display, flex-wrap,
+   overflow-x and overflow-y, the effective base value and
+   the effective pinned value must agree. */
+function shopStickyPinFindings(css) {
+  const out = [];
+  const add = example => out.push({
+    cls:"shop sticky pin changes layout", example });
+  const watched = ["display", "flex-wrap", "overflow-x",
+    "overflow-y"];
+  const base = {}, pinned = {};
+  let sawBase = false;
+  for (const m of String(css || "").matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+    const sels = m[1].split(",").map(s =>
+      s.trim().replace(/^.*[{};]/, "").trim());
+    const target = sels.includes(".shop-sticky.pinned")
+      ? pinned
+      : sels.includes(".shop-sticky") ? base : null;
+    if (!target) continue;
+    if (target === base) sawBase = true;
+    for (const decl of m[2].split(";")) {
+      const at = decl.indexOf(":");
+      if (at < 0) continue;
+      const prop = decl.slice(0, at).trim().toLowerCase();
+      if (!watched.includes(prop)) continue;
+      target[prop] = decl.slice(at + 1).trim()
+        .toLowerCase().replace(/\s*!important\s*$/, "");
+    }
+  }
+  if (!sawBase) {
+    add("no .shop-sticky rule found in the candidate CSS");
+    return out;
+  }
+  for (const prop of watched) {
+    if (prop in pinned && pinned[prop] !== base[prop])
+      add(".shop-sticky.pinned sets " + prop + ": " +
+        pinned[prop] + " but the base .shop-sticky rule " +
+        (prop in base ? "sets " + base[prop]
+          : "never sets it") +
+        ", so the bar's layout changes when it pins and " +
+        "the page jumps");
+  }
+  return out;
+}
 function featuredLiveFindings(p, ctx) {
   ctx = ctx || {};
   const out = [];
@@ -4027,6 +4136,40 @@ function selfTest() {
         "width:min(220px,62vw);height:230px;padding:6px}")
         .filter(x => x.cls ===
           "product photo off centre in frame").length === 1],
+    ["signup tick missing faults a build without the tick",
+      signupTickFindings(
+        "function signupFormHtml(){ return '<form data-signup-form>'; }",
+        ".signup-form{}")
+        .filter(x => x.cls === "signup tick missing").length === 4],
+    ["signup tick missing passes the shipped tick form",
+      signupTickFindings(
+        "h += '<span class=\"signup-tick\" data-signup-tick hidden>';" +
+        "document.addEventListener(\"input\", function(e){ " +
+        "tick.hidden = !SIGNUP_EMAIL_RE.test(v); });" +
+        "btn.classList.add(\"signup-sent\");" +
+        "form.setAttribute(\"data-signup-sent\", \"1\");",
+        ".signup-tick{position:absolute;color:var(--green)}")
+        .length === 0],
+    ["shop sticky pin changes layout faults a collapsing bar",
+      shopStickyPinFindings(
+        ".shop-sticky{position:sticky;top:54px}" +
+        ".shop-sticky.pinned{display:flex;flex-wrap:nowrap;" +
+        "overflow-x:auto;overflow-y:hidden}")
+        .filter(x => x.cls ===
+          "shop sticky pin changes layout").length === 4 &&
+      shopStickyPinFindings("")
+        .filter(x => x.cls ===
+          "shop sticky pin changes layout").length === 1],
+    ["shop sticky pin changes layout passes a one form bar",
+      shopStickyPinFindings(
+        ".shop-sticky{position:sticky;top:54px;display:flex;" +
+        "flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}" +
+        ".shop-sticky.pinned{display:flex;flex-wrap:nowrap;" +
+        "overflow-x:auto;overflow-y:hidden}").length === 0 &&
+      shopStickyPinFindings(
+        ".shop-sticky{position:sticky;top:54px;display:flex;" +
+        "flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}")
+        .length === 0],
     ["product photo off centre in frame passes centred css",
       photoCentreFindings(".product-photo img{display:block;" +
         "width:520px;margin-left:auto;margin-right:auto;" +
@@ -4318,6 +4461,27 @@ async function main() {
     const cssPath = path.join(baseDir, "assets", "app.css");
     const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, "utf8") : "";
     photoCentreFindings(css).forEach(f =>
+      fault(f.cls, "site css", f.example));
+  }
+  /* Signup tick (Dec 18, 2026): measurable shipped code form,
+     held by the pure signupTickFindings so the self test pins
+     it both ways. */
+  {
+    const jsPath = path.join(baseDir, "assets", "app.js");
+    const cssPath2 = path.join(baseDir, "assets", "app.css");
+    const js = fs.existsSync(jsPath) ? fs.readFileSync(jsPath, "utf8") : "";
+    const css2 = fs.existsSync(cssPath2) ? fs.readFileSync(cssPath2, "utf8") : "";
+    signupTickFindings(js, css2).forEach(f =>
+      fault(f.cls, "site code", f.example));
+  }
+  /* Shop sticky pin (Dec 18, 2026, scroll pop pass):
+     measurable CSS form, held by the pure
+     shopStickyPinFindings so the self test pins it both
+     ways. */
+  {
+    const cssPath = path.join(baseDir, "assets", "app.css");
+    const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, "utf8") : "";
+    shopStickyPinFindings(css).forEach(f =>
       fault(f.cls, "site css", f.example));
   }
 

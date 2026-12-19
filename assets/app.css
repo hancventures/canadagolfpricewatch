@@ -373,10 +373,11 @@
   .shop-search label{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--dim)}
   .shop-search input{margin-top:4px;width:100%;border:1px solid var(--border);background:#fff;padding:9px 12px;font-family:var(--sans);font-size:16px;color:var(--text);min-height:44px;border-radius:0}
   .shop-search .match-note{margin:8px 0 0;font-family:var(--sans);font-size:14px;color:var(--dim)}
-  .shop-sticky{position:sticky;top:54px;z-index:30;background:var(--bg);margin:16px -16px 0;padding:8px 16px}
+  .shop-sticky{position:sticky;top:54px;z-index:30;background:var(--bg);margin:16px -16px 0;padding:8px 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .shop-sticky::-webkit-scrollbar{display:none}
   @media(min-width:768px){.shop-sticky{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}}
-  .shop-sticky .chips{margin-top:0}
-  .shop-sticky .chips button{font-size:11px;padding:6px 8px}
+  .shop-sticky .chips{margin-top:0;display:contents}
+  .shop-sticky .chips button{font-size:11px;padding:6px 8px;flex:0 0 auto}
   .shop-sticky .chips[hidden]{display:none}
   .shop-sticky .tech-chips{margin-top:8px}
   .shop-sticky.pinned{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -642,6 +643,14 @@
   }
   .signup-email::placeholder{color:var(--dim)}
   .signup-email:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  .signup-field{position:relative;flex:1 1 220px;min-width:0;display:block}
+  .signup-field .signup-email{width:100%;padding-right:42px}
+  .signup-tick{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--green);line-height:0;pointer-events:none}
+  .signup-tick[hidden]{display:none}
+  .signup-tick svg{display:block}
+  @media (prefers-reduced-motion: no-preference){.signup-tick{animation:pop .25s ease both}}
+  .signup-form button.signup-sent{display:inline-flex;align-items:center;justify-content:center;gap:8px;opacity:1;cursor:default}
+  .signup-form button.signup-sent svg{display:block}
   .signup-form .btn-red{border:0;flex:0 0 auto}
   .signup-form .btn-red:disabled,.signup-form .watch-btn:disabled{opacity:.65;cursor:wait}
   .signup-err{margin:10px 0 0;font-family:var(--sans);font-size:14px;font-weight:600;line-height:1.55;color:var(--red)}
@@ -663,10 +672,12 @@
   .watch-box .signup-done{margin-top:12px}
   .signup-form--watch .signup-row{flex-direction:column}
   .signup-form--watch .signup-email{flex:1 1 auto}
+  .signup-form--watch .signup-field{flex:0 0 auto;width:100%}
   .signup-form--watch .watch-btn{border:0;width:100%}
   @media(max-width:560px){
     .signup-row{flex-direction:column}
     .signup-email{flex:1 1 auto}
+    .signup-field{flex:0 0 auto;width:100%}
     .signup-form .btn-red{width:100%}
   }
 
