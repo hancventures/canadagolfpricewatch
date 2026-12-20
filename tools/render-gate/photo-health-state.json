@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-19",
+"generated_date": "2026-12-20",
 "max_age_days": 7,
 "products": {
 "adidas-adichill-mule-shoes": {
@@ -913,6 +913,28 @@
 "page_url": "https://www.golfvault.com/products/alphard-ewheels-club-booster-v2-pro",
 "photo_date": "2026-11-27",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"amf-sequence-mens-left-hybrid": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/amf-sequence-hyb-mens-left-graphite-shaft-oval-logo-915718.jpg?v=1711247634",
+"page_url": "https://www.golfstuff.ca/products/amf-sequence-hyb-mens-left-graphite-shaft-oval-logo",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"amf-sequence-womens-hybrid": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/amf-sequence-24deg-4-hyb-womens-right-graphite-l-flex-oval-logo-587532.jpg?v=1734437894",
+"page_url": "https://www.golfstuff.ca/products/amf-sequence-24-4-hyb-womens-right-graphite-l-flex-oval-logo",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "asics-gel-ace-pro-m-shoes": {
@@ -2594,6 +2616,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"cal-elyte-x-hl-fairway": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/callaway-elyte-x-hl-fairway-wood-fairway-woods-right-r2vanquish-50-3-wood-429488.jpg?v=1740788047",
+"page_url": "https://www.golfstuff.ca/products/callaway-elyte-max-fast-fairway-wood-copy",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cal-elyte-x-hybrid": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -2728,6 +2761,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"cal-fairway-c-stand-bag-25": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/callaway-fairway-c-stand-bag-25-golf-bags-silverdeep-sea-522602.jpg?v=1741288645",
+"page_url": "https://www.golfstuff.ca/products/callaway-fairway-c-stand-bag-25",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "cal-fairway-c-stand-bag-26": {
@@ -3007,6 +3051,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"cal-paradym-ai-smoke-max-d-fairway": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/callaway-paradym-ai-smoke-max-d-fairway-wood-right-15deg-3-wood-regularproject-x-cypher-50-55-graphite-825550.jpg?v=1706282348",
+"page_url": "https://www.golfstuff.ca/products/callaway-paradym-ai-smoke-max-d-fairway-wood",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cal-paradym-ai-smoke-max-d-womens-driver": {
 "checked_date": "2026-12-17",
 "content_type": "image/png",
@@ -3028,6 +3083,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"cal-paradym-ai-smoke-max-fairway": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/callaway-paradym-ai-smoke-max-fairway-wood-right-15deg-3-wood-regularproject-x-cypher-50-55-graphite-376525.jpg?v=1707033016",
+"page_url": "https://www.golfstuff.ca/products/callaway-paradym-ai-smoke-max-fairway-wood",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "cal-paradym-ai-smoke-max-fast-graphite-irons": {
@@ -3104,6 +3170,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/callaway-paradym-triple-diamond-driver-callaway-paradym-series-right-9deg-stiffmitsubishi-kaili-white-60-graphite-681849.jpg?v=1678392951",
 "page_url": "https://www.golfstuff.ca/products/callaway-paradym-triple-diamond-driver",
 "photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"cal-paradym-x-fairway": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/callaway-paradym-x-fairway-wood-callaway-paradym-series-right-3-wood-15deg-regularproject-x-hzrdus-gen-4-silver-60-graphite-589386.jpg?v=1677120101",
+"page_url": "https://www.golfstuff.ca/products/callaway-paradym-x-fairway-wood",
+"photo_date": "2026-12-19",
 "retailer": "Golf Stuff",
 "verdict": "alive"
 },
@@ -3888,6 +3965,17 @@
 "page_url": "https://justgolfstuff.ca/products/callaway-weather-spann-2024-junior-golf-gloves-6-pack",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cal-weather-spann-junior-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/callaway-junior-weather-spann-golf-glove-1.jpg?v=1790887081",
+"page_url": "https://ernies.ca/products/callaway-junior-weather-spann-golf-glove",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
 "verdict": "alive"
 },
 "cal-weather-spann-womens-glove": {
@@ -5496,6 +5584,28 @@
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
+"cobra-air-x-24-fairway": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/cobra-air-x-24-fairway-wood-right-316deg-45-lite-senior-988488.jpg?v=1712786098",
+"page_url": "https://www.golfstuff.ca/products/cobra-air-x2-fairway-wood",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"cobra-air-x-24-womens-fairway": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/cobra-womens-air-x-24-fairway-wood-rightblack-blue-3-19deg-ultralite-45-womens-882682.jpg?v=1713991716",
+"page_url": "https://www.golfstuff.ca/products/cobra-womens-air-x-24-fairway-wood",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cobra-air-x-combo-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -5670,6 +5780,39 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/r9821_7i_hero.jpg?v=1760626971",
 "page_url": "https://cobragolf.ca/products/womens-baffler-single-irons",
 "photo_date": "2026-12-14",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-core-staff-bag": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909629_01.jpg?v=1757532124",
+"page_url": "https://cobragolf.ca/products/cobra-core-staff-golf-bag",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-core-stand-bag": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/953017_01.jpg?v=1772651127",
+"page_url": "https://cobragolf.ca/products/cobra-core-stand-golf-bag",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-crown-rolling-club-bag": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909398_01.jpg?v=1746633864",
+"page_url": "https://cobragolf.ca/products/crown-rolling-club-bag",
+"photo_date": "2026-12-19",
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
@@ -6442,6 +6585,28 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cobra-microgrip-flex-2026-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909942_01.jpg?v=1769624646",
+"page_url": "https://cobragolf.ca/products/microgrip-flex-golf-glove-2026",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-microgrip-flex-boys-2026-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909950_01.jpg?v=1779456108",
+"page_url": "https://cobragolf.ca/products/youth-microgrip-flex-golf-glove-2026",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
 "cobra-microgrip-flex-junior-glove": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -6451,6 +6616,17 @@
 "page_url": "https://canadianproshoponline.com/products/cobra-microgrip-flex-golf-glove-juniors",
 "photo_date": "2026-11-23",
 "retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"cobra-microgrip-flex-womens-2026-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909948_01.jpg?v=1769624558",
+"page_url": "https://cobragolf.ca/products/womens-microgrip-glex-golf-glove-2026",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
 "cobra-mim-blazer-putter": {
@@ -6742,6 +6918,61 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"cobra-pur-tech-2026-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909939_01.jpg?v=1769624898",
+"page_url": "https://cobragolf.ca/products/pur-tech-golf-glove-2026",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-pur-tech-womens-2021-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909470_01.jpg?v=1758894272",
+"page_url": "https://cobragolf.ca/products/womens-pur-tech-golf-glove-2021",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-pur-tour-2026-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909936_01.jpg?v=1769624389",
+"page_url": "https://cobragolf.ca/products/pur-tour-golf-glove-2026",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-pur-tour-womens-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909500_01.jpg?v=1757536449",
+"page_url": "https://cobragolf.ca/products/womens-pur-tour-golf-glove",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-radspeed-draw-fairway": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/cobra-king-radspeed-draw-fairway-wood-fairway-woods-497115.jpg?v=1777472854",
+"page_url": "https://www.golfstuff.ca/products/cobra-king-radspeed-driver-fairway-wood",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cobra-radspeed-s-12-set": {
 "checked_date": "2026-12-18",
 "content_type": "image/jpeg",
@@ -6810,6 +7041,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"cobra-radspeed-womens-fairway": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/cobra-king-radspeed-womens-fairway-wood-womens-fairway-woods-left-whitepink-5225deg-womens-evenflow-riptide-cb-40w-40g-660318.jpg?v=1746019207",
+"page_url": "https://www.golfstuff.ca/products/cobra-king-radspeed-womens-fairway-wood",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cobra-radspeed-womens-hybrid": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -6844,6 +7086,28 @@
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
+"cobra-stormgrip-rain-pair-2026-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909951_01.jpg?v=1769624863",
+"page_url": "https://cobragolf.ca/products/stormgrip-rain-golf-glove-pair-2026",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-stormgrip-winter-pair-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909469_01.jpg?v=1757543558",
+"page_url": "https://cobragolf.ca/products/stormgrip-winter-golf-glove-pair",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
 "cobra-strike-cart-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -6855,6 +7119,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"cobra-t-rail-womens-hybrid-21": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/cobra-womens-t-rail-hybrid-21-left-cobra-ultralite-45ladies-4h20deg-545970.jpg?v=1654807332",
+"page_url": "https://www.golfstuff.ca/products/cobra-womens-t-rail-hybrid-21",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cobra-tour-trusty-satin-wedge": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -6864,6 +7139,17 @@
 "page_url": "https://justgolfstuff.ca/products/cobra-tour-trusty-satin-wedge",
 "photo_date": "2026-12-02",
 "retailer": "Just Golf Stuff",
+"verdict": "alive"
+},
+"cobra-travel-club-bag": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909761_01.jpg?v=1757543612",
+"page_url": "https://cobragolf.ca/products/travel-club-golf-bag",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
 "cobra-ultralight-2-carry-bag": {
@@ -8649,6 +8935,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"golf-trends-fairway-cart-bag-3": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/golf-trends-fairway-cart-bag-30-cart-bag-royalblackgrey-746620.jpg?v=1772376678",
+"page_url": "https://www.golfstuff.ca/products/golf-trends-fairway-cart-bag-3-0",
+"photo_date": "2026-12-19",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "golf-trends-sidekick-combo-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -8668,6 +8965,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/golf-trends-striker-mens-package-setbag-492001.jpg?v=1665541264",
 "page_url": "https://www.golfstuff.ca/products/golf-trends-striker-mens-package-set-bag",
 "photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"golf-trends-striker-perf-mens-left-hybrid": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/golf-trends-striker-perf-series-24deg-4-hyb-mens-left-graphite-regular-no-hc-taylormade-stealth-2-series-636596.jpg?v=1694052141",
+"page_url": "https://www.golfstuff.ca/products/golf-trends-striker-perf-series-24-4-hyb-mens-left-graphite-regular",
+"photo_date": "2026-12-19",
 "retailer": "Golf Stuff",
 "verdict": "alive"
 },
@@ -16367,6 +16675,17 @@
 "retailer": "Canadian Tire",
 "verdict": "alive"
 },
+"nike-dura-feel-x-mens-left-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/nike-nike-mens-dura-feel-x-golf-glove-left-hand-1.jpg?v=1788404498",
+"page_url": "https://ernies.ca/products/nike-nike-mens-dura-feel-x-golf-glove-left-hand",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
+"verdict": "alive"
+},
 "nike-free-golf-nn-shoes": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -16554,6 +16873,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"nike-tech-extreme-viii-right-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/nike-tech-extreme-viii-golf-glove-no-photos-or-des-1.jpg?v=1788382376",
+"page_url": "https://ernies.ca/products/nike-tech-extreme-viii-golf-glove",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
 "verdict": "alive"
 },
 "nike-tempo-g-shoes": {
@@ -17497,6 +17827,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"ping-g-le3-driver": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://image.globalgolf.com/dynamic/1068100/aag/sole-view/ping-g-le3-driver.jpg?s=350",
+"page_url": "https://www.globalgolf.ca/golf-clubs/1068100-ping-g-le3-driver-left-hand-ladies/",
+"photo_date": "2026-12-19",
+"retailer": "GlobalGolf Canada",
+"verdict": "alive"
+},
 "ping-g-le3-hybrid": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -17585,6 +17926,17 @@
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
+},
+"ping-g-sf-tec-driver": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://image.globalgolf.com/dynamic/1034486/aag/sole-view/ping-g-sf-tec-driver.jpg?s=350",
+"page_url": "https://www.globalgolf.ca/golf-clubs/1034486-ping-g-sf-tec-driver/",
+"photo_date": "2026-12-19",
+"retailer": "GlobalGolf Canada",
+"verdict": "alive"
 },
 "ping-g430-irons": {
 "checked_date": "2026-12-14",
@@ -18211,6 +18563,17 @@
 "retailer": "Just Golf Stuff",
 "verdict": "alive"
 },
+"pins-aces-premium-tour-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/pins-aces-premium-tour-glove-1.jpg?v=1795453823",
+"page_url": "https://ernies.ca/products/pins-aces-premium-tour-glove",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
+"verdict": "alive"
+},
 "pins-aces-pro-performance-stand-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18763,6 +19126,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"puma-ignite-malibu-womens-shoes": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/376158_03_sv01.jpg?v=1749842003",
+"page_url": "https://cobragolf.ca/products/womens-ignite-malibu-golf-shoes",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
 "puma-ignite-pwrcage-junior-shoes": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18895,6 +19269,17 @@
 "retailer": "Golf Vault",
 "verdict": "dead_404_410"
 },
+"puma-reigning-champ-king-indoor-shoes": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/312345_01_sv01.jpg?v=1751043884",
+"page_url": "https://cobragolf.ca/products/reigning-champ-king-indoor-golf-shoes",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
 "puma-royale-shoes": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -18916,6 +19301,17 @@
 "photo_date": "2026-12-11",
 "retailer": "Golf Vault",
 "verdict": "dead_404_410"
+},
+"puma-shadowcat-nitro-2-shoes": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/312774_01_sv01.jpg?v=1770383911",
+"page_url": "https://cobragolf.ca/products/shadowcat-nitro-2-spikeless-golf-shoes",
+"photo_date": "2026-12-19",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
 },
 "puma-speedcat-g-womens-shoes": {
 "checked_date": "2026-12-14",
@@ -19878,6 +20274,17 @@
 "page_url": "https://www.golfvault.com/products/skechers-go-golf-torque-2-shoes",
 "photo_date": "2026-12-09",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"skechers-zen-spikeless-womens-shoes": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/skechers-womens-zen-spikeless-golf-shoes-1.jpg?v=1797615713",
+"page_url": "https://ernies.ca/products/skechers-womens-zen-spikeless-golf-shoes",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
 "verdict": "alive"
 },
 "skytrak-launch-monitor-original": {
@@ -23673,6 +24080,17 @@
 "retailer": "Liquidagolf",
 "verdict": "alive"
 },
+"tm-stratus-soft-mens-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/taylormade-mens-stratus-soft-golf-glove-1.jpg?v=1788405120",
+"page_url": "https://ernies.ca/products/taylormade-mens-stratus-soft-golf-glove",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
+"verdict": "alive"
+},
 "tm-stratus-tech-glove": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -24723,6 +25141,17 @@
 "page_url": "https://www.golfvault.com/products/under-armour-phantom-spikeless-golf-shoes",
 "photo_date": "2026-11-30",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"ua-surge-mens-shoes": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/under-armour-mens-surge-golf-shoes-1.jpg?v=1788388664",
+"page_url": "https://ernies.ca/products/under-armour-mens-surge-golf-shoes",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
 "verdict": "alive"
 },
 "ua-surge-womens-spikeless-shoes": {
@@ -25933,7 +26362,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-20",
 "get_status": null,
 "head_status": null,
 "image_url": "",
@@ -26602,6 +27031,39 @@
 "page_url": "https://ca.dunlopsports.com/products/xxio-rebound-drive-golf-balls-1",
 "photo_date": "2026-11-25",
 "retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"zero-friction-performance-junior-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/zero-friction-junior-performance-golf-glove-1.jpg?v=1795453924",
+"page_url": "https://ernies.ca/products/zero-friction-junior-performance-golf-glove",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
+"verdict": "alive"
+},
+"zero-friction-performance-mens-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/zero-friction-mens-performance-golf-glove-1.jpg?v=1795453934",
+"page_url": "https://ernies.ca/products/zero-friction-mens-performance-golf-glove",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
+"verdict": "alive"
+},
+"zero-friction-performance-womens-glove": {
+"checked_date": "2026-12-20",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0527/0277/3417/files/zero-friction-womens-performance-golf-glove-1.jpg?v=1795453948",
+"page_url": "https://ernies.ca/products/zero-friction-womens-performance-golf-glove",
+"photo_date": "2026-12-19",
+"retailer": "Ernie's Sports Experts",
 "verdict": "alive"
 }
 }
