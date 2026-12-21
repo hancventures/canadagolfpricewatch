@@ -537,6 +537,41 @@ function conditionOf(p){
 function readLeftHandOnly(read){
   return !!(read && read.availability === "left_hand_only");
 }
+/* Stock state line (Dec 20, 2026, Troy approved the sample):
+   where a store row's latest read recorded availability, the
+   row states it under the store name with a dot, green for in
+   stock, red for out of stock, and the crown states the
+   crowned row's in stock read under its store line. A read
+   with no availability token states nothing: the state is
+   never guessed. The sold out stock line carries the oos-line
+   class in place of the READ cell line, so the row keeps
+   exactly one Out of stock line, the one the gate reads. */
+function stockStateOf(read){
+  if(!read || !read.availability) return "";
+  if(read.availability === "in_stock") return "in";
+  if(read.availability === "sold_out" ||
+     read.availability === "out_of_stock") return "out";
+  return "";
+}
+function stockLineHTML(read, oosClass){
+  var st = stockStateOf(read);
+  if(st === "in")
+    return '<span class="stock-line stock-in">' +
+      '<span class="stock-dot"></span> In stock</span>';
+  if(st === "out")
+    return '<span class="stock-line stock-out' +
+      (oosClass ? " oos-line" : "") + '">' +
+      '<span class="stock-dot"></span> Out of stock</span>';
+  return "";
+}
+function crownStockLineHTML(row){
+  if(!row || !row.current ||
+     row.current.availability !== "in_stock") return "";
+  return '<p class="crown-stock-line">' +
+    '<span class="stock-dot"></span> In stock at ' +
+    esc(row.retailer) + ', read ' +
+    fmtDate(row.current.readDate) + '</p>';
+}
 function readIsOutOfStock(details, retailer, readDate, read){
   if(read && (read.availability === "sold_out" ||
       read.availability === "out_of_stock")) return true;
@@ -5555,6 +5590,7 @@ function productHTML(skuId){
       '<span class="verdict-store">' +
       esc(featuredRow ? featuredRow.retailer : p.headlineRetailer) +
       ' · before tax</span></p>';
+    h += crownStockLineHTML(featuredRow);
     if(lowestPerBall) h += '<p class="verdict-perball">' +
       esc(lowestPerBall) + '</p>';
     if(featuredRow && readLeftHandOnly(featuredRow.current))
@@ -5603,6 +5639,7 @@ function productHTML(skuId){
       '<span class="verdict-store">' +
       esc(featuredRow ? featuredRow.retailer : p.headlineRetailer) +
       ' · before tax</span></p>';
+    h += crownStockLineHTML(featuredRow);
     if(lowestPerBall) h += '<p class="verdict-perball">' +
       esc(lowestPerBall) + '</p>';
     if(featuredRow && readLeftHandOnly(featuredRow.current))
@@ -6156,6 +6193,7 @@ function productHTML(skuId){
       var rh = '<div class="r-row' + (idx > 0 ? ' bt' : '') +
         (isLowest ? ' featured-row' : '') + '" ' + grid + '>' +
         '<div class="r-first"><span class="sname">' + snameHTML + '</span>';
+      rh += stockLineHTML(row.current, true);
       if(isLowest && !showVerdict && !showSingleCrown && storeRows.length === 1)
         rh += '<span class="crown-note">Only store read</span>';
       else if(isLowest && !showVerdict && !p.headlineOutOfStock && gapInfo && gapInfo.gapCents === 0)
@@ -6252,7 +6290,7 @@ function productHTML(skuId){
         rh += '<span class="stale-line">Stale read</span>';
       }
       if(readIsOutOfStock(p.details, row.retailer, row.current.readDate,
-        row.current)){
+        row.current) && stockStateOf(row.current) !== "out"){
         rh += '<span class="oos-line">Out of stock</span>';
       }
       if(readLeftHandOnly(row.current)){
@@ -6378,13 +6416,15 @@ function productHTML(skuId){
         (!delivered ? ' dt-online-unproven' : '') + '">' +
         '<div class="dt-main"><span class="sname dt-store">' +
         snameHTML + '</span>' +
+        stockLineHTML(row.current, true) +
         '<span class="dt-sub">' + esc(parts.join(' \u00b7 ')) + '</span>';
       if(isRealDate(row.current.readDate) &&
         dayNum(TODAY_TORONTO) - dayNum(row.current.readDate) > 7){
         rh += '<span class="stale-line">Stale read</span>';
       }
       if(readIsOutOfStock(p.details, row.retailer,
-        row.current.readDate, row.current)){
+        row.current.readDate, row.current) &&
+        stockStateOf(row.current) !== "out"){
         rh += '<span class="oos-line">Out of stock</span>';
       }
       if(readLeftHandOnly(row.current)){

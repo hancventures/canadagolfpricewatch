@@ -92,6 +92,13 @@ const CHECKED_CLASSES = [
      address for that row, the store name links to it, plain,
      never a Buy pill. */
   "sold out store link missing",
+  /* Stock state pass (Dec 20, 2026): a store row whose latest
+     read recorded availability states it under the store name
+     (green dot In stock, red dot Out of stock), and the crown
+     states the crowned row's in stock read under its store
+     line. A row with no recorded availability states nothing:
+     the state is never guessed. */
+  "stock state line wrong",
   /* Single store price pass (Dec 18, 2026): a product with one
      store row never rendered the crown box (the verdict needs a
      rival to measure a gap against), so its only price was the
@@ -2348,6 +2355,65 @@ function soldOutStoreLinkFindings(ctx) {
         (ctx.nameHref || "none") + ", record " + ctx.productUrl });
   return out;
 }
+/* Stock state line (Dec 20, 2026): pure so synthetic cases
+   prove it. Record evidence only: each store row's latest
+   priced read and its recorded availability token (in_stock,
+   sold_out, the out_of_stock variant token app.js also reads
+   as sold out, or none). ctx carries rows [{name, availability,
+   stockIn, stockOut, hasBuy}] read off the rendered rows
+   (.stock-line.stock-in / .stock-line.stock-out presence and
+   any Buy pill in the row) and crown {store, availability,
+   readDateText, lineText}: the crowned store named by the
+   rendered verdict store line, that row's latest read token
+   and its date in site form, and the rendered crown stock
+   line text or null. The crown leg applies only where the
+   page renders a verdict store line; with none, a crown stock
+   line must not stand either. */
+function stockStateFindings(ctx) {
+  ctx = ctx || {};
+  const out = [];
+  (ctx.rows || []).forEach(r => {
+    const tok = r.availability || "";
+    const isIn = tok === "in_stock";
+    const isOut = tok === "sold_out" || tok === "out_of_stock";
+    if (isIn && !r.stockIn)
+      out.push({ cls:"stock state line wrong",
+        example:r.name + " latest read is in_stock but the row " +
+          "renders no In stock line" });
+    if (isOut && !r.stockOut)
+      out.push({ cls:"stock state line wrong",
+        example:r.name + " latest read is sold out but the row " +
+          "renders no Out of stock line" });
+    if (isOut && r.hasBuy)
+      out.push({ cls:"stock state line wrong",
+        example:r.name + " sold out row renders a Buy pill" });
+    if (!isIn && !isOut && (r.stockIn || r.stockOut))
+      out.push({ cls:"stock state line wrong",
+        example:r.name + " latest read records no availability " +
+          "but the row renders a stock line" });
+  });
+  const c = ctx.crown;
+  if (c) {
+    if (c.store && c.availability === "in_stock") {
+      const want = "In stock at " + c.store + ", read " +
+        c.readDateText;
+      if (c.lineText == null)
+        out.push({ cls:"stock state line wrong",
+          example:"crown names " + c.store + ", whose latest " +
+            "read is in_stock, but renders no crown stock line" });
+      else if (c.lineText !== want)
+        out.push({ cls:"stock state line wrong",
+          example:"crown stock line reads \"" + c.lineText +
+            "\", record says \"" + want + "\"" });
+    } else if (c.lineText != null) {
+      out.push({ cls:"stock state line wrong",
+        example:"crown renders the stock line \"" + c.lineText +
+          "\" but the crowned row's latest read records no " +
+          "in_stock availability" });
+    }
+  }
+  return out;
+}
 /* Single store crown (Dec 18, 2026, MGI Zip Navigator page
    pass): pure so synthetic cases prove it. A product with
    exactly one store row, a priced headline and a headline that
@@ -4063,6 +4129,54 @@ function selfTest() {
         nameHref:null }).length === 0 &&
       soldOutStoreLinkFindings({ oos:false,
         productUrl:"https://example.ca/p", nameHref:null }).length === 0],
+    ["stock state line wrong faults",
+      stockStateFindings({ rows:[{ name:"Golf Vault",
+        availability:"in_stock", stockIn:false, stockOut:false,
+        hasBuy:true }] }).length === 1 &&
+      stockStateFindings({ rows:[{ name:"Par Tee Golf",
+        availability:"sold_out", stockIn:false, stockOut:false,
+        hasBuy:false }] }).length === 1 &&
+      stockStateFindings({ rows:[{ name:"Par Tee Golf",
+        availability:"out_of_stock", stockIn:false,
+        stockOut:true, hasBuy:true }] }).length === 1 &&
+      stockStateFindings({ rows:[{ name:"Golf Town",
+        availability:"", stockIn:true, stockOut:false,
+        hasBuy:true }] }).length === 1 &&
+      stockStateFindings({ rows:[], crown:{ store:"Golf Vault",
+        availability:"in_stock", readDateText:"Dec 20, 2026",
+        lineText:null } }).length === 1 &&
+      stockStateFindings({ rows:[], crown:{ store:"Golf Vault",
+        availability:"in_stock", readDateText:"Dec 20, 2026",
+        lineText:"In stock at Golf Town, read Dec 20, 2026" } })
+        .length === 1 &&
+      stockStateFindings({ rows:[], crown:{ store:"Golf Vault",
+        availability:"", readDateText:"Dec 20, 2026",
+        lineText:"In stock at Golf Vault, read Dec 20, 2026" } })
+        .length === 1 &&
+      stockStateFindings({ rows:[], crown:{ store:null,
+        availability:null, readDateText:null,
+        lineText:"In stock at Golf Vault, read Dec 20, 2026" } })
+        .length === 1],
+    ["stock state line right passes",
+      stockStateFindings({ rows:[
+        { name:"Golf Vault", availability:"in_stock",
+          stockIn:true, stockOut:false, hasBuy:true },
+        { name:"Par Tee Golf", availability:"sold_out",
+          stockIn:false, stockOut:true, hasBuy:false },
+        { name:"Golf Town", availability:"",
+          stockIn:false, stockOut:false, hasBuy:true },
+        { name:"Bulzai Golf", availability:"left_hand_only",
+          stockIn:false, stockOut:false, hasBuy:true }],
+        crown:{ store:"Golf Vault", availability:"in_stock",
+          readDateText:"Dec 20, 2026",
+          lineText:"In stock at Golf Vault, read Dec 20, 2026" } })
+        .length === 0 &&
+      stockStateFindings({ rows:[], crown:{ store:"Golf Vault",
+        availability:"sold_out", readDateText:"Dec 18, 2026",
+        lineText:null } }).length === 0 &&
+      stockStateFindings({ rows:[], crown:{ store:null,
+        availability:null, readDateText:null, lineText:null } })
+        .length === 0],
     ["single store crown missing faults",
       singleStoreCrownFindings({}, { storeCount:1, hasPrice:true,
         headlineOos:false, boxPresent:false,
@@ -5747,12 +5861,18 @@ async function main() {
          Gender and Audience values always show by default, and a
          category of 12 or fewer products (Single Irons, 4) shows
          all facet values by default. Every other facet keeps the
-         floor. */
+         floor. The For row is the Audience facet under its
+         Dec 18, 2026 label (the proven womens facet, checked by
+         its own womens facet count class), so it takes the same
+         exemption; the Dec 20, 2026 store drop took Putters to
+         one proven womens product and the chip is the facet's
+         truthful state, not a singleton default fault. */
       const catSize = cat === "All" ? Infinity :
         Number(w.eval("PRODUCTS.filter(function(p){ return p.category === " +
           JSON.stringify(cat) + "; }).length")) || Infinity;
       for (const b of valueBtns) {
-        if (label === "Gender" || label === "Audience" || catSize <= 12)
+        if (label === "Gender" || label === "Audience" ||
+            label === "For" || catSize <= 12)
           continue;
         const m = /·\s*([\d,]+)/.exec(b.textContent);
         if (m && Number(m[1].replace(/,/g, "")) < 3)
@@ -6478,6 +6598,41 @@ async function main() {
         nameHref: nameLink ? nameLink.getAttribute("href") : null })
         .forEach(f => fault(f.cls, sku, rec + " " + f.example));
     });
+    {
+      /* Stock state line (Dec 20, 2026): rendered rows and the
+         crown against each row's latest read token, through the
+         pure findings above. The crowned store is the one the
+         rendered verdict store line names. Row and crown store
+         names match the record case insensitively, the same
+         matching the store row loop above uses, because the
+         rendered names carry display case. The expected crown
+         line is built from the record's own retailer name. */
+      const recName = rendered => rendered == null ? null :
+        Object.keys(current).find(n =>
+          n.toLowerCase() === rendered.toLowerCase()) || null;
+      const vsEl = root.querySelector(".verdict-store");
+      const crownedStore = vsEl ? recName(textOf(vsEl)
+        .replace(/\s*·\s*before tax$/, "")) : null;
+      const crownRead = crownedStore ? current[crownedStore] : null;
+      const crownLineEl = root.querySelector(".crown-stock-line");
+      stockStateFindings({
+        rows: rowInfo.map(r => {
+          const rec = recName(r.name);
+          const cur = rec ? current[rec] : null;
+          return { name: rec || r.name,
+            availability: cur ? (cur.availability || "") : "",
+            stockIn: !!r.row.querySelector(".stock-line.stock-in"),
+            stockOut: !!r.row.querySelector(".stock-line.stock-out"),
+            hasBuy: !!r.row.querySelector("a.buy-pill") };
+        }),
+        crown: { store: crownedStore,
+          availability: crownRead
+            ? (crownRead.availability || "") : null,
+          readDateText: crownRead
+            ? fmtDateLint(crownRead.readDate) : null,
+          lineText: crownLineEl ? textOf(crownLineEl) : null }
+      }).forEach(f => fault(f.cls, sku, f.example));
+    }
 
     /* box lines */
     if (box) {

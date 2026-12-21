@@ -177,6 +177,11 @@
   .cell-read{white-space:nowrap;font-family:var(--sans);font-size:13px}
   @media(min-width:768px){.cell-read{font-size:14px}}
   .oos-line,.left-hand-line{display:block;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
+  .stock-line{display:flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12.5px;line-height:1.5;margin-top:3px}
+  .stock-line .stock-dot{width:7px;height:7px;border-radius:50%;flex:none;background:#7BC47F}
+  .stock-line.stock-in{color:#2E7D3B}
+  .stock-line.stock-out{color:#8A4A42}
+  .stock-line.stock-out .stock-dot{background:var(--red)}
   .stale-line{display:block;font-family:var(--sans);font-size:12px;line-height:1.6;color:var(--dim)}
   .lowest-tag{
     font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.18em;
@@ -1389,6 +1394,8 @@
 .back-link{min-height:44px;display:inline-flex;align-items:center}
 .verdict-buy{display:inline-block;margin-top:10px;padding:12px 18px;background:#C8102E;color:#FAF7EE;border-radius:999px;font-weight:700;text-decoration:none}
 .verdict-rival,.verdict-delivered,.verdict-perball{display:block;margin-top:6px}
+.crown-stock-line{display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:13.5px;margin:8px 0 0;color:var(--ivory)}
+.crown-stock-line .stock-dot{width:9px;height:9px;border-radius:50%;flex:none;background:#7BC47F}
 .product-return{margin:18px 0;font-family:var(--sans);font-size:14px}
 .watch-trigger{font-family:var(--sans);font-size:14px;margin:0 0 10px}
 .ph-flat{font-family:var(--sans);font-size:14px}
