@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-20",
+"generated_date": "2026-12-21",
 "max_age_days": 7,
 "products": {
 "adidas-adichill-mule-shoes": {
@@ -207,24 +207,26 @@
 "verdict": "dead_404_410"
 },
 "adidas-campus-00s-spikeless-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/JR1455_01_00_standard.jpg?v=1774559249",
+"page_url": "https://parteegolf.ca/products/adidas-campus-00s-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
 },
 "adidas-codechaos-25-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/adidas-codechaos-25-spikeless-golf-shoes-6083453.jpg?v=1767647367",
+"page_url": "https://www.golfvault.com/products/adidas-codechaos-25-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "adidas-codechaos-25-womens-spikeless-shoes": {
 "checked_date": "2026-12-14",
@@ -361,24 +363,26 @@
 "verdict": "alive"
 },
 "adidas-ladies-s2g-spikeless-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://ernies.ca/cdn/shop/files/adidas-womens-s2g-26-textile-spikeless-golf-shoes-1.jpg?v=1797604617&width=3840",
+"page_url": "https://ernies.ca/products/adidas-womens-s2g-26-textile-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Ernie's Sports Experts",
+"verdict": "alive"
 },
 "adidas-ladies-summervent-spikeless-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_c6baee69-8ca4-4ed8-88be-7742f318b867.png?v=1787920923",
+"page_url": "https://www.niagaragolfwarehouse.com/products/womens-summervent-recycled-polyester-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
 },
 "adidas-mc-z-traxion-spikeless-shoes": {
 "checked_date": "2026-12-14",
@@ -535,14 +539,15 @@
 "verdict": "alive"
 },
 "adidas-s2g-25-ladies-leather-spikeless-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/adidas-womens-s2g-25-leather-spikeless-golf-shoes-1477366.jpg?v=1767647366",
+"page_url": "https://www.golfvault.com/products/adidas-s2g-25-leather-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "adidas-s2g-26-boa-spikeless-shoes": {
 "checked_date": "2026-12-14",
@@ -779,14 +784,15 @@
 "verdict": "alive"
 },
 "adidas-ultraboost-golf-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/Ultraboost_Golf_Shoes_Green_IF0324_HM1.webp?v=1709339048",
+"page_url": "https://parteegolf.ca/products/adidas-men-ultraboost-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
 },
 "adidas-zoysia-womens-spikeless-shoes": {
 "checked_date": "2026-12-14",
@@ -929,6 +935,28 @@
 "page_url": "https://ca.dunlopsports.com/products/asics-womens-japan-s-golf",
 "photo_date": "2026-11-25",
 "retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"axglo-v2-cart": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/v2-blk-grey.png?v=1758559557",
+"page_url": "https://www.golftraders.ca/products/axglo-v2-golf-cart-copy",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
+"verdict": "alive"
+},
+"axglo-v3-cart": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/v3blackgrey.png?v=1758315389",
+"page_url": "https://www.golftraders.ca/products/axglo-v3-golf-cart",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
 "verdict": "alive"
 },
 "bag-boy-chiller-pro-cart-bag": {
@@ -2042,6 +2070,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"cal-elyte-x-prebuilt-hybrid": {
+"checked_date": "2026-12-21",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/hybrids-2025-elyte-x___1.png?v=1737075795",
+"page_url": "https://shop.greenteegolfshop.com/products/callaway-elyte-x-custom-hybrids-copy",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "cal-erc-soft-balls": {
 "checked_date": "2026-12-18",
 "content_type": "image/jpeg",
@@ -2145,14 +2184,15 @@
 "verdict": "alive"
 },
 "cal-full-toe-sp-chrome-wedge": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/Full-Toe-SP-Chrome-Wedge-with-Steel-Shaft.jpg?v=1788546190",
+"page_url": "https://www.niagaragolfwarehouse.com/products/callaway-full-toe-sp-chrome-wedge-with-steel-shaft",
+"photo_date": "2026-12-20",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
 },
 "cal-jaws-raw-wedge": {
 "checked_date": "2026-12-14",
@@ -3370,14 +3410,15 @@
 "verdict": "unproven_not_image"
 },
 "clev-cbz-full-face-steel-wedge": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_1caeaf4c-5d86-4ca2-a7e5-259dee26e6d2.jpg?v=1787877924",
+"page_url": "https://www.niagaragolfwarehouse.com/products/cleveland-cbz-full-face-wedge-with-steel-shaft",
+"photo_date": "2026-12-20",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
 },
 "clev-cbz-tour-satin-full-face-wedge": {
 "checked_date": "2026-12-14",
@@ -3705,14 +3746,15 @@
 "verdict": "alive"
 },
 "clev-launcher-xl-2-draw-driver": {
-"checked_date": "2026-12-20",
-"get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"checked_date": "2026-12-21",
+"content_type": "text/html",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://www.golftown.com/dw/image/v2/BDTL_PRD/on/demandware.static/-/Sites-golftown-master-catalog/default/dwaef2e2db/images/40143835/Cleveland-LauncherXL2Draw-Driver-40143835_1.jpg?sw=1500&sh=1500&sm=fit",
+"page_url": "https://www.golftown.com/en-CA/clubs/drivers/cleveland/launcher-xl-2-draw-driver-40143835.html",
+"photo_date": "2026-12-20",
+"retailer": "Golf Town",
+"verdict": "unproven_refused"
 },
 "clev-launcher-xl-2-driver": {
 "checked_date": "2026-12-17",
@@ -3919,24 +3961,26 @@
 "verdict": "alive"
 },
 "clicgear-model-45-cart": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/png",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/clicgear-model-45-push-cart-8850263.png?v=1782305772",
+"page_url": "https://www.golfvault.com/products/clicgear-model-4-5-push-cart",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "clicgear-model-80-plus-cart": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/clicgear-model-80-push-cart-8386721.jpg?v=1767651086",
+"page_url": "https://www.golfvault.com/products/clicgear-model-8-0-push-cart",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "cobra-3dp-mb-irons": {
 "checked_date": "2026-12-14",
@@ -4028,14 +4072,15 @@
 "verdict": "alive"
 },
 "cobra-air-x-2-offset-driver": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/cobra-air-x-2-offset-draw-driver-right-115deg-lite-cobra-ultralite-40-lite-865759.jpg?v=1711247549",
+"page_url": "https://www.golfstuff.ca/products/cobra-air-x-2-offset-driver",
+"photo_date": "2026-12-20",
+"retailer": "Golf Stuff",
+"verdict": "alive"
 },
 "cobra-air-x-2-set": {
 "checked_date": "2026-12-14",
@@ -4426,6 +4471,17 @@
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
+"cobra-ds-adapt-ls-long-drive-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/cobra-ds-adapt-ls-long-drive-head-w-ventus-black-velocore-shaft-3460922.jpg?v=1767647539",
+"page_url": "https://www.golfvault.com/products/cobra-ds-adapt-long-drive-head-w-velocore-shaft",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "cobra-ds-adapt-max-d-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -4582,6 +4638,28 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"cobra-f-max-airspeed-offset-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/f-max-airspeed-driver-hero-min.jpg?v=1734453473",
+"page_url": "https://www.golfvault.com/products/cobra-f-max-airspeed-offset-10-5-left-hand-regular",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cobra-f-max-airspeed-straight-neck-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/CBA0688.jpg?v=1734453469",
+"page_url": "https://www.golfvault.com/products/cobra-f-max-airspeed-straight-neck-driver",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "cobra-f-max-airspeed-womens-fairway": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -4713,6 +4791,17 @@
 "photo_date": "2026-11-23",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"cobra-junior-ltdx-max-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/cobra-junior-ltdx-max-driver-age-10-11-9467384.jpg?v=1773894730",
+"page_url": "https://www.golfvault.com/products/cobra-junior-ltdx-max-driver-age-10-11",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "cobra-king-cb-mb-irons": {
@@ -4926,6 +5015,39 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/cobra-ltdx-combo-iron-set-steel-5h-6-pw-gw-6041005.png?v=1773894730",
 "page_url": "https://www.golfvault.com/products/cobra-ltdx-combo-iron-set-5h-6-pw-gw",
 "photo_date": "2026-11-26",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cobra-ltdx-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/cobra-ltdx-driver-8848962.jpg?v=1773894730",
+"page_url": "https://www.golfvault.com/products/cobra-ltdx-driver-1",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cobra-ltdx-ls-peacoat-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/cobra-ltdx-ls-driver-peacoat-7792188.jpg?v=1773894731",
+"page_url": "https://www.golfvault.com/products/cobra-ltdx-ls-driver-peacoat-1",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cobra-ltdx-max-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/cobra-junior-ltdx-max-driver-age-10-11-9467384.jpg?v=1773894730",
+"page_url": "https://www.golfvault.com/products/cobra-ltdx-max-driver-1",
+"photo_date": "2026-12-20",
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
@@ -5143,14 +5265,15 @@
 "verdict": "alive"
 },
 "cobra-optm-x-arnold-palmer-driver": {
-"checked_date": "2026-12-20",
-"get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"checked_date": "2026-12-21",
+"content_type": "text/html",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://www.golftown.com/dw/image/v2/BDTL_PRD/on/demandware.static/-/Sites-golftown-master-catalog/default/dw9e6ddcb1/images/40159922/Cobra-LimitedEditionOPTMXArnoldPalmer-Driver-40159922_1.jpg?sw=1500&sh=1500&sm=fit",
+"page_url": "https://www.golftown.com/en-CA/2026-launches/clubs/new-cobra-clubs/cobra-optm/cobra/limited-edition-optm-x-arnold-palmer-driver-40159922.html?cgid=optm#start=1",
+"photo_date": "2026-12-20",
+"retailer": "Golf Town",
+"verdict": "unproven_refused"
 },
 "cobra-optm-x-driver": {
 "checked_date": "2026-12-20",
@@ -5388,6 +5511,17 @@
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
+"cobra-ultradry-pro-cart-bag-prev-gen": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/Ultradry_Pro_RG_1__17336.jpg?v=1746738206",
+"page_url": "https://www.golftraders.ca/products/cobra-ultradry-pro-cart-bag-prev-gen",
+"photo_date": "2026-12-21",
+"retailer": "Golf Traders",
+"verdict": "alive"
+},
 "cobra-ultralight-2-carry-bag": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -5418,6 +5552,72 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/cobra-ultralight-2-stand-bag-5805069.png?v=1780414641",
 "page_url": "https://www.golfvault.com/products/cobra-ultralight-2-stand-bag",
 "photo_date": "2026-11-30",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cobra-ultralight-pro-cart-bag-prev-gen": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/P2710487-Photoroom_92d71ad0-04b8-4e26-b824-7db275993895.jpg?v=1746736849",
+"page_url": "https://www.golftraders.ca/products/cobra-ultralight-pro-stand-bag-previous-generation-copy-1",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
+"verdict": "alive"
+},
+"cobra-ultralight-pro-stand-bag-25": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/Ultralight-Pro-Stand-Bag-TEALPEACH.jpg?v=1742847216",
+"page_url": "https://www.golftraders.ca/products/accessories-cobra-golf-bag-golf-bag-0-0",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
+"verdict": "alive"
+},
+"cobra-womens-air-x-2-offset-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/cobra-womens-air-x-2-offset-driver-2367147.jpg?v=1767647134",
+"page_url": "https://www.golfvault.com/products/cobra-womens-air-x-2-offset-driver",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cobra-womens-darkspeed-max-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/CopyofCopyofCopyofCopyofIGDEMO_4_7ea3abb7-0a32-4bf0-be07-e36f22cb48f8.jpg?v=1734448904",
+"page_url": "https://www.golfvault.com/products/cobra-womens-darkspeed-max-driver-stock-pre-order",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cobra-womens-f-max-airspeed-offset-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/fv_2_3e5796ba-c995-4f38-ba2d-22d5d01b3c4d.jpg?v=1734453468",
+"page_url": "https://www.golfvault.com/products/cobra-womens-f-max-airspeed-offset",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cobra-womens-ltdx-max-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/cobra-womens-ltdx-max-driver-7048099.jpg?v=1774139171",
+"page_url": "https://www.golfvault.com/products/cobra-womens-ltdx-max-driver-1",
+"photo_date": "2026-12-20",
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
@@ -7100,6 +7300,72 @@
 "page_url": "https://www.golfvault.com/products/garmin-vivoactive-6-golf-lifestyle-smart-watch-42mm",
 "photo_date": "2026-12-11",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"gfore-men-g112-hybrid-shoes": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/G-FORE-Men-G.112-Hybrid-Golf-Shoe_1_f29b1484-6573-45b4-b59d-3693bca0d654.png?v=1776787586",
+"page_url": "https://shop.greenteegolfshop.com/products/g-fore-men-g-112-hybrid-golf-shoe",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"gfore-men-mg4x2-stippled-hybrid-shoes": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/800x800px_3_f3c361eb-de91-46b4-b19a-11b88cfb0a64.png?v=1741709735",
+"page_url": "https://shop.greenteegolfshop.com/products/g-fore-2025ss-men-mg4x2-stippled-hybrid-golf-cross-trainer",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"gfore-women-g112-kiltie-hybrid-shoes": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/G-FORE-WOMEN-G.112-KILTIE-HYBRID-GOLF-SHOE_1.png?v=1771444106",
+"page_url": "https://shop.greenteegolfshop.com/products/g-fore-women-g-112-kiltie-hybrid-love-golf-shoe-copy",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"gfore-women-g112-kiltie-love-shoes": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/G-FORE-WOMEN-G.112-KILTIE-HYBRID-LOVE-GOLF-SHOE_2.png?v=1771441857",
+"page_url": "https://shop.greenteegolfshop.com/products/g-fore-women-g112-kilit-hybrid-love-golf-shoe",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"gfore-women-g112-perforated-saddle-stripe-shoes": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/G_ForeWomenG.112PerforatedSaddleStripeHybridGolfShoe_6.png?v=1784243523",
+"page_url": "https://shop.greenteegolfshop.com/products/g-fore-women-g-112-perforated-saddle-stripe-hybrid-golf-shoe",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"gfore-women-mg4x2-skull-tees-shoes": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/G_ForeWomenMG4X2SkullandTeesGolfHybridCrossTrainer_5.png?v=1784243277",
+"page_url": "https://shop.greenteegolfshop.com/products/g-fore-women-mg4x2-skull-and-tees-golf-hybrid-cross-trainer",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
 "golf-trends-country-club-20-cart-bag": {
@@ -12339,6 +12605,17 @@
 "retailer": "Par Tee Golf",
 "verdict": "alive"
 },
+"honma-beres-09-3-star-ladies-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-09-3-Star-Women_s-Fairway-Wood_2.jpg?v=1762452400",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-09-3-star-womens-fairway-wood",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-09-3-star-ladies-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -12361,6 +12638,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-09-3-star-men-hybrid": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-09-3-Star-Men_s-Hybrid_1_19.jpg?v=1762452367",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-09-3-star-mens-hybrid",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-09-3-star-mens-set": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -12369,6 +12657,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-09-3-Star-Men_s-Driver_1_09afb9a2-342e-4308-8e08-ec601aa78974.jpg?v=1762454351",
 "page_url": "https://shop.greenteegolfshop.com/products/honma-be-09-3-star-men-13-piece-package-set-clubs-only",
 "photo_date": "2026-11-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-09-4-star-ladies-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-09-3-Star-Women_s-Fairway-Wood_e4bb842f-7ded-44b8-b09e-ba9ea09202f3.jpg?v=1762452400",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-09-4-star-womens-fairway-wood",
+"photo_date": "2026-12-20",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
@@ -12391,6 +12690,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-09-4-Star-Women-11-piece-Package-Set.jpg?v=1770158754",
 "page_url": "https://shop.greenteegolfshop.com/products/honma-be-09-4-star-women-13-piece-package-set",
 "photo_date": "2026-11-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-09-4-star-men-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-09-4-Star-Men_s-Fairway-Wood-_Pre-Order.jpg?v=1762452368",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-09-4-star-mens-fairway-wood",
+"photo_date": "2026-12-20",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
@@ -12526,6 +12836,28 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-5-star-ladies-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/products/golf-club-fairwaywood-ladies-honma-beres-5star-01_71f83048-45cb-4915-a848-a9e5e8021e94.jpg?v=1762444754",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-beres-5-star-ladies-fairway-wood",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-aizu-5-star-ladies-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/products/golf-club-fairwaywood-honma-aizu-5star-01_2b8823be-2f2d-4e13-90d5-497b316af52a.jpg?v=1762444878",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-beres-aizu-5-star-ladies-fairway-wood",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-aizu-5-star-ladies-irons": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -12548,6 +12880,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-aizu-5-star-mens-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/products/golf-club-fairwaywood-honma-aizu-5star-01.jpg?v=1762444877",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-beres-aizu-5-star-mens-fairway-wood",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-aizu-5-star-mens-individual-iron": {
 "checked_date": "2026-12-17",
 "content_type": "image/jpeg",
@@ -12559,6 +12902,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-aizu-5-star-mens-irons": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/products/golf-club-iron-honma-aizu-5star-01.jpg?v=1762444880",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-beres-aizu-5-star-mens-iron-set",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-black-driver": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -12567,6 +12921,39 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/products/Honma-Beres-Black-Driver_1.jpg?v=1762444482",
 "page_url": "https://shop.greenteegolfshop.com/products/honma-beres-black-driver",
 "photo_date": "2026-11-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-black-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/products/Honma-Beres-Black-Fairway-Wood_1.jpg?v=1762444482",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-beres-black-fairway-wood",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-nx-black-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/products/fw4_grande_56dc9e36-afac-4bf4-9f51-aab6ec615b38.webp?v=1762448858",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-2023-beres-nx-black-fairway-wood",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-nx-black-ladies-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-2023-Beres-NX-Black-Ladies-Fairway-Wood-_1.jpg?v=1762449171",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-2023-beres-nx-black-ladies-fairway-wood",
+"photo_date": "2026-12-20",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
@@ -12633,6 +13020,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-TW777-Men-Driver_1.png?v=1770234876",
 "page_url": "https://shop.greenteegolfshop.com/products/honma-tw777-men-driver",
 "photo_date": "2026-11-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-tw777-men-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-TW777-Men-Fairway-Wood_1.png?v=1770234466",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-tw777-men-fairway-wood",
+"photo_date": "2026-12-20",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
@@ -13402,6 +13800,17 @@
 "retailer": "Par Tee Golf",
 "verdict": "alive"
 },
+"majesty-prestigio-xii-men-fairway": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/products/Majesty-Prestigio-XII-Men-Fairway-Wood_1.png?v=1762446270",
+"page_url": "https://shop.greenteegolfshop.com/products/majesty-prestigio-xii-men-fairway-wood",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "majesty-prestigio-xiii-conforming-driver": {
 "checked_date": "2026-12-19",
 "content_type": "image/jpeg",
@@ -14068,6 +14477,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/mizuno-rb-max-golf-ball-3213698.jpg?v=1767649477",
 "page_url": "https://www.golfvault.com/products/mizuno-rb-max-golf-ball",
 "photo_date": "2026-12-06",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"miz-st-g-220-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/mizuno-st-g-220-driver-6724815.jpg?v=1767652883",
+"page_url": "https://www.golfvault.com/products/mizuno-st-g-200-driver",
+"photo_date": "2026-12-20",
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
@@ -15357,6 +15777,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"ping-g430-lst-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/g430_driver-lst_sole_708x708_4d92abde-c9c2-400f-abb7-b5be2d7da352.jpg?v=1734451993",
+"page_url": "https://www.golfvault.com/products/ping-g430-lst-fairway-wood-jan-27",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "ping-g430-max-10k-driver": {
 "checked_date": "2026-12-18",
 "content_type": "image/jpeg",
@@ -15379,6 +15810,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"ping-g430-sft-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/g430_driver-sft_sole_708x708_18471fe6-2c63-4be5-9468-c320e7e0cd24.jpg?v=1734451988",
+"page_url": "https://www.golfvault.com/products/ping-g430-sft-driver-jan-27",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "ping-g440-hl-hybrid": {
@@ -15676,6 +16118,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"ping-idi-driving-iron": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/idi1.jpg?v=1770666974",
+"page_url": "https://www.golftraders.ca/products/ping-idi-driving-iron-graphite-free-custom-options",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
 "verdict": "alive"
 },
 "ping-moonlander-bag": {
@@ -16357,14 +16810,15 @@
 "verdict": "dead_404_410"
 },
 "puma-helsinki-g-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/png",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/puma-mens-helsinki-g-spikeless-golf-shoes-7965752.png?v=1794468014",
+"page_url": "https://www.golfvault.com/products/puma-mens-helsinki-g-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "puma-ignite-articulate-shoes": {
 "checked_date": "2026-12-14",
@@ -16446,14 +16900,15 @@
 "verdict": "alive"
 },
 "puma-ignite-elevate-x-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/puma-ignite-elevate-x-spikeless-golf-shoes-1049400.jpg?v=1767647664",
+"page_url": "https://www.golfvault.com/products/puma-ignite-elevate-x-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "puma-ignite-innovate-shoes": {
 "checked_date": "2026-12-14",
@@ -16489,34 +16944,37 @@
 "verdict": "alive"
 },
 "puma-ladies-fusion-crush-sport-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/puma-womens-fusion-crush-sport-spikeless-golf-shoes-1885940.jpg?v=1771597019",
+"page_url": "https://www.golfvault.com/products/puma-womens-fusion-crush-sport-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "puma-ladies-gruve-sport-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/png",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/puma-womens-gruve-sport-spikeless-golf-shoes-7468571.png?v=1773794893",
+"page_url": "https://www.golfvault.com/products/puma-womens-gruve-sport-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "puma-ladies-x-show-me-your-mumu-palermo-g-shoes": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/png",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/puma-womens-show-me-your-mumu-palermo-g-spikeless-golf-shoes-4124852.png?v=1792576090",
+"page_url": "https://www.golfvault.com/products/puma-womens-show-me-your-mumu-palermo-g-spikeless-golf-shoes",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
 },
 "puma-laguna-fusion-knit-womens-shoes": {
 "checked_date": "2026-12-14",
@@ -16802,6 +17260,39 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PXGGEN80311XPChrome5-GWIronSetwithSteelShafts_4.png?v=1785278312",
 "page_url": "https://shop.greenteegolfshop.com/products/pxg-gen8-0311xp-chrome-5-gw-iron-set",
 "photo_date": "2026-11-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"pxg-korea-molded-hybrid-stand-bag": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/1_33be106c-4a60-417f-8b25-65f8cca4b05c.jpg?v=1770852481",
+"page_url": "https://shop.greenteegolfshop.com/products/pxg-korea-8-5-molded-hybrid-stand-bag",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"pxg-korea-premium-hybrid-stand-bag": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PXGKOREA8.5_PREMIUMHYBRIDSTANDBAG_2.png?v=1770852735",
+"page_url": "https://shop.greenteegolfshop.com/products/pxg-korea-8-5-premium-hybrid-stand-bag",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"pxg-korea-rope-hybrid-stand-bag": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PXG-KOREA-8.5_-ROPE-HYBRID-STAND-BAG_1.png?v=1770658685",
+"page_url": "https://shop.greenteegolfshop.com/products/pxg-korea-8-5-rope-hybrid-stand-bag",
+"photo_date": "2026-12-20",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
@@ -18401,6 +18892,17 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"srixon-zxi5-4pw-2027-irons": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/SrixonZXi54-PWMenIronSetwithSteelShafts_4.png?v=1793651291",
+"page_url": "https://shop.greenteegolfshop.com/products/srixon-zxi5-4-pw-men-iron-set-with-steel-shafts",
+"photo_date": "2026-12-20",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "srixon-zxi5-black-chrome-irons": {
 "checked_date": "2026-12-15",
 "content_type": "image/jpeg",
@@ -18781,6 +19283,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/titleist-gt3-hybrid",
 "photo_date": "2026-11-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"tit-gt4-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/titleist-gt4-driver-4337023.jpg?v=1767650426",
+"page_url": "https://www.golfvault.com/products/titleist-gt4-driver",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "tit-gts2-driver": {
@@ -19168,6 +19681,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"tit-prov1-prov1x-1-sleeve-balls": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/file_6b571b2b-808f-4540-8683-23b8ba598cba.jpg?v=1736317167",
+"page_url": "https://www.golftraders.ca/products/titleist-prov1-or-prov1x-golf-balls-1-sleeve",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
+"verdict": "alive"
+},
 "tit-t100-black-vapor-irons": {
 "checked_date": "2026-12-17",
 "content_type": "image/jpeg",
@@ -19400,6 +19924,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/titleist-tsr1-women-s-hybrid",
 "photo_date": "2026-11-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"tit-tsr3-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/titleist-tsr3-driver-1863586.png?v=1767652697",
+"page_url": "https://www.golfvault.com/products/titleist-tsr3-driver",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "tit-u505-utility": {
@@ -19786,14 +20321,15 @@
 "verdict": "alive"
 },
 "tm-kalea-gold-ladies-driver": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://assets.taylormadegolf.com/i/8d/797596/KaleaGold_PDPFnBDRV_1200x900~W600_H432_Mcrop_P50-50.jpg",
+"page_url": "https://www.taylormadegolf.ca/Kalea-Gold-Women%27s-Driver/DW-TC347.html?lang=en_CA",
+"photo_date": "2026-12-21",
+"retailer": "TaylorMade Canada",
+"verdict": "alive"
 },
 "tm-kalea-gold-womens-fairway": {
 "checked_date": "2026-12-17",
@@ -20135,6 +20671,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"tm-qi10-designer-black-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/TC389_zoom_D.jpg?v=1734447516",
+"page_url": "https://www.golfvault.com/products/taylormade-qi10-driver-designer-series",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "tm-qi10-driver": {
 "checked_date": "2026-12-18",
 "content_type": "image/jpeg",
@@ -20170,6 +20717,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"tm-qi10-max-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/TC301_zoom_D.jpg?v=1734448939",
+"page_url": "https://www.golfvault.com/products/taylormade-qi10-max-driver-stock-pre-order",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "tm-qi10-rescue": {
 "checked_date": "2026-12-18",
 "content_type": "image/jpeg",
@@ -20180,6 +20738,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"tm-qi10-tour-staff-bag": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/file_3f7a9bc0-0050-4d07-bd26-5066a43bb931.jpg?v=1737053464",
+"page_url": "https://www.golftraders.ca/products/taylormade-qi10-tour-staff-bag",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
 "verdict": "alive"
 },
 "tm-qi35-designer-gold-driver": {
@@ -20228,6 +20797,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"tm-qi35-max-designer-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/taylormade-qi35-max-driver-designer-series-5501270.jpg?v=1767648866",
+"page_url": "https://www.golfvault.com/products/taylormade-qi35-max-driver-designer-series",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "tm-qi35-max-driver": {
@@ -20896,6 +21476,17 @@
 "source": "real browser verification Dec 17 2026: image opened directly and loads as the product photo",
 "verdict": "alive"
 },
+"tm-stealth-2-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/taylormade-stealth-2-driver-1389272.jpg?v=1769209691",
+"page_url": "https://www.golfvault.com/products/taylormade-stealth-2-driver-fri-feb-17",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
 "tm-stealth-2-fairway": {
 "checked_date": "2026-12-14",
 "content_type": "image/jpeg",
@@ -20905,6 +21496,28 @@
 "page_url": "https://liquidagolf.ca/produit/b%C3%A2tons/BOIS-D'ALLEE-TAYLOR-MADE-STEALTH-2-50607",
 "photo_date": "2026-11-23",
 "retailer": "Liquidagolf",
+"verdict": "alive"
+},
+"tm-stealth-gloire-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/JJB68_zoom_D.jpg?v=1734447164",
+"page_url": "https://www.golfvault.com/products/taylormade-stealth-gloire-driver",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tm-stealth-hd-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/taylormade-stealth-hd-driver-1579984.jpg?v=1767653179",
+"page_url": "https://www.golfvault.com/products/taylormade-stealth-hd-driver",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "tm-stratus-soft-mens-glove": {
@@ -20949,6 +21562,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/team-taylormade-junior-sets",
 "photo_date": "2026-11-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"tm-tm21-flextech-waterproof-bag": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/file_a17901d2-4712-4251-ac1e-937a3375d2b8.jpg?v=1736314107",
+"page_url": "https://www.golftraders.ca/products/taylormade-tm21-flextech-waterproof-bag",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
 "verdict": "alive"
 },
 "tm-tour-response-balls": {
@@ -21076,6 +21700,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"tm-tp5-tp5x-1-sleeve-balls": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0644/6379/8319/files/file_e30d1646-8e89-4666-bfdb-0f6db0f4d4af.jpg?v=1736317170",
+"page_url": "https://www.golftraders.ca/products/taylormade-tp5-or-tp5x-golf-balls-1-sleeve",
+"photo_date": "2026-12-20",
+"retailer": "Golf Traders",
+"verdict": "alive"
+},
 "tm-tp5x-balls": {
 "checked_date": "2026-12-14",
 "content_type": "image/png",
@@ -21117,6 +21752,28 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/GV_-_Alex_11.png?v=1772547728",
 "page_url": "https://www.golfvault.com/products/taylormade-tp5x-stripe-golf-balls-1",
 "photo_date": "2026-11-30",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tm-womens-qi10-max-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/TC301_zoom_D_2257d594-7e80-4269-b793-177f57ae81a6.jpg?v=1734448906",
+"page_url": "https://www.golfvault.com/products/taylormade-womens-qi10-max-driver-stock-pre-order",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tm-womens-sim2-max-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/products/JJI67_zoom_D.jpg?v=1734452040",
+"page_url": "https://www.golfvault.com/products/taylormade-womens-sim2-max-driver",
+"photo_date": "2026-12-20",
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
@@ -21162,6 +21819,17 @@
 "page_url": "https://canadianproshoponline.com/products/top-flite-junior-complete-set-ages-5-and-under",
 "photo_date": "2026-11-23",
 "retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"tour-edge-bazooka-470-driver": {
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0311/8130/8041/files/CopyofTM2023_Buy2Dozen_EN_1_.pdf_1_65430d25-2d11-4428-bc53-8209c7701482.jpg?v=1734449243",
+"page_url": "https://www.golfvault.com/products/tour-edge-bazooka-470-driver",
+"photo_date": "2026-12-20",
+"retailer": "Golf Vault",
 "verdict": "alive"
 },
 "tour-edge-bazooka-470-set": {
@@ -22220,14 +22888,15 @@
 "verdict": "alive"
 },
 "wilson-dynapwr-graphite-irons": {
-"checked_date": "2026-12-20",
-"get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"checked_date": "2026-12-21",
+"content_type": "text/html",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://www.golftown.com/dw/image/v2/BDTL_PRD/on/demandware.static/-/Sites-golftown-master-catalog/default/dw2c06d4d0/images/40152230/Wilson-DYNAPWR5-PWGWGraphite-IronSet-40152230_1.jpg?sw=1500&sh=1500&sm=fit",
+"page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/wilson/dynapwr-5-pw-gw-iron-set-with-graphite-shafts-40152230.html",
+"photo_date": "2026-12-20",
+"retailer": "Golf Town",
+"verdict": "unproven_refused"
 },
 "wilson-dynapwr-hybrid": {
 "checked_date": "2026-12-20",
@@ -22309,14 +22978,15 @@
 "verdict": "alive"
 },
 "wilson-dynapwr-max-steel-irons": {
-"checked_date": "2026-12-20",
-"get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"checked_date": "2026-12-21",
+"content_type": "text/html",
+"get_status": 403,
+"head_status": 403,
+"image_url": "https://www.golftown.com/dw/image/v2/BDTL_PRD/on/demandware.static/-/Sites-golftown-master-catalog/default/dw6a8bd5fa/images/40152231/Wilson-DYNAPWRMax5-PWGWSteel-IronSet-40152231_1.jpg?sw=1500&sh=1500&sm=fit",
+"page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/wilson/dynapwr-max-5-pw-gw-iron-set-with-steel-shafts-40152231.html",
+"photo_date": "2026-12-20",
+"retailer": "Golf Town",
+"verdict": "unproven_refused"
 },
 "wilson-infinite-bucktown-putter": {
 "checked_date": "2026-12-20",
@@ -22330,14 +23000,15 @@
 "verdict": "alive"
 },
 "wilson-infinite-wedge": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
+"content_type": "image/jpeg",
 "get_status": null,
-"head_status": null,
-"image_url": "",
-"page_url": "",
-"photo_date": "",
-"retailer": "",
-"verdict": "missing"
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_8da36ba3-9326-4971-8674-a39e59517d81.jpg?v=1787877978",
+"page_url": "https://www.niagaragolfwarehouse.com/products/wilson-infinite-wedge",
+"photo_date": "2026-12-20",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
 },
 "wilson-infinite-zt-606-putter": {
 "checked_date": "2026-12-20",
@@ -22454,7 +23125,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-20",
+"checked_date": "2026-12-21",
 "get_status": null,
 "head_status": null,
 "image_url": "",

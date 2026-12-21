@@ -256,6 +256,12 @@ function relatedExtraEligible(host, q) {
   }
   return true;
 }
+/* Dec 21, 2026: the pool excludes headline out of stock
+   candidates, the same exclusion the app relatedPicks and the
+   rendered lint pool apply since the Dec 15, 2026 sold out rule;
+   this copy missed it, so a host whose only strict peers were
+   sold out (the four Prior cart bags added Dec 20) faulted as an
+   avoidable short when the app rightly stood the block short. */
 function strictRelatedPool(host, products, audienceOf) {
   const hostAudience = audienceOf(host) || null;
   const hostGeneration = relatedGenerationOf(host);
@@ -263,6 +269,7 @@ function strictRelatedPool(host, products, audienceOf) {
   if (!host.category || !hostSub) return [];
   return products.filter(q =>
     q.skuId !== host.skuId &&
+    !q.headlineOutOfStock &&
     q.category === host.category &&
     relatedNormSub(q.subcategory) === hostSub &&
     q.headlinePriceCad != null && q.headlineRetailer && q.photo &&
