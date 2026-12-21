@@ -1375,6 +1375,15 @@
   @media(max-width:767px){
     .dt-verdict-slim .verdict-store{font-size:19px}
     .dt-verdict-slim .dt-verdict-side{font-size:14px}
+    /* Crown overlap pass (Dec 21, 2026, PXG GEN8 page): the
+       price line flex wraps at phone width, so a store name
+       that cannot fit beside the price takes its own line
+       inside the left column, the same treatment the crowded
+       form gives it, instead of its box spilling into the
+       side column over the gap line, the Next line and the
+       Buy button. Pages whose price and store name fit the
+       column render exactly as before. */
+    .dt-verdict-slim .big.headline-figure{flex-wrap:wrap}
   }
   /* Crown crowding: a long featured or rival name wraps clear */
   @media(max-width:1023px){

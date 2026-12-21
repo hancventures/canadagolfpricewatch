@@ -117,6 +117,23 @@ const CHECKED_CLASSES = [
      must carry the crown-crowded class, whose CSS stacks the
      phone form and gives the store name its own line. */
   "crown crowd unstacked",
+  /* Crown overlap pass (Dec 21, 2026): the PXG GEN8 0311XP
+     Chrome crown passed every character count trigger above
+     while its store name's rendered box spilled 18px out of
+     its column over the gap line, the Next line and the Buy
+     button: rendered width, not character count, is the
+     fault's driver (a 17 character name faults beside a
+     $101.50 price and an 18 character name passes beside
+     $821.09). This class judges the boxes themselves:
+     tools/crown-overlap-probe.js renders the exact candidate
+     in headless Chromium at 430px and writes
+     crown-overlap-state.json; the findings below fault any
+     crown whose measured text blocks or Buy button intersect,
+     overflow the crown box, or spill out of the left column
+     into the side column, and fault closed when a crowned
+     page carries no measurement or the state was measured
+     on a different app.js or app.css. */
+  "crown overlap at phone width",
   /* Per iron pass (Dec 18, 2026): a per iron variant price
      ($436.67 at Niagara Golf Warehouse) was recorded as the
      Callaway Apex Ti Fusion set price and crowned Lowest
@@ -2473,6 +2490,48 @@ function crownCrowdFindings(ctx) {
         "class, so the store name wraps beside the price" });
   return out;
 }
+/* Crown overlap at phone width (Dec 21, 2026): pure, over the
+   boxes tools/crown-overlap-probe.js measured on the exact
+   candidate in a real layout engine at 430px. measured is the
+   per page state entry: { form, crowded, intersections,
+   overflow, spill }. A null entry means the page renders a
+   crown but the probe never measured it, which faults closed:
+   an unmeasured crown is an unproven crown. An intersection
+   is two crown leaf boxes (text blocks, the Buy button)
+   overlapping by more than 1px on both axes; overflow is a
+   leaf box extending past the crown box; spill is a left
+   column leaf's right edge passing the side column's left
+   edge in the two column form. */
+function crownOverlapFindings(measured) {
+  const out = [];
+  if (!measured) {
+    out.push({ cls:"crown overlap at phone width",
+      example:"crown page carries no phone width box " +
+        "measurement; run tools/crown-overlap-probe.js on " +
+        "the candidate before the lint" });
+    return out;
+  }
+  if (measured.form === "error") {
+    out.push({ cls:"crown overlap at phone width",
+      example:"crown probe could not render this page: " +
+        (measured.err || "unknown error") });
+    return out;
+  }
+  (measured.intersections || []).forEach(h => out.push({
+    cls:"crown overlap at phone width",
+    example:"crown blocks intersect at 430px: " + h.a + " (\"" +
+      h.aText + "\") over " + h.b + " (\"" + h.bText + "\") by " +
+      h.ox + "x" + h.oy + "px" }));
+  (measured.overflow || []).forEach(o => out.push({
+    cls:"crown overlap at phone width",
+    example:"crown block " + o.label + " (\"" + o.text +
+      "\") extends " + o.dx + "px past the crown box at 430px" }));
+  (measured.spill || []).forEach(s => out.push({
+    cls:"crown overlap at phone width",
+    example:"crown block " + s.label + " (\"" + s.text +
+      "\") spills " + s.dx + "px into the side column at 430px" }));
+  return out;
+}
 /* Carrier price far under set peers (Dec 18, 2026, per iron
    pass): pure so synthetic cases prove it. Record evidence
    only: for an Iron Sets product, each carrier's latest
@@ -4221,6 +4280,24 @@ function selfTest() {
         rivalNames:["Niagara Golf Warehouse",
           "Canadian Pro Shop Online"], featuredStore:"Golf Town",
         boxCrowded:false }).length === 0],
+    ["crown overlap measured faults",
+      crownOverlapFindings({ form:"verdict", intersections:[
+        { a:"store", b:"side:verdict-rival",
+          aText:"GreenTee Golf Shop · before tax",
+          bText:"Next $2,303.00 at Golf Town, read Dec 21, 2026",
+          ox:18.3, oy:37.8 }], overflow:[], spill:[
+        { label:"store", text:"GreenTee Golf Shop · before tax",
+          dx:18.3 }] }).length === 2 &&
+      crownOverlapFindings({ form:"verdict", intersections:[],
+        overflow:[{ label:"store", text:"Golf Town · before tax",
+          dx:3 }], spill:[] }).length === 1 &&
+      crownOverlapFindings(null).length === 1 &&
+      crownOverlapFindings({ form:"error", err:"boom" }).length === 1],
+    ["crown overlap measured clean passes",
+      crownOverlapFindings({ form:"verdict", intersections:[],
+        overflow:[], spill:[] }).length === 0 &&
+      crownOverlapFindings({ form:"single", intersections:[],
+        overflow:[], spill:[] }).length === 0],
     ["carrier price far under set peers faults",
       (() => { const f = carrierPriceFarUnderFindings({
         category:"Iron Sets", reads:[
@@ -4714,6 +4791,51 @@ async function main() {
     photoHealthFindings(products, photoState, dropsDead, featured, TODAY)
       .forEach(f => (f.severity === "fault" ? fault : warn)(
         f.cls, f.sku, f.example));
+  }
+  /* Crown overlap gate (Dec 21, 2026): state written by
+     tools/crown-overlap-probe.js before this lint, shipped
+     beside this file in the publish zip, the photo health
+     pattern. The probe measures crown boxes on the exact
+     candidate in headless Chromium at 430px; this lint only
+     judges the state. A missing state faults once here and
+     the per page leg below stays silent; a state measured
+     on a different app.js or app.css than the candidate
+     carries faults the same way and is then distrusted, so
+     its per page verdicts never stand. */
+  {
+    let crownState = null;
+    for (const cand of [
+        path.join(baseDir, "tools", "render-gate",
+                  "crown-overlap-state.json"),
+        path.join(__dirname, "crown-overlap-state.json")]) {
+      try { crownState = JSON.parse(fs.readFileSync(cand, "utf8")); break; }
+      catch (e) {}
+    }
+    if (!crownState || !crownState.pages) {
+      fault("crown overlap at phone width", "site",
+        "crown-overlap-state.json missing or unreadable, run " +
+        "tools/crown-overlap-probe.js on the candidate before " +
+        "the lint");
+      crownState = null;
+    } else {
+      const crypto = require("crypto");
+      const hashOf = f => {
+        try { return crypto.createHash("sha256")
+          .update(fs.readFileSync(f)).digest("hex"); }
+        catch (e) { return ""; }
+      };
+      if (crownState.appJsSha256 !==
+            hashOf(path.join(baseDir, "assets", "app.js")) ||
+          crownState.appCssSha256 !==
+            hashOf(path.join(baseDir, "assets", "app.css"))) {
+        fault("crown overlap at phone width", "site",
+          "crown overlap state was measured on a different " +
+          "app.js or app.css than the candidate carries; " +
+          "rerun tools/crown-overlap-probe.js on the candidate");
+        crownState = null;
+      }
+    }
+    globalThis.__CROWN_STATE = crownState;
   }
   /* Disclosure vs record: an affiliate claim needs a tracked link. */
   const trackedLink = /partnerize|awin1|impact\.com|rakuten|cj\.com|avantlink|flexoffers|skimresources|viglink/i
@@ -6268,6 +6390,19 @@ async function main() {
         boxCrowded: !!(boxEl &&
           boxEl.classList.contains("crown-crowded"))
       }).forEach(f => fault(f.cls, sku, f.example));
+      /* Crown overlap at phone width (Dec 21, 2026): the
+         measured boxes for this page from the probe state,
+         judged by the pure findings. Runs only when a state
+         loaded and matched this candidate's assets; the
+         state level faults above cover the rest. A crowned
+         page with no entry in a valid state faults closed
+         inside the findings. */
+      if (boxEl && globalThis.__CROWN_STATE &&
+          globalThis.__CROWN_STATE.pages) {
+        crownOverlapFindings(
+          globalThis.__CROWN_STATE.pages[sku] || null)
+          .forEach(f => fault(f.cls, sku, f.example));
+      }
     }
     {
       const titleEl = root.querySelector(".product-title");
