@@ -1,11 +1,11 @@
 {
  "tool": "crown-overlap-probe",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "width": 430,
  "appJsSha256": "b488ddb0f34ae249cd62c95208091e9377e064a33e1d8662fd027ab8b5ea7cb2",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
- "productsMeasured": 2120,
- "crownedPages": 1867,
+ "productsMeasured": 2159,
+ "crownedPages": 1904,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -233,8 +233,8 @@
    "spill": []
   },
   "ua-medal-glove": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -1265,8 +1265,8 @@
    "spill": []
   },
   "ua-iso-chill-womens-glove": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -1536,14 +1536,6 @@
    "overflow": [],
    "spill": []
   },
-  "tm-speedsoft-balls": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "puma-grip-fusion-2-junior-shoes": {
    "form": "single",
    "crowded": true,
@@ -1737,8 +1729,8 @@
    "spill": []
   },
   "ua-drive-tour-glove": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3432,14 +3424,6 @@
    "overflow": [],
    "spill": []
   },
-  "tm-tp5-balls": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "golfballs-tm-tour-response-50-pack": {
    "form": "single",
    "crowded": true,
@@ -4801,8 +4785,8 @@
    "spill": []
   },
   "jones-raptors-stand-bag": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -6032,6 +6016,14 @@
    "overflow": [],
    "spill": []
   },
+  "clev-smart-sole-4-womens-wedge": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "fj-junior-traditions-shoes": {
    "form": "single",
    "crowded": true,
@@ -6673,6 +6665,14 @@
    "spill": []
   },
   "cobra-king-wedge": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "adidas-tour360-25-shoes": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -7409,8 +7409,8 @@
    "spill": []
   },
   "jones-raptors-champ-original-bag": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7680,6 +7680,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-fairway-junior-stand-bag-26": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "fj-stormwalker-shoes": {
    "form": "single",
    "crowded": true,
@@ -7784,6 +7792,14 @@
    "overflow": [],
    "spill": []
   },
+  "miz-jpx925-fli-hi-hybrid": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-cal-supersoft-splatter-100-pack": {
    "form": "single",
    "crowded": true,
@@ -7857,8 +7873,8 @@
    "spill": []
   },
   "tm-pro-8way-stand-bag": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7937,6 +7953,14 @@
    "spill": []
   },
   "cobra-crown-rolling-club-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "us-kids-ul7-39-3pc-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -8568,14 +8592,6 @@
    "overflow": [],
    "spill": []
   },
-  "adidas-tour360-25-shoes": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "bushnell-wingman-hd": {
    "form": "single",
    "crowded": true,
@@ -8712,6 +8728,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-opus-sp-womens-wedge": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "nike-air-max-95-g-shoes": {
    "form": "single",
    "crowded": true,
@@ -8721,6 +8745,14 @@
    "spill": []
   },
   "srixon-le-tour-ink-stand-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-cb12-womens-wedge": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -9104,6 +9136,14 @@
    "overflow": [],
    "spill": []
   },
+  "pxg-wildcat-hybrid": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-cal-erc-soft-tt-100-pack": {
    "form": "single",
    "crowded": true,
@@ -9289,8 +9329,8 @@
    "spill": []
   },
   "tit-players-4-stadry-bag": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -9451,6 +9491,38 @@
   "cobra-ultralight-pro-stand-bag-25": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "wilson-profile-jr-large-set": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ogio-woode-hybrid-8-stand-bag-26": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "wilson-staff-model-rb-utility": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-tw-tr20-460-driver": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10216,6 +10288,14 @@
    "overflow": [],
    "spill": []
   },
+  "pxg-lightning-hybrid": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-tit-pro-v1-2024-yellow-100-pack": {
    "form": "single",
    "crowded": true,
@@ -10760,6 +10840,14 @@
    "overflow": [],
    "spill": []
   },
+  "tm-qi35-max-lite-fairway": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "fj-harris-tweed-packard-herringbone-shoes": {
    "form": "soldout",
    "crowded": false,
@@ -10929,6 +11017,14 @@
    "spill": []
   },
   "pxg-korea-premium-hybrid-stand-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "pxg-lightning-fairway": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -11449,16 +11545,16 @@
    "spill": []
   },
   "ody-trtl-ch-putter": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "ody-trtl-s-putter": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11824,6 +11920,14 @@
    "overflow": [],
    "spill": []
   },
+  "pxg-secret-weapon-mini-driver": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "wilson-dynapwr-ls-driver": {
    "form": "verdict",
    "crowded": true,
@@ -12024,6 +12128,30 @@
    "overflow": [],
    "spill": []
   },
+  "wilson-profile-womens-2025-set": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-stealth-2-hd-ladies-driver": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-stealth-2-plus-driver": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "miz-m-craft-x-b4-putter": {
    "form": "soldout",
    "crowded": false,
@@ -12120,9 +12248,9 @@
    "overflow": [],
    "spill": []
   },
-  "wilson-profile-10pc-set": {
-   "form": "single",
-   "crowded": true,
+  "tm-qi10-ls-designer-copper-driver": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12448,6 +12576,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-strata-plus-14-womens-set": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "honma-2-star-be-09-driver": {
    "form": "single",
    "crowded": true,
@@ -12560,6 +12696,14 @@
    "overflow": [],
    "spill": []
   },
+  "wilson-profile-10pc-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cal-xj-junior-level-3-set": {
    "form": "verdict",
    "crowded": true,
@@ -12609,14 +12753,6 @@
    "spill": []
   },
   "tm-spider-zt-silver-black-center-shaft-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "pxg-secret-weapon-mini-driver": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -13056,6 +13192,14 @@
    "overflow": [],
    "spill": []
   },
+  "honma-beres-be08-aizu-2star-driver": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-ds-adapt-irons": {
    "form": "single",
    "crowded": true,
@@ -13083,6 +13227,14 @@
   "honma-3-star-be-09-driver": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-beres-09-3star-ladies-driver": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -13155,6 +13307,30 @@
   "honma-beres-09-3-star-ladies-fairway": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-qi35-designer-matte-platinum-driver": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-qi35-teams-europe-driver": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-qi35-teams-usa-driver": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -13235,6 +13411,14 @@
   "cal-warbird-womens-set": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "nancy-lopez-erinn-18-womens-set": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -13696,6 +13880,14 @@
    "overflow": [],
    "spill": []
   },
+  "majesty-2023-ladies-royale-gold-nc-driver": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "clev-launcher-xl-11-set": {
    "form": "single",
    "crowded": true,
@@ -13776,6 +13968,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-paradym-steel-irons": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "tm-qi-max-hl-irons": {
    "form": "verdict",
    "crowded": false,
@@ -13848,6 +14048,22 @@
    "overflow": [],
    "spill": []
   },
+  "honma-beres-09-4star-driver": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-beres-09-4star-ladies-driver": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-king-max-lady-combo-irons": {
    "form": "single",
    "crowded": true,
@@ -13905,6 +14121,14 @@
    "spill": []
   },
   "cal-quantum-max-graphite-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "wilson-staff-model-cb-steel-irons": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -14009,6 +14233,14 @@
    "spill": []
   },
   "tm-qi-max-hl-womens-graphite-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-quantum-max-combo-irons": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -14121,8 +14353,8 @@
    "spill": []
   },
   "tm-p7mb-irons": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14352,6 +14584,14 @@
    "overflow": [],
    "spill": []
   },
+  "srixon-zxi5-steel-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "miz-pro-m13-irons": {
    "form": "soldout",
    "crowded": false,
@@ -14393,6 +14633,14 @@
    "spill": []
   },
   "ping-g740-midnight-black-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "pxg-wildcat-full-bag-bundle": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -14560,9 +14808,25 @@
    "overflow": [],
    "spill": []
   },
+  "cal-apex-ti-fusion-250-plated-steel-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "majesty-prestigio-xiii-conforming-driver": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "majesty-prestigio-xiii-ladies-conf-driver": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14587,6 +14851,14 @@
   "majesty-prestigio-xiii-non-conforming-driver": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "majesty-prestigio-xiii-ladies-nc-driver": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14632,9 +14904,25 @@
    "overflow": [],
    "spill": []
   },
+  "xxio-prime-royal-edition-ladies-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "tit-t100-black-vapor-irons": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "xxio-12-womens-10pc-set": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14760,14 +15048,6 @@
    "overflow": [],
    "spill": []
   },
-  "xxio-prime-royal-edition-ladies-irons": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "honma-beres-aizu-5-star-mens-individual-iron": {
    "form": "single",
    "crowded": true,
@@ -14816,6 +15096,14 @@
    "overflow": [],
    "spill": []
   },
+  "honma-beres-09-4star-ladies-7-10-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "majesty-55th-anniversary-nc-driver": {
    "form": "single",
    "crowded": true,
@@ -14827,6 +15115,14 @@
   "xxio-prime-royal-edition-ladies-10-set": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-beres-09-3star-mens-irons": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
