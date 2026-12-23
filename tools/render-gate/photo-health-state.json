@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-22",
+"generated_date": "2026-12-23",
 "max_age_days": 7,
 "products": {
 "adidas-adichill-mule-shoes": {
@@ -1476,7 +1476,7 @@
 "verdict": "alive"
 },
 "cal-apex-ai150-steel-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1542,7 +1542,7 @@
 "verdict": "alive"
 },
 "cal-apex-dcb-21-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -1630,7 +1630,7 @@
 "verdict": "alive"
 },
 "cal-apex-utility-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1957,7 +1957,7 @@
 "verdict": "alive"
 },
 "cal-elyte-max-fast-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -2194,6 +2194,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"cal-fairway-c-stand-bag-double-strap-2023": {
+"checked_date": "2026-12-23",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/products/Callaway-Fairway-C-Stand-Bag-Double-Strap-2023.png?v=1769154673",
+"page_url": "https://canadianproshoponline.com/products/callaway-fairway-c-stand-bag-double-strap-2023",
+"photo_date": "2026-12-22",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "cal-fairway-c-stand-le-bag": {
 "checked_date": "2026-12-22",
 "content_type": "image/png",
@@ -2319,7 +2330,7 @@
 "verdict": "alive"
 },
 "cal-paradym-ai-smoke-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -2495,6 +2506,17 @@
 "retailer": "Costco",
 "verdict": "alive"
 },
+"cal-quantum-fairway-14-stand-bag-2026": {
+"checked_date": "2026-12-23",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Callaway-Quantum-Fairway-14-Stand-Bag-2026-Stand-Carry-Bag.png?v=1794236549",
+"page_url": "https://canadianproshoponline.com/products/callaway-quantum-fairway-14-stand-bag-2026",
+"photo_date": "2026-12-22",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "cal-quantum-max-combo-irons": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -2504,6 +2526,17 @@
 "page_url": "https://parteegolf.ca/products/callaway-quantum-max-irons",
 "photo_date": "2026-12-21",
 "retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"cal-quantum-max-combo-steel-irons": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/callaway-quantum-max-hybridiron-combo-set-graphite-irons.jpg?v=1783340630",
+"page_url": "https://canadianproshoponline.com/products/callaway-quantum-max-hybrid-iron-combo-set",
+"photo_date": "2026-12-22",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "cal-quantum-max-d-driver": {
@@ -2654,7 +2687,7 @@
 "verdict": "alive"
 },
 "cal-quantum-max-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -2915,7 +2948,7 @@
 "verdict": "alive"
 },
 "cal-reva-rise-ladies-individual-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3193,6 +3226,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Callaway-Womens-REVA-11-Piece-Cart-Bag-Long-Length-Complete-Set-Package-Set.jpg?v=1796385001",
 "page_url": "https://canadianproshoponline.com/products/callaway-womens-reva-11-piece-cart-bag-petite-complete-set",
 "photo_date": "2026-12-18",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"cal-womens-reva-11pc-stand-petite-set": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/callaway-womens-reva-11-piece-stand-bag-petite-complete-set-package-set.jpg?v=1790903549",
+"page_url": "https://canadianproshoponline.com/products/callaway-womens-reva-11-piece-stand-bag-petite-complete-set",
+"photo_date": "2026-12-22",
 "retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
@@ -3611,6 +3655,17 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"clev-hb-soft-2-11s-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/CG23-Clubs-Putters-HB-Soft2-11S-1.jpg?v=1705586392",
+"page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-2-11s-putter",
+"photo_date": "2026-12-22",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
 "clev-hb-soft-2-15-putter": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -3630,6 +3685,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/CG23-Clubs-Putters-HB-Soft2-8C-1.jpg?v=1705586511",
 "page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-2-8c-os-putter",
 "photo_date": "2026-11-25",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"clev-hb-soft-2-8s-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/unnamed_86.jpg?v=1704391499",
+"page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-2-8s-putter",
+"photo_date": "2026-12-22",
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
@@ -3666,6 +3732,28 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"clev-hb-soft-2-black-11s-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/CG24-CLUBS-PUTTERS-HBSOFT2-11S-1-SHAFT.jpg?v=1736799373",
+"page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-2-black-putter-model-11s",
+"photo_date": "2026-12-22",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"clev-hb-soft-2-black-8s-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/CG24-CLUBS-PUTTERS-HBSOFT2-8S-1-SHAFT.jpg?v=1736789924",
+"page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-2-black-putter-model-8s",
+"photo_date": "2026-12-22",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
 "clev-hb-soft-2-black-retreve-putter": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -3690,7 +3778,7 @@
 "verdict": "alive"
 },
 "clev-hb-soft-2-retreve-cb-putter": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3755,6 +3843,17 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"clev-hb-soft-milled-11-allin-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/products/CG22-Clubs-HB-Soft-Milled-11-1_9090d7f1-64d4-4f37-ac8b-8d14d7b7f92e.jpg?v=1675271874",
+"page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-milled-11-single-bend-putter-ust-all-in",
+"photo_date": "2026-12-22",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
 "clev-hb-soft-milled-4-putter": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -3763,6 +3862,39 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/products/CG22-Clubs-HB-Soft-Milled-4-1.jpg?v=1675271579",
 "page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-milled-4-putter",
 "photo_date": "2026-11-30",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"clev-hb-soft-milled-8-allin-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/products/CG22-Clubs-HB-Soft-Milled-8P-1_0444a6a8-0036-4849-883e-39b990a93089.jpg?v=1675271733",
+"page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-milled-8-plumbers-neck-putter-ust-all-in",
+"photo_date": "2026-12-22",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"clev-hb-soft-milled-8-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/products/CG22-Clubs-HB-Soft-Milled-8P-1_b113761d-3061-43bb-a7d0-12b38f3e4d87.jpg?v=1675271720",
+"page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-milled-7-plumbers-neck-putter",
+"photo_date": "2026-12-22",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"clev-hb-soft-milled-8-single-bend-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/products/CG22-Clubs-HB-Soft-Milled-8-1_d6cb0ca0-369f-4a1f-8d8e-290ba5385fe9.jpg?v=1675271682",
+"page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-milled-8-single-bend-putter",
+"photo_date": "2026-12-22",
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
@@ -3924,7 +4056,7 @@
 "verdict": "alive"
 },
 "clev-rtz-canada-day-2026-wedge": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4070,6 +4202,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"cobra-3dp-agera-rs-counterbalance-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/p8455_BACK_ANGLED.jpg?v=1760626109",
+"page_url": "https://cobragolf.ca/products/3dp-agera-rs-counter-balance-black-putter",
+"photo_date": "2026-12-22",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
 "cobra-3dp-mb-irons": {
 "checked_date": "2026-12-22",
 "content_type": "image/png",
@@ -4094,13 +4237,24 @@
 "verdict": "alive"
 },
 "cobra-3dp-tour-agera-rs-30-putter": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/P0G31_30_BACK_ANGLED.jpg?v=1774817372",
 "page_url": "https://cobragolf.ca/products/3dp-tour-agera-rs-30-putter",
 "photo_date": "2026-12-14",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-3dp-tour-grandsport-35-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/P0G01_BACK_ANGLED.jpg?v=1774817104",
+"page_url": "https://cobragolf.ca/products/3dp-tour-grandsport-35-putter",
+"photo_date": "2026-12-22",
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
@@ -4113,6 +4267,28 @@
 "page_url": "https://www.golftraders.ca/products/cobra-3dp-tour-steel-free-custom-options",
 "photo_date": "2026-11-23",
 "retailer": "Golf Traders",
+"verdict": "alive"
+},
+"cobra-3dp-tour-supernova-counterbalance-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/P0G11_BACK_ANGLED.jpg?v=1774817430",
+"page_url": "https://cobragolf.ca/products/3dp-tour-supernova-counterbalance-putter",
+"photo_date": "2026-12-22",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-3dp-tour-supernova-putter": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/P0G11_BACK_ANGLED.jpg?v=1774817430",
+"page_url": "https://cobragolf.ca/products/3dp-tour-supernova-putter",
+"photo_date": "2026-12-22",
+"retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
 "cobra-3dp-x-irons": {
@@ -4248,7 +4424,7 @@
 "verdict": "alive"
 },
 "cobra-air-x-hybrid": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4293,7 +4469,7 @@
 "verdict": "alive"
 },
 "cobra-air-x-womens-fairway": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4304,7 +4480,7 @@
 "verdict": "alive"
 },
 "cobra-air-x-womens-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4337,7 +4513,7 @@
 "verdict": "alive"
 },
 "cobra-baffler-hybrid": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4348,7 +4524,7 @@
 "verdict": "alive"
 },
 "cobra-baffler-single-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4359,7 +4535,7 @@
 "verdict": "alive"
 },
 "cobra-baffler-womens-combo-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4370,7 +4546,7 @@
 "verdict": "alive"
 },
 "cobra-baffler-womens-hybrid": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4381,7 +4557,7 @@
 "verdict": "alive"
 },
 "cobra-baffler-womens-single-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4425,7 +4601,7 @@
 "verdict": "alive"
 },
 "cobra-darkspeed-combo-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -4549,7 +4725,7 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-ls-fairway": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4582,7 +4758,7 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-max-d-womens-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4593,7 +4769,7 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-max-fairway": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4604,7 +4780,7 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-max-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -4627,13 +4803,24 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-max-k-womens-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
 "image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/d9421_hero.jpg?v=1760625930",
 "page_url": "https://cobragolf.ca/products/womens-ds-adapt-max-k-driver",
 "photo_date": "2026-12-14",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
+"cobra-ds-adapt-max-steel-irons": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/r9415_hero_5199d073-4fe7-409a-9dcc-eaa57db58d56.jpg?v=1760624713",
+"page_url": "https://cobragolf.ca/products/ds-adapt-max-irons",
+"photo_date": "2026-12-22",
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
@@ -4649,7 +4836,7 @@
 "verdict": "unproven_not_image"
 },
 "cobra-ds-adapt-max-womens-fairway": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4659,19 +4846,30 @@
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
+"cobra-ds-adapt-max-womens-irons": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/r9425_hero.jpg?v=1760624069",
+"page_url": "https://cobragolf.ca/products/womens-ds-adapt-max-irons",
+"photo_date": "2026-12-22",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
 "cobra-ds-adapt-steel-irons": {
-"checked_date": "2026-12-15",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/11261-large_default/cobra-ds-adapt-irons-set-steel-shaft.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34864-51055-cobra-ds-adapt-irons-set-steel-shaft.html",
 "photo_date": "2026-12-14",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "cobra-ds-adapt-womens-hybrid": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4691,6 +4889,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"cobra-ds-adapt-x-fairway": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/f9411_hero.jpg?v=1760625745",
+"page_url": "https://cobragolf.ca/products/ds-adapt-x-fairway",
+"photo_date": "2026-12-22",
+"retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
 "cobra-f-max-3-package-set": {
@@ -4771,7 +4980,7 @@
 "verdict": "unproven_not_image"
 },
 "cobra-f-max3-s-complete-set": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4917,13 +5126,13 @@
 "verdict": "alive"
 },
 "cobra-king-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/9152-large_default/cobra-king-irons-set-graphite-shaft-customizable.jpg",
+"image_url": "https://bulzaigolf.com/9152-home_default/cobra-king-irons-set-graphite-shaft-customizable.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34409-56008-cobra-king-irons-set-graphite-shaft-customizable.html",
-"photo_date": "2026-12-14",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "alive"
 },
@@ -4961,7 +5170,7 @@
 "verdict": "alive"
 },
 "cobra-king-max-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -4994,7 +5203,7 @@
 "verdict": "unproven_not_image"
 },
 "cobra-king-max-womens-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5005,15 +5214,15 @@
 "verdict": "alive"
 },
 "cobra-king-steel-irons": {
-"checked_date": "2026-12-15",
-"content_type": "image/jpeg",
+"checked_date": "2026-12-23",
+"content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/9158-home_default/cobra-king-irons-set-steel-shaft-customizable.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34410-55980-cobra-king-irons-set-steel-shaft-customizable.html",
 "photo_date": "2026-12-14",
 "retailer": "Bulzai Golf",
-"verdict": "alive"
+"verdict": "unproven_not_image"
 },
 "cobra-king-tec-irons": {
 "checked_date": "2026-12-18",
@@ -5150,6 +5359,17 @@
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
+"cobra-microgrip-flex-boys-2021-glove": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0561/9371/2209/files/909474_01.jpg?v=1758894487",
+"page_url": "https://cobragolf.ca/products/youth-microgrip-flex-golf-glove-2021",
+"photo_date": "2026-12-22",
+"retailer": "Cobra and Puma Golf Canada",
+"verdict": "alive"
+},
 "cobra-microgrip-flex-boys-2026-glove": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -5184,7 +5404,7 @@
 "verdict": "alive"
 },
 "cobra-mim-blazer-putter": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5195,7 +5415,7 @@
 "verdict": "alive"
 },
 "cobra-mim-camino-putter": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5206,7 +5426,7 @@
 "verdict": "alive"
 },
 "cobra-mim-nova-30-putter": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5217,7 +5437,7 @@
 "verdict": "alive"
 },
 "cobra-mim-sport-60-putter": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5228,7 +5448,7 @@
 "verdict": "alive"
 },
 "cobra-mim-stingray-20-putter": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5286,7 +5506,7 @@
 "verdict": "alive"
 },
 "cobra-optm-max-d-womens-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5320,7 +5540,7 @@
 "verdict": "alive"
 },
 "cobra-optm-max-k-womens-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5331,7 +5551,7 @@
 "verdict": "alive"
 },
 "cobra-optm-max-womens-fairway": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5342,7 +5562,7 @@
 "verdict": "alive"
 },
 "cobra-optm-womens-hybrid": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5388,7 +5608,7 @@
 "verdict": "alive"
 },
 "cobra-optm-x-palm-tree-crew-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5399,7 +5619,7 @@
 "verdict": "alive"
 },
 "cobra-optm-x-realtree-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5410,7 +5630,7 @@
 "verdict": "alive"
 },
 "cobra-optm-x-volition-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5545,7 +5765,7 @@
 "verdict": "alive"
 },
 "cobra-snakebite-x-wedge": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14233,7 +14453,7 @@
 "verdict": "alive"
 },
 "miz-jpx-one-womens-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -15954,7 +16174,7 @@
 "verdict": "alive"
 },
 "ping-g-le4-individual-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15995,6 +16215,17 @@
 "page_url": "https://www.globalgolf.ca/golf-clubs/1034486-ping-g-sf-tec-driver/",
 "photo_date": "2026-12-19",
 "retailer": "GlobalGolf Canada",
+"verdict": "alive"
+},
+"ping-g430-hybrid": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/ping-g430-hybrid-ping-g430-series-right-3-hybrid-regularping-alta-cb-black-70-223358.jpg",
+"page_url": "https://www.golfstuff.ca/products/ping-g430-hybrid",
+"photo_date": "2026-12-22",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "ping-g430-irons": {
@@ -16216,7 +16447,7 @@
 "verdict": "alive"
 },
 "ping-g740-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -16329,15 +16560,15 @@
 "verdict": "alive"
 },
 "ping-i540-graphite-irons": {
-"checked_date": "2026-12-15",
-"content_type": "text/html",
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
 "get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/10038-large_default/ping-i540-irons-set-graphite-shaft-7-irons.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34550-26603-ping-i540-irons-set-graphite-shaft-7-irons.html",
 "photo_date": "2026-12-14",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "ping-i540-irons": {
 "checked_date": "2026-12-18",
@@ -17429,7 +17660,7 @@
 "verdict": "alive"
 },
 "pxg-gen8-0311-p-individual-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17440,7 +17671,7 @@
 "verdict": "alive"
 },
 "pxg-gen8-0311-p-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17451,7 +17682,7 @@
 "verdict": "alive"
 },
 "pxg-gen8-0311-t-individual-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17462,7 +17693,7 @@
 "verdict": "alive"
 },
 "pxg-gen8-0311-t-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17473,7 +17704,7 @@
 "verdict": "alive"
 },
 "pxg-gen8-0311-xp-individual-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18818,7 +19049,7 @@
 "verdict": "alive"
 },
 "srixon-z-forged-ii-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18953,6 +19184,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"srixon-zx5-ls-mkii-driver": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://image.globalgolf.com/dynamic/1065230/aag/sole-view/srixon-zx5-ls-mkii-driver.jpg?s=350",
+"page_url": "https://www.globalgolf.ca/golf-clubs/1065230-srixon-zx5-ls-mkii-driver/",
+"photo_date": "2026-12-22",
+"retailer": "GlobalGolf Canada",
+"verdict": "alive"
+},
 "srixon-zxi-driver": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -19011,7 +19253,7 @@
 "verdict": "alive"
 },
 "srixon-zxi-max-womens-driver": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19157,7 +19399,7 @@
 "verdict": "alive"
 },
 "srixon-zxi4-womens-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19179,7 +19421,7 @@
 "verdict": "alive"
 },
 "srixon-zxi5-black-chrome-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19201,7 +19443,7 @@
 "verdict": "alive"
 },
 "srixon-zxi5-plus-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19212,7 +19454,7 @@
 "verdict": "alive"
 },
 "srixon-zxi5-plus-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19268,7 +19510,7 @@
 "verdict": "alive"
 },
 "srixon-zxir-hl-womens-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19288,6 +19530,28 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"srixon-zxiu-graphite-utility": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0693/2601/2728/files/SRIXON_042126_STUDIO2988-Edit-2.jpg?v=1789754644",
+"page_url": "https://ca.dunlopsports.com/products/srixon-zxiu-utility-iron-graphite",
+"photo_date": "2026-12-22",
+"retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"sun-mountain-c-130-vlo-hybrid-stand-bag-2026": {
+"checked_date": "2026-12-23",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/sun-mountain-c-130-vlo-hybrid-stand-bag-2026-stand-carry-bag.webp?v=1786823415",
+"page_url": "https://canadianproshoponline.com/products/sun-mountain-c-130-vlo-hybrid-stand-bag-2026",
+"photo_date": "2026-12-22",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "te-hp-series-01-putter": {
@@ -21163,6 +21427,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"tm-qi35-max-lite-womens-rescue": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-womens-qi35-max-lite-rescue-hybridscrossovers-right-4-hybrid-ladiesairspeeder-40-l-413960.jpg",
+"page_url": "https://www.golfstuff.ca/products/taylormade-qi35-max-lite-womens-rescue",
+"photo_date": "2026-12-22",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "tm-qi35-qi-graphite-combo-irons": {
 "checked_date": "2026-12-16",
 "content_type": "image/jpeg",
@@ -22184,6 +22459,17 @@
 "retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
+"top-flite-rebel-3-hybrid": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/top-flite-rebel-3-20deg-hybrid-med-firm-flex-graphite-shaft-mens-left-hand-hc-273405.jpg",
+"page_url": "https://www.golfstuff.ca/products/top-flite-rebel-20-3-hyb-mens-left-graphite-medium-firm",
+"photo_date": "2026-12-22",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "tour-edge-bazooka-470-driver": {
 "checked_date": "2026-12-21",
 "content_type": "image/jpeg",
@@ -22361,26 +22647,26 @@
 "verdict": "unproven_not_image"
 },
 "tour-edge-hot-launch-max-d-graphite-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/14779-large_default/tour-edge-hot-launch-max-d-iron-set-graphite-shaft-customizable.jpg",
+"image_url": "https://bulzaigolf.com/14779-home_default/tour-edge-hot-launch-max-d-iron-set-graphite-shaft-customizable.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/36029-57292-tour-edge-hot-launch-max-d-iron-set-graphite-shaft-customizable.html",
-"photo_date": "2026-12-14",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "tour-edge-hot-launch-max-d-steel-irons": {
-"checked_date": "2026-12-15",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/14767-home_default/tour-edge-hot-launch-max-d-iron-set-steel-shaft-customizable.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/36028-57290-tour-edge-hot-launch-max-d-iron-set-steel-shaft-customizable.html",
 "photo_date": "2026-12-14",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tour-edge-hot-launch-max-d-womens-driver": {
 "checked_date": "2026-12-16",
@@ -22405,18 +22691,18 @@
 "verdict": "unproven_not_image"
 },
 "tour-edge-hot-launch-max-graphite-irons": {
-"checked_date": "2026-12-15",
-"content_type": "text/html",
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
 "get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/14756-large_default/tour-edge-hot-launch-max-iron-set-graphite-shaft-customizable.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/36027-57288-tour-edge-hot-launch-max-iron-set-graphite-shaft-customizable.html",
 "photo_date": "2026-12-14",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tour-edge-hot-launch-max-steel-irons": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -23137,6 +23423,28 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"wilson-d7-xs-fairway": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-staff-d7-xs-fairway-wood-fairway-woods-664465.jpg",
+"page_url": "https://www.golfstuff.ca/products/wilson-staff-d7-xs-fairway-wood",
+"photo_date": "2026-12-22",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"wilson-d7-xs-hybrid": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-d7-xs-hybrid-hybrids-right-regular-3-hybrid-465610.jpg",
+"page_url": "https://www.golfstuff.ca/products/wilson-d7-xs-hybrid",
+"photo_date": "2026-12-22",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "wilson-d7-xs-irons": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -23156,6 +23464,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-staff-d7-xs-womens-driver-drivers-right-13deg-a-flex-senior-ust-mamiya-helium-806537.jpg?v=1761768263",
 "page_url": "https://www.golfstuff.ca/products/wilson-staff-d7-xs-womens-driver",
 "photo_date": "2026-12-15",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"wilson-d7-xs-womens-hybrid": {
+"checked_date": "2026-12-23",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-d7-xs-womens-hybrid-hybrids-right-womensust-mamiya-helium-4-hybrid-277180.jpg",
+"page_url": "https://www.golfstuff.ca/products/wilson-d7-xs-womens-hybrid",
+"photo_date": "2026-12-22",
 "retailer": "Golf Stuff",
 "verdict": "alive"
 },
@@ -23510,7 +23829,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-22",
+"checked_date": "2026-12-23",
 "get_status": null,
 "head_status": null,
 "image_url": "",
@@ -23776,7 +24095,7 @@
 "verdict": "alive"
 },
 "xxio-13-ladies-individual-iron": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24117,7 +24436,7 @@
 "verdict": "alive"
 },
 "xxio-prime-royal-edition-ladies-fairway": {
-"checked_date": "2026-12-15",
+"checked_date": "2026-12-23",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
