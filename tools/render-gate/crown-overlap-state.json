@@ -5112,14 +5112,6 @@
    "overflow": [],
    "spill": []
   },
-  "powerbilt-tpx-gc2-cart": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tour-edge-e525-vibrcor-wedge": {
    "form": "single",
    "crowded": true,
@@ -5440,7 +5432,7 @@
    "overflow": [],
    "spill": []
   },
-  "powerbilt-tpx-cart-bag": {
+  "ecco-lt1-womens-prior-shoes": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -6016,14 +6008,6 @@
    "overflow": [],
    "spill": []
   },
-  "ecco-lt1-womens-prior-shoes": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "inesis-kids-set-age-5-7": {
    "form": "single",
    "crowded": true,
@@ -6544,6 +6528,14 @@
    "overflow": [],
    "spill": []
   },
+  "powerbilt-tpx-gc2-cart": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "powerbilt-tpx-c4-cart": {
    "form": "single",
    "crowded": true,
@@ -6761,6 +6753,14 @@
    "spill": []
   },
   "powerbilt-laser-rangefinder": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "powerbilt-tpx-cart-bag": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -13432,14 +13432,6 @@
    "overflow": [],
    "spill": []
   },
-  "cobra-fly-xl-set": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "sc-phantom-92r-putter": {
    "form": "single",
    "crowded": true,
@@ -13993,6 +13985,14 @@
    "spill": []
   },
   "cobra-fly-xl2-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cobra-fly-xl-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
