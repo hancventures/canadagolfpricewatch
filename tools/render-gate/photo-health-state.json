@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-23",
+"generated_date": "2026-12-24",
 "max_age_days": 7,
 "products": {
 "adidas-adichill-mule-shoes": {
@@ -1708,7 +1708,7 @@
 "verdict": "alive"
 },
 "cal-chrome-soft-2024-360-stripe-balls": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2474,7 +2474,7 @@
 "verdict": "alive"
 },
 "cal-paradym-triple-diamond-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3476,18 +3476,18 @@
 "verdict": "alive"
 },
 "clev-cbx-full-face-2-graphite-wedge": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
 "get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/11697-home_default/cleveland-golf-cbx-tour-satin-full-face-2-wedge-graphite.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34942-51283-cleveland-golf-cbx-tour-satin-full-face-2-wedge-graphite.html#/1717-hand-right/1921-wedge_specs-50_12",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "clev-cbx-full-face-2-steel-wedge": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -3498,15 +3498,15 @@
 "verdict": "unproven_not_image"
 },
 "clev-cbx4-zipcore-graphite-wedge": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/11752-home_default/cleveland-golf-cbx-4-zipcore-tour-satin-wedge-graphite.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34949-51317-cleveland-golf-cbx-4-zipcore-tour-satin-wedge-graphite.html#/1718-hand-left/1906-wedge_specs-56_14",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "clev-cbx4-zipcore-wedge": {
 "checked_date": "2026-12-22",
@@ -3520,7 +3520,7 @@
 "verdict": "alive"
 },
 "clev-cbx4-zipcore-womens-wedge": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -4325,7 +4325,7 @@
 "verdict": "alive"
 },
 "cobra-air-x-2-offset-draw-womens-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4358,10 +4358,10 @@
 "verdict": "alive"
 },
 "cobra-air-x-2-womens-set": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
-"head_status": 200,
+"head_status": 403,
 "image_url": "https://bulzaigolf.com/20975-home_default/women-s-cobra-air-x-2-complet-set-887996172573.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/3529-20975-women-s-cobra-air-x-2-complet-set-887996172573.html#/1435-flex-women/1719-mainfemme-right_handed",
 "photo_date": "2026-12-15",
@@ -4612,7 +4612,7 @@
 "verdict": "unproven_not_image"
 },
 "cobra-darkspeed-ls-fairway": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -4623,7 +4623,7 @@
 "verdict": "unproven_not_image"
 },
 "cobra-darkspeed-max-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4645,10 +4645,10 @@
 "verdict": "alive"
 },
 "cobra-darkspeed-womens-combo-irons": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
-"head_status": 200,
+"head_status": 403,
 "image_url": "https://bulzaigolf.com/52269-home_default/cobra-darkspeed-combo-set-hybrid-5-6-irons-7-to-sw.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35357-52269-cobra-darkspeed-combo-set-hybrid-5-6-irons-7-to-sw.html#/1194-composition-5h6h_7_pw_sw/1435-flex-women/1717-hand-right",
 "photo_date": "2026-12-15",
@@ -4668,15 +4668,15 @@
 "verdict": "alive"
 },
 "cobra-darkspeed-x-fairway": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
 "get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/2185-home_default/bois-d-allee-cobra-darkspeed-x.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/3836-51132-bois-d-allee-cobra-darkspeed-x.html#/1422-flex-regular/1717-hand-right/2079-degres-3_15",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "cobra-ds-adapt-fairway": {
 "checked_date": "2026-12-18",
@@ -4825,13 +4825,13 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-max-womens-combo-irons": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/51093-home_default/women-s-cobra-ds-adapt-max-combo-set.jpg",
+"image_url": "https://bulzaigolf.com/11323-home_default/women-s-cobra-ds-adapt-max-combo-set.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34870-51093-women-s-cobra-ds-adapt-max-combo-set.html#/1192-composition-5h_6h_7_pw_sw/1435-flex-women/1717-hand-right",
-"photo_date": "2026-12-15",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
@@ -4914,7 +4914,7 @@
 "verdict": "alive"
 },
 "cobra-f-max-3s-womens-set": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -4969,15 +4969,15 @@
 "verdict": "alive"
 },
 "cobra-f-max-womens-fairway": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/3785-home_default/bois-d-allee-cobra-f-max.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/4826-51127-bois-d-allee-cobra-f-max.html#/1435-flex-women/1718-hand-left/2087-degres-3_19",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "cobra-f-max3-s-complete-set": {
 "checked_date": "2026-12-23",
@@ -5024,7 +5024,7 @@
 "verdict": "alive"
 },
 "cobra-fly-xl-combo-irons": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5068,15 +5068,15 @@
 "verdict": "alive"
 },
 "cobra-fly-z-xl-womens-fairway": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/4697-home_default/bois-d-allee-w-cobra-fly-z-xl-5-22.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/5657-51129-bois-d-allee-w-cobra-fly-z-xl-5-22.html#/1435-flex-women/1717-hand-right/2117-degres-5_22",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "cobra-junior-7-9-set": {
 "checked_date": "2026-12-18",
@@ -5192,7 +5192,7 @@
 "verdict": "alive"
 },
 "cobra-king-max-lady-combo-irons": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -7688,7 +7688,7 @@
 "verdict": "alive"
 },
 "golf-trends-deadeye-2way-chipper": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -7721,7 +7721,7 @@
 "verdict": "alive"
 },
 "golf-trends-striker-mens-set": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7743,7 +7743,7 @@
 "verdict": "alive"
 },
 "golf-trends-striker-wedge": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -7754,7 +7754,7 @@
 "verdict": "unproven_not_image"
 },
 "golf-trends-striker-womens-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7765,7 +7765,7 @@
 "verdict": "alive"
 },
 "golf-trends-striker-womens-set": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15719,7 +15719,7 @@
 "verdict": "alive"
 },
 "nobull-ripstop-mens-shoes": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -15730,7 +15730,7 @@
 "verdict": "alive"
 },
 "nobull-ripstop-womens-shoes": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -16196,15 +16196,15 @@
 "verdict": "alive"
 },
 "ping-g-le4-womens-fairway": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/9973-home_default/ping-ping-g-le4-fairway-wood.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34544-26539-ping-ping-g-le4-fairway-wood.html#/1353-degres-3_18/1717-hand-right/2054-flex-wedge_flex",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "ping-g-sf-tec-driver": {
 "checked_date": "2026-12-20",
@@ -17030,7 +17030,7 @@
 "verdict": "alive"
 },
 "powerbilt-tpx-distance-balls": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18086,24 +18086,24 @@
 "verdict": "alive"
 },
 "sc-phantom-2026-7db-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/11961-home_default/-scotty-cameron-phantom-2026-7db-putter.jpg",
+"image_url": "https://bulzaigolf.com/12167-large_default/-scotty-cameron-phantom-2026-7db-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35199-51794--scotty-cameron-phantom-2026-7db-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "sc-phantom-2026-92r-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/11868-home_default/scotty-cameron-phantom-2026-92r-putter.jpg",
+"image_url": "https://bulzaigolf.com/11868-large_default/scotty-cameron-phantom-2026-92r-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35029-51460-scotty-cameron-phantom-2026-92r-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
@@ -19555,57 +19555,57 @@
 "verdict": "alive"
 },
 "te-hp-series-01-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/7394-home_default/tour-edge-putter-hp-series-01.jpg",
+"image_url": "https://bulzaigolf.com/7394-large_default/tour-edge-putter-hp-series-01.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34073-23298-tour-edge-putter-hp-series-01.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "te-hp-series-06-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/7841-home_default/tour-edge-putter-hp-series-06.jpg",
+"image_url": "https://bulzaigolf.com/7841-large_default/tour-edge-putter-hp-series-06.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34075-23304-tour-edge-putter-hp-series-06.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "te-hp-series-3-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/4635-home_default/putter-tour-edge-hp-series-3.jpg",
+"image_url": "https://bulzaigolf.com/4635-large_default/putter-tour-edge-hp-series-3.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/5607-19101-putter-tour-edge-hp-series-3.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "te-striker-elite-se003-putter": {
-"checked_date": "2026-12-18",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/7433-home_default/putter-tour-edge-striker-elite-se-003.jpg",
+"image_url": "https://bulzaigolf.com/7433-large_default/putter-tour-edge-striker-elite-se-003.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34096-23319-putter-tour-edge-striker-elite-se-003.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "te-striker-elite-se201-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/4964-home_default/striker-elite-putters-elite-se201.jpg",
+"image_url": "https://bulzaigolf.com/4964-large_default/striker-elite-putters-elite-se201.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/9579-23286-striker-elite-putters-elite-se201-285924006008.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
@@ -20566,7 +20566,7 @@
 "verdict": "alive"
 },
 "tit-vokey-sm11-jet-black-wedge": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -20577,15 +20577,15 @@
 "verdict": "unproven_not_image"
 },
 "tit-vokey-sm11-nickel-wedge": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/10592-home_default/titleist-sm11-nickel-wedge.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34654-50177-titleist-sm11-nickel-wedge.html#/1717-hand-right/1910-wedge_specs-50_8",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tit-vokey-sm11-wedge": {
 "checked_date": "2026-12-18",
@@ -20894,7 +20894,7 @@
 "verdict": "alive"
 },
 "tm-kalea-gold-womens-hybrid": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -20905,7 +20905,7 @@
 "verdict": "unproven_not_image"
 },
 "tm-kalea-gold-womens-irons": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -20928,7 +20928,7 @@
 "verdict": "alive"
 },
 "tm-mg5-satin-chrome-wedge": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -20939,15 +20939,15 @@
 "verdict": "unproven_not_image"
 },
 "tm-mg5-tw-grind-satin-chrome-wedge": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/12938-home_default/taylormade-mg-5-satin-chrome-tiger-woods-grind-wedge.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35528-53141-taylormade-mg-5-satin-chrome-tiger-woods-grind-wedge.html#/1423-flex-stiff/1717-hand-right/1984-wedge_specs-56_12/2256-wedge_grind-tw",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tm-mg5-wedge": {
 "checked_date": "2026-12-18",
@@ -21439,7 +21439,7 @@
 "verdict": "alive"
 },
 "tm-qi35-qi-graphite-combo-irons": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21450,7 +21450,7 @@
 "verdict": "alive"
 },
 "tm-qi35-qi-steel-combo-irons": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21599,7 +21599,7 @@
 "verdict": "alive"
 },
 "tm-qi4d-max-lite-womens-fairway": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -21610,7 +21610,7 @@
 "verdict": "unproven_not_image"
 },
 "tm-qi4d-max-lite-womens-hybrid": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -21914,46 +21914,46 @@
 "verdict": "alive"
 },
 "tm-spider-tour-black-short-slant-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/9354-home_default/taylor-made-spider-tour-black-short-slant-putter.jpg",
+"image_url": "https://bulzaigolf.com/9354-large_default/taylor-made-spider-tour-black-short-slant-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34432-26172-taylor-made-spider-tour-black-short-slant-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "tm-spider-tour-f-true-path-db-2026-putter": {
-"checked_date": "2026-12-18",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/12771-home_default/taylor-made-spider-tour-f-true-path-double-bend-putter.jpg",
+"image_url": "https://bulzaigolf.com/12797-home_default/taylor-made-spider-tour-f-true-path-double-bend-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35488-52734-taylor-made-spider-tour-f-true-path-double-bend-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tm-spider-tour-f-true-path-l-neck-2026-putter": {
-"checked_date": "2026-12-18",
-"content_type": "text/html",
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/12767-home_default/taylor-made-spider-tour-f-true-path-l-neck-putter.jpg",
+"image_url": "https://bulzaigolf.com/12786-large_default/taylor-made-spider-tour-f-true-path-l-neck-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35487-52730-taylor-made-spider-tour-f-true-path-l-neck-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tm-spider-tour-gunmetal-short-slant-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/9300-home_default/taylor-made-spider-tour-gunmetal-short-slant-putter.jpg",
+"image_url": "https://bulzaigolf.com/9300-large_default/taylor-made-spider-tour-gunmetal-short-slant-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34427-26146-taylor-made-spider-tour-gunmetal-short-slant-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
@@ -21970,24 +21970,24 @@
 "verdict": "alive"
 },
 "tm-spider-tour-red-3-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/8654-home_default/taylor-made-spider-red-3-putter.jpg",
+"image_url": "https://bulzaigolf.com/8654-large_default/taylor-made-spider-red-3-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34350-24831-taylor-made-spider-red-3-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "tm-spider-tour-s-counter-balance-db-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/9322-home_default/taylor-made-spider-tour-s-counter-balance-double-bend-putter.jpg",
+"image_url": "https://bulzaigolf.com/9322-large_default/taylor-made-spider-tour-s-counter-balance-double-bend-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34429-26166-taylor-made-spider-tour-s-counter-balance-double-bend-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
@@ -22003,37 +22003,37 @@
 "verdict": "alive"
 },
 "tm-spider-tour-true-path-db-2026-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/12757-home_default/taylor-made-spider-tour-true-path-double-bend-putter.jpg",
+"image_url": "https://bulzaigolf.com/12764-large_default/taylor-made-spider-tour-true-path-double-bend-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35485-52720-taylor-made-spider-tour-true-path-double-bend-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "tm-spider-tour-true-path-l-neck-2026-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/12763-home_default/taylor-made-spider-tour-true-path-l-neck-putter.jpg",
+"image_url": "https://bulzaigolf.com/12775-large_default/taylor-made-spider-tour-true-path-l-neck-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35486-52726-taylor-made-spider-tour-true-path-l-neck-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "tm-spider-tour-v-true-path-l-neck-2026-putter": {
-"checked_date": "2026-12-18",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/12755-home_default/taylor-made-spider-tour-v-l-neck-2026-putter.jpg",
+"image_url": "https://bulzaigolf.com/12755-large_default/taylor-made-spider-tour-v-l-neck-2026-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35484-52718-taylor-made-spider-tour-v-l-neck-2026-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tm-spider-tour-x-putter": {
 "checked_date": "2026-12-20",
@@ -22048,24 +22048,24 @@
 "verdict": "alive"
 },
 "tm-spider-tour-x-true-path-db-2026-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/12751-home_default/taylor-made-spider-tour-x-true-path-double-bend-putter.jpg",
+"image_url": "https://bulzaigolf.com/12745-large_default/taylor-made-spider-tour-x-true-path-double-bend-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35483-52714-taylor-made-spider-tour-x-true-path-double-bend-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
 "tm-spider-tour-x-true-path-l-neck-2026-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-24",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/12744-home_default/taylor-made-spider-tour-x-true-path-l-neck-putter.jpg",
+"image_url": "https://bulzaigolf.com/12732-large_default/taylor-made-spider-tour-x-true-path-l-neck-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35482-52707-taylor-made-spider-tour-x-true-path-l-neck-putter.html",
-"photo_date": "2026-12-17",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
@@ -22636,15 +22636,15 @@
 "verdict": "unproven_not_image"
 },
 "tour-edge-hot-launch-max-d-fairway": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/11584-home_default/tour-edge-hot-launch-max-d-fairway-wood.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34931-51216-tour-edge-hot-launch-max-d-fairway-wood.html#/1422-flex-regular/1717-hand-right/2076-degres-5_20",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tour-edge-hot-launch-max-d-graphite-irons": {
 "checked_date": "2026-12-23",
@@ -22669,7 +22669,7 @@
 "verdict": "alive"
 },
 "tour-edge-hot-launch-max-d-womens-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22680,15 +22680,15 @@
 "verdict": "alive"
 },
 "tour-edge-hot-launch-max-d-womens-fairway": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
-"get_status": 206,
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/11593-home_default/women-s-tour-edge-hot-launch-max-d-fairway-wood.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34932-51252-women-s-tour-edge-hot-launch-max-d-fairway-wood.html#/1435-flex-women/1717-hand-right/2074-degres-3_16",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "tour-edge-hot-launch-max-graphite-irons": {
 "checked_date": "2026-12-23",
@@ -22713,7 +22713,7 @@
 "verdict": "unproven_not_image"
 },
 "tour-edge-hot-launch-x525-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22724,15 +22724,14 @@
 "verdict": "alive"
 },
 "tour-edge-hp-series-4-putter": {
-"checked_date": "2026-12-17",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
-"get_status": 200,
+"get_status": null,
 "head_status": 200,
-"image_url": "https://bulzaigolf.com/img/p/1/3/8/7/5/13875-home_default.jpg",
+"image_url": "https://bulzaigolf.com/1879-large_default/putter-tour-edge-hp-series-4.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/3722-13875-putter-tour-edge-hp-series-4.html#/1701-lenght-35/1717-hand-right",
-"photo_date": "2026-12-16",
+"photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
-"source": "real browser verification Dec 17 2026 (parent run): image loads and renders on the Bulzai product page",
 "verdict": "alive"
 },
 "tour-edge-striker-elite-se002-putter": {
@@ -22783,7 +22782,7 @@
 "verdict": "alive"
 },
 "tour-edge-x525-womens-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23391,15 +23390,15 @@
 "verdict": "alive"
 },
 "warrior-pro-edge-wedge": {
-"checked_date": "2026-12-16",
-"content_type": "text/html",
+"checked_date": "2026-12-24",
+"content_type": "image/jpeg",
 "get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/12893-home_default/warrior-pro-edge-wedge.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35507-53062-warrior-pro-edge-wedge.html#/1717-hand-right/2248-wedge_specs-52",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "unproven_not_image"
+"verdict": "alive"
 },
 "wilson-boost-extreme-distance-balls": {
 "checked_date": "2026-12-22",
@@ -23457,7 +23456,7 @@
 "verdict": "alive"
 },
 "wilson-d7-xs-womens-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23479,7 +23478,7 @@
 "verdict": "alive"
 },
 "wilson-d7-xs-womens-irons": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23559,7 +23558,7 @@
 "verdict": "alive"
 },
 "wilson-dynapwr-driver": {
-"checked_date": "2026-12-16",
+"checked_date": "2026-12-24",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23829,7 +23828,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-23",
+"checked_date": "2026-12-24",
 "get_status": null,
 "head_status": null,
 "image_url": "",

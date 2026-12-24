@@ -7545,8 +7545,8 @@
    "spill": []
   },
   "golfbuddy-laser-2s-pro": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7947,6 +7947,14 @@
   "bluetees-series-3-max-plus": {
    "form": "soldout",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "bluetees-captain-air": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10529,14 +10537,6 @@
    "spill": []
   },
   "ping-scottsdale-anser-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "bluetees-captain-air": {
    "form": "single",
    "crowded": true,
    "tie": false,
