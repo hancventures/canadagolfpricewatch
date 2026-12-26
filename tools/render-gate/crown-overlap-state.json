@@ -32,6 +32,14 @@
    "overflow": [],
    "spill": []
   },
+  "cobra-microgrip-flex-boys-2021-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-microgrip-flex-junior-glove": {
    "form": "verdict",
    "crowded": true,
@@ -41,14 +49,6 @@
    "spill": []
   },
   "tm-stratus-tech-junior-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "cobra-microgrip-flex-boys-2021-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -2656,6 +2656,14 @@
    "overflow": [],
    "spill": []
   },
+  "srixon-z-star-xv-balls": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "srixon-z-star-diamond-balls": {
    "form": "verdict",
    "crowded": false,
@@ -2891,14 +2899,6 @@
   "puma-cali-g-womens-shoes": {
    "form": "verdict",
    "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "srixon-z-star-xv-balls": {
-   "form": "verdict",
-   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -4552,6 +4552,14 @@
    "overflow": [],
    "spill": []
   },
+  "puma-ignite-elevate-2-shoes": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "puma-avant-2-womens-shoes": {
    "form": "single",
    "crowded": true,
@@ -5592,14 +5600,6 @@
    "overflow": [],
    "spill": []
   },
-  "nike-tempo-g-shoes": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "adidas-codechaos-27-shoes": {
    "form": "verdict",
    "crowded": false,
@@ -6304,6 +6304,14 @@
    "overflow": [],
    "spill": []
   },
+  "cobra-king-chrome-wedge": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "wilson-d7-xs-hybrid": {
    "form": "single",
    "crowded": true,
@@ -6395,6 +6403,14 @@
   "te-hp-series-06-putter": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "fj-traditions-wing-tip-womens-shoes": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -6720,14 +6736,6 @@
    "overflow": [],
    "spill": []
   },
-  "cobra-king-chrome-wedge": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tour-edge-x525-fairway": {
    "form": "soldout",
    "crowded": false,
@@ -7027,6 +7035,14 @@
   "inesis-travel-rolling-cover-bag": {
    "form": "soldout",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "nike-victory-tour-4-shoes": {
+   "form": "verdict",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10336,6 +10352,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g440-hybrid": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "wilson-dynapwr-carbon-fairway": {
    "form": "single",
    "crowded": true,
@@ -10891,14 +10915,6 @@
   "epon-tour-steelfiber-wedge": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-hybrid": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -13032,6 +13048,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g440-max-driver": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "ping-g440-sft-driver": {
    "form": "verdict",
    "crowded": true,
@@ -13266,14 +13290,6 @@
   },
   "garmin-venu-4-45": {
    "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-max-driver": {
-   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -13923,22 +13939,6 @@
   "cobra-ds-adapt-ls-long-drive-driver": {
    "form": "soldout",
    "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-k-driver": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-k-hl-driver": {
-   "form": "verdict",
-   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14680,6 +14680,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g440-irons": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "tm-qi35-qi-steel-combo-irons": {
    "form": "single",
    "crowded": true,
@@ -14721,14 +14729,6 @@
    "spill": []
   },
   "srixon-zxir-hl-irons": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-irons": {
    "form": "verdict",
    "crowded": false,
    "tie": false,
