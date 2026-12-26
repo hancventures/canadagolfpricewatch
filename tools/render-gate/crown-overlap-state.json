@@ -1,11 +1,11 @@
 {
  "tool": "crown-overlap-probe",
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "width": 430,
  "appJsSha256": "b488ddb0f34ae249cd62c95208091e9377e064a33e1d8662fd027ab8b5ea7cb2",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
- "productsMeasured": 2258,
- "crownedPages": 2001,
+ "productsMeasured": 2283,
+ "crownedPages": 2030,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -2944,6 +2944,38 @@
    "overflow": [],
    "spill": []
   },
+  "adidas-ladies-s2g-spikeless-shoes": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "adidas-ladies-adipower-26-spikeless-shoes": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "adidas-gazelle-womens-spikeless-shoes": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "adidas-mc70-womens-spikeless-shoes": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "miz-golf-mittens": {
    "form": "single",
    "crowded": true,
@@ -3362,14 +3394,6 @@
   },
   "ct-mtrx-sunday-stand-bag": {
    "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "adidas-ladies-s2g-spikeless-shoes": {
-   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -4144,14 +4168,6 @@
    "overflow": [],
    "spill": []
   },
-  "adidas-gazelle-womens-spikeless-shoes": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "callaway-oceanside-v2-spikeless-shoes": {
    "form": "single",
    "crowded": true,
@@ -4361,6 +4377,14 @@
    "spill": []
   },
   "srixon-z-star-diamond-getaway-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "te-striker-elite-se004-se204-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -4955,14 +4979,6 @@
   "adidas-codechaos-25-womens-spikeless-shoes": {
    "form": "verdict",
    "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "adidas-mc70-womens-spikeless-shoes": {
-   "form": "verdict",
-   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -8185,8 +8201,8 @@
    "spill": []
   },
   "gfore-women-mg4x2-skull-tees-shoes": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -9400,6 +9416,14 @@
    "overflow": [],
    "spill": []
   },
+  "tm-mg5-ladies-esx-450-sonar-wedge": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-cal-erc-soft-tt-100-pack": {
    "form": "single",
    "crowded": true,
@@ -9699,14 +9723,6 @@
   "shotscope-pro-l5-rangefinder": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "clev-launcher-xl-2-draw-driver": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10696,6 +10712,22 @@
    "overflow": [],
    "spill": []
   },
+  "clev-hibore-xl-lite-driver": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-hibore-xl-driver": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-tit-pro-v1-2024-yellow-100-pack": {
    "form": "single",
    "crowded": true,
@@ -10963,14 +10995,6 @@
   "tit-players-4-stand-bag": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "clev-hibore-xl-lite-driver": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11377,8 +11401,8 @@
    "spill": []
   },
   "ping-idi-driving-iron": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11480,6 +11504,22 @@
    "overflow": [],
    "spill": []
   },
+  "envied-crystal-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-pld-kushin-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "fj-premiere-marquis-1776-shoes": {
    "form": "single",
    "crowded": true,
@@ -11531,14 +11571,6 @@
   "tour-edge-exotics-e725-driver": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "clev-hibore-xl-driver": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11745,8 +11777,8 @@
    "spill": []
   },
   "sm-hometown-waxed-canvas-stand-bag": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11960,6 +11992,14 @@
    "overflow": [],
    "spill": []
   },
+  "pxg-battle-ready-ii-torpedo-plumbers-neck-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "tm-spider-tour-s-counterbalance-putter": {
    "form": "single",
    "crowded": true,
@@ -12043,6 +12083,22 @@
   "miz-tour-5way-stand-bag": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-elyte-x-driver": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-elyte-max-fast-driver": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12280,22 +12336,6 @@
    "overflow": [],
    "spill": []
   },
-  "cal-elyte-x-driver": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "cal-elyte-max-fast-driver": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "pins-aces-pro-performance-stand-bag": {
    "form": "single",
    "crowded": true,
@@ -12448,6 +12488,14 @@
    "overflow": [],
    "spill": []
   },
+  "pxg-bat-attack-zt-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "malbon-walking-bag": {
    "form": "single",
    "crowded": true,
@@ -12585,6 +12633,22 @@
    "spill": []
   },
   "ody-ai-dual-jailbird-cruiser-db-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "lab-link-2-1-stock-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "lab-link-2-2-stock-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -12880,6 +12944,30 @@
    "overflow": [],
    "spill": []
   },
+  "lab-df3i-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "lab-mezz-2i-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "lab-vzn-1i-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "sm-matchplay-ballistic-4way-stand-bag": {
    "form": "single",
    "crowded": true,
@@ -12938,6 +13026,38 @@
   },
   "ping-g-le3-driver": {
    "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g440-sft-driver": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g440-lst-driver": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g440-max-hl-driver": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g440-sft-hl-driver": {
+   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -13152,6 +13272,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g440-max-driver": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "tm-qi4d-tour-fairway": {
    "form": "single",
    "crowded": true,
@@ -13232,14 +13360,6 @@
    "overflow": [],
    "spill": []
   },
-  "ping-g440-sft-driver": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tit-gt1-driver": {
    "form": "verdict",
    "crowded": false,
@@ -13275,14 +13395,6 @@
   "cobra-darkspeed-5-pw-sw-irons": {
    "form": "soldout",
    "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-max-driver": {
-   "form": "verdict",
-   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -13361,6 +13473,14 @@
    "spill": []
   },
   "tm-spider-zt-silver-black-center-shaft-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-spider-zt-max-centre-shaft-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -13560,6 +13680,14 @@
    "overflow": [],
    "spill": []
   },
+  "tm-spider-zt-max-counterbalance-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "vessel-player-vi-pro-stand-bag-7way": {
    "form": "single",
    "crowded": true,
@@ -13705,6 +13833,30 @@
    "spill": []
   },
   "srixon-zxi-staff-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-beres-pp502-mallet-putter-black": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-beres-pp503-putter-black": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-beres-pp505-hammer-putter-black": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -14128,6 +14280,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-elyte-hl-irons": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cal-elyte-x-irons": {
    "form": "verdict",
    "crowded": true,
@@ -14137,6 +14297,14 @@
    "spill": []
   },
   "cobra-f-max-3-package-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "epon-i-33-forged-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -14177,6 +14345,22 @@
    "spill": []
   },
   "cobra-ds-adapt-max-womens-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-beres-10-3-star-ladies-hybrid": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-beres-10-3-star-men-hybrid": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -14368,14 +14552,6 @@
    "overflow": [],
    "spill": []
   },
-  "cal-elyte-hl-irons": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "cal-paradym-graphite-lh-irons": {
    "form": "single",
    "crowded": true,
@@ -14480,6 +14656,14 @@
    "overflow": [],
    "spill": []
   },
+  "honma-beres-pp501-blade-putter-black": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "ping-g440-graphite-irons": {
    "form": "single",
    "crowded": true,
@@ -14521,6 +14705,14 @@
    "spill": []
   },
   "honma-beres-10-3-star-men-fairway": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-tristar-limited-edition-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -14712,6 +14904,14 @@
    "overflow": [],
    "spill": []
   },
+  "tm-p7cb-irons": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "tm-qi-max-hl-irons": {
    "form": "verdict",
    "crowded": false,
@@ -14753,6 +14953,14 @@
    "spill": []
   },
   "cobra-air-x-womens-package-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-qimax-lite-ladies-graphite-irons": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -14944,6 +15152,14 @@
    "overflow": [],
    "spill": []
   },
+  "tm-p790-shadowfall-irons": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "xxio-14-ladies-irons": {
    "form": "single",
    "crowded": true,
@@ -15042,14 +15258,6 @@
   },
   "cal-womens-paradym-star-irons": {
    "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "tm-p790-shadowfall-irons": {
-   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -15251,6 +15459,22 @@
   "pxg-gen8-0311xp-chrome-irons": {
    "form": "verdict",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tit-t100-3g-black-le-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tit-t200-black-le-irons": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -15937,6 +16161,14 @@
    "spill": []
   },
   "honma-x-bugatti-mens-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "honma-sakata-lab-infinite-circle-h-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,

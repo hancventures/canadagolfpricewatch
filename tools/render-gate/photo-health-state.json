@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-25",
+"generated_date": "2026-12-26",
 "max_age_days": 7,
 "products": {
 "adidas-adichill-mule-shoes": {
@@ -251,7 +251,7 @@
 "verdict": "alive"
 },
 "adidas-codechaos-27-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -307,7 +307,7 @@
 "verdict": "alive"
 },
 "adidas-gazelle-lux-spikeless-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -594,7 +594,7 @@
 "verdict": "alive"
 },
 "adidas-s2g-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -749,7 +749,7 @@
 "verdict": "alive"
 },
 "adidas-tour360-25-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -772,7 +772,7 @@
 "verdict": "alive"
 },
 "adidas-tour360-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1059,7 +1059,7 @@
 "verdict": "alive"
 },
 "bettinardi-antidote-sb1-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1071,7 +1071,7 @@
 "verdict": "alive"
 },
 "bettinardi-bb8w-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1083,7 +1083,7 @@
 "verdict": "alive"
 },
 "bettinardi-queen-b6-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1119,7 +1119,7 @@
 "verdict": "alive"
 },
 "bluetees-player-pro": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1131,7 +1131,7 @@
 "verdict": "alive"
 },
 "bluetees-ringer": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1143,7 +1143,7 @@
 "verdict": "alive"
 },
 "bluetees-series-3-max-plus": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1155,7 +1155,7 @@
 "verdict": "alive"
 },
 "bluetees-series-4-ultra": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1167,7 +1167,7 @@
 "verdict": "alive"
 },
 "bridgestone-e12-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1223,7 +1223,7 @@
 "verdict": "alive"
 },
 "bridgestone-e6-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1279,7 +1279,7 @@
 "verdict": "alive"
 },
 "bridgestone-tour-b-rxs-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1302,7 +1302,7 @@
 "verdict": "alive"
 },
 "bridgestone-tour-b-x-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1336,7 +1336,7 @@
 "verdict": "alive"
 },
 "bridgestone-tour-b-xs-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1370,7 +1370,7 @@
 "verdict": "alive"
 },
 "bushnell-launch-pro": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1393,10 +1393,10 @@
 "verdict": "alive"
 },
 "bushnell-phantom-3-slope": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40143176_BLACK_0/Phantom-3-Slope-GPS-BLACK?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/golf-tech/handheld-gps/bushnell/phantom-3-slope-gps-40143176.html",
 "photo_date": "2026-11-20",
@@ -1405,7 +1405,7 @@
 "verdict": "alive"
 },
 "bushnell-pro-x3-plus": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1417,7 +1417,7 @@
 "verdict": "alive"
 },
 "bushnell-tour-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1429,7 +1429,7 @@
 "verdict": "alive"
 },
 "bushnell-tour-v6-shift": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1441,7 +1441,7 @@
 "verdict": "alive"
 },
 "bushnell-tour-v7-shift": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1464,7 +1464,7 @@
 "verdict": "alive"
 },
 "bushnell-wingman-hd": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1564,7 +1564,7 @@
 "verdict": "alive"
 },
 "cal-apex-pro-24-steel-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -1586,7 +1586,7 @@
 "verdict": "alive"
 },
 "cal-apex-ti-fusion-250-plated-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -1674,7 +1674,7 @@
 "verdict": "alive"
 },
 "cal-cb12-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1719,7 +1719,7 @@
 "verdict": "alive"
 },
 "cal-chrome-soft-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1753,7 +1753,7 @@
 "verdict": "alive"
 },
 "cal-chrome-tour-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1809,7 +1809,7 @@
 "verdict": "alive"
 },
 "cal-chrome-tour-td-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1876,7 +1876,7 @@
 "verdict": "alive"
 },
 "cal-elyte-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1888,7 +1888,7 @@
 "verdict": "alive"
 },
 "cal-elyte-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -1912,7 +1912,7 @@
 "verdict": "alive"
 },
 "cal-elyte-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2078,7 +2078,7 @@
 "verdict": "alive"
 },
 "cal-elyte-x-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2101,7 +2101,7 @@
 "verdict": "alive"
 },
 "cal-erc-soft-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2124,7 +2124,7 @@
 "verdict": "alive"
 },
 "cal-fairway-14-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2158,7 +2158,7 @@
 "verdict": "alive"
 },
 "cal-fairway-c-hd-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2258,7 +2258,7 @@
 "verdict": "alive"
 },
 "cal-opus-sp-plus-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2270,10 +2270,10 @@
 "verdict": "alive"
 },
 "cal-opus-sp-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40156658_0/Opus-SP-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/callaway/opus-sp-wedge-with-steel-shaft-40156658.html",
 "photo_date": "2026-11-22",
@@ -2371,7 +2371,7 @@
 "verdict": "alive"
 },
 "cal-paradym-ai-smoke-max-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2394,7 +2394,7 @@
 "verdict": "alive"
 },
 "cal-paradym-ai-smoke-max-fast-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -2405,7 +2405,7 @@
 "verdict": "alive"
 },
 "cal-paradym-ai-smoke-steel-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -2416,7 +2416,7 @@
 "verdict": "alive"
 },
 "cal-paradym-graphite-lh-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -2537,7 +2537,7 @@
 "verdict": "alive"
 },
 "cal-quantum-max-d-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2582,7 +2582,7 @@
 "verdict": "alive"
 },
 "cal-quantum-max-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2594,7 +2594,7 @@
 "verdict": "alive"
 },
 "cal-quantum-max-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2606,7 +2606,7 @@
 "verdict": "alive"
 },
 "cal-quantum-max-fast-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2695,7 +2695,7 @@
 "verdict": "unproven_not_image"
 },
 "cal-quantum-max-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2707,7 +2707,7 @@
 "verdict": "alive"
 },
 "cal-quantum-max-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2730,7 +2730,7 @@
 "verdict": "alive"
 },
 "cal-quantum-max-os-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2819,7 +2819,7 @@
 "verdict": "alive"
 },
 "cal-quantum-td-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2842,10 +2842,10 @@
 "verdict": "alive"
 },
 "cal-quantum-td-max-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159714_0/Quantum-Triple-Diamond-Max-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/callaway/quantum-triple-diamond-max-driver-40159714.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
@@ -2865,7 +2865,7 @@
 "verdict": "alive"
 },
 "cal-reva-11-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3080,7 +3080,7 @@
 "verdict": "alive"
 },
 "cal-tour-authentic-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3147,10 +3147,10 @@
 "verdict": "alive"
 },
 "cal-weather-spann-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40138888_0/Mens-Weather-Spann-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/callaway/mens-weather-spann-golf-glove-40138888.html",
 "photo_date": "2026-11-22",
@@ -3181,7 +3181,7 @@
 "verdict": "alive"
 },
 "cal-weather-spann-womens-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3204,7 +3204,7 @@
 "verdict": "alive"
 },
 "cal-womens-quantum-max-fast-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -3259,7 +3259,7 @@
 "verdict": "alive"
 },
 "cal-womens-reva-rise-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -3314,10 +3314,10 @@
 "verdict": "alive"
 },
 "cal-x-tech-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40139195_0/Mens-X-Tech-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/callaway/mens-x-tech-golf-glove-40139195.html",
 "photo_date": "2026-11-22",
@@ -3371,7 +3371,7 @@
 "verdict": "alive"
 },
 "cal-xr-13pc-mens-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -3481,7 +3481,7 @@
 "verdict": "alive"
 },
 "clev-bloom-10-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3593,7 +3593,7 @@
 "verdict": "alive"
 },
 "clev-halo-xl-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3605,7 +3605,7 @@
 "verdict": "alive"
 },
 "clev-halo-xl-full-face-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3617,7 +3617,7 @@
 "verdict": "alive"
 },
 "clev-halo-xl-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4004,7 +4004,7 @@
 "verdict": "alive"
 },
 "clev-launcher-xl-11-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4161,7 +4161,7 @@
 "verdict": "alive"
 },
 "clev-rtz2-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4251,7 +4251,7 @@
 "verdict": "alive"
 },
 "clev-zipcore-xl-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4539,7 +4539,7 @@
 "verdict": "alive"
 },
 "cobra-air-x-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4793,7 +4793,7 @@
 "verdict": "unproven_not_image"
 },
 "cobra-darkspeed-x-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4816,7 +4816,7 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4828,7 +4828,7 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4928,7 +4928,7 @@
 "verdict": "unproven_not_image"
 },
 "cobra-ds-adapt-max-k-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5017,7 +5017,7 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-x-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5216,7 +5216,7 @@
 "verdict": "alive"
 },
 "cobra-junior-7-9-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5250,7 +5250,7 @@
 "verdict": "alive"
 },
 "cobra-king-cb-mb-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5296,7 +5296,7 @@
 "verdict": "alive"
 },
 "cobra-king-max-combo-5h-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5373,7 +5373,7 @@
 "verdict": "unproven_not_image"
 },
 "cobra-king-tec-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5385,7 +5385,7 @@
 "verdict": "alive"
 },
 "cobra-king-tec-mini-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5419,7 +5419,7 @@
 "verdict": "alive"
 },
 "cobra-king-tour-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5629,7 +5629,7 @@
 "verdict": "alive"
 },
 "cobra-optm-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5641,7 +5641,7 @@
 "verdict": "alive"
 },
 "cobra-optm-ls-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5664,7 +5664,7 @@
 "verdict": "alive"
 },
 "cobra-optm-max-d-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5877,7 +5877,7 @@
 "verdict": "alive"
 },
 "cobra-radspeed-s-12-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5889,7 +5889,7 @@
 "verdict": "alive"
 },
 "cobra-radspeed-s-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5923,7 +5923,7 @@
 "verdict": "alive"
 },
 "cobra-snakebite-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6430,7 +6430,7 @@
 "verdict": "alive"
 },
 "ecco-biom-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6530,7 +6530,7 @@
 "verdict": "alive"
 },
 "ecco-s-three-boa-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6574,6 +6574,28 @@
 "retailer": "Canadian Tire",
 "verdict": "alive"
 },
+"envied-crystal-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Envied-Crystal-Putter-_1.jpg?v=1733443482",
+"page_url": "https://shop.greenteegolfshop.com/products/envied-crystal-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"epon-i-33-forged-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/sub-image-03-sp-9562_i-33-6-1.jpg?v=1762445835",
+"page_url": "https://shop.greenteegolfshop.com/products/epon-i-33-forged-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "epon-personal-premium-45th-irons": {
 "checked_date": "2026-12-22",
 "content_type": "image/png",
@@ -6608,7 +6630,7 @@
 "verdict": "alive"
 },
 "evnroll-neo-classic-er5-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6675,7 +6697,7 @@
 "verdict": "alive"
 },
 "fj-f3-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6753,7 +6775,7 @@
 "verdict": "dead_404_410"
 },
 "fj-fuel-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6776,7 +6798,7 @@
 "verdict": "alive"
 },
 "fj-fuel-womens-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6821,7 +6843,7 @@
 "verdict": "unproven_refused"
 },
 "fj-hyperflex-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6855,7 +6877,7 @@
 "verdict": "alive"
 },
 "fj-junior-fit-colour-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6878,7 +6900,7 @@
 "verdict": "unproven_refused"
 },
 "fj-junior-fuel-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6912,7 +6934,7 @@
 "verdict": "alive"
 },
 "fj-junior-traditions-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6924,7 +6946,7 @@
 "verdict": "alive"
 },
 "fj-originals-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7101,7 +7123,7 @@
 "verdict": "dead_404_410"
 },
 "fj-pro-sl-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7146,7 +7168,7 @@
 "verdict": "alive"
 },
 "fj-pro-slx-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7235,7 +7257,7 @@
 "verdict": "alive"
 },
 "fj-quantum-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7291,7 +7313,7 @@
 "verdict": "unproven_refused"
 },
 "fj-sofjoy-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7336,7 +7358,7 @@
 "verdict": "unproven_refused"
 },
 "fj-stasof-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7458,10 +7480,10 @@
 "verdict": "unproven_refused"
 },
 "fj-traditions-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40163932_0/Mens-Traditions-Spiked-Golf-Shoe---White/Navy?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/shoes/mens-golf-shoes/footjoy/mens-traditions-spiked-golf-shoe---whiteornavy-40163932.html",
 "photo_date": "2026-11-22",
@@ -7503,7 +7525,7 @@
 "verdict": "alive"
 },
 "fj-weathersof-2pack-gloves": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7515,7 +7537,7 @@
 "verdict": "alive"
 },
 "fj-weathersof-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7527,7 +7549,7 @@
 "verdict": "alive"
 },
 "fj-weathersof-womens-2pack-gloves": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7627,7 +7649,7 @@
 "verdict": "alive"
 },
 "garmin-approach-g80": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7639,7 +7661,7 @@
 "verdict": "alive"
 },
 "garmin-approach-g82": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -7756,7 +7778,7 @@
 "verdict": "alive"
 },
 "garmin-approach-z10": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13083,7 +13105,7 @@
 "verdict": "alive"
 },
 "golfbuddy-laser-2s-pro": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13325,6 +13347,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-10-3-star-ladies-hybrid": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-10-3-Star-Ladies-HybridArtboard-1.png?v=1770236843",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-10-3-star-ladies-hybrid",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-beres-10-3-star-ladies-irons": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -13355,6 +13388,17 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/HonmaBE-103-StarMenFairwayWood5.png?v=1770104810",
 "page_url": "https://shop.greenteegolfshop.com/products/honma-be-10-3-star-men-fairway-wood",
 "photo_date": "2026-12-23",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-10-3-star-men-hybrid": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-BE-10-3-Star-Men-HybridArtboard-10.png?v=1770106665",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-be-10-3-star-men-hybrid",
+"photo_date": "2026-12-25",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
@@ -13578,6 +13622,50 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"honma-beres-pp501-blade-putter-black": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-Beres-PP501-Blade-Putter_gold_2.png?v=1770232663",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-pp501-black",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-pp502-mallet-putter-black": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PP502_BK_grande_7ccf0cf9-4801-4dcb-9717-943c76d6568f.webp?v=1753813386",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-pp502-black-gold-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-pp503-putter-black": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PP503_BK_grande_df282033-9064-412f-8a0f-f19cb23836c1.webp?v=1753812208",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-pp503-putter-black",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-beres-pp505-hammer-putter-black": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Honma-Beres-PP505-Hammer-Putter_12.png?v=1770233561",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-beres-pp502-mallet-putter-gold-copy",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "honma-for-the-queen-12pc-set": {
 "checked_date": "2026-12-24",
 "content_type": "image/jpeg",
@@ -13598,6 +13686,28 @@
 "page_url": "https://parteegolf.ca/products/honma-ladies-2-star-be-09-driver",
 "photo_date": "2026-12-18",
 "retailer": "Par Tee Golf",
+"verdict": "alive"
+},
+"honma-sakata-lab-infinite-circle-h-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/Thumbnail_f3ba9735-cb1c-4974-a77d-cb4a38987523.jpg?v=1762455521",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-sakata-lab-infinite-circle-h-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"honma-tristar-limited-edition-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/4_6440317c-8677-4861-867e-c64bfcce00b0.png?v=1741819755",
+"page_url": "https://shop.greenteegolfshop.com/products/honma-tristar-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
 "honma-tw-tr20-460-driver": {
@@ -14140,7 +14250,7 @@
 "verdict": "alive"
 },
 "jones-original-carry-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14174,7 +14284,7 @@
 "verdict": "alive"
 },
 "jones-raptors-champ-original-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14186,7 +14296,7 @@
 "verdict": "alive"
 },
 "jones-raptors-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14297,7 +14407,7 @@
 "verdict": "alive"
 },
 "lab-df3-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14306,6 +14416,50 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"lab-df3i-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/L.A.B-Golf-DF3i-Putter_1.png?v=1772567080",
+"page_url": "https://shop.greenteegolfshop.com/products/lab-golf-df3i-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"lab-link-2-1-stock-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/L.A.B.-Golf-Link.2.1-Stock-Putter_4.png?v=1776451238",
+"page_url": "https://shop.greenteegolfshop.com/products/l-a-b-golf-link-2-1-stock-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"lab-link-2-2-stock-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/L.A.B.-Golf-Link.2.2-Stock-Putter_4.png?v=1776452927",
+"page_url": "https://shop.greenteegolfshop.com/products/l-a-b-golf-link-2-2-stock-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"lab-mezz-2i-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/L.A.B._Golf_MEZZ.2i_Putter_6.png?v=1797006871",
+"page_url": "https://shop.greenteegolfshop.com/products/l-a-b-golf-mezz-2i-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
 "lab-mezz1-max-putter": {
@@ -14320,7 +14474,7 @@
 "verdict": "alive"
 },
 "lab-mezz1-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14332,7 +14486,7 @@
 "verdict": "alive"
 },
 "lab-oz1-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14355,7 +14509,7 @@
 "verdict": "alive"
 },
 "lab-oz1i-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14364,6 +14518,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"lab-vzn-1i-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/L.A.B.GolfVZN.1iPutter_5.png?v=1786639980",
+"page_url": "https://shop.greenteegolfshop.com/products/l-a-b-golf-vzn-1i-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
 "lopez-signature-12-set": {
@@ -14664,7 +14829,7 @@
 "verdict": "alive"
 },
 "miz-jpx-one-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14676,7 +14841,7 @@
 "verdict": "alive"
 },
 "miz-jpx-one-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14688,7 +14853,7 @@
 "verdict": "alive"
 },
 "miz-jpx-one-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14777,7 +14942,7 @@
 "verdict": "alive"
 },
 "miz-jpx925-forged-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14811,7 +14976,7 @@
 "verdict": "alive"
 },
 "miz-jpx925-hm-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14823,7 +14988,7 @@
 "verdict": "alive"
 },
 "miz-jpx925-hm-pro-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15077,10 +15242,10 @@
 "verdict": "alive"
 },
 "miz-pro-241-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40142989_0/PRO-241-4-PW-Iron-Set-with-Steel-Shafts?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/iron-sets/mizuno/pro-241-4-pw-iron-set-with-steel-shafts-40142989.html",
 "photo_date": "2026-11-22",
@@ -15188,7 +15353,7 @@
 "verdict": "alive"
 },
 "miz-pro-t1-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15200,7 +15365,7 @@
 "verdict": "alive"
 },
 "miz-pro-t3-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15465,7 +15630,7 @@
 "verdict": "alive"
 },
 "nb-480-golf-sl-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15807,7 +15972,7 @@
 "verdict": "alive"
 },
 "nike-infinity-g-2-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15951,7 +16116,7 @@
 "verdict": "alive"
 },
 "nike-roshe-g-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15985,10 +16150,10 @@
 "verdict": "alive"
 },
 "nike-tour-classic-iv-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40138556_0/Mens-Tour-Classic-IV-Golf-Glove?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/accessories/on-course/golf-gloves/nike/mens-tour-classic-iv-golf-glove-40138556.html",
 "photo_date": "2026-11-22",
@@ -16030,7 +16195,7 @@
 "verdict": "alive"
 },
 "nikon-coolshot-20i-g2": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16042,7 +16207,7 @@
 "verdict": "alive"
 },
 "nikon-coolshot-lite-stabilized": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16175,7 +16340,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-s2s-7-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16198,7 +16363,7 @@
 "verdict": "alive"
 },
 "ody-ai-one-7-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16210,7 +16375,7 @@
 "verdict": "alive"
 },
 "ody-ai-one-ch-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16222,7 +16387,7 @@
 "verdict": "alive"
 },
 "ody-ai-one-double-wide-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16234,7 +16399,7 @@
 "verdict": "alive"
 },
 "ody-ai-one-milled-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16246,10 +16411,10 @@
 "verdict": "alive"
 },
 "ody-ai-one-rossie-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40141189_0/Ai-ONE-Rossie-DB-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/putters/odyssey/ai-one-rossie-db-putter-40141189.html",
 "photo_date": "2026-11-22",
@@ -16335,7 +16500,7 @@
 "verdict": "alive"
 },
 "ody-dfx-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16402,7 +16567,7 @@
 "verdict": "alive"
 },
 "ody-s2s-jailbird-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16414,7 +16579,7 @@
 "verdict": "alive"
 },
 "ody-s2s-max-1-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16481,7 +16646,7 @@
 "verdict": "alive"
 },
 "ody-trtl-ch-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16493,7 +16658,7 @@
 "verdict": "alive"
 },
 "ody-trtl-db-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16505,10 +16670,10 @@
 "verdict": "alive"
 },
 "ody-trtl-s-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40166025_0/TRTL-S-Putter?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/odyssey/trtl-s-putter-40166025.html",
 "photo_date": "2026-12-08",
@@ -16682,7 +16847,7 @@
 "verdict": "alive"
 },
 "ping-bunkr-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16749,7 +16914,7 @@
 "verdict": "alive"
 },
 "ping-g-le4-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16860,10 +17025,10 @@
 "verdict": "alive"
 },
 "ping-g430-max-10k-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40142770_0/G430-MAX-10K-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/ping/g430-max-10k-driver-40142770.html",
 "photo_date": "2026-11-22",
@@ -16872,7 +17037,7 @@
 "verdict": "alive"
 },
 "ping-g430-max-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16906,7 +17071,7 @@
 "verdict": "alive"
 },
 "ping-g440-hl-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16918,10 +17083,10 @@
 "verdict": "alive"
 },
 "ping-g440-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149945_0/G440-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/ping-g440-family-and-pld-putters/ping-g440/ping/g440-hybrid-40149945.html?cgid=2025-ping-g440-1",
 "photo_date": "2026-11-22",
@@ -16930,7 +17095,7 @@
 "verdict": "alive"
 },
 "ping-g440-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16942,7 +17107,7 @@
 "verdict": "alive"
 },
 "ping-g440-k-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16954,10 +17119,10 @@
 "verdict": "alive"
 },
 "ping-g440-k-hl-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40159752_0/G440-K-HL-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/2025-launches/clubs/ping-g440-family-and-pld-putters/ping-g440/ping/g440-k-hl-driver-40159752.html?cgid=2025-ping-g440-1",
 "photo_date": "2026-11-22",
@@ -16988,7 +17153,7 @@
 "verdict": "alive"
 },
 "ping-g440-max-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17000,7 +17165,7 @@
 "verdict": "alive"
 },
 "ping-g440-max-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17078,7 +17243,7 @@
 "verdict": "unproven_not_image"
 },
 "ping-g740-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17134,7 +17299,7 @@
 "verdict": "alive"
 },
 "ping-hoofer-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17168,7 +17333,7 @@
 "verdict": "alive"
 },
 "ping-i240-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17191,7 +17356,7 @@
 "verdict": "alive"
 },
 "ping-i540-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17236,7 +17401,7 @@
 "verdict": "alive"
 },
 "ping-pld-anser-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17248,7 +17413,7 @@
 "verdict": "alive"
 },
 "ping-pld-ds72-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17257,6 +17422,17 @@
 "photo_date": "2026-11-20",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"ping-pld-kushin-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PING-PLD-Milled-KuShin-Satin-Straight-Putter-Black1.jpg?v=1736971559",
+"page_url": "https://shop.greenteegolfshop.com/products/ping-pld-milled-kushin-satin-straight-putter-black",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
 "ping-prodi-g-driver": {
@@ -17359,7 +17535,7 @@
 "verdict": "alive"
 },
 "ping-s259-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17371,7 +17547,7 @@
 "verdict": "alive"
 },
 "ping-scottsdale-ally-blue-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17383,7 +17559,7 @@
 "verdict": "alive"
 },
 "ping-scottsdale-anser-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17395,7 +17571,7 @@
 "verdict": "alive"
 },
 "ping-scottsdale-hayden-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17407,7 +17583,7 @@
 "verdict": "alive"
 },
 "ping-scottsdale-ketsch-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17485,7 +17661,7 @@
 "verdict": "alive"
 },
 "ping-womens-g-le4-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17958,7 +18134,7 @@
 "verdict": "alive"
 },
 "puma-ignite-elevate-2-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17992,7 +18168,7 @@
 "verdict": "alive"
 },
 "puma-ignite-elevate-shoes": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18234,8 +18410,30 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"pxg-bat-attack-zt-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PXGBatAttackZTPutter_1.png?v=1785134435",
+"page_url": "https://shop.greenteegolfshop.com/products/pxg-bat-attack-zt-putter",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
+"pxg-battle-ready-ii-torpedo-plumbers-neck-putter": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/PXGBattleReadyIITorpedoPutterwithPlumber_sNeck_4.png?v=1785284948",
+"page_url": "https://shop.greenteegolfshop.com/products/pxg-battle-ready-ii-torpedo-putter-with-plumbers-neck",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
+"verdict": "alive"
+},
 "pxg-black-ops-0311-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18246,7 +18444,7 @@
 "verdict": "alive"
 },
 "pxg-black-ops-0311-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18257,7 +18455,7 @@
 "verdict": "alive"
 },
 "pxg-black-ops-0311-tour-1-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18268,7 +18466,7 @@
 "verdict": "alive"
 },
 "pxg-black-ops-0311-ultra-lite-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18279,7 +18477,7 @@
 "verdict": "alive"
 },
 "pxg-black-ops-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18291,7 +18489,7 @@
 "verdict": "alive"
 },
 "pxg-darkness-deluxe-hybrid-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18423,7 +18621,7 @@
 "verdict": "alive"
 },
 "pxg-lightning-max-10k-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18435,7 +18633,7 @@
 "verdict": "alive"
 },
 "pxg-lightning-tour-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18447,7 +18645,7 @@
 "verdict": "alive"
 },
 "pxg-lightning-tour-mid-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18481,7 +18679,7 @@
 "verdict": "alive"
 },
 "pxg-sugar-daddy-iii-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18493,7 +18691,7 @@
 "verdict": "alive"
 },
 "pxg-wildcat-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18526,7 +18724,7 @@
 "verdict": "alive"
 },
 "pxg-wildcat-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18548,7 +18746,7 @@
 "verdict": "alive"
 },
 "pxg-xtreme-tour-x-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18571,7 +18769,7 @@
 "verdict": "alive"
 },
 "rapsodo-mlm2pro": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18682,7 +18880,7 @@
 "verdict": "alive"
 },
 "sc-h26-limited-newport-2-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18693,7 +18891,7 @@
 "verdict": "alive"
 },
 "sc-newport-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18727,7 +18925,7 @@
 "verdict": "alive"
 },
 "sc-phantom-2026-11r-oc-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": 206,
 "head_status": 200,
@@ -18771,7 +18969,7 @@
 "verdict": "unproven_not_image"
 },
 "sc-phantom-5-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18783,7 +18981,7 @@
 "verdict": "alive"
 },
 "sc-phantom-7-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18795,7 +18993,7 @@
 "verdict": "alive"
 },
 "sc-phantom-9-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18829,7 +19027,7 @@
 "verdict": "alive"
 },
 "sc-studio-style-fastback-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18841,7 +19039,7 @@
 "verdict": "alive"
 },
 "sc-studio-style-newport-2-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18864,7 +19062,7 @@
 "verdict": "alive"
 },
 "shotscope-l2": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18876,7 +19074,7 @@
 "verdict": "alive"
 },
 "shotscope-lm1": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19152,7 +19350,7 @@
 "verdict": "alive"
 },
 "skytrak-st-plus": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19318,7 +19516,7 @@
 "verdict": "alive"
 },
 "sm-45-vlo-canada-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19330,7 +19528,7 @@
 "verdict": "alive"
 },
 "sm-45ls-14way-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19353,7 +19551,7 @@
 "verdict": "alive"
 },
 "sm-c130-cart-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19365,7 +19563,7 @@
 "verdict": "alive"
 },
 "sm-c130-hybrid-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19399,7 +19597,7 @@
 "verdict": "alive"
 },
 "sm-matchplay-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19565,7 +19763,7 @@
 "verdict": "alive"
 },
 "srixon-q-star-tour-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19577,7 +19775,7 @@
 "verdict": "alive"
 },
 "srixon-q-star-tour-divide-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19644,7 +19842,7 @@
 "verdict": "alive"
 },
 "srixon-soft-feel-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19722,7 +19920,7 @@
 "verdict": "alive"
 },
 "srixon-z-srx-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19734,7 +19932,7 @@
 "verdict": "alive"
 },
 "srixon-z-star-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19757,10 +19955,10 @@
 "verdict": "alive"
 },
 "srixon-z-star-diamond-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40149225_0/Z-Star-Diamond-Golf-Balls?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/srixon/z-star-diamond-golf-balls-40149225.html",
 "photo_date": "2026-11-22",
@@ -19813,7 +20011,7 @@
 "verdict": "alive"
 },
 "srixon-z-star-xv-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19836,7 +20034,7 @@
 "verdict": "alive"
 },
 "srixon-zx4-mkii-steel-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19960,7 +20158,7 @@
 "verdict": "alive"
 },
 "srixon-zxi-rkt-ls-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19972,10 +20170,10 @@
 "verdict": "alive"
 },
 "srixon-zxi-rkt-max-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40166086_0/ZXi-RKT-Max-Driver?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/srixon/zxi-rkt-max-driver-40166086.html?cgid=3-drivers",
 "photo_date": "2026-11-22",
@@ -20183,7 +20381,7 @@
 "verdict": "alive"
 },
 "srixon-zxir-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20271,6 +20469,17 @@
 "retailer": "Bulzai Golf",
 "verdict": "alive"
 },
+"te-striker-elite-se004-se204-putter": {
+"checked_date": "2026-12-26",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/1127-large_default/tour-edge-striker-elite-putter-se004-mrh-35-285924006004.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/9578-23321-tour-edge-striker-elite-putter-se004-mrh-35-285924006004.html",
+"photo_date": "2026-12-25",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "te-striker-elite-se201-putter": {
 "checked_date": "2026-12-24",
 "content_type": "text/html",
@@ -20338,7 +20547,7 @@
 "verdict": "alive"
 },
 "tit-cart-14-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20361,7 +20570,7 @@
 "verdict": "alive"
 },
 "tit-cart-15-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20395,7 +20604,7 @@
 "verdict": "alive"
 },
 "tit-gt1-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20429,7 +20638,7 @@
 "verdict": "alive"
 },
 "tit-gt2-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20441,7 +20650,7 @@
 "verdict": "alive"
 },
 "tit-gt2-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20453,10 +20662,10 @@
 "verdict": "alive"
 },
 "tit-gt2-hybrid": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40151702_0/GT2-Hybrid?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/hybrids/titleist/gt2-hybrid-40151702.html",
 "photo_date": "2026-11-22",
@@ -20520,7 +20729,7 @@
 "verdict": "alive"
 },
 "tit-gts2-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20532,7 +20741,7 @@
 "verdict": "alive"
 },
 "tit-gts2-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20544,7 +20753,7 @@
 "verdict": "alive"
 },
 "tit-gts3-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20556,7 +20765,7 @@
 "verdict": "alive"
 },
 "tit-gts3-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20568,7 +20777,7 @@
 "verdict": "alive"
 },
 "tit-gts300-mini-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20580,7 +20789,7 @@
 "verdict": "alive"
 },
 "tit-gts4-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20592,7 +20801,7 @@
 "verdict": "alive"
 },
 "tit-hybrid-14-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20659,7 +20868,7 @@
 "verdict": "alive"
 },
 "tit-players-4-stadry-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20671,7 +20880,7 @@
 "verdict": "alive"
 },
 "tit-players-4-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20716,7 +20925,7 @@
 "verdict": "alive"
 },
 "tit-premium-carry-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20739,7 +20948,7 @@
 "verdict": "alive"
 },
 "tit-pro-v1-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20915,6 +21124,17 @@
 "retailer": "Golf Traders",
 "verdict": "alive"
 },
+"tit-t100-3g-black-le-irons": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/T100-Black-Irons-Hero-Left.jpg?v=1739639233",
+"page_url": "https://parteegolf.ca/products/titleist-t100-3g-black-irons",
+"photo_date": "2026-12-25",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
 "tit-t100-black-vapor-irons": {
 "checked_date": "2026-12-25",
 "content_type": "image/jpeg",
@@ -20949,7 +21169,7 @@
 "verdict": "alive"
 },
 "tit-t150-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20969,6 +21189,17 @@
 "page_url": "https://www.golfvault.com/products/titleist-t150-4g-oil-can-iron-set-steel-4-pw",
 "photo_date": "2026-11-26",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tit-t200-black-le-irons": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/g_T200-Black-Irons-Hero.jpg?v=1739640704",
+"page_url": "https://parteegolf.ca/products/titleist-t200-black-irons",
+"photo_date": "2026-12-25",
+"retailer": "Par Tee Golf",
 "verdict": "alive"
 },
 "tit-t200-irons": {
@@ -20994,7 +21225,7 @@
 "verdict": "alive"
 },
 "tit-t250-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21028,7 +21259,7 @@
 "verdict": "alive"
 },
 "tit-t350-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21249,7 +21480,7 @@
 "verdict": "alive"
 },
 "tit-vokey-sm10-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21294,7 +21525,7 @@
 "verdict": "alive"
 },
 "tit-vokey-sm11-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21339,7 +21570,7 @@
 "verdict": "alive"
 },
 "titleist-perma-soft-womens-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21351,7 +21582,7 @@
 "verdict": "alive"
 },
 "titleist-players-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21385,7 +21616,7 @@
 "verdict": "alive"
 },
 "titleist-t100-4g-steel-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21396,7 +21627,7 @@
 "verdict": "alive"
 },
 "titleist-t150-4g-steel-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21407,7 +21638,7 @@
 "verdict": "alive"
 },
 "titleist-t250-4g-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21418,7 +21649,7 @@
 "verdict": "alive"
 },
 "titleist-t350-4g-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21429,7 +21660,7 @@
 "verdict": "alive"
 },
 "titleist-womens-t350-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21495,7 +21726,7 @@
 "verdict": "alive"
 },
 "tm-flextech-crossover-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21518,7 +21749,7 @@
 "verdict": "alive"
 },
 "tm-flextech-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21541,7 +21772,7 @@
 "verdict": "alive"
 },
 "tm-hi-toe-4-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21553,7 +21784,7 @@
 "verdict": "alive"
 },
 "tm-hi-toe-5-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21565,7 +21796,7 @@
 "verdict": "alive"
 },
 "tm-kalea-gold-10-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21621,15 +21852,26 @@
 "verdict": "unproven_not_image"
 },
 "tm-mg4-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40140369_0/Milled-Grind-4-Wedge-with-Steel-Shaft?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/wedges/taylormade/milled-grind-4-wedge-with-steel-shaft-40140369.html",
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"tm-mg5-ladies-esx-450-sonar-wedge": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0588/5562/0798/files/U20686_zoom_D_7bee486d-9a39-47ff-b118-9c50ab206d27.jpg?v=1756402536",
+"page_url": "https://shop.greenteegolfshop.com/products/taylormade-mg5-ladies-wedge-with-esx-450-sonar-shaft",
+"photo_date": "2026-12-25",
+"retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
 "tm-mg5-satin-chrome-wedge": {
@@ -21655,7 +21897,7 @@
 "verdict": "alive"
 },
 "tm-mg5-wedge": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21689,7 +21931,7 @@
 "verdict": "alive"
 },
 "tm-noodle-long-soft-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21823,7 +22065,7 @@
 "verdict": "alive"
 },
 "tm-p7tw-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21890,7 +22132,7 @@
 "verdict": "alive"
 },
 "tm-qi-max-hl-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21913,7 +22155,7 @@
 "verdict": "alive"
 },
 "tm-qi-max-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21936,7 +22178,7 @@
 "verdict": "alive"
 },
 "tm-qi10-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21948,7 +22190,7 @@
 "verdict": "alive"
 },
 "tm-qi10-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21993,7 +22235,7 @@
 "verdict": "alive"
 },
 "tm-qi10-rescue": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22016,7 +22258,7 @@
 "verdict": "alive"
 },
 "tm-qi35-designer-gold-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22039,7 +22281,7 @@
 "verdict": "alive"
 },
 "tm-qi35-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22051,7 +22293,7 @@
 "verdict": "alive"
 },
 "tm-qi35-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22063,7 +22305,7 @@
 "verdict": "alive"
 },
 "tm-qi35-ls-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22086,7 +22328,7 @@
 "verdict": "alive"
 },
 "tm-qi35-max-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22164,7 +22406,7 @@
 "verdict": "alive"
 },
 "tm-qi35-rescue": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22209,7 +22451,7 @@
 "verdict": "alive"
 },
 "tm-qi4d-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22221,7 +22463,7 @@
 "verdict": "alive"
 },
 "tm-qi4d-fairway": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22233,7 +22475,7 @@
 "verdict": "alive"
 },
 "tm-qi4d-ls-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22245,7 +22487,7 @@
 "verdict": "alive"
 },
 "tm-qi4d-max-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22268,7 +22510,7 @@
 "verdict": "alive"
 },
 "tm-qi4d-max-lite-driver": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22346,7 +22588,7 @@
 "verdict": "alive"
 },
 "tm-qi4d-rescue": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22379,6 +22621,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"tm-qimax-lite-ladies-graphite-irons": {
+"checked_date": "2026-12-26",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0565/7958/8155/files/TM26IRN-TH350-N9651909-Qi-Max-Lite-3Q-v1.jpg?v=1767853927",
+"page_url": "https://parteegolf.ca/products/taylormade-qimax-lite-irons",
+"photo_date": "2026-12-25",
+"retailer": "Par Tee Golf",
+"verdict": "alive"
+},
 "tm-r7-quad-mini-driver": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -22391,7 +22644,7 @@
 "verdict": "alive"
 },
 "tm-rbz-11-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22536,7 +22789,7 @@
 "verdict": "alive"
 },
 "tm-sim2-max-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22548,7 +22801,7 @@
 "verdict": "alive"
 },
 "tm-sim2-max-package-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22571,7 +22824,7 @@
 "verdict": "alive"
 },
 "tm-speedsoft-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22605,7 +22858,7 @@
 "verdict": "alive"
 },
 "tm-spider-5k-zt-putter": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22782,6 +23035,28 @@
 "photo_date": "2026-11-29",
 "retailer": "Golf Vault",
 "verdict": "alive"
+},
+"tm-spider-zt-max-centre-shaft-putter": {
+"checked_date": "2026-12-26",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12849-large_default/taylor-made-spider-zt-max-center-shaft-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35493-52754-taylor-made-spider-zt-max-center-shaft-putter.html",
+"photo_date": "2026-12-25",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"tm-spider-zt-max-counterbalance-putter": {
+"checked_date": "2026-12-26",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12857-large_default/taylor-made-spider-zt-max-counterbalance-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35494-52761-taylor-made-spider-zt-max-counterbalance-putter.html",
+"photo_date": "2026-12-25",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "tm-spider-zt-silver-black-center-shaft-putter": {
 "checked_date": "2026-12-25",
@@ -22960,7 +23235,7 @@
 "verdict": "alive"
 },
 "tm-tp-flex-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22972,7 +23247,7 @@
 "verdict": "alive"
 },
 "tm-tp-glove": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23491,7 +23766,7 @@
 "verdict": "alive"
 },
 "tour-edge-te-200-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23503,7 +23778,7 @@
 "verdict": "alive"
 },
 "tour-edge-te-400-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23988,7 +24263,7 @@
 "verdict": "alive"
 },
 "vessel-player-v-stand-bag": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24033,7 +24308,7 @@
 "verdict": "alive"
 },
 "vice-drive-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24045,7 +24320,7 @@
 "verdict": "alive"
 },
 "vice-pro-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24233,7 +24508,7 @@
 "verdict": "alive"
 },
 "wilson-deep-red-tour-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24256,7 +24531,7 @@
 "verdict": "alive"
 },
 "wilson-duo-soft-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24268,7 +24543,7 @@
 "verdict": "alive"
 },
 "wilson-dynapower-forged-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24503,7 +24778,7 @@
 "verdict": "alive"
 },
 "wilson-player-fit-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24560,10 +24835,10 @@
 "verdict": "alive"
 },
 "wilson-profile-junior-set": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40161527_0/Profile-Junior-Small-Package-Set-with-Carry-Bag?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/clubs/junior-golf-clubs/wilson/profile-junior-small-package-set-with-carry-bag-40161527.html",
 "photo_date": "2026-11-23",
@@ -24583,7 +24858,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-25",
+"checked_date": "2026-12-26",
 "get_status": null,
 "head_status": null,
 "image_url": "",
@@ -24670,7 +24945,7 @@
 "verdict": "alive"
 },
 "wilson-staff-model-x-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24716,10 +24991,10 @@
 "verdict": "alive"
 },
 "wilson-triad-balls": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
-"get_status": 206,
-"head_status": null,
+"get_status": null,
+"head_status": 200,
 "image_url": "https://i1.adis.ws/i/golftown/40150289_WHITE_0/Triad-Golf-Balls-WHITE?$default$&w=637&h=637",
 "page_url": "https://www.golftown.com/en-CA/balls/golf-balls/wilson/triad-golf-balls-40150289.html",
 "photo_date": "2026-11-22",
@@ -24739,7 +25014,7 @@
 "verdict": "alive"
 },
 "xxio-12-graphite-irons": {
-"checked_date": "2026-12-18",
+"checked_date": "2026-12-26",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
