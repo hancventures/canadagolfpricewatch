@@ -5,7 +5,7 @@
  "appJsSha256": "b488ddb0f34ae249cd62c95208091e9377e064a33e1d8662fd027ab8b5ea7cb2",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
  "productsMeasured": 2258,
- "crownedPages": 2003,
+ "crownedPages": 2001,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -97,14 +97,6 @@
    "spill": []
   },
   "inesis-resistance-100-womens-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "nike-dura-feel-x-mens-left-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -240,14 +232,6 @@
    "overflow": [],
    "spill": []
   },
-  "cal-weather-spann-junior-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "powerbilt-tps-distance-15-pack": {
    "form": "soldout",
    "crowded": false,
@@ -337,6 +321,14 @@
    "spill": []
   },
   "golfballs-tit-yellow-mix-recycled": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "nike-dura-feel-x-mens-left-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -488,14 +480,6 @@
    "overflow": [],
    "spill": []
   },
-  "nike-tech-extreme-viii-right-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "golfballs-maxfli-tour-x-recycled": {
    "form": "single",
    "crowded": true,
@@ -585,6 +569,14 @@
    "spill": []
   },
   "srixon-all-weather-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-weather-spann-junior-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -849,38 +841,6 @@
    "spill": []
   },
   "cobra-microgrip-flex-womens-2026-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "tm-stratus-soft-mens-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "zero-friction-performance-junior-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "zero-friction-performance-mens-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "zero-friction-performance-womens-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -1200,6 +1160,14 @@
    "overflow": [],
    "spill": []
   },
+  "nike-tech-extreme-viii-right-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-srixon-q-star-ultispeed-recycled": {
    "form": "single",
    "crowded": true,
@@ -1257,6 +1225,38 @@
    "spill": []
   },
   "golfballs-pxg-xtreme-mix-recycled": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-stratus-soft-mens-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "zero-friction-performance-junior-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "zero-friction-performance-mens-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "zero-friction-performance-womens-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -1456,14 +1456,6 @@
    "overflow": [],
    "spill": []
   },
-  "tm-speedsoft-balls": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tm-noodle-long-soft-balls": {
    "form": "single",
    "crowded": true,
@@ -1513,14 +1505,6 @@
    "spill": []
   },
   "cobra-pur-tech-2026-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "pins-aces-premium-tour-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -1832,14 +1816,6 @@
    "overflow": [],
    "spill": []
   },
-  "tit-velocity-balls": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "titleist-perma-soft-womens-glove": {
    "form": "single",
    "crowded": true,
@@ -2082,6 +2058,14 @@
   },
   "srixon-q-star-balls": {
    "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "pins-aces-premium-tour-glove": {
+   "form": "single",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -2464,6 +2448,14 @@
    "overflow": [],
    "spill": []
   },
+  "tit-tour-soft-balls": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-bridgestone-tour-b-rx-recycled": {
    "form": "soldout",
    "crowded": false,
@@ -2787,14 +2779,6 @@
   "golfballs-tm-tp5-pix-recycled": {
    "form": "soldout",
    "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "powerbilt-tpx-blade-putter": {
-   "form": "single",
-   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3176,14 +3160,6 @@
    "overflow": [],
    "spill": []
   },
-  "cal-chrome-soft-2024-360-stripe-balls": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tm-tp5-pix-balls": {
    "form": "single",
    "crowded": true,
@@ -3371,6 +3347,14 @@
   "bridgestone-tour-b-rxs-balls": {
    "form": "verdict",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "powerbilt-tpx-blade-putter": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3928,6 +3912,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-chrome-soft-2024-360-stripe-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-mizuno-mix-50-pack": {
    "form": "single",
    "crowded": true,
@@ -4025,14 +4017,6 @@
    "spill": []
   },
   "golfballs-bridgestone-e6-yellow-50-pack": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ua-surge-mens-shoes": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -4304,14 +4288,6 @@
    "overflow": [],
    "spill": []
   },
-  "nike-infinity-g-nn-shoes": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "powerbilt-tpx-arch-tech-03-putter": {
    "form": "single",
    "crowded": true,
@@ -4552,14 +4528,6 @@
    "overflow": [],
    "spill": []
   },
-  "skechers-zen-spikeless-womens-shoes": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "puma-avant-2-womens-shoes": {
    "form": "single",
    "crowded": true,
@@ -4578,7 +4546,7 @@
   },
   "adidas-retrocross-gripmore-spikeless-shoes": {
    "form": "verdict",
-   "crowded": true,
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -4785,6 +4753,14 @@
    "spill": []
   },
   "golfballs-tit-pro-v1-pro-v1x-mix-72-bc": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ua-surge-mens-shoes": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -5433,6 +5409,14 @@
    "spill": []
   },
   "cobra-fly-z-xl-womens-fairway": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "skechers-zen-spikeless-womens-shoes": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -7368,14 +7352,6 @@
    "overflow": [],
    "spill": []
   },
-  "shotscope-lm1": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "inesis-kids-set-age-11-13": {
    "form": "single",
    "crowded": true,
@@ -9057,6 +9033,14 @@
    "spill": []
   },
   "wilson-infinite-zt-606-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "shotscope-lm1": {
    "form": "single",
    "crowded": true,
    "tie": false,
