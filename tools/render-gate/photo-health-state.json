@@ -126,9 +126,20 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-26",
+"generated_date": "2026-12-27",
 "max_age_days": 7,
 "products": {
+"accufli-max-soft-balls": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/accufli-max-soft-golf-balls-white-golf-balls-box12-white-307252.jpg?v=1792093431",
+"page_url": "https://www.golfstuff.ca/products/accufli-max-soft-golf-balls-white",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "adidas-adichill-mule-shoes": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -806,7 +817,7 @@
 "verdict": "dead_404_410"
 },
 "akira-2023-adr-vintage-24k-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -817,7 +828,7 @@
 "verdict": "alive"
 },
 "akira-2023-ladies-adr-vintage-24k-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -1718,6 +1729,39 @@
 "retailer": "Ernie's Sports Experts",
 "verdict": "alive"
 },
+"cal-chrome-soft-2024-balls": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/callaway-chrome-soft-24-golf-balls-white-box12-288272.jpg?v=1718169089",
+"page_url": "https://www.golfstuff.ca/products/callaway-chrome-soft-24-triple-track-copy",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"cal-chrome-soft-2024-trutrack-blue-red-balls": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/callaway-chrome-soft-24-trutrack-bluered-golf-balls-golf-balls-box12-white-192914.jpg?v=1758292765",
+"page_url": "https://www.golfstuff.ca/products/callaway-chrome-soft-24-trutrack-blue-red-golf-balls",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"cal-chrome-soft-360-tt-2026-yellow-balls": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/callaway-chrome-soft-360deg-triple-track-2026-golf-balls-box12-yellow-222805.jpg?v=1774278436",
+"page_url": "https://www.golfstuff.ca/products/callaway-chrome-soft-360-triple-track-2026",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "cal-chrome-soft-balls": {
 "checked_date": "2026-12-26",
 "content_type": "image/jpeg",
@@ -1795,6 +1839,17 @@
 "page_url": "https://www.golfvault.com/products/callaway-chrome-tour-retro-football-golf-balls",
 "photo_date": "2026-12-06",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"cal-chrome-tour-rrb-balls": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/callaway-chrome-tour-rrb-golf-balls-24-golf-balls-box12-white-348468.jpg?v=1740154916",
+"page_url": "https://www.golfstuff.ca/products/callaway-chrome-tour-rrb-golf-balls-24",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "cal-chrome-tour-suits-balls": {
@@ -3215,7 +3270,7 @@
 "verdict": "alive"
 },
 "cal-womens-reva-11pc-long-set": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3226,7 +3281,7 @@
 "verdict": "alive"
 },
 "cal-womens-reva-11pc-petite-set": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3478,6 +3533,17 @@
 "page_url": "https://www.golfvault.com/products/callaway-solana-spikeless-golf-shoe-1",
 "photo_date": "2026-12-11",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"chromax-m5-3pack-balls": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/chromax-m5-golf-balls-3pack-golf-balls-gold-357898.jpg?v=1743012961",
+"page_url": "https://www.golfstuff.ca/products/chromax-m5-golf-balls",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "clev-bloom-10-set": {
@@ -3882,6 +3948,17 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"clev-hb-soft-milled-105-slant-womens-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/products/Cleveland-HB-Soft-Milled-Putter-10_5-Slant-Neck-Womens.jpg?v=1769152968",
+"page_url": "https://canadianproshoponline.com/products/cleveland-hb-soft-milled-putter-10-5-slant-neck-womens",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "clev-hb-soft-milled-105c-allin-putter": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -3891,6 +3968,17 @@
 "page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-milled-10-5-centre-shaft-putter-ust-all-in",
 "photo_date": "2026-11-30",
 "retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"clev-hb-soft-milled-105c-graphite-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/products/Cleveland-HB-Soft-Milled-Putter-10_5-Centre-Shaft-Graphite.jpg?v=1769152960",
+"page_url": "https://canadianproshoponline.com/products/cleveland-hb-soft-milled-putter-10-5-centre-shaft-graphite",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "clev-hb-soft-milled-105c-putter": {
@@ -4573,7 +4661,7 @@
 "verdict": "alive"
 },
 "cobra-air-x-womens-package-set": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5040,7 +5128,7 @@
 "verdict": "alive"
 },
 "cobra-f-max-3-package-set": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5595,6 +5683,17 @@
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
+"cobra-mim-sport-40-putter": {
+"checked_date": "2026-12-27",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/35632-large_default/cobra-mimm-sport-40-putter.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-clubs/35632-53544-cobra-mimm-sport-40-putter.html#/1700-lenght-34/1718-hand-left",
+"photo_date": "2026-12-26",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "cobra-mim-sport-60-putter": {
 "checked_date": "2026-12-23",
 "content_type": "image/jpeg",
@@ -5945,6 +6044,28 @@
 "retailer": "Cobra and Puma Golf Canada",
 "verdict": "alive"
 },
+"cobra-sport-40-vintage-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Cobra-Sport-40-Vintage-Putter.jpg?v=1746722287",
+"page_url": "https://canadianproshoponline.com/products/cobra-sport-40-vintage-putter",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"cobra-stingray-vintage-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Cobra-Stingray-Vintage-Putter.jpg?v=1746722368",
+"page_url": "https://canadianproshoponline.com/products/cobra-stingray-vintage-putter",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "cobra-stormgrip-rain-pair-2026-glove": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -6064,6 +6185,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/vintage-2024-sport-60-putter",
 "photo_date": "2026-12-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"cobra-widesport-vintage-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Cobra-Widesport-Vintage-Putter-Right-Hand-34-Demo-Used-Putter.jpg?v=1793965808",
+"page_url": "https://canadianproshoponline.com/products/cobra-widesport-vintage-putter",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "cobra-womens-air-x-2-offset-driver": {
@@ -7612,6 +7744,28 @@
 "image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Full-Wedge-Golf-Wedge-Wedge.png?v=1793879722",
 "page_url": "https://canadianproshoponline.com/products/full-wedge-golf-wedge",
 "photo_date": "2026-12-24",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"full-wedge-signature-womens-glove": {
+"checked_date": "2026-12-27",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Full-Wedge-Signature-Golf-Glove-Womens-Left-Hand-Gloves.png?v=1793880301",
+"page_url": "https://canadianproshoponline.com/products/full-wedge-signature-golf-glove-womens-left-hand",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"full-wedge-x-goated-blade-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Full-Wedge-X-Goated-Blade-Putter-Putter.png?v=1793879713",
+"page_url": "https://canadianproshoponline.com/products/full-wedge-x-goated-blade-putter",
+"photo_date": "2026-12-26",
 "retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
@@ -13128,7 +13282,7 @@
 "verdict": "alive"
 },
 "honma-2-star-be-09-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13139,7 +13293,7 @@
 "verdict": "alive"
 },
 "honma-3-star-be-09-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13458,7 +13612,7 @@
 "verdict": "alive"
 },
 "honma-beres-10-4s-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13469,7 +13623,7 @@
 "verdict": "alive"
 },
 "honma-beres-10-ladies-4s-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13678,7 +13832,7 @@
 "verdict": "alive"
 },
 "honma-ladies-2-star-be-09-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13722,7 +13876,7 @@
 "verdict": "alive"
 },
 "honma-tw757-type-d-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13733,7 +13887,7 @@
 "verdict": "alive"
 },
 "honma-tw767-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13744,7 +13898,7 @@
 "verdict": "alive"
 },
 "honma-tw767-ls-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13755,7 +13909,7 @@
 "verdict": "alive"
 },
 "honma-tw767-max-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14554,7 +14708,7 @@
 "verdict": "alive"
 },
 "majesty-2025-ladies-royale-gold-conforming-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14565,7 +14719,7 @@
 "verdict": "alive"
 },
 "majesty-2025-ladies-royale-gold-non-conforming-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14576,7 +14730,7 @@
 "verdict": "alive"
 },
 "majesty-22-conquest-conforming-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -14587,7 +14741,7 @@
 "verdict": "alive"
 },
 "majesty-55th-anniversary-nc-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14598,7 +14752,7 @@
 "verdict": "alive"
 },
 "majesty-prestigio-14-conforming-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14609,7 +14763,7 @@
 "verdict": "alive"
 },
 "majesty-prestigio-14-non-conforming-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14620,7 +14774,7 @@
 "verdict": "alive"
 },
 "majesty-prestigio-xii-conforming-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14642,7 +14796,7 @@
 "verdict": "alive"
 },
 "majesty-prestigio-xiii-conforming-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14675,7 +14829,7 @@
 "verdict": "alive"
 },
 "majesty-prestigio-xiii-non-conforming-driver": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15021,6 +15175,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"miz-m-craft-kyoto-s-nickel-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-Kyoto-S-Nickel-Putter-Slant-Neck-Putter.webp?v=1793879432",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-kyoto-s-nickel-putter-slant-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "miz-m-craft-nagoya-b-putter": {
 "checked_date": "2026-12-22",
 "content_type": "image/webp",
@@ -15054,6 +15219,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"miz-m-craft-osaka-p-nickel-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-Osaka-P-Nickel-Putter-Plumber-Neck-Putter.png?v=1793879444",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-osaka-p-nickel-putter-plumber-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "miz-m-craft-osaka-s-grey-ion-putter": {
 "checked_date": "2026-12-24",
 "content_type": "image/jpeg",
@@ -15065,6 +15241,28 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"miz-m-craft-osaka-s-nickel-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-Osaka-S-Nickel-Putter-Slant-Neck-Putter.webp?v=1793879458",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-osaka-s-nickel-putter-slant-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"miz-m-craft-tokyo-b-grey-ion-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-Tokyo-B-Grey-Ion-Putter-Double-Bend-Neck-Putter.webp?v=1793879486",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-tokyo-b-grey-ion-putter-double-bend-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "miz-m-craft-tokyo-b-nickel-putter": {
 "checked_date": "2026-12-24",
 "content_type": "image/jpeg",
@@ -15074,6 +15272,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/m-craft-tokyo-b-nickel-putter",
 "photo_date": "2026-12-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"miz-m-craft-tokyo-s-grey-ion-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-Tokyo-S-Grey-Ion-Putter-Slant-Neck-Putter.webp?v=1793879496",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-tokyo-s-grey-ion-putter-slant-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "miz-m-craft-tokyo-s-nickel-putter": {
@@ -15096,6 +15305,28 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/mizuno-m-craft-v-putter-white",
 "photo_date": "2026-12-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"miz-m-craft-x-b2-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-X-B2-Putter-Bend-Neck-Putter.png?v=1793879506",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-x-b2-putter-bend-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"miz-m-craft-x-b3-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-X-B3-Putter-Bend-Neck-Putter.png?v=1793879509",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-x-b3-putter-bend-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "miz-m-craft-x-b4-putter": {
@@ -15131,6 +15362,28 @@
 "retailer": "Mizuno Canada",
 "verdict": "alive"
 },
+"miz-m-craft-x-p2-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-X-P2-Putter-Plumber-Neck-Putter.png?v=1793879512",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-x-p2-putter-plumber-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"miz-m-craft-x-p3-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-X-P3-Putter-Plumber-Neck-Putter.png?v=1793879515",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-x-p3-putter-plumber-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "miz-m-craft-x-p4-putter": {
 "checked_date": "2026-12-22",
 "content_type": "image/webp",
@@ -15162,6 +15415,28 @@
 "page_url": "https://can.mizuno.com/golf-m-craft-x-p6-putter/",
 "photo_date": "2026-11-25",
 "retailer": "Mizuno Canada",
+"verdict": "alive"
+},
+"miz-m-craft-x-s2-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-X-S2-Putter-Slant-Neck-Putter.png?v=1793879518",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-x-s2-putter-slant-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"miz-m-craft-x-s3-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-X-S3-Putter-Slant-Neck-Putter.png?v=1793879521",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-x-s3-putter-slant-neck",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "miz-m-craft-x-s4-putter": {
@@ -15217,6 +15492,28 @@
 "page_url": "https://can.mizuno.com/golf-m-craft-x-z3-putter-right-hand/",
 "photo_date": "2026-11-25",
 "retailer": "Mizuno Canada",
+"verdict": "alive"
+},
+"miz-m-craft-x-z4-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-X-Z4-Putter-Zero-Torque-Putter.png?v=1793879537",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-x-z4-putter-zero-torque",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"miz-m-craft-x-z5-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-M_Craft-X-Z5-Putter-Zero-Torque-Putter.png?v=1793879540",
+"page_url": "https://canadianproshoponline.com/products/mizuno-m-craft-x-z5-putter-zero-torque",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "miz-m-craft-x-z6-putter": {
@@ -15352,6 +15649,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"miz-pro-t1-denim-copper-wedge": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-Pro-T-1-Wedges-Denim-Copper-Free-Custom-Options.jpg?v=1769176893",
+"page_url": "https://canadianproshoponline.com/products/mizuno-pro-t-1-wedges-denim-copper",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "miz-pro-t1-wedge": {
 "checked_date": "2026-12-26",
 "content_type": "image/jpeg",
@@ -15362,6 +15670,28 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"miz-pro-t1-white-satin-wedge": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Mizuno-Pro-T-1-Wedges-White-Satin-Free-Custom-Options.jpg?v=1781455812",
+"page_url": "https://canadianproshoponline.com/products/mizuno-pro-t-1-wedges",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"miz-pro-t3-black-ion-wedge": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/mizuno-pro-t-3-wedges-black-ion-free-custom-options-wedge.jpg?v=1783339620",
+"page_url": "https://canadianproshoponline.com/products/mizuno-pro-t-3-wedges-black-ion",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "miz-pro-t3-wedge": {
@@ -15653,7 +15983,7 @@
 "verdict": "alive"
 },
 "nc-reserve-nc-contrast-model-1-putter": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15664,7 +15994,7 @@
 "verdict": "alive"
 },
 "nc-reserve-nc-contrast-model-2-putter": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15675,7 +16005,7 @@
 "verdict": "alive"
 },
 "nc-reserve-nc-contrast-model-4-putter": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15686,7 +16016,7 @@
 "verdict": "alive"
 },
 "nc-reserve-nc-contrast-model-4s-putter": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15697,7 +16027,7 @@
 "verdict": "alive"
 },
 "nc-reserve-tour-satin-model-1-putter": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15708,7 +16038,7 @@
 "verdict": "alive"
 },
 "nc-reserve-tour-satin-model-2-putter": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15719,7 +16049,7 @@
 "verdict": "alive"
 },
 "nc-reserve-tour-satin-model-4-putter": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15730,7 +16060,7 @@
 "verdict": "alive"
 },
 "nc-reserve-tour-satin-model-4s-putter": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16681,6 +17011,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"ody-white-hot-2-ball-ten-arm-lock-lined-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/White-Hot-2-Ball-Ten-Arm-Lock-Lined-Putter.jpg?v=1792072841",
+"page_url": "https://www.niagaragolfwarehouse.com/products/odyssey-white-hot-2-ball-ten-arm-lock-lined-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "odyssey-ai-dual-7-db-putter": {
 "checked_date": "2026-12-20",
 "content_type": "image/png",
@@ -16712,6 +17053,17 @@
 "page_url": "https://www.golfvault.com/products/odyssey-ai-dual-square-2-square-jailbird-putter",
 "photo_date": "2026-11-29",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"odyssey-ai-dual-s2s-max-half-ball-cruiser-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/odyssey-ai-dual-square-2-square-max-12-ball-cruiser-putter-38-putter.jpg?v=1790902610",
+"page_url": "https://canadianproshoponline.com/products/odyssey-ai-dual-square-2-square-max-ball-cruiser-putter-38",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "odyssey-ai-one-s2s-jailbird-cruiser-putter": {
@@ -17435,6 +17787,28 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"ping-pld-milled-2025-anser-30-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_7789da52-4f17-44cf-956d-4d68b0fc5522.jpg?v=1787879698",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-pld-milled-2025-anser-30-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"ping-pld-milled-2025-anser-4d-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_9ba2ce25-53bd-42c9-ab62-a8693cb8b570.jpg?v=1787879703",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-pld-milled-2025-anser-4d-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "ping-prodi-g-driver": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -17558,6 +17932,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"ping-scottsdale-anser-2d-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_88d3ef03-1588-4442-aae3-de75fbe03989.jpg?v=1787879298",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-scottsdale-anser-2d-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "ping-scottsdale-anser-putter": {
 "checked_date": "2026-12-26",
 "content_type": "image/jpeg",
@@ -17568,6 +17953,28 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"ping-scottsdale-craz-e-counterbalance-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_b1f7339d-b47b-4591-ae5b-53756859c97e.jpg?v=1787879282",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-scottsdale-craz-e-counterbalance-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"ping-scottsdale-ds72-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_071370be-8e71-4845-880e-afaa0ff6dc22.jpg?v=1787879331",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-scottsdale-ds72-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
 "ping-scottsdale-hayden-putter": {
@@ -17592,6 +17999,39 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"ping-scottsdale-oslo-3-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_f9afb6f0-54fb-4458-9f36-10e23f39dce1.jpg?v=1787879303",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-scottsdale-oslo-3-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"ping-scottsdale-prime-tyne-4-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_69126982-87c3-4e3d-b13c-cd9a274beac9.jpg?v=1787879286",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-scottsdale-prime-tyne-4-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"ping-scottsdale-prime-tyne-c-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_3f6bce1f-3c57-4b74-babc-059b8c1724ca.jpg?v=1787879292",
+"page_url": "https://www.niagaragolfwarehouse.com/products/ping-scottsdale-prime-tyne-c-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
 "ping-sport-ladies-glove": {
@@ -18667,6 +19107,17 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"pxg-stick-em-black-wedge": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PXG-Stickem-Wedges-Free-Custom-Options-Wedge.png?v=1791719365",
+"page_url": "https://canadianproshoponline.com/products/pxg-stickem-wedges",
+"photo_date": "2026-12-26",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "pxg-stick-em-chrome-wedge": {
 "checked_date": "2026-12-24",
 "content_type": "image/jpeg",
@@ -18868,6 +19319,28 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"sc-2024-phantom-x-55-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_25bd1d2c-2394-418f-9e3f-350575d8816c.jpg?v=1787879767",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-2024-phantom-x-5-5-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-2024-phantom-x-9-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_83a874df-573b-4d54-9340-9479fc970be9.jpg?v=1787879756",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-2024-phantom-x-9-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "sc-2026-my-girl-phantom-3-putter": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -18888,6 +19361,28 @@
 "page_url": "https://www.golfvault.com/products/scotty-cameron-h26-limited-release-putter",
 "photo_date": "2026-12-18",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"sc-limited-phantom-11r-oc-spec-iii-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/Limited-Edition---Phantom-11R-OC-Spec-III.jpg?v=1790346332",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-limited-edition-phantom-11r-oc-spec-iii-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-limited-phantom-5-oc-spec-iii-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/Limited-Edition---Phantom-5-OC-Spec-III_57337ab8-a369-4484-8d33-4fff794cb48f.jpg?v=1790346333",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-limited-edition-phantom-5-oc-spec-iii-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
 "sc-newport-putter": {
@@ -18968,6 +19463,17 @@
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
+"sc-phantom-32-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/Phantom-3.jpg?v=1782490279",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-phantom-3-2-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "sc-phantom-5-putter": {
 "checked_date": "2026-12-26",
 "content_type": "image/jpeg",
@@ -18978,6 +19484,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"sc-phantom-5oc-2026-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_0d72f929-ba48-4321-931c-a36281838ae3.png?v=1787932779",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-phantom-5-oc-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
 "sc-phantom-7-putter": {
@@ -19015,6 +19532,94 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"sc-phantom-9r-2026-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_873cbedd-6d8d-4f34-a16c-710d7c0842fe.png?v=1787932820",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-phantom-9r-2026-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-studio-style-2025-catalina-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_059d6d01-3105-4d0d-a45a-520b8a5689b8.png?v=1787924747",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-studio-select-2025-catalina-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-studio-style-2025-fastback-15-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_8a9eb44a-8b2d-4d87-adb7-6fcdb0c16dd2.png?v=1787924737",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-studio-select-2025-fastback-1-5-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-studio-style-2025-newport-2-plus-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_92dfea44-42a9-4700-94ca-28b5fabcc999.png?v=1787925078",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-studio-select-2025-newport-2-plus-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-studio-style-2025-newport-25-plus-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_808eb133-6d7c-43bf-b75f-968810b75181.png?v=1787925050",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-studio-select-2025-newport-2-5-plus-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-studio-style-2025-newport-plus-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_abfea7a5-bd1c-4420-8da8-86ebad5ace89.png?v=1787924796",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-studio-select-2025-newport-plus-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-studio-style-2025-squareback-2-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_1d3ce6bf-fe1e-4729-b312-00fb74686f89.png?v=1787924772",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-studio-select-2025-squareback-2-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-studio-style-2025-squareback-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/output_23a2161c-a423-4533-8f06-7826ab4ee14b.png?v=1787924781",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-studio-select-2025-squareback-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
 "sc-studio-style-2026-santa-fe-putter": {
 "checked_date": "2026-12-25",
 "content_type": "image/jpeg",
@@ -19048,6 +19653,28 @@
 "photo_date": "2026-11-20",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"sc-super-select-golo-65-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/files/unnamed_4f234c8b-530b-47cd-90f0-89b7fa19d619.jpg?v=1787879924",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-super-select-golo-6-5-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-super-select-newport-plus-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/2097/8819/products/Super-Select-Newport-Plus-Putter-374325.jpg?v=1762462305",
+"page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-super-select-newport-plus-putter",
+"photo_date": "2026-12-26",
+"retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
 "shotscope-g6-gps-watch": {
@@ -19730,7 +20357,7 @@
 "verdict": "alive"
 },
 "srixon-marathon-balls": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -19741,7 +20368,7 @@
 "verdict": "alive"
 },
 "srixon-q-star-balls": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19876,7 +20503,7 @@
 "verdict": "alive"
 },
 "srixon-travel-cover": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19967,7 +20594,7 @@
 "verdict": "alive"
 },
 "srixon-z-star-diamond-getaway-balls": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20193,7 +20820,7 @@
 "verdict": "alive"
 },
 "srixon-zxi-staff-bag": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20492,7 +21119,7 @@
 "verdict": "unproven_not_image"
 },
 "tit-620-cb-iron-set-steel": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20503,7 +21130,7 @@
 "verdict": "alive"
 },
 "tit-620-mb-iron-set-steel": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22667,7 +23294,7 @@
 "verdict": "alive"
 },
 "tm-rbz-ladies-package-set": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23058,6 +23685,17 @@
 "retailer": "Bulzai Golf",
 "verdict": "unproven_not_image"
 },
+"tm-spider-zt-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-spider-zt-putters-34-left-452659.jpg?v=1769831613",
+"page_url": "https://www.golfstuff.ca/products/taylormade-spider-zt",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "tm-spider-zt-silver-black-center-shaft-putter": {
 "checked_date": "2026-12-25",
 "content_type": "image/jpeg",
@@ -23188,6 +23826,17 @@
 "page_url": "https://www.golfvault.com/products/taylormade-stratus-tech-junior-golf-glove",
 "photo_date": "2026-12-11",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tm-systm2-soto-12-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-systm2-soto-12-putter-putters-right-35-872156.jpg?v=1775695941",
+"page_url": "https://www.golfstuff.ca/products/taylormade-systm2-soto-12-putter",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "tm-team-taylormade-junior-set": {
@@ -23490,6 +24139,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"tour-edge-bazooka-pro-3-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/tour-edge-bazooka-pro-putter-3-right-35-440379.jpg?v=1615937736",
+"page_url": "https://www.golfstuff.ca/products/tour-edge-bazooka-pro-putter-3",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "tour-edge-e525-vibrcor-wedge": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -23752,6 +24412,39 @@
 "page_url": "https://bulzaigolf.com/en/golf-clubs/3722-13875-putter-tour-edge-hp-series-4.html#/1701-lenght-35/1717-hand-right",
 "photo_date": "2026-12-23",
 "retailer": "Bulzai Golf",
+"verdict": "alive"
+},
+"tour-edge-hp-series-black-nickel-1-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/tour-edge-hp-series-black-nickel-1-putter-right-34-inch-277823.jpg?v=1583687777",
+"page_url": "https://www.golfstuff.ca/products/tour-edge-hp-series-black-nickel-1-putter-right-34-inch",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tour-edge-hp-series-black-nickel-2-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/tour-edge-hp-series-black-nickel-2-putter-putters-right-35-inch-784209.jpg?v=1743175717",
+"page_url": "https://www.golfstuff.ca/products/tour-edge-hp-series-black-nickel-2-putter",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tour-edge-hp-series-black-nickel-7-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/tour-edge-hp-series-black-nickel-7-putter-right-34-inch-689427.jpg?v=1583608956",
+"page_url": "https://www.golfstuff.ca/products/tour-edge-hp-series-black-nickel-7-putter-right-34-inch",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "tour-edge-striker-elite-se002-putter": {
@@ -24297,7 +24990,7 @@
 "verdict": "alive"
 },
 "vice-booster-package-set": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -24417,6 +25110,50 @@
 "page_url": "https://bulzaigolf.com/en/golf-clubs/35507-53062-warrior-pro-edge-wedge.html#/1717-hand-right/2248-wedge_specs-52",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
+"verdict": "alive"
+},
+"wilson-2024-infinite-michigan-ave-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-2024-infinite-michigan-ave-putter-right-34-inch-424161.jpg?v=1713055258",
+"page_url": "https://www.golfstuff.ca/products/wilson-staff-infinite-michigan-ave-infinite-putter",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"wilson-2024-infinite-the-l-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-2024-infinite-the-l-mallet-putter-right-34-inch-757090.webp?v=1709175800",
+"page_url": "https://www.golfstuff.ca/products/wilson-2024-infinite-the-l-mallet-putter",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"wilson-2024-infinite-west-loop-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-2024-infinite-west-loop-putter-right-34-inch-451467.webp?v=1709175613",
+"page_url": "https://www.golfstuff.ca/products/wilson-2024-infinite-west-loop-putter",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"wilson-2024-infinite-windy-city-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-infinite-wind-city-putter-34-right-hand-512399.jpg?v=1713055366",
+"page_url": "https://www.golfstuff.ca/products/wilson-infinite-wind-city-putter-wg1p0330",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "wilson-boost-extreme-distance-balls": {
@@ -24699,6 +25436,28 @@
 "retailer": "Golf Town",
 "verdict": "unproven_refused"
 },
+"wilson-infinite-2024-the-bean-ladies-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-infinite-2024-the-bean-putter-ladies-putters-771654.jpg?v=1742662517",
+"page_url": "https://www.golfstuff.ca/products/wilson-infinite-2024-the-bean-putter-ladies",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"wilson-infinite-2024-windy-city-ladies-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/wilson-infinite-2024-windy-city-putter-ladies-putters-33-right-hand-115985.jpg?v=1742584926",
+"page_url": "https://www.golfstuff.ca/products/wilson-infinite-2024-windy-city-putter-ladies",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "wilson-infinite-bucktown-putter": {
 "checked_date": "2026-12-20",
 "content_type": "image/jpeg",
@@ -24734,7 +25493,7 @@
 "verdict": "alive"
 },
 "wilson-ladies-aurora-stand-set": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24858,7 +25617,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-26",
+"checked_date": "2026-12-27",
 "get_status": null,
 "head_status": null,
 "image_url": "",
@@ -24879,7 +25638,7 @@
 "verdict": "alive"
 },
 "wilson-staff-blade-irons-2026": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -25322,7 +26081,7 @@
 "verdict": "alive"
 },
 "xxio-limited-edition-lady-stand-bag": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -25476,7 +26235,7 @@
 "verdict": "alive"
 },
 "xxio-prime-royal-edition-ladies-hybrid": {
-"checked_date": "2026-12-19",
+"checked_date": "2026-12-27",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -25506,6 +26265,39 @@
 "page_url": "https://ca.dunlopsports.com/products/xxio-rebound-drive-golf-balls-1",
 "photo_date": "2026-11-25",
 "retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"zebra-ait2-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/zebra-ait2-34-putter-mens-34-inch-left-767202.jpg?v=1708052341",
+"page_url": "https://www.golfstuff.ca/products/zebra-ait2-34-putter",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"zebra-ait3-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/zebra-ait3-34-putter-mens-34-inch-right-855283.jpg?v=1708052417",
+"page_url": "https://www.golfstuff.ca/products/zebra-ait3-34-putter",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"zebra-ait4-putter": {
+"checked_date": "2026-12-27",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/zebra-ait4-34-putter-mens-34-inch-left-321860.jpg?v=1708052345",
+"page_url": "https://www.golfstuff.ca/products/zebra-ait4-34-putter",
+"photo_date": "2026-12-26",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "zero-friction-performance-junior-glove": {
