@@ -5,7 +5,7 @@
  "appJsSha256": "b488ddb0f34ae249cd62c95208091e9377e064a33e1d8662fd027ab8b5ea7cb2",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
  "productsMeasured": 2371,
- "crownedPages": 2116,
+ "crownedPages": 2118,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -6065,6 +6065,14 @@
    "spill": []
   },
   "puma-phantomcat-nitro-shoes": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "bushnell-wingman-2": {
    "form": "verdict",
    "crowded": false,
    "tie": false,
@@ -14562,6 +14570,14 @@
   },
   "cobra-radspeed-s-irons": {
    "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "voice-caddie-sl3-rangefinder": {
+   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
