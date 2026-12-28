@@ -5,7 +5,7 @@
  "appJsSha256": "b488ddb0f34ae249cd62c95208091e9377e064a33e1d8662fd027ab8b5ea7cb2",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
  "productsMeasured": 2371,
- "crownedPages": 2119,
+ "crownedPages": 2116,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -8328,14 +8328,6 @@
    "overflow": [],
    "spill": []
   },
-  "wilson-profile-junior-set": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "clev-halo-xl-fairway": {
    "form": "verdict",
    "crowded": false,
@@ -13608,22 +13600,6 @@
    "overflow": [],
    "spill": []
   },
-  "ping-g440-lst-driver": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-max-hl-driver": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "ping-g440-sft-hl-driver": {
    "form": "verdict",
    "crowded": true,
@@ -14880,6 +14856,14 @@
    "overflow": [],
    "spill": []
   },
+  "cobra-king-tour-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-fly-xl2-womens-set": {
    "form": "soldout",
    "crowded": false,
@@ -15289,14 +15273,6 @@
    "spill": []
   },
   "bat-caddy-x4r-remote-cart": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "cobra-king-tour-irons": {
    "form": "single",
    "crowded": true,
    "tie": false,
