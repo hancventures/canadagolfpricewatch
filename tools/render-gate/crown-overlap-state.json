@@ -5,7 +5,7 @@
  "appJsSha256": "e81e1eae84a39143e128e10b950901e538ccc8bbb123379e999a166cf7e4c56e",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
  "productsMeasured": 2411,
- "crownedPages": 2160,
+ "crownedPages": 2162,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -75,6 +75,14 @@
   "golfstuff-packaged-experienced-balls": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tit-velocity-balls": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -6576,6 +6584,14 @@
    "overflow": [],
    "spill": []
   },
+  "shotscope-l2": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "wilson-d7-xs-hybrid": {
    "form": "single",
    "crowded": true,
@@ -8016,7 +8032,7 @@
    "overflow": [],
    "spill": []
   },
-  "shotscope-l2": {
+  "ody-dfx-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -8024,9 +8040,9 @@
    "overflow": [],
    "spill": []
   },
-  "ody-dfx-putter": {
-   "form": "single",
-   "crowded": true,
+  "garmin-approach-s12": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10200,14 +10216,6 @@
    "overflow": [],
    "spill": []
   },
-  "garmin-approach-j1": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "golfballs-bridgestone-tour-b-mix-300-grade-b": {
    "form": "single",
    "crowded": true,
@@ -10897,14 +10905,6 @@
    "spill": []
   },
   "cobra-premium-stand-bag": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "garmin-vivoactive-6": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -11832,6 +11832,14 @@
    "overflow": [],
    "spill": []
   },
+  "garmin-approach-j1": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "garmin-approach-ct10-full-set": {
    "form": "single",
    "crowded": true,
@@ -12281,6 +12289,14 @@
    "spill": []
   },
   "bagboy-nitron-swivel-cart": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "garmin-vivoactive-6": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -12899,6 +12915,14 @@
   "srixon-zxi-max-driver": {
    "form": "verdict",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "garmin-approach-z30": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14096,22 +14120,6 @@
    "overflow": [],
    "spill": []
   },
-  "garmin-venu-4-41": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "garmin-venu-4-45": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tm-qi4d-tour-fairway": {
    "form": "single",
    "crowded": true,
@@ -14832,6 +14840,22 @@
    "overflow": [],
    "spill": []
   },
+  "garmin-venu-4-41": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "garmin-venu-4-45": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "bettinardi-bb8w-putter": {
    "form": "single",
    "crowded": true,
@@ -14890,14 +14914,6 @@
   },
   "cobra-radspeed-s-irons": {
    "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "voice-caddie-sl3-rangefinder": {
-   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
