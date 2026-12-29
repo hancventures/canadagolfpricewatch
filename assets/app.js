@@ -1775,7 +1775,7 @@ function fullTermsFoldHTML(storeRows){
       var item = {
         "@type": "Product",
         name: productTitle(p.brand, p.model),
-        url: "https://canadagolfpricewatch.ca/product/" + encodeURIComponent(p.skuId),
+        url: "https://canadagolfpricewatch.ca/product/" + encodeURIComponent(p.skuId) + "/",
         brand: { "@type": "Brand", name: p.brand }
       };
       if(p.headlineListedPriceCad != null && p.headlineRetailer != null){
@@ -6933,7 +6933,7 @@ function dropsUrl(){
   });
   if(dropsState.sort !== "saving") q.push("sort=" + dropsState.sort);
   if(dropsState.page > 1) q.push("page=" + dropsState.page);
-  return BASE_PATH + "drops" + (q.length ? "?" + q.join("&") : "");
+  return BASE_PATH + "drops/" + (q.length ? "?" + q.join("&") : "");
 }
 function syncDropsUrl(){
   var url = dropsUrl();
@@ -8392,15 +8392,15 @@ function decodeSeg(s){
   try{ return decodeURIComponent(s); }catch(e){ return s; }
 }
 function pathFor(name, sku){
-  if(name === "product") return BASE_PATH + "product/" + encodeURIComponent(sku || "");
+  if(name === "product") return BASE_PATH + "product/" + encodeURIComponent(sku || "") + "/";
   if(name === "shop" && sku) return pathForCategory(sku);
   if(!name || name === "home") return BASE_PATH;
-  return BASE_PATH + name;
+  return BASE_PATH + name + "/";
 }
 function pathForCategory(category){
   var cat = categoryFromSlug(category) || category;
-  return BASE_PATH + "shop" + (cat && cat !== "All"
-    ? "/" + categorySlug(cat) : "");
+  return BASE_PATH + "shop/" + (cat && cat !== "All"
+    ? categorySlug(cat) + "/" : "");
 }
 function pathForShop(category, retailer){
   var url = pathForCategory(category);
@@ -8494,7 +8494,7 @@ function navigateTo(name, sku, anchor, category, retailer){
   var url = (target.name === "shop"
       ? pathForShop(target.category, target.retailer)
       : target.name === "drops" && target.drops && Object.keys(target.drops).length
-        ? BASE_PATH + "drops?" + Object.keys(target.drops).map(function(k){
+        ? BASE_PATH + "drops/?" + Object.keys(target.drops).map(function(k){
             return k + "=" + encodeURIComponent(target.drops[k]); }).join("&")
         : pathFor(target.name, target.sku)) +
     (target.anchor ? "#" + target.anchor : "");
@@ -8641,7 +8641,7 @@ function updateHead(current){
   var title, description, canonical;
   if(name === "product"){
     var p = BY_SKU[current.sku || ""];
-    canonical = SITE_ORIGIN + "/product/" + encodeURIComponent(current.sku || "");
+    canonical = SITE_ORIGIN + "/product/" + encodeURIComponent(current.sku || "") + "/";
     if(p){
       var productName = productTitle(p.brand, p.model);
       title = productName + " price in Canada | Canada Golf Price Watch";
@@ -8671,42 +8671,42 @@ function updateHead(current){
     title = current.category + " Prices in Canada | Canada Golf Price Watch";
     description = catCount + " " + current.category.toLowerCase() +
       " tracked at Canadian stores, every price dated and the store named.";
-    canonical = SITE_ORIGIN + "/shop/" + categorySlug(current.category);
+    canonical = SITE_ORIGIN + "/shop/" + categorySlug(current.category) + "/";
   } else if(name === "shop"){
     title = "Shop Golf Prices in Canada | Canada Golf Price Watch";
     description = PRODUCTS.length + " golf products tracked at Canadian stores, " +
       "every price dated and the store named. Drivers, irons, putters, balls, bags, shoes and tech.";
-    canonical = SITE_ORIGIN + "/shop";
+    canonical = SITE_ORIGIN + "/shop/";
   } else if(name === "drops"){
     title = "Golf Price Drops in Canada | Canada Golf Price Watch";
     description = DROPS.length
       ? DROPS.length + " golf price drops in the record, every price read at a Canadian store and dated."
       : "Golf price drops read at Canadian stores, every price dated and the store named.";
-    canonical = SITE_ORIGIN + "/drops";
+    canonical = SITE_ORIGIN + "/drops/";
   } else if(name === "just-landed"){
     title = "Just Landed Golf Gear in Canada | Canada Golf Price Watch";
     description = "New golf models priced at Canadian stores, read and dated, with the store named on every price.";
-    canonical = SITE_ORIGIN + "/just-landed";
+    canonical = SITE_ORIGIN + "/just-landed/";
   } else if(name === "gifts"){
     title = "Golf Gifts Under $100 in Canada | Canada Golf Price Watch";
     description = "Golf gear under $25, $50 and $100, every price read at a Canadian store with the date on it.";
-    canonical = SITE_ORIGIN + "/gifts";
+    canonical = SITE_ORIGIN + "/gifts/";
   } else if(name === "prior"){
     title = "Prior Generation Golf Gear in Canada | Canada Golf Price Watch";
     description = "Prior generation golf models across most categories, each with its dated reads at Canadian stores.";
-    canonical = SITE_ORIGIN + "/prior";
+    canonical = SITE_ORIGIN + "/prior/";
   } else if(name === "retailers"){
     title = "Canadian Golf Retailers We Read | Canada Golf Price Watch";
     description = "The Canadian golf storefronts in the record, with the shipping and returns terms each one states.";
-    canonical = SITE_ORIGIN + "/retailers";
+    canonical = SITE_ORIGIN + "/retailers/";
   } else if(name === "alerts"){
     title = "Golf Price Alerts | Canada Golf Price Watch";
     description = "Flag alerts and the Friday Price Report: Canadian golf price drops by email, from the dated record.";
-    canonical = SITE_ORIGIN + "/alerts";
+    canonical = SITE_ORIGIN + "/alerts/";
   } else if(name === "golf-show"){
     title = "Toronto Golf and Travel Show | Canada Golf Price Watch";
     description = "Canada Golf Price Watch at the Toronto Golf and Travel Show, January 29 to 31, 2027, with the record's best drops.";
-    canonical = SITE_ORIGIN + "/golf-show";
+    canonical = SITE_ORIGIN + "/golf-show/";
   } else {
     title = "Canada Golf Price Watch";
     description = HOME_DESCRIPTION;

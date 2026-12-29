@@ -602,7 +602,7 @@ function rawProductPageFindings(sku, rawHtml, hasHistory) {
   }
   const head = rawHtml.slice(0, rawHtml.indexOf("</head>") + 7);
   const m = head.match(/<link rel="canonical" href="([^"]*)">/);
-  const want = "https://canadagolfpricewatch.ca/product/" + sku;
+  const want = "https://canadagolfpricewatch.ca/product/" + sku + "/";
   if (!m)
     add("product page raw canonical not self",
       "raw head carries no canonical link, want " + want);
@@ -4689,7 +4689,7 @@ function selfTest() {
     ["raw product page self canonical with table and history passes",
       rawProductPageFindings("demo-driver",
         "<head><link rel=\"canonical\" href=\"" +
-        "https://canadagolfpricewatch.ca/product/demo-driver\">" +
+        "https://canadagolfpricewatch.ca/product/demo-driver/\">" +
         "</head><body><h2>Prices by store</h2><table></table>" +
         "<ul><li>Dec 29, 2026: $819.99</li></ul></body>", true)
         .length === 0],
@@ -4697,6 +4697,14 @@ function selfTest() {
       (() => { const f = rawProductPageFindings("demo-driver",
           "<head><link rel=\"canonical\" href=\"" +
           "https://canadagolfpricewatch.ca/\"></head><body>" +
+          "<h2>Prices by store</h2><table></table>" +
+          "<ul><li>Dec 29, 2026: $819.99</li></ul></body>", true);
+        return f.length === 1 &&
+          f[0].cls === "product page raw canonical not self"; })()],
+    ["raw product page extensionless canonical faults canonical class only",
+      (() => { const f = rawProductPageFindings("demo-driver",
+          "<head><link rel=\"canonical\" href=\"" +
+          "https://canadagolfpricewatch.ca/product/demo-driver\"></head><body>" +
           "<h2>Prices by store</h2><table></table>" +
           "<ul><li>Dec 29, 2026: $819.99</li></ul></body>", true);
         return f.length === 1 &&
@@ -4709,14 +4717,14 @@ function selfTest() {
     ["raw product page without table faults content class",
       (() => { const f = rawProductPageFindings("demo-driver",
           "<head><link rel=\"canonical\" href=\"" +
-          "https://canadagolfpricewatch.ca/product/demo-driver\">" +
+          "https://canadagolfpricewatch.ca/product/demo-driver/\">" +
           "</head><body><p>thin</p></body>", true);
         return f.length === 1 &&
           f[0].cls === "product page raw content missing"; })()],
     ["raw product page without history faults when record holds reads",
       (() => { const f = rawProductPageFindings("demo-driver",
           "<head><link rel=\"canonical\" href=\"" +
-          "https://canadagolfpricewatch.ca/product/demo-driver\">" +
+          "https://canadagolfpricewatch.ca/product/demo-driver/\">" +
           "</head><body><h2>Prices by store</h2><table></table>" +
           "</body>", true);
         return f.length === 1 &&
@@ -4724,7 +4732,7 @@ function selfTest() {
     ["raw product page without history passes when record holds none",
       rawProductPageFindings("demo-driver",
         "<head><link rel=\"canonical\" href=\"" +
-        "https://canadagolfpricewatch.ca/product/demo-driver\">" +
+        "https://canadagolfpricewatch.ca/product/demo-driver/\">" +
         "</head><body><h2>Prices by store</h2><table></table>" +
         "</body>", false)
         .length === 0]
@@ -4965,7 +4973,7 @@ async function main() {
   if (!/featured-row \.buy-pill/.test(appJs))
     fault("whole page sticky anchor dead", "site",
       "bindStickyBuy anchors no crown row Buy");
-  if (!/href="\/shop"/.test(html) || !/mailto:hancventures@gmail.com/.test(html))
+  if (!/href="\/shop\/"/.test(html) || !/mailto:hancventures@gmail.com/.test(html))
     fault("whole page footer nav missing", "site", "footer nav or contact absent");
   {
     let routeAudit = { rows: [], invalid: null, retailer: null, badRetailer: null };
@@ -4988,7 +4996,7 @@ async function main() {
     }
     routeAudit.rows.forEach(r => {
       const want = "/shop/" + r.category.toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + "/";
       if (r.href !== want || r.parsed !== r.category ||
           r.query !== r.category || !r.count)
         fault("category deep link route wrong", r.category,
@@ -5730,7 +5738,7 @@ async function main() {
       });
       try {
         const addr = w.eval("applyDropsQuery({category:'Balls',sort:'lowest',page:'2'});dropsUrl()");
-        if (!/\/drops\?category=Balls&sort=lowest&page=2$/.test(addr))
+        if (!/\/drops\/\?category=Balls&sort=lowest&page=2$/.test(addr))
           fault("drops address state", name, addr);
         w.eval("applyDropsQuery({});");
       } catch(e){ fault("drops address state", name, e.message.slice(0,100)); }
@@ -7397,7 +7405,7 @@ async function main() {
         fault("whole page verify after related", sku, "");
       root.querySelectorAll(".related-more a").forEach(a => {
         const want = "/shop/" + p.category.toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + "/";
         if ((a.getAttribute("href") || "") !== want ||
             !new RegExp("^See all " + p.category.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
               " in Shop$").test(norm(a.textContent)))

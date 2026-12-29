@@ -939,7 +939,7 @@ async function main() {
       }
       const canon = doc.querySelector('link[rel="canonical"]');
       const canonHref = canon ? canon.getAttribute("href") || "" : "";
-      if (!canonHref.endsWith("/product/" + sku)) {
+      if (!canonHref.endsWith("/product/" + sku + "/")) {
         problems.push(sku + ": canonical is " + JSON.stringify(canonHref));
       }
       const metaDesc = doc.querySelector('meta[name="description"]');
