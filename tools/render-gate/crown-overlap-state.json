@@ -1,11 +1,11 @@
 {
  "tool": "crown-overlap-probe",
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "width": 430,
  "appJsSha256": "b488ddb0f34ae249cd62c95208091e9377e064a33e1d8662fd027ab8b5ea7cb2",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
- "productsMeasured": 2371,
- "crownedPages": 2118,
+ "productsMeasured": 2411,
+ "crownedPages": 2158,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -17,6 +17,14 @@
    "spill": []
   },
   "wilson-staff-fit-all-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "golfstuff-experienced-12pc-balls": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -40,6 +48,14 @@
    "overflow": [],
    "spill": []
   },
+  "maxfli-2023-revolution-sleeve-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-microgrip-flex-junior-glove": {
    "form": "verdict",
    "crowded": true,
@@ -49,6 +65,14 @@
    "spill": []
   },
   "tm-stratus-tech-junior-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "golfstuff-packaged-experienced-balls": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -129,8 +153,8 @@
    "spill": []
   },
   "golfballs-kirkland-performance-plus-yellow-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -184,17 +208,9 @@
    "overflow": [],
    "spill": []
   },
-  "golfballs-vice-tour-recycled": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "golfballs-nike-color-mix-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -352,6 +368,14 @@
    "overflow": [],
    "spill": []
   },
+  "maxfli-2025-tour-x-sleeve-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "fj-junior-fit-colour-glove": {
    "form": "single",
    "crowded": true,
@@ -385,8 +409,8 @@
    "spill": []
   },
   "golfballs-tit-trufeel-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -441,6 +465,14 @@
    "spill": []
   },
   "chromax-m5-3pack-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "nhl-golf-balls-3-tube": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -664,6 +696,14 @@
    "overflow": [],
    "spill": []
   },
+  "golfballs-vice-tour-recycled": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-mg-senior-yellow-recycled": {
    "form": "single",
    "crowded": true,
@@ -691,6 +731,14 @@
   "tit-pro-v1x-enhanced-alignment-balls": {
    "form": "verdict",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "srixon-z-star-diamond-2025-sleeve-balls": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -921,16 +969,16 @@
    "spill": []
   },
   "golfballs-tit-velocity-matte-orange-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "golfballs-tit-velocity-matte-color-mix-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -1041,16 +1089,16 @@
    "spill": []
   },
   "golfballs-cal-reva-pink-recycled": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "golfballs-tit-velocity-matte-green-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -1201,8 +1249,8 @@
    "spill": []
   },
   "golfballs-cal-chrome-soft-mix-tt360-yellow-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -1233,8 +1281,8 @@
    "spill": []
   },
   "golfballs-srixon-q-star-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -1536,6 +1584,14 @@
    "overflow": [],
    "spill": []
   },
+  "tm-distance-plus-2025-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "miz-jpx-synthetic-glove": {
    "form": "single",
    "crowded": true,
@@ -1696,6 +1752,14 @@
    "overflow": [],
    "spill": []
   },
+  "econo-mixed-recycled-48-pack": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "ct-mtrx-distance-24-pack": {
    "form": "single",
    "crowded": true,
@@ -1760,6 +1824,14 @@
    "overflow": [],
    "spill": []
   },
+  "maxfli-straightfli-2023-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "nike-tour-classic-iv-glove": {
    "form": "single",
    "crowded": true,
@@ -1795,6 +1867,14 @@
   "golfballs-vice-pro-recycled": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "golfballs-srixon-z-star-xv-divide-recycled": {
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -1857,6 +1937,14 @@
    "spill": []
   },
   "golfballs-cal-erc-soft-reva-tt-recycled": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "maxfli-straightfli-2025-balls": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -1937,8 +2025,8 @@
    "spill": []
   },
   "golfballs-tm-tour-response-stripe-mix-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -2089,6 +2177,30 @@
    "spill": []
   },
   "pins-aces-premium-tour-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "srixon-soft-feel-womens-2025-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-tm24-speedsoft-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-tm24-speedsoft-ink-balls": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -2256,14 +2368,6 @@
    "overflow": [],
    "spill": []
   },
-  "golfballs-srixon-z-star-xv-divide-recycled": {
-   "form": "soldout",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "golfballs-srixon-z-star-divide-recycled": {
    "form": "soldout",
    "crowded": false,
@@ -2281,8 +2385,8 @@
    "spill": []
   },
   "golfballs-vice-pro-air-green-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -2400,14 +2504,6 @@
    "overflow": [],
    "spill": []
   },
-  "econo-mixed-recycled-48-pack": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "eagle-tit-pro-v1-recycled-12-pack": {
    "form": "single",
    "crowded": true,
@@ -2489,8 +2585,8 @@
    "spill": []
   },
   "golfballs-tm-tp5-pix-mix-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3136,6 +3232,30 @@
    "overflow": [],
    "spill": []
   },
+  "maxfli-2025-tour-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "maxfli-2025-tour-s-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "srixon-q-star-tour-6-2026-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "adidas-s2g-vent-spikeless-shoes": {
    "form": "verdict",
    "crowded": false,
@@ -3153,8 +3273,8 @@
    "spill": []
   },
   "golfballs-tm-yellow-mix-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3169,8 +3289,8 @@
    "spill": []
   },
   "golfballs-tit-mix-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3281,8 +3401,8 @@
    "spill": []
   },
   "golfballs-tit-trufeel-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3297,8 +3417,8 @@
    "spill": []
   },
   "golfballs-cal-mix-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3353,8 +3473,8 @@
    "spill": []
   },
   "golfballs-bridgestone-tour-b-rxs-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3529,6 +3649,22 @@
    "spill": []
   },
   "golfballs-bridgestone-e12-hilaunch-50-pack": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-tm24-tp5-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-tm24-tp5x-balls": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -4080,6 +4216,46 @@
    "overflow": [],
    "spill": []
   },
+  "srixon-z-star-2025-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "srixon-z-star-divide-2025-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "srixon-z-star-xv-2025-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "srixon-z-star-xv-divide-2025-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-tm26-tp5-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "adidas-codechaos-techmoc-mule-shoes": {
    "form": "single",
    "crowded": true,
@@ -4585,16 +4761,16 @@
    "spill": []
   },
   "golfballs-tit-velocity-matte-green-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "golfballs-bridgestone-e12-speed-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -4801,6 +4977,14 @@
    "spill": []
   },
   "golfballs-srixon-z-star-divide-50-pack": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-tm26-tp5-trk-r-balls": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -5145,8 +5329,8 @@
    "spill": []
   },
   "golfballs-tm-speedsoft-ink-mix-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -5313,16 +5497,16 @@
    "spill": []
   },
   "golfballs-tm-yellow-mix-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "golfballs-tit-mix-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -5545,8 +5729,8 @@
    "spill": []
   },
   "golfballs-tit-trufeel-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -5577,8 +5761,8 @@
    "spill": []
   },
   "golfballs-bridgestone-tour-b-rxs-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -5872,6 +6056,14 @@
    "overflow": [],
    "spill": []
   },
+  "pins-aces-sunday-pencil-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "asics-japan-s-golf-shoes": {
    "form": "verdict",
    "crowded": true,
@@ -5945,8 +6137,8 @@
    "spill": []
   },
   "golfballs-tm-tour-response-stripe-lime-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -6169,16 +6361,16 @@
    "spill": []
   },
   "golfballs-tit-velocity-matte-mix-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "golfballs-tm-tour-response-stripe-mix-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -6505,8 +6697,8 @@
    "spill": []
   },
   "golfballs-tit-avx-yellow-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -6673,14 +6865,6 @@
    "spill": []
   },
   "powerbilt-tpx-c4-cart": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "pins-aces-sunday-pencil-bag": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -6872,14 +7056,6 @@
    "overflow": [],
    "spill": []
   },
-  "powerbilt-tpx-gc3-cart": {
-   "form": "soldout",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "powerbilt-tpx-cart-bag": {
    "form": "single",
    "crowded": true,
@@ -6993,8 +7169,8 @@
    "spill": []
   },
   "golfballs-cal-chrome-soft-2024-tt-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7136,6 +7312,14 @@
    "overflow": [],
    "spill": []
   },
+  "rife-rg2-widened-heel-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-radspeed-draw-fairway": {
    "form": "single",
    "crowded": true,
@@ -7201,16 +7385,16 @@
    "spill": []
   },
   "golfballs-tit-velocity-matte-green-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "golfballs-bridgestone-e12-speed-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7257,8 +7441,8 @@
    "spill": []
   },
   "golfballs-tm-tp5-stripe-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7793,14 +7977,6 @@
    "spill": []
   },
   "bluetees-player-pro": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "golfbuddy-laser-2s-pro": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -8496,6 +8672,14 @@
    "overflow": [],
    "spill": []
   },
+  "powerbilt-tpx-gc3-cart": {
+   "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "powerbilt-laser-rangefinder": {
    "form": "single",
    "crowded": true,
@@ -9081,8 +9265,8 @@
    "spill": []
   },
   "golfballs-tm-tour-response-stripe-mix-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -9465,6 +9649,14 @@
    "spill": []
   },
   "ping-scottsdale-prime-tyne-c-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-scottsdale-craz-e-2025-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -10512,14 +10704,6 @@
    "overflow": [],
    "spill": []
   },
-  "powerbilt-tpx-2-0-mens-set": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tour-edge-hot-launch-x525-driver": {
    "form": "single",
    "crowded": true,
@@ -10608,7 +10792,39 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g-le3-anser-womens-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g-le3-fetch-womens-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g-le3-louise-womens-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "fj-premiere-packard-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "powerbilt-tpx-2-0-mens-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -10633,8 +10849,8 @@
    "spill": []
   },
   "golfballs-tm-tp5-stripe-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10699,6 +10915,14 @@
   "cobra-womens-air-x-2-offset-driver": {
    "form": "soldout",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ody-eleven-tour-lined-s-putter": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11120,6 +11344,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g-le4-anser-2d-womens-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "pxg-xtreme-hybrid-stand-bag": {
    "form": "single",
    "crowded": true,
@@ -11161,6 +11393,14 @@
    "spill": []
   },
   "bluetees-captain-air": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "golfbuddy-laser-2s-pro": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -11537,6 +11777,14 @@
    "spill": []
   },
   "powerbilt-tpx-xt6-mens-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "pins-aces-pro-performance-stand-bag": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -11953,6 +12201,22 @@
    "spill": []
   },
   "pxg-black-hawk-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g-le4-louise-womens-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g-le4-oslo-womens-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -12545,16 +12809,16 @@
    "spill": []
   },
   "ody-trtl-ch-putter": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "ody-trtl-s-putter": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12721,14 +12985,6 @@
    "spill": []
   },
   "cobra-3dp-tour-agera-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "pins-aces-pro-performance-stand-bag": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -13600,22 +13856,6 @@
    "overflow": [],
    "spill": []
   },
-  "ping-g440-sft-driver": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-sft-hl-driver": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "wilson-dynapwr-max-plus-driver": {
    "form": "verdict",
    "crowded": true,
@@ -14112,6 +14352,70 @@
    "overflow": [],
    "spill": []
   },
+  "sc-phantom-5s-2024-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-pld-milled-2026-se-dzb-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-pld-milled-ally-blue-4-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-pld-milled-anser-2d-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-pld-milled-anser-d-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-pld-milled-oslo-c-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-pld-milled-oslo-cb-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-pld-milled-oslo-l-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "tit-linkslegend-heritage-members-bag": {
    "form": "single",
    "crowded": true,
@@ -14251,6 +14555,14 @@
   "wilson-deep-red-tour-set": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "garmin-approach-g82": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -16803,6 +17115,14 @@
   "majesty-55th-anniversary-nc-driver": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "garmin-approach-r50": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],

@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2026-12-28",
+"generated_date": "2026-12-29",
 "max_age_days": 7,
 "products": {
 "accufli-max-soft-balls": {
@@ -218,7 +218,7 @@
 "verdict": "dead_404_410"
 },
 "adidas-campus-00s-spikeless-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -229,7 +229,7 @@
 "verdict": "alive"
 },
 "adidas-codechaos-25-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -374,7 +374,7 @@
 "verdict": "alive"
 },
 "adidas-ladies-s2g-spikeless-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -385,7 +385,7 @@
 "verdict": "alive"
 },
 "adidas-ladies-summervent-spikeless-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -550,7 +550,7 @@
 "verdict": "alive"
 },
 "adidas-s2g-25-ladies-leather-spikeless-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -795,7 +795,7 @@
 "verdict": "alive"
 },
 "adidas-ultraboost-golf-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -949,7 +949,7 @@
 "verdict": "alive"
 },
 "axglo-v2-cart": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -960,7 +960,7 @@
 "verdict": "alive"
 },
 "axglo-v3-cart": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2145,7 +2145,7 @@
 "verdict": "alive"
 },
 "cal-elyte-x-prebuilt-hybrid": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -2280,7 +2280,7 @@
 "verdict": "alive"
 },
 "cal-full-toe-sp-chrome-wedge": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3614,7 +3614,7 @@
 "verdict": "unproven_not_image"
 },
 "clev-cbz-full-face-steel-wedge": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4104,10 +4104,10 @@
 "verdict": "alive"
 },
 "clev-launcher-xl-2-draw-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "text/html",
 "get_status": 403,
-"head_status": 403,
+"head_status": null,
 "image_url": "https://www.golftown.com/dw/image/v2/BDTL_PRD/on/demandware.static/-/Sites-golftown-master-catalog/default/dwaef2e2db/images/40143835/Cleveland-LauncherXL2Draw-Driver-40143835_1.jpg?sw=1500&sh=1500&sm=fit",
 "page_url": "https://www.golftown.com/en-CA/clubs/drivers/cleveland/launcher-xl-2-draw-driver-40143835.html",
 "photo_date": "2026-12-20",
@@ -4351,7 +4351,7 @@
 "verdict": "alive"
 },
 "clicgear-model-45-cart": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -4362,7 +4362,7 @@
 "verdict": "alive"
 },
 "clicgear-model-80-plus-cart": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4506,7 +4506,7 @@
 "verdict": "alive"
 },
 "cobra-air-x-2-offset-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4961,7 +4961,7 @@
 "verdict": "alive"
 },
 "cobra-ds-adapt-ls-long-drive-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5161,7 +5161,7 @@
 "verdict": "alive"
 },
 "cobra-f-max-airspeed-offset-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5172,7 +5172,7 @@
 "verdict": "alive"
 },
 "cobra-f-max-airspeed-straight-neck-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5316,7 +5316,7 @@
 "verdict": "alive"
 },
 "cobra-junior-ltdx-max-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5563,7 +5563,7 @@
 "verdict": "alive"
 },
 "cobra-ltdx-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5574,7 +5574,7 @@
 "verdict": "alive"
 },
 "cobra-ltdx-ls-peacoat-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5585,7 +5585,7 @@
 "verdict": "alive"
 },
 "cobra-ltdx-max-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -5842,7 +5842,7 @@
 "verdict": "alive"
 },
 "cobra-optm-x-arnold-palmer-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "text/html",
 "get_status": 403,
 "head_status": 403,
@@ -6111,7 +6111,7 @@
 "verdict": "alive"
 },
 "cobra-ultradry-pro-cart-bag-prev-gen": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6155,7 +6155,7 @@
 "verdict": "alive"
 },
 "cobra-ultralight-pro-cart-bag-prev-gen": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6166,7 +6166,7 @@
 "verdict": "alive"
 },
 "cobra-ultralight-pro-stand-bag-25": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6199,7 +6199,7 @@
 "verdict": "alive"
 },
 "cobra-womens-air-x-2-offset-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6210,7 +6210,7 @@
 "verdict": "alive"
 },
 "cobra-womens-darkspeed-max-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6221,7 +6221,7 @@
 "verdict": "alive"
 },
 "cobra-womens-f-max-airspeed-offset-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6232,7 +6232,7 @@
 "verdict": "alive"
 },
 "cobra-womens-ltdx-max-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -8001,7 +8001,7 @@
 "verdict": "alive"
 },
 "gfore-men-g112-hybrid-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -8012,7 +8012,7 @@
 "verdict": "alive"
 },
 "gfore-men-mg4x2-stippled-hybrid-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -8023,7 +8023,7 @@
 "verdict": "alive"
 },
 "gfore-women-g112-kiltie-hybrid-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -8034,7 +8034,7 @@
 "verdict": "alive"
 },
 "gfore-women-g112-kiltie-love-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -8045,7 +8045,7 @@
 "verdict": "alive"
 },
 "gfore-women-g112-perforated-saddle-stripe-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -8056,7 +8056,7 @@
 "verdict": "alive"
 },
 "gfore-women-mg4x2-skull-tees-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13281,6 +13281,28 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"golfstuff-experienced-12pc-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/experienced-golf-balls-experienced-golf-balls-12pc-experienced-golf-balls-612930.JPG?v=1583710374",
+"page_url": "https://www.golfstuff.ca/products/12pc-experienced-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"golfstuff-packaged-experienced-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/products/packaged-experienced-golf-balls-experienced-golf-balls-799-709992.jpg?v=1583631838",
+"page_url": "https://www.golfstuff.ca/products/packaged-experienced-golfballs",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "honma-2-star-be-09-driver": {
 "checked_date": "2026-12-27",
 "content_type": "image/jpeg",
@@ -13304,7 +13326,7 @@
 "verdict": "alive"
 },
 "honma-beres-09-3-star-ladies-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13337,7 +13359,7 @@
 "verdict": "alive"
 },
 "honma-beres-09-3-star-men-hybrid": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13381,7 +13403,7 @@
 "verdict": "alive"
 },
 "honma-beres-09-4-star-ladies-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13414,7 +13436,7 @@
 "verdict": "alive"
 },
 "honma-beres-09-4-star-men-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13645,7 +13667,7 @@
 "verdict": "alive"
 },
 "honma-beres-5-star-ladies-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13656,7 +13678,7 @@
 "verdict": "alive"
 },
 "honma-beres-aizu-5-star-ladies-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13689,7 +13711,7 @@
 "verdict": "alive"
 },
 "honma-beres-aizu-5-star-mens-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13711,7 +13733,7 @@
 "verdict": "alive"
 },
 "honma-beres-aizu-5-star-mens-irons": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13744,7 +13766,7 @@
 "verdict": "alive"
 },
 "honma-beres-black-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13755,7 +13777,7 @@
 "verdict": "alive"
 },
 "honma-beres-nx-black-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13766,7 +13788,7 @@
 "verdict": "alive"
 },
 "honma-beres-nx-black-ladies-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13931,7 +13953,7 @@
 "verdict": "alive"
 },
 "honma-tw777-men-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14785,7 +14807,7 @@
 "verdict": "alive"
 },
 "majesty-prestigio-xii-men-fairway": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14861,6 +14883,50 @@
 "retailer": "Sporting Life",
 "verdict": "alive"
 },
+"maxfli-2023-revolution-sleeve-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://www.golfstuff.ca/cdn/shop/files/maxfli-2023-revolution-golf-balls-golf-balls-white-box12-744183.jpg?v=1777074356",
+"page_url": "https://www.golfstuff.ca/products/maxfli-2023-revolution-golf-balls",
+"photo_date": "2026-12-28",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"maxfli-2025-tour-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/maxfli-2025-tour-golf-balls-golf-balls-white-box12-247596.jpg?v=1777074325",
+"page_url": "https://www.golfstuff.ca/products/maxfli-2025-tour-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"maxfli-2025-tour-s-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/maxfli-2025-tour-s-golf-balls-golf-balls-white-box12-351794.jpg?v=1786038533",
+"page_url": "https://www.golfstuff.ca/products/maxfli-2025-tour-s-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"maxfli-2025-tour-x-sleeve-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/maxfli-2025-tour-x-golf-balls-golf-balls-white-box12-233199.jpg?v=1777074451",
+"page_url": "https://www.golfstuff.ca/products/maxfli-2025-tour-x-golf-balls-copy",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "maxfli-mens-elite-glove": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -14892,6 +14958,28 @@
 "page_url": "https://capitalgolfexchange.com/products/red-maxfli-softfli-golf-balls-12-pack",
 "photo_date": "2026-11-23",
 "retailer": "Capital Golf Exchange",
+"verdict": "alive"
+},
+"maxfli-straightfli-2023-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/maxfli-straightfli-2023-golf-balls-golf-balls-yellow-box12-939553.jpg?v=1777074400",
+"page_url": "https://www.golfstuff.ca/products/maxfli-straightfli-2023-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"maxfli-straightfli-2025-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/maxfli-straightfli-2025-golf-balls-golf-balls-white-box12-516927.jpg?v=1791207198",
+"page_url": "https://www.golfstuff.ca/products/maxfli-straightfli-2025-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "maxfli-tour-cabretta-glove": {
@@ -15740,7 +15828,7 @@
 "verdict": "alive"
 },
 "miz-st-g-220-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16079,6 +16167,17 @@
 "page_url": "https://www.golfvault.com/products/new-balance-fresh-foam-contend-v3-spikeless-golf-shoe-1",
 "photo_date": "2026-12-11",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"nhl-golf-balls-3-tube": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/nhl-golf-balls-package-of-3-pcs-in-plastic-tube-with-black-lid-golf-balls-boston-bruins-357433.jpg?v=1764707588",
+"page_url": "https://www.golfstuff.ca/products/nhl-golf-balls-package-of-3-pcs-in-plastic-tube-with-black-lid",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "nike-air-jordan-1-low-g-shoes": {
@@ -16841,6 +16940,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"ody-eleven-tour-lined-s-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Odyssey-Eleven-Tour-Lined-S-Putter.webp?v=1775158508",
+"page_url": "https://canadianproshoponline.com/products/odyssey-eleven-tourlined-s-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "ody-microhinge-double-wide-db-putter": {
 "checked_date": "2026-12-25",
 "content_type": "image/png",
@@ -17232,6 +17342,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"ping-g-le3-anser-womens-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-GLe-3-ANSER-Putter-33-inch-Womens.webp?v=1790901163",
+"page_url": "https://canadianproshoponline.com/products/ping-g-le3-anser-putters-womens",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "ping-g-le3-driver": {
 "checked_date": "2026-12-28",
 "content_type": "image/jpeg",
@@ -17243,6 +17364,17 @@
 "retailer": "GlobalGolf Canada",
 "verdict": "alive"
 },
+"ping-g-le3-fetch-womens-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-GLe-3-FETCH-Putter-33-inch-Womens.webp?v=1790901178",
+"page_url": "https://canadianproshoponline.com/products/ping-g-le3-fetch-putter-33-inch-womens",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "ping-g-le3-hybrid": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -17252,6 +17384,28 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/ping-womens-g-le3-hybrid",
 "photo_date": "2026-11-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"ping-g-le3-louise-womens-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-GLe-3-LOUISE-Putter-33-inch-Womens.webp?v=1790901278",
+"page_url": "https://canadianproshoponline.com/products/ping-g-le3-louise-putter-33-inch-womens-1",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"ping-g-le4-anser-2d-womens-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-G-Le4-Anser-2D-Putter-Putter.png?v=1793793098",
+"page_url": "https://canadianproshoponline.com/products/ping-g-le4-anser-2d-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "ping-g-le4-combo-irons": {
@@ -17321,6 +17475,28 @@
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
 },
+"ping-g-le4-louise-womens-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-G-Le4-Louise-Putter-Putter.png?v=1793793102",
+"page_url": "https://canadianproshoponline.com/products/ping-g-le4-louise-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"ping-g-le4-oslo-womens-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-G-Le4-Oslo-Putter-Putter.png?v=1793793106",
+"page_url": "https://canadianproshoponline.com/products/ping-g-le4-oslo-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "ping-g-le4-womens-fairway": {
 "checked_date": "2026-12-24",
 "content_type": "image/jpeg",
@@ -17366,7 +17542,7 @@
 "verdict": "alive"
 },
 "ping-g430-lst-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17401,7 +17577,7 @@
 "verdict": "alive"
 },
 "ping-g430-sft-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17720,7 +17896,7 @@
 "verdict": "alive"
 },
 "ping-idi-driving-iron": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17807,6 +17983,83 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/ping-pld-milled-2025-anser-4d-putter",
 "photo_date": "2026-12-26",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"ping-pld-milled-2026-se-dzb-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-PLD-Milled-2026-SE-DZB-Putter-Putter.png?v=1793793071",
+"page_url": "https://canadianproshoponline.com/products/ping-pld-milled-2026-se-dzb-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"ping-pld-milled-ally-blue-4-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-PLD-Milled-Ally-Blue-4-Putter-Putter.png?v=1793793087",
+"page_url": "https://canadianproshoponline.com/products/ping-pld-milled-ally-blue-4-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"ping-pld-milled-anser-2d-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-PLD-Milled-Anser-2D-Putter-Putter.png?v=1793793075",
+"page_url": "https://canadianproshoponline.com/products/ping-pld-milled-anser-2d-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"ping-pld-milled-anser-d-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-PLD-Milled-Anser-D-Putter-Putter.png?v=1793793079",
+"page_url": "https://canadianproshoponline.com/products/ping-pld-milled-anser-d-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"ping-pld-milled-oslo-c-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-PLD-Milled-Oslo-C-Putter-Putter.png?v=1793793054",
+"page_url": "https://canadianproshoponline.com/products/ping-pld-milled-oslo-c-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"ping-pld-milled-oslo-cb-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-PLD-Milled-Oslo-CB-Putter-Putter.png?v=1793793060",
+"page_url": "https://canadianproshoponline.com/products/ping-pld-milled-oslo-cb-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"ping-pld-milled-oslo-l-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-PLD-Milled-Oslo-L-Putter-Putter.png?v=1793793066",
+"page_url": "https://canadianproshoponline.com/products/ping-pld-milled-oslo-l-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "ping-prodi-g-driver": {
@@ -17953,6 +18206,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"ping-scottsdale-craz-e-2025-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/PING-Scottsdale-Craz-E-Putter-2025.jpg?v=1746725190",
+"page_url": "https://canadianproshoponline.com/products/ping-scottsdale-craz-e-putter-2025",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "ping-scottsdale-craz-e-counterbalance-putter": {
@@ -18530,7 +18794,7 @@
 "verdict": "dead_404_410"
 },
 "puma-helsinki-g-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -18620,7 +18884,7 @@
 "verdict": "alive"
 },
 "puma-ignite-elevate-x-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18664,7 +18928,7 @@
 "verdict": "alive"
 },
 "puma-ladies-fusion-crush-sport-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -18675,7 +18939,7 @@
 "verdict": "alive"
 },
 "puma-ladies-gruve-sport-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -18686,7 +18950,7 @@
 "verdict": "alive"
 },
 "puma-ladies-x-show-me-your-mumu-palermo-g-shoes": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -19171,7 +19435,7 @@
 "verdict": "alive"
 },
 "pxg-korea-molded-hybrid-stand-bag": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19182,7 +19446,7 @@
 "verdict": "alive"
 },
 "pxg-korea-premium-hybrid-stand-bag": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19193,7 +19457,7 @@
 "verdict": "alive"
 },
 "pxg-korea-rope-hybrid-stand-bag": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -19440,6 +19704,17 @@
 "retailer": "Golf Vault",
 "verdict": "dead_404_410"
 },
+"rife-rg2-widened-heel-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Rife-Golf-Roll-Groove-Technology-Series-RH-RG2-Widened-Heel-Blade-Putter.jpg?v=1769163506",
+"page_url": "https://canadianproshoponline.com/products/rife-golf-roll-groove-technology-series-rh-rg2-widened-heel-blade-putter",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "rife-rx7-driver": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -19671,6 +19946,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/scotty-cameron-phantom-5-oc-putter",
 "photo_date": "2026-12-26",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"sc-phantom-5s-2024-putter": {
+"checked_date": "2026-12-29",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Scotty-Cameron-Phantom-5S-Putter.webp?v=1781454320",
+"page_url": "https://canadianproshoponline.com/products/scotty-cameron-phantom-5s-putter-2024",
+"photo_date": "2026-12-28",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "sc-phantom-7-putter": {
@@ -20554,6 +20840,17 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"srixon-q-star-tour-6-2026-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://www.golfstuff.ca/cdn/shop/files/srixon-q-star-tour-6-26-golf-balls-golf-balls-box12-white-282778.jpg?v=1773522171",
+"page_url": "https://www.golfstuff.ca/products/srixon-q-star-tour-6-26-golf-balls",
+"photo_date": "2026-12-28",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "srixon-q-star-tour-6-divide-balls": {
 "checked_date": "2026-12-22",
 "content_type": "image/png",
@@ -20678,6 +20975,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"srixon-soft-feel-womens-2025-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/srixon-soft-feel-womens-golf-balls-2025-golf-balls-box-12-white-765516.jpg?v=1741791029",
+"page_url": "https://www.golfstuff.ca/products/srixon-soft-feel-womens-golf-balls-2025",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "srixon-travel-cover": {
 "checked_date": "2026-12-27",
 "content_type": "image/jpeg",
@@ -20734,6 +21042,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"srixon-z-star-2025-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/srixon-z-star-25-golf-balls-golf-balls-box12-318335.jpg?v=1741713769",
+"page_url": "https://www.golfstuff.ca/products/srixon-z-star-25-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "srixon-z-star-balls": {
 "checked_date": "2026-12-26",
 "content_type": "image/jpeg",
@@ -20744,6 +21063,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"srixon-z-star-diamond-2025-sleeve-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/srixon-z-star-diamond-25-golf-balls-golf-balls-box12-292783.jpg?v=1741713757",
+"page_url": "https://www.golfstuff.ca/products/srixon-z-star-diamond-25-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "srixon-z-star-diamond-3-balls": {
@@ -20780,6 +21110,17 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"srixon-z-star-divide-2025-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/srixon-z-star-divide-25-golf-balls-golf-balls-box12-765457.jpg?v=1778714518",
+"page_url": "https://www.golfstuff.ca/products/srixon-z-star-divide-25-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "srixon-z-star-divide-balls": {
 "checked_date": "2026-12-22",
 "content_type": "image/png",
@@ -20800,6 +21141,17 @@
 "page_url": "https://ca.dunlopsports.com/products/srixon-z-star-divide-xv-golf-balls",
 "photo_date": "2026-11-25",
 "retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"srixon-z-star-xv-2025-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/srixon-z-star-xv-25-golf-balls-golf-balls-box12-844100.jpg?v=1741713732",
+"page_url": "https://www.golfstuff.ca/products/srixon-z-star-xv-25-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "srixon-z-star-xv-9-balls": {
@@ -20823,6 +21175,17 @@
 "photo_date": "2026-11-22",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"srixon-z-star-xv-divide-2025-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/srixon-z-star-xv-divide-25-golf-balls-golf-balls-box12-258294.jpg?v=1755628976",
+"page_url": "https://www.golfstuff.ca/products/srixon-z-star-xv-divide-25-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "srixon-zx-mkii-fairway": {
@@ -21073,7 +21436,7 @@
 "verdict": "alive"
 },
 "srixon-zxi5-4pw-2027-irons": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21521,7 +21884,7 @@
 "verdict": "alive"
 },
 "tit-gt4-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -21917,7 +22280,7 @@
 "verdict": "alive"
 },
 "tit-prov1-prov1x-1-sleeve-balls": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22184,7 +22547,7 @@
 "verdict": "alive"
 },
 "tit-tsr3-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -22517,6 +22880,17 @@
 "retailer": "Canadian Tire",
 "verdict": "alive"
 },
+"tm-distance-plus-2025-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/Distance-Golf-Balls-WHITE.jpg?v=1795789376",
+"page_url": "https://www.golfstuff.ca/products/taylormade-distance-golf-balls-25",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
 "tm-distance-plus-balls": {
 "checked_date": "2026-12-22",
 "content_type": "image/jpeg",
@@ -22611,7 +22985,7 @@
 "verdict": "alive"
 },
 "tm-kalea-gold-ladies-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -22970,7 +23344,7 @@
 "verdict": "alive"
 },
 "tm-qi10-designer-black-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23027,7 +23401,7 @@
 "verdict": "alive"
 },
 "tm-qi10-max-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23050,7 +23424,7 @@
 "verdict": "alive"
 },
 "tm-qi10-tour-staff-bag": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23120,7 +23494,7 @@
 "verdict": "alive"
 },
 "tm-qi35-max-designer-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23884,7 +24258,7 @@
 "verdict": "alive"
 },
 "tm-stealth-2-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23928,7 +24302,7 @@
 "verdict": "alive"
 },
 "tm-stealth-gloire-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23939,7 +24313,7 @@
 "verdict": "alive"
 },
 "tm-stealth-hd-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24027,7 +24401,7 @@
 "verdict": "alive"
 },
 "tm-tm21-flextech-waterproof-bag": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24035,6 +24409,72 @@
 "page_url": "https://www.golftraders.ca/products/taylormade-tm21-flextech-waterproof-bag",
 "photo_date": "2026-12-20",
 "retailer": "Golf Traders",
+"verdict": "alive"
+},
+"tm-tm24-speedsoft-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-tm24-speedsoft-golf-balls-tm-24-box12-white-335290.jpg?v=1709678564",
+"page_url": "https://www.golfstuff.ca/products/taylormade-tm24-speedsoft-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tm-tm24-speedsoft-ink-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-tm24-speedsoft-ink-golf-balls-box12-blue-240316.jpg?v=1710070519",
+"page_url": "https://www.golfstuff.ca/products/taylormade-tm24-speedsoft-ink-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tm-tm24-tp5-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-tm24-tp5-golf-balls-box12-329703.jpg?v=1709871953",
+"page_url": "https://www.golfstuff.ca/products/taylormade-tm24-tp5-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tm-tm24-tp5x-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-tm24-tp5x-golf-balls-tm-24-box12-yellow-930257.jpg?v=1708675938",
+"page_url": "https://www.golfstuff.ca/products/taylormade-tp5x-golf-balls-1",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tm-tm26-tp5-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-tm26-tp5-golf-balls-golf-balls-box12-white-187318.jpg?v=1770418492",
+"page_url": "https://www.golfstuff.ca/products/taylormade-tm26-tp5-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"tm-tm26-tp5-trk-r-balls": {
+"checked_date": "2026-12-29",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://cdn.shopify.com/s/files/1/0289/4997/files/taylormade-tm26-tp5-trk-r-golf-balls-golf-balls-box12-white-955659.jpg?v=1771017317",
+"page_url": "https://www.golfstuff.ca/products/taylormade-tm26-tp5-trk-r-golf-balls",
+"photo_date": "2026-12-29",
+"retailer": "Golf Stuff",
 "verdict": "alive"
 },
 "tm-tour-response-balls": {
@@ -24162,7 +24602,7 @@
 "verdict": "alive"
 },
 "tm-tp5-tp5x-1-sleeve-balls": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24217,7 +24657,7 @@
 "verdict": "alive"
 },
 "tm-womens-qi10-max-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24228,7 +24668,7 @@
 "verdict": "alive"
 },
 "tm-womens-sim2-max-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24294,7 +24734,7 @@
 "verdict": "alive"
 },
 "tour-edge-bazooka-470-driver": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -25512,7 +25952,7 @@
 "verdict": "alive"
 },
 "wilson-dynapwr-graphite-irons": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "text/html",
 "get_status": 403,
 "head_status": 403,
@@ -25602,7 +26042,7 @@
 "verdict": "alive"
 },
 "wilson-dynapwr-max-steel-irons": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "text/html",
 "get_status": 403,
 "head_status": 403,
@@ -25646,7 +26086,7 @@
 "verdict": "alive"
 },
 "wilson-infinite-wedge": {
-"checked_date": "2026-12-21",
+"checked_date": "2026-12-29",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -25793,7 +26233,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2026-12-28",
+"checked_date": "2026-12-29",
 "get_status": null,
 "head_status": null,
 "image_url": "",
