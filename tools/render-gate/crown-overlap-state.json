@@ -5,7 +5,7 @@
  "appJsSha256": "b488ddb0f34ae249cd62c95208091e9377e064a33e1d8662fd027ab8b5ea7cb2",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
  "productsMeasured": 2411,
- "crownedPages": 2158,
+ "crownedPages": 2160,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -6720,14 +6720,6 @@
    "overflow": [],
    "spill": []
   },
-  "ecco-s-casual-mens-shoes": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "golfballs-bridgestone-e6-yellow-100-pack": {
    "form": "single",
    "crowded": true,
@@ -6817,6 +6809,14 @@
    "spill": []
   },
   "ecco-lt1-womens-shoes": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ecco-s-casual-mens-shoes": {
    "form": "verdict",
    "crowded": false,
    "tie": false,
@@ -10867,6 +10867,14 @@
   "ping-g440-hl-hybrid": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "garmin-approach-s44": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14970,6 +14978,14 @@
   },
   "honma-beres-be08-aizu-2star-driver": {
    "form": "soldout",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "garmin-approach-s70-47": {
+   "form": "verdict",
    "crowded": false,
    "tie": false,
    "intersections": [],
