@@ -7064,6 +7064,14 @@
    "overflow": [],
    "spill": []
   },
+  "adidas-tour360-shoes": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "adidas-tour360-25-shoes": {
    "form": "single",
    "crowded": true,
@@ -7147,14 +7155,6 @@
   "fj-traditions-cap-toe-spikeless-womens-shoes": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "adidas-tour360-shoes": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -13992,6 +13992,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g440-lst-fairway": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "wilson-dynapwr-max-plus-driver": {
    "form": "verdict",
    "crowded": true,
@@ -14720,14 +14728,6 @@
    "overflow": [],
    "spill": []
   },
-  "ping-g440-lst-fairway": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "honma-beres-black-driver": {
    "form": "soldout",
    "crowded": false,
@@ -15392,6 +15392,14 @@
    "overflow": [],
    "spill": []
   },
+  "cobra-king-cb-mb-irons": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-fly-xl2-womens-set": {
    "form": "soldout",
    "crowded": false,
@@ -15792,14 +15800,6 @@
    "overflow": [],
    "spill": []
   },
-  "cobra-king-cb-mb-irons": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tour-edge-te-400-set": {
    "form": "single",
    "crowded": true,
@@ -16106,7 +16106,7 @@
   },
   "tm-p7cb-irons": {
    "form": "verdict",
-   "crowded": false,
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
