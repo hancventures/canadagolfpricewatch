@@ -1,11 +1,11 @@
 {
  "tool": "crown-overlap-probe",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "width": 430,
  "appJsSha256": "e81e1eae84a39143e128e10b950901e538ccc8bbb123379e999a166cf7e4c56e",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
- "productsMeasured": 2411,
- "crownedPages": 2162,
+ "productsMeasured": 2432,
+ "crownedPages": 2181,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -2857,8 +2857,8 @@
    "spill": []
   },
   "adidas-tech-response-sl-30-wide-shoes": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3072,31 +3072,7 @@
    "overflow": [],
    "spill": []
   },
-  "adidas-ladies-s2g-spikeless-shoes": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "adidas-ladies-adipower-26-spikeless-shoes": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "adidas-gazelle-womens-spikeless-shoes": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "adidas-mc70-womens-spikeless-shoes": {
    "form": "verdict",
    "crowded": true,
    "tie": false,
@@ -3552,6 +3528,14 @@
    "overflow": [],
    "spill": []
   },
+  "adidas-ladies-s2g-spikeless-shoes": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "bridgestone-tour-b-x-mindset-balls": {
    "form": "verdict",
    "crowded": false,
@@ -3624,6 +3608,14 @@
    "overflow": [],
    "spill": []
   },
+  "us-kids-rs-first-clubs-blue-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-tm-tour-response-50-pack": {
    "form": "single",
    "crowded": true,
@@ -3673,6 +3665,14 @@
    "spill": []
   },
   "tm-tm24-tp5x-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "powerbilt-tpx-arch-tech-03-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -4408,6 +4408,14 @@
    "overflow": [],
    "spill": []
   },
+  "adidas-gazelle-womens-spikeless-shoes": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "callaway-oceanside-v2-spikeless-shoes": {
    "form": "single",
    "crowded": true,
@@ -4529,14 +4537,6 @@
    "spill": []
   },
   "nike-infinity-g-jr-24-shoes": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "powerbilt-tpx-arch-tech-03-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -5235,6 +5235,14 @@
   "adidas-codechaos-25-womens-spikeless-shoes": {
    "form": "verdict",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "adidas-mc70-womens-spikeless-shoes": {
+   "form": "verdict",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -6064,6 +6072,14 @@
    "overflow": [],
    "spill": []
   },
+  "powerbilt-tpx-gc2-cart": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "pins-aces-sunday-pencil-bag": {
    "form": "single",
    "crowded": true,
@@ -6193,6 +6209,14 @@
    "spill": []
   },
   "wilson-infinite-wedge": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "powerbilt-tpx-cart-bag": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -6872,14 +6896,6 @@
    "overflow": [],
    "spill": []
   },
-  "powerbilt-tpx-gc2-cart": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "powerbilt-tpx-c4-cart": {
    "form": "single",
    "crowded": true,
@@ -7066,14 +7082,6 @@
   },
   "tour-edge-hl-j-3-6-set": {
    "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "powerbilt-tpx-cart-bag": {
-   "form": "single",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -7281,8 +7289,8 @@
    "spill": []
   },
   "nike-air-jordan-1-low-g-spiked-shoes": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7992,6 +8000,14 @@
    "overflow": [],
    "spill": []
   },
+  "ody-ai-one-7-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "bluetees-player-pro": {
    "form": "single",
    "crowded": true,
@@ -8217,6 +8233,14 @@
    "spill": []
   },
   "clev-hb-soft-2-11-single-bend-womens-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-hb-soft-2-11c-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -8465,8 +8489,8 @@
    "spill": []
   },
   "kirkland-ks1-putter": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -8912,6 +8936,14 @@
    "overflow": [],
    "spill": []
   },
+  "wilson-infinite-zt-606-womens-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-tm-tour-response-stripe-lime-100-pack": {
    "form": "single",
    "crowded": true,
@@ -9120,6 +9152,14 @@
    "overflow": [],
    "spill": []
   },
+  "cobra-vintage-2024-sport-60-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-optm-hybrid": {
    "form": "single",
    "crowded": true,
@@ -9296,14 +9336,6 @@
    "overflow": [],
    "spill": []
   },
-  "cobra-vintage-2024-sport-60-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "nikon-coolshot-20i-g2": {
    "form": "single",
    "crowded": true,
@@ -9459,6 +9491,14 @@
   "cobra-f-max-airspeed-straight-neck-driver": {
    "form": "soldout",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "us-kids-ul7-4club-42-45-yellow-set": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10160,6 +10200,14 @@
    "overflow": [],
    "spill": []
   },
+  "tour-edge-hl-j-11-14-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "wilson-dynapwr-carbon-fairway": {
    "form": "single",
    "crowded": true,
@@ -10401,14 +10449,6 @@
    "spill": []
   },
   "miz-br-dx-14way-hybrid-stand-bag": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "tour-edge-hl-j-11-14-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -10880,14 +10920,6 @@
    "overflow": [],
    "spill": []
   },
-  "garmin-approach-s44": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "ody-ai-one-silver-1-ch-putter": {
    "form": "single",
    "crowded": true,
@@ -11328,14 +11360,6 @@
    "overflow": [],
    "spill": []
   },
-  "ody-ai-one-7-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tm-cart-lite-stand-bag": {
    "form": "single",
    "crowded": true,
@@ -11387,6 +11411,14 @@
   "odyssey-ai-dual-7-db-putter": {
    "form": "soldout",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "us-kids-ul7-5club-48-51-teal-set": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11560,6 +11592,14 @@
    "overflow": [],
    "spill": []
   },
+  "us-kids-ul7-5club-51-54-orange-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "wilson-dynapwr-carbon-driver": {
    "form": "verdict",
    "crowded": true,
@@ -11691,6 +11731,14 @@
   "tm-womens-sim2-max-driver": {
    "form": "soldout",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "us-kids-ul7-5club-57-60-green-set": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11961,8 +12009,8 @@
    "spill": []
   },
   "fj-harris-tweed-packard-herringbone-shoes": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12041,6 +12089,14 @@
    "spill": []
   },
   "tit-canada-day-players-s4-le-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "us-kids-ul7-5club-63-66-gold-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -12264,14 +12320,6 @@
    "overflow": [],
    "spill": []
   },
-  "lab-df-21-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "odyssey-ai-dual-jailbird-mini-db-putter": {
    "form": "soldout",
    "crowded": false,
@@ -12297,6 +12345,14 @@
    "spill": []
   },
   "garmin-vivoactive-6": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cobra-king-cobra-junior-10-12-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -12608,6 +12664,22 @@
    "overflow": [],
    "spill": []
   },
+  "wilson-staff-model-bl22-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "wilson-staff-model-mt22-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "miz-m-craft-kyoto-p-putter": {
    "form": "single",
    "crowded": true,
@@ -12745,8 +12817,8 @@
    "spill": []
   },
   "odyssey-ai-one-s2s-jailbird-cruiser-putter": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12872,14 +12944,6 @@
    "overflow": [],
    "spill": []
   },
-  "lab-mezz1-putter": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "lab-mezz1-max-putter": {
    "form": "single",
    "crowded": true,
@@ -12920,7 +12984,7 @@
    "overflow": [],
    "spill": []
   },
-  "garmin-approach-z30": {
+  "lab-mezz1-putter": {
    "form": "verdict",
    "crowded": false,
    "tie": false,
@@ -12937,6 +13001,14 @@
    "spill": []
   },
   "tm-signature-cart-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "lab-df-21-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -13153,6 +13225,30 @@
    "spill": []
   },
   "cobra-3dp-tour-supernova-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-spider-tour-sight-line-l-neck-2026-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-spider-tour-true-path-small-slant-2026-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-spider-x-sight-line-2026-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -13403,6 +13499,14 @@
   "tm-stealth-2-driver": {
    "form": "soldout",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "wilson-2025-mens-profile-long-set": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14168,6 +14272,14 @@
    "overflow": [],
    "spill": []
   },
+  "sc-super-select-squareback-2-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "honma-2-star-be-09-driver": {
    "form": "single",
    "crowded": true,
@@ -14576,6 +14688,14 @@
    "overflow": [],
    "spill": []
   },
+  "garmin-approach-z82": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "garmin-approach-g82": {
    "form": "verdict",
    "crowded": false,
@@ -14659,6 +14779,14 @@
   "tour-edge-te-200-set": {
    "form": "verdict",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tour-edge-womens-te-200-graphite-set": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14840,6 +14968,30 @@
    "overflow": [],
    "spill": []
   },
+  "sc-phantom-12-2026-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "sc-phantom-5-2026-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "sc-phantom-52-2026-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "garmin-venu-4-41": {
    "form": "single",
    "crowded": true,
@@ -14907,6 +15059,14 @@
   "cobra-darkspeed-one-length-6-pw-gw-sw-irons": {
    "form": "soldout",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-halo-xl-full-face-irons": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -15002,6 +15162,14 @@
   },
   "garmin-approach-s70-47": {
    "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cobra-fly-xl-set": {
+   "form": "soldout",
    "crowded": false,
    "tie": false,
    "intersections": [],
@@ -15352,14 +15520,6 @@
    "overflow": [],
    "spill": []
   },
-  "clev-halo-xl-full-face-irons": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "clev-bloom-10-set": {
    "form": "single",
    "crowded": true,
@@ -15433,14 +15593,6 @@
    "spill": []
   },
   "cobra-fly-xl2-set": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "cobra-fly-xl-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -16202,14 +16354,6 @@
   },
   "tm-rbz-ladies-package-set": {
    "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "tm-p790-shadowfall-irons": {
-   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -17016,6 +17160,14 @@
    "overflow": [],
    "spill": []
   },
+  "xxio-13-mens-premium-10pc-set": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "xxio-13-ladies-premium-11-set": {
    "form": "single",
    "crowded": true,
@@ -17049,8 +17201,8 @@
    "spill": []
   },
   "ping-g-le4-ladies-set": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],

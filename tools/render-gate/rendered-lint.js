@@ -5737,9 +5737,19 @@ async function main() {
           fault("drops chip basis", name, norm(el.textContent));
       });
       try {
-        const addr = w.eval("applyDropsQuery({category:'Balls',sort:'lowest',page:'2'});dropsUrl()");
-        if (!/\/drops\/\?category=Balls&sort=lowest&page=2$/.test(addr))
-          fault("drops address state", name, addr);
+        /* Probe with a category today's Drops actually holds
+           (Dec 30, 2026: no Balls product stood in Drops, so the
+           hard coded Balls probe read as a dropped category and
+           faulted a correct address). The first facet value is
+           today's own, so the check follows the record. */
+        const probeCat = w.eval("dropsFacetValues('category').length ? dropsFacetValues('category')[0].value : ''");
+        if (!probeCat) fault("drops address state", name, "no category in today's Drops to probe");
+        else {
+          const addr = w.eval("applyDropsQuery({category:" + JSON.stringify(probeCat) + ",sort:'lowest',page:'2'});dropsUrl()");
+          const want = "/drops/?category=" + encodeURIComponent(probeCat) + "&sort=lowest&page=2";
+          if (addr !== want)
+            fault("drops address state", name, addr);
+        }
         w.eval("applyDropsQuery({});");
       } catch(e){ fault("drops address state", name, e.message.slice(0,100)); }
       const defaultTiles = checkDropsRender(name, root, noSel);
