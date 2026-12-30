@@ -3072,14 +3072,6 @@
    "overflow": [],
    "spill": []
   },
-  "adidas-ladies-adipower-26-spikeless-shoes": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "miz-golf-mittens": {
    "form": "single",
    "crowded": true,
@@ -4938,6 +4930,14 @@
   },
   "golfballs-tit-mix-72-bc": {
    "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "adidas-ladies-adipower-26-spikeless-shoes": {
+   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
