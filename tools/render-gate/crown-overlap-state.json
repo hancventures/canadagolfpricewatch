@@ -4424,6 +4424,14 @@
    "overflow": [],
    "spill": []
   },
+  "nb-480-golf-sl-shoes": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cal-chrome-tour-x-retro-balls": {
    "form": "single",
    "crowded": true,
@@ -6379,14 +6387,6 @@
   "golfballs-tit-pro-v1-2025-yellow-50-pack": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "nb-480-golf-sl-shoes": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -9880,6 +9880,30 @@
    "overflow": [],
    "spill": []
   },
+  "ping-scottsdale-anser-2d-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-scottsdale-ds72-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-scottsdale-oslo-3-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "ping-scottsdale-prime-tyne-4-putter": {
    "form": "single",
    "crowded": true,
@@ -10097,30 +10121,6 @@
    "spill": []
   },
   "tm-mg5-ladies-esx-450-sonar-wedge": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-scottsdale-anser-2d-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-scottsdale-ds72-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-scottsdale-oslo-3-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -11912,6 +11912,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g440-max-fairway": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "clicgear-model-80-plus-cart": {
    "form": "single",
    "crowded": true,
@@ -12456,6 +12464,14 @@
    "overflow": [],
    "spill": []
   },
+  "tm-qi35-ls-driver": {
+   "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cal-elyte-x-hl-fairway": {
    "form": "single",
    "crowded": true,
@@ -12523,14 +12539,6 @@
   "pxg-wildcat-driver": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-max-fairway": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -16394,14 +16402,6 @@
   },
   "tm-p790-2025-irons": {
    "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "tm-p7cb-irons": {
-   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
