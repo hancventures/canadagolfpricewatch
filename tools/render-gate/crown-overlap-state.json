@@ -6752,14 +6752,6 @@
    "overflow": [],
    "spill": []
   },
-  "shotscope-l2": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "wilson-d7-xs-hybrid": {
    "form": "single",
    "crowded": true,
@@ -8209,6 +8201,14 @@
    "spill": []
   },
   "clev-hb-soft-2-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "shotscope-l2": {
    "form": "single",
    "crowded": true,
    "tie": false,
