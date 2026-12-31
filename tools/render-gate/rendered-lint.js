@@ -178,6 +178,23 @@ const CHECKED_CLASSES = [
      barred; recycled prices are pinned grade prices and a
      grade switch otherwise reads as a false drop. */
   "recycled product in featured surface",
+  /* Scorecard build pass (Dec 30, 2026, Troy's ruling the same
+     day): the Scorecard's top row paired Golf Town's steel build
+     of the Cleveland ZipCore XL at $879.98 with GlobalGolf
+     Canada's graphite Senior listing at $1,299.99, so the $420
+     gap was not like for like. A standing Scorecard row whose
+     low and high legs carry different builds as stated in the
+     record faults here: the build evidence is the record's own,
+     first the leg listing's own address (Golf Town states the
+     shaft material in its listing address), then the record
+     note's retailer attributed shaft statement. A club row with
+     a leg whose build the record does not state is named as a
+     WARN under the same class, a gap in the check, never a
+     silent pass. The app holds a build mismatched product off
+     the Scorecard under the same condition (SCORECARD_BUILD_HOLD
+     in app.js); this class is the independent recompute, so a
+     build that loses the app hold faults at publish. */
+  "scorecard build mismatch",
   /* Prerendered product page pass (Dec 29, 2026, the indexing
      fix Troy approved that day): the app shell serves every
      route with the home page's canonical in its raw HTML, so
@@ -3004,6 +3021,87 @@ function featuredLiveFindings(p, ctx) {
   }
   return out;
 }
+/* Scorecard build pass (Dec 30, 2026): pure so the self test
+   can pin it. Mirrors scorecardLegBuild and scorecardBuildsDiffer
+   in app.js exactly, so the lint and the app hold judge the same
+   evidence the same way: a leg's build is the shaft material the
+   record states for that leg, from the leg listing's own address
+   first, then the record note's retailer attributed shaft
+   statement ("Not included" clauses state an absence and never
+   assign a build). Findings carry gap:true when a club row's leg
+   build cannot be determined from the record; the call site
+   routes those to WARN under the same class name, so the gap is
+   named on every run instead of passing silently. Non club rows
+   carry no build to compare and stay out of the class entirely. */
+function scorecardLegBuildLint(p, retailer, read) {
+  const url = String((read && read.productUrl) || "").toLowerCase();
+  const urlSteel = url.indexOf("steel") !== -1;
+  const urlGraphite = url.indexOf("graphite") !== -1;
+  if (urlSteel && !urlGraphite) return "steel";
+  if (urlGraphite && !urlSteel) return "graphite";
+  if (urlSteel && urlGraphite) return null;
+  const clauses = String((p && p.notes) || "").split(/[;.]/);
+  for (let i = 0; i < clauses.length; i++) {
+    const c = clauses[i];
+    if (/not included/i.test(c)) continue;
+    if (c.indexOf(retailer) === -1) continue;
+    const hasSteel = /steel shafts?\b/i.test(c);
+    const hasGraphite = /graphite shafts?\b/i.test(c);
+    if (hasSteel && !hasGraphite) return "steel";
+    if (hasGraphite && !hasSteel) return "graphite";
+    if (hasSteel && hasGraphite) return null;
+  }
+  return null;
+}
+const SCORECARD_BUILD_CATEGORIES = ["Drivers", "Iron Sets",
+  "Package Sets", "Fairways and Hybrids", "Wedges", "Single Irons"];
+function scorecardBuildFindings(p, ctx) {
+  ctx = ctx || {};
+  const out = [];
+  if (!p || !ctx.inScorecard) return out;
+  const latest = soldOutLatest(p);
+  const names = Object.keys(latest).filter(n =>
+    !soldOutRecordOos(p, n, latest[n]));
+  if (names.length < 2) return out;
+  const prices = names.map(n => latest[n].priceCad);
+  const lowest = Math.min.apply(null, prices);
+  const highest = Math.max.apply(null, prices);
+  if (cents(lowest) === cents(highest)) return out;
+  const lowLegs = names.filter(n =>
+    cents(latest[n].priceCad) === cents(lowest));
+  const highLegs = names.filter(n =>
+    cents(latest[n].priceCad) === cents(highest));
+  const isClub = SCORECARD_BUILD_CATEGORIES.indexOf(p.category) !== -1;
+  let gapNamed = false;
+  lowLegs.forEach(lo => {
+    highLegs.forEach(hi => {
+      if (lo === hi) return;
+      const bLo = scorecardLegBuildLint(p, lo, latest[lo]);
+      const bHi = scorecardLegBuildLint(p, hi, latest[hi]);
+      if (bLo && bHi) {
+        if (bLo !== bHi)
+          out.push({ cls: "scorecard build mismatch",
+            example: "Scorecard row: " + lo + " latest " +
+              moneyLint(latest[lo].priceCad) + " is the " + bLo +
+              " build, " + hi + " latest " +
+              moneyLint(latest[hi].priceCad) + " is the " + bHi +
+              " build; the gap is not like for like (Troy, " +
+              "Dec 30, 2026)" });
+      } else if (isClub && !gapNamed) {
+        gapNamed = true;
+        const missing = !bLo ? lo : hi;
+        out.push({ cls: "scorecard build mismatch", gap: true,
+          example: "Scorecard row: the record states no build " +
+            "for the " + missing + " leg (" +
+            moneyLint(latest[missing].priceCad) +
+            "), so this club row's like for like build match " +
+            "is unproven; the check names the gap rather than " +
+            "passing the row silently" });
+      }
+    });
+  });
+  return out;
+}
 function soldOutFindings(p, ctx) {
   ctx = ctx || {};
   const out = [];
@@ -4507,6 +4605,96 @@ function selfTest() {
       recycledFeaturedFindings(
         { subcategory:"Used and Recycled" },
         { inDrops:false, inScorecard:false }).length === 0],
+    ["scorecard build mismatch faults a steel low leg against a graphite high leg",
+      (() => { const f = scorecardBuildFindings({
+        category:"Iron Sets",
+        notes:"Included: right hand and left hand; set makeup " +
+          "5-PW,GW in New condition; UST Mamiya Helium Nanocore " +
+          "60 graphite shaft in Senior flex in right hand and " +
+          "Regular flex in left hand, and Helium Nanocore IP 60 " +
+          "graphite shaft in Stiff flex in left hand, at " +
+          "GlobalGolf Canada. Not included: Regular and Stiff " +
+          "flex in right hand in New condition; steel shafts " +
+          "in New condition.",
+        reads:[
+          { retailer:"Golf Town", priceCad:879.98,
+            readDate:"2026-12-27", availability:"in_stock",
+            productUrl:"https://www.golftown.com/en-CA/clubs/" +
+              "iron-sets/cleveland/zipcore-xl-5-pw-gw-iron-set-" +
+              "with-steel-shafts-40143839.html" },
+          { retailer:"GlobalGolf Canada", priceCad:1299.99,
+            readDate:"2026-12-24", availability:"in_stock",
+            productUrl:"https://www.globalgolf.ca/golf-clubs/" +
+              "1072106-cleveland-zipcore-xl-iron-set/" }] },
+        { inScorecard:true });
+        return f.filter(x => !x.gap).length === 1 &&
+          f.filter(x => x.gap).length === 0 &&
+          f[0].cls === "scorecard build mismatch" &&
+          f[0].example.includes("steel") &&
+          f[0].example.includes("graphite"); })()],
+    ["scorecard build mismatch passes legs in the same build",
+      scorecardBuildFindings({
+        category:"Iron Sets", notes:"",
+        reads:[
+          { retailer:"Golf Town", priceCad:879.98,
+            readDate:"2026-12-27", availability:"in_stock",
+            productUrl:"https://www.golftown.com/en-CA/x-with-steel-shafts-1.html" },
+          { retailer:"Golf Vault", priceCad:1099.95,
+            readDate:"2026-12-24", availability:"in_stock",
+            productUrl:"https://www.golfvault.com/en-CA/x-with-steel-shafts-2.html" }] },
+        { inScorecard:true }).length === 0],
+    ["scorecard build mismatch lifts when the record shows both legs graphite",
+      scorecardBuildFindings({
+        category:"Iron Sets",
+        notes:"Included: UST Mamiya Helium Nanocore 60 graphite " +
+          "shaft in Senior flex, at GlobalGolf Canada.",
+        reads:[
+          { retailer:"Golf Town", priceCad:879.98,
+            readDate:"2026-12-27", availability:"in_stock",
+            productUrl:"https://www.golftown.com/en-CA/x-with-graphite-shafts-1.html" },
+          { retailer:"GlobalGolf Canada", priceCad:1299.99,
+            readDate:"2026-12-24", availability:"in_stock",
+            productUrl:"https://www.globalgolf.ca/golf-clubs/1072106-x/" }] },
+        { inScorecard:true }).length === 0],
+    ["scorecard build mismatch names the gap on a club row with no stated build",
+      (() => { const f = scorecardBuildFindings({
+        category:"Drivers",
+        notes:"Included: right hand; lofts 9 and 10.5; Regular " +
+          "and Stiff. Not stated: shaft name, headcover, grip.",
+        reads:[
+          { retailer:"Golf Town", priceCad:359.90,
+            readDate:"2026-12-30", availability:"in_stock",
+            productUrl:"https://www.golftown.com/en-CA/clubs/drivers/cleveland/hibore-xl-driver-40151091.html" },
+          { retailer:"Canadian Pro Shop Online", priceCad:549.99,
+            readDate:"2026-12-30", availability:"in_stock",
+            productUrl:"https://canadianproshoponline.com/products/cleveland-hibore-xl-driver" }] },
+        { inScorecard:true });
+        return f.filter(x => !x.gap).length === 0 &&
+          f.filter(x => x.gap).length === 1 &&
+          f[0].cls === "scorecard build mismatch"; })()],
+    ["scorecard build mismatch stays out of non club rows and unfeatured products",
+      scorecardBuildFindings({
+        category:"Tech", notes:"",
+        reads:[
+          { retailer:"Canadian Pro Shop Online", priceCad:769.97,
+            readDate:"2026-12-30", availability:"in_stock",
+            productUrl:"https://canadianproshoponline.com/products/x" },
+          { retailer:"Golf Town", priceCad:949.99,
+            readDate:"2026-12-30", availability:"in_stock",
+            productUrl:"https://www.golftown.com/en-CA/x.html" }] },
+        { inScorecard:true }).length === 0 &&
+      scorecardBuildFindings({
+        category:"Iron Sets",
+        notes:"Included: UST Mamiya Helium Nanocore 60 graphite " +
+          "shaft in Senior flex, at GlobalGolf Canada.",
+        reads:[
+          { retailer:"Golf Town", priceCad:879.98,
+            readDate:"2026-12-27", availability:"in_stock",
+            productUrl:"https://www.golftown.com/en-CA/x-with-steel-shafts-1.html" },
+          { retailer:"GlobalGolf Canada", priceCad:1299.99,
+            readDate:"2026-12-24", availability:"in_stock",
+            productUrl:"https://www.globalgolf.ca/golf-clubs/1072106-x/" }] },
+        { inScorecard:false }).length === 0],
     ["womens facet count wrong faults a wrong chip count",
       womensFacetFindings({ expected:8, rowPresent:true, chipCount:7,
         filteredTotal:8, filteredSkus:["a"], markedBySku:{ a:"womens" } })
@@ -6460,6 +6648,18 @@ async function main() {
         inDrops,
         inScorecard: scorecardRetailers.length > 0
       }).forEach(f => fault(f.cls, sku, f.example));
+      /* Scorecard build pass (Dec 30, 2026): a standing
+         Scorecard row whose legs carry different builds as
+         stated in the record faults; a club row with a leg
+         whose build the record does not state is named as a
+         WARN under the same class, the check's own gap, never
+         a silent pass. */
+      scorecardBuildFindings(p, {
+        inScorecard: scorecardRetailers.length > 0
+      }).forEach(f => {
+        if (f.gap) warn(f.cls, sku, f.example);
+        else fault(f.cls, sku, f.example);
+      });
     }
     {
       /* Apex MB page pass (Dec 18, 2026): crown claim truth and

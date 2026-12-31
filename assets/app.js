@@ -2387,6 +2387,69 @@ function structuredNoteParts(p, segments, buildLine, hasFeatures){
    wide its gap. Each row states the gap verdict in its head, then
    the store reads lowest first, so the circled price always leads
    its row. */
+/* Scorecard build hold (Troy, Dec 30, 2026): a row whose two
+   legs are different builds overstates its gap, so the product
+   stands off the Scorecard until the record shows both legs in
+   the same build. clev-zipcore-xl-irons is the standing case:
+   its low leg is the steel build at Golf Town (the Golf Town
+   listing is the steel shaft set, $879.98) and its high leg is
+   the graphite build at GlobalGolf Canada (UST Mamiya Helium
+   Nanocore 60 graphite shaft, Senior flex in right hand,
+   $1,299.99). The hold is a condition, not a ban:
+   scorecardBuildsDiffer judges the record's own build evidence
+   on every render, first the leg listing's own address (Golf
+   Town states the shaft material in its listing address), then
+   the record note's retailer attributed shaft statement, and
+   the product stands again on its own once every leg at both
+   ends carries a stated build and the stated builds agree. A
+   leg whose build the record does not state counts as not
+   proven the same, so the hold stands until the match is
+   shown. The product page keeps both prices either way. The
+   rendered lint class "scorecard build mismatch" faults any
+   standing row whose legs carry different builds, so a build
+   mismatch cannot reach the Scorecard by another route. */
+var SCORECARD_BUILD_HOLD = ["clev-zipcore-xl-irons"];
+function scorecardLegBuild(p, retailer, read){
+  var url = String((read && read.productUrl) || "").toLowerCase();
+  var urlSteel = url.indexOf("steel") !== -1;
+  var urlGraphite = url.indexOf("graphite") !== -1;
+  if(urlSteel && !urlGraphite) return "steel";
+  if(urlGraphite && !urlSteel) return "graphite";
+  if(urlSteel && urlGraphite) return null;
+  var clauses = String(p.notes || "").split(/[;.]/);
+  for(var i = 0; i < clauses.length; i++){
+    var c = clauses[i];
+    if(/not included/i.test(c)) continue;
+    if(c.indexOf(retailer) === -1) continue;
+    var hasSteel = /steel shafts?\b/i.test(c);
+    var hasGraphite = /graphite shafts?\b/i.test(c);
+    if(hasSteel && !hasGraphite) return "steel";
+    if(hasGraphite && !hasSteel) return "graphite";
+    if(hasSteel && hasGraphite) return null;
+  }
+  return null;
+}
+function scorecardBuildsDiffer(p, byRetailer){
+  var names = Object.keys(byRetailer);
+  if(names.length < 2) return false;
+  var prices = names.map(function(n){ return byRetailer[n].priceCad; });
+  var lowest = Math.min.apply(null, prices);
+  var highest = Math.max.apply(null, prices);
+  if(cents(lowest) === cents(highest)) return false;
+  var lowBuilds = [], highBuilds = [];
+  names.forEach(function(n){
+    var r = byRetailer[n];
+    var b = scorecardLegBuild(p, n, r);
+    if(cents(r.priceCad) === cents(lowest)) lowBuilds.push(b);
+    if(cents(r.priceCad) === cents(highest)) highBuilds.push(b);
+  });
+  var all = lowBuilds.concat(highBuilds);
+  for(var i = 0; i < all.length; i++) if(all[i] === null) return true;
+  for(var j = 0; j < lowBuilds.length; j++)
+    for(var k = 0; k < highBuilds.length; k++)
+      if(lowBuilds[j] !== highBuilds[k]) return true;
+  return false;
+}
 function scorecardEntries(){
   /* Held off the Scorecard until the cross store match is proven by the record. */
   var SCORECARD_HOLD = ["srixon-zxi7-irons", "xxio-14-ladies-premium-set", "xxio-prime-royal-edition-irons"];
@@ -2410,6 +2473,11 @@ function scorecardEntries(){
     });
     var names = Object.keys(byRetailer);
     if(names.length < 2) return;
+    /* Scorecard build hold (Dec 30, 2026): a build hold product
+       stands off the Scorecard while its legs are different
+       builds, per the conditional hold above scorecardEntries. */
+    if(SCORECARD_BUILD_HOLD.indexOf(p.skuId) !== -1 &&
+      scorecardBuildsDiffer(p, byRetailer)) return;
     var prices = names.map(function(n){ return byRetailer[n].priceCad; });
     var lowest = Math.min.apply(null, prices);
     var highest = Math.max.apply(null, prices);
