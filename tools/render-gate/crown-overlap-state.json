@@ -5,7 +5,7 @@
  "appJsSha256": "2ecfb4474d68cae82f48e1b78c3e8eaf69eccceeac71c88dba37b32dcfcf43bc",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
  "productsMeasured": 2504,
- "crownedPages": 2263,
+ "crownedPages": 2264,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -3560,14 +3560,6 @@
    "overflow": [],
    "spill": []
   },
-  "tm-tp5-balls": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "bridgestone-tour-b-x-balls": {
    "form": "verdict",
    "crowded": true,
@@ -6504,6 +6496,14 @@
    "overflow": [],
    "spill": []
   },
+  "shotscope-l2": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "inesis-kids-set-age-5-7": {
    "form": "single",
    "crowded": true,
@@ -6962,7 +6962,7 @@
   },
   "fj-pro-slx-shoes": {
    "form": "verdict",
-   "crowded": true,
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -8265,14 +8265,6 @@
    "spill": []
   },
   "adidas-codechaos-boa-25-ih5142-shoes": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "shotscope-l2": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -11272,14 +11264,6 @@
    "overflow": [],
    "spill": []
   },
-  "ping-g440-hybrid": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "ody-ai-one-silver-1-ch-putter": {
    "form": "soldout",
    "crowded": false,
@@ -11936,6 +11920,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g440-hybrid": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-ds-adapt-max-k-driver": {
    "form": "verdict",
    "crowded": false,
@@ -12115,14 +12107,6 @@
   "golfballs-tit-pro-v1x-left-dash-100-pack": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "ping-g440-max-fairway": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12680,14 +12664,6 @@
    "overflow": [],
    "spill": []
   },
-  "tm-qi35-ls-driver": {
-   "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "clev-hibore-xl-driver": {
    "form": "verdict",
    "crowded": false,
@@ -12779,6 +12755,14 @@
   "honma-beres-09-2star-ladies-fairway": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g440-max-fairway": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -13458,6 +13442,14 @@
   },
   "pxg-korea-molded-hybrid-stand-bag": {
    "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cobra-optm-x-arnold-palmer-driver": {
+   "form": "verdict",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -14872,6 +14864,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-strata-plus-14-set": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "honma-2-star-be-09-driver": {
    "form": "soldout",
    "crowded": false,
@@ -15347,6 +15347,14 @@
   "lab-oz1i-putter": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-strata-ultimate-16-set": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -16112,14 +16120,6 @@
    "overflow": [],
    "spill": []
   },
-  "cal-elyte-hl-irons": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "cal-elyte-x-irons": {
    "form": "verdict",
    "crowded": true,
@@ -16195,6 +16195,14 @@
   "cal-paradym-ai-smoke-graphite-irons": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-reva-8-set": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -16360,6 +16368,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-elyte-hl-irons": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "honma-beres-be09-4star-men-hybrid": {
    "form": "single",
    "crowded": true,
@@ -16371,14 +16387,6 @@
   "cal-paradym-graphite-lh-irons": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "cal-reva-8-set": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -16866,14 +16874,6 @@
   },
   "tit-t400-irons": {
    "form": "verdict",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "tm-sim2-max-package-set": {
-   "form": "single",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -17377,6 +17377,14 @@
    "spill": []
   },
   "cal-paradym-star-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-sim2-max-package-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
