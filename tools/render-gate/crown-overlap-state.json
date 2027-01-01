@@ -6920,6 +6920,14 @@
    "overflow": [],
    "spill": []
   },
+  "nikon-coolshot-20i-g2": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-cal-erc-soft-tt-50-pack": {
    "form": "single",
    "crowded": true,
@@ -7929,6 +7937,14 @@
    "spill": []
   },
   "golfballs-tit-pro-v1x-2025-50-pack": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "shotscope-lm1": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -9608,14 +9624,6 @@
    "overflow": [],
    "spill": []
   },
-  "nikon-coolshot-20i-g2": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "clev-frontline-elite-rho-single-bend-putter": {
    "form": "single",
    "crowded": true,
@@ -9793,14 +9801,6 @@
    "spill": []
   },
   "wilson-infinite-zt-606-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "shotscope-lm1": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -10832,6 +10832,14 @@
    "overflow": [],
    "spill": []
   },
+  "bluetees-series-4-ultra": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "epon-tour-type-m-wedge": {
    "form": "single",
    "crowded": true,
@@ -11345,14 +11353,6 @@
    "spill": []
   },
   "ody-ai-one-rossie-putter": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "bluetees-series-4-ultra": {
    "form": "single",
    "crowded": true,
    "tie": false,
