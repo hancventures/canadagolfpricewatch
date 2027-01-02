@@ -16432,14 +16432,6 @@
    "overflow": [],
    "spill": []
   },
-  "cobra-f-max3-s-complete-set": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "tm-kalea-gold-womens-irons": {
    "form": "single",
    "crowded": true,
@@ -16721,6 +16713,14 @@
    "spill": []
   },
   "tm-qi35-qi-steel-combo-irons": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cobra-f-max3-s-complete-set": {
    "form": "single",
    "crowded": true,
    "tie": false,
