@@ -1,11 +1,11 @@
 {
  "tool": "crown-overlap-probe",
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "width": 430,
  "appJsSha256": "2ecfb4474d68cae82f48e1b78c3e8eaf69eccceeac71c88dba37b32dcfcf43bc",
  "appCssSha256": "12820cb40534f97055755a4851772f0cc972b97eb9ab78064628616222eec942",
- "productsMeasured": 2504,
- "crownedPages": 2264,
+ "productsMeasured": 2530,
+ "crownedPages": 2290,
  "faultingPages": 0,
  "pages": {
   "puma-pro-performance-leather-womens-glove": {
@@ -33,14 +33,6 @@
    "spill": []
   },
   "nike-dura-feel-x-junior-glove": {
-   "form": "single",
-   "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "cobra-microgrip-flex-boys-2021-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -81,6 +73,14 @@
    "spill": []
   },
   "golfstuff-packaged-experienced-balls": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cobra-microgrip-flex-boys-2021-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -353,8 +353,8 @@
    "spill": []
   },
   "golfballs-tit-mix-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -449,8 +449,8 @@
    "spill": []
   },
   "golfballs-cal-mix-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -465,8 +465,8 @@
    "spill": []
   },
   "golfballs-vice-drive-color-mix-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -641,6 +641,14 @@
    "spill": []
   },
   "cal-weather-spann-junior-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "srixon-srx-all-weather-womens-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -937,6 +945,14 @@
    "spill": []
   },
   "cobra-microgrip-flex-womens-2026-glove": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-tour-authentic-womens-glove": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -2665,8 +2681,8 @@
    "spill": []
   },
   "golfballs-cal-erc-soft-truvis-yellow-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -2729,8 +2745,8 @@
    "spill": []
   },
   "golfballs-cal-chrome-soft-2024-360tt-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -2777,8 +2793,8 @@
    "spill": []
   },
   "golfballs-tm-tp5-pix-usa-recycled": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -3537,8 +3553,8 @@
    "spill": []
   },
   "golfballs-vice-drive-color-mix-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -4816,6 +4832,14 @@
    "overflow": [],
    "spill": []
   },
+  "fj-links-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "skechers-go-golf-pro-6-shoes": {
    "form": "single",
    "crowded": true,
@@ -5600,6 +5624,14 @@
    "overflow": [],
    "spill": []
   },
+  "skechers-go-golf-elite-5-score-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "nike-air-jordan-mule-shoes": {
    "form": "verdict",
    "crowded": false,
@@ -5904,6 +5936,14 @@
    "overflow": [],
    "spill": []
   },
+  "skechers-go-golf-max-2-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "pxg-x-ch-zerogrand-overtake-womens-shoes": {
    "form": "single",
    "crowded": true,
@@ -5953,8 +5993,8 @@
    "spill": []
   },
   "golfballs-cal-mix-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -5993,8 +6033,8 @@
    "spill": []
   },
   "golfballs-vice-drive-color-mix-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -6560,6 +6600,22 @@
    "overflow": [],
    "spill": []
   },
+  "gfore-gallivan2r-debossed-heart-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "nike-air-max-90-g-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "fj-junior-traditions-shoes": {
    "form": "single",
    "crowded": true,
@@ -6960,6 +7016,14 @@
    "overflow": [],
    "spill": []
   },
+  "gfore-women-mg4x2-nylon-hybrid-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-bridgestone-e6-yellow-100-pack": {
    "form": "single",
    "crowded": true,
@@ -7248,6 +7312,14 @@
    "overflow": [],
    "spill": []
   },
+  "gfore-kiltie-disruptor-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "tour-edge-x525-fairway": {
    "form": "soldout",
    "crowded": false,
@@ -7368,6 +7440,14 @@
    "overflow": [],
    "spill": []
   },
+  "ecco-street-vibe-laced-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-cal-supersoft-100-pack": {
    "form": "single",
    "crowded": true,
@@ -7449,8 +7529,8 @@
    "spill": []
   },
   "golfballs-cal-chrome-soft-2024-360tt-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7489,8 +7569,8 @@
    "spill": []
   },
   "golfballs-tm-tp5-pix-usa-50-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7737,8 +7817,8 @@
    "spill": []
   },
   "clev-rtx-full-face-2-wedge": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7777,8 +7857,8 @@
    "spill": []
   },
   "cobra-junior-ltdx-max-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -7891,14 +7971,6 @@
   "golfballs-srixon-q-star-ultispeed-100-pack": {
    "form": "single",
    "crowded": true,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
-  "clev-halo-xl-hybrid": {
-   "form": "verdict",
-   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -8072,6 +8144,14 @@
    "overflow": [],
    "spill": []
   },
+  "skechers-go-golf-pure-si-womens-shoes": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-srixon-z-star-xv-yellow-100-pack": {
    "form": "single",
    "crowded": true,
@@ -8225,8 +8305,8 @@
    "spill": []
   },
   "tour-edge-bazooka-470-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -8297,6 +8377,14 @@
    "spill": []
   },
   "garmin-approach-s12": {
+   "form": "verdict",
+   "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-halo-xl-hybrid": {
    "form": "verdict",
    "crowded": false,
    "tie": false,
@@ -8481,6 +8569,14 @@
    "spill": []
   },
   "clev-hb-soft-2-11c-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "jazz-pro-tech-org-15-cart-bag": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -8865,8 +8961,8 @@
    "spill": []
   },
   "gfore-women-mg4x2-skull-tees-shoes": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -8978,6 +9074,22 @@
   },
   "wilson-d7-xs-driver": {
    "form": "verdict",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "axglo-a211-cart-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "axglo-a181-cart-bag": {
+   "form": "single",
    "crowded": true,
    "tie": false,
    "intersections": [],
@@ -9401,16 +9513,16 @@
    "spill": []
   },
   "cobra-f-max-airspeed-offset-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "cobra-womens-f-max-airspeed-offset-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -9785,8 +9897,8 @@
    "spill": []
   },
   "cobra-f-max-airspeed-straight-neck-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -9944,6 +10056,46 @@
    "overflow": [],
    "spill": []
   },
+  "clev-hb-soft-milled-105-slant-graphite-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-hb-soft-milled-11-sb-graphite-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-hb-soft-milled-11-slant-graphite-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-hb-soft-milled-14-graphite-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-hb-soft-milled-5-graphite-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "golfballs-600-hit-away": {
    "form": "single",
    "crowded": true,
@@ -10033,6 +10185,14 @@
    "spill": []
   },
   "ping-scottsdale-craz-e-2025-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-scottsdale-b63-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -10313,8 +10473,8 @@
    "spill": []
   },
   "bagboy-compact-3-cart": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10400,6 +10560,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-big-bertha-hybrid": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "cobra-aerojet-50th-driver": {
    "form": "single",
    "crowded": true,
@@ -10449,46 +10617,54 @@
    "spill": []
   },
   "cobra-ltdx-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "cobra-ltdx-ls-peacoat-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "cobra-ltdx-max-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "cobra-womens-ltdx-max-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "miz-st-g-220-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "tit-players-4-stadry-bag": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "cal-fairway-plus-stand-bag": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -10657,8 +10833,8 @@
    "spill": []
   },
   "cobra-ultralight-pro-stand-bag-25": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10777,16 +10953,16 @@
    "spill": []
   },
   "odyssey-microhinge-seven-s-putter": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "odyssey-microhinge-marxman-fang-putter": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -10961,16 +11137,16 @@
    "spill": []
   },
   "golfballs-cal-chrome-tour-x-tt-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "golfballs-cal-chrome-soft-2024-360tt-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11169,8 +11345,8 @@
    "spill": []
   },
   "golfballs-tm-tp5-pix-usa-100-pack": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11305,8 +11481,8 @@
    "spill": []
   },
   "cobra-womens-air-x-2-offset-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11785,8 +11961,8 @@
    "spill": []
   },
   "odyssey-ai-dual-7-db-putter": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -11993,8 +12169,8 @@
    "spill": []
   },
   "tm-stealth-hd-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12035,6 +12211,14 @@
   "clev-hibore-xl-lite-driver": {
    "form": "verdict",
    "crowded": false,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "tm-qi10-max-fairway": {
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12112,6 +12296,14 @@
    "overflow": [],
    "spill": []
   },
+  "ping-g440-max-hl-fairway": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "clicgear-model-80-plus-cart": {
    "form": "single",
    "crowded": true,
@@ -12137,24 +12329,24 @@
    "spill": []
   },
   "cobra-womens-darkspeed-max-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "tm-stealth-gloire-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "tm-womens-sim2-max-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12481,8 +12673,8 @@
    "spill": []
   },
   "ping-idi-driving-iron": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12777,8 +12969,8 @@
    "spill": []
   },
   "odyssey-ai-dual-jailbird-mini-db-putter": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12841,8 +13033,8 @@
    "spill": []
   },
   "ram-fx-tour-ladies-set": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -12857,6 +13049,14 @@
    "spill": []
   },
   "ody-ai-dual-cruiser-jailbird-half-ball-putter": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "ping-g-le3-ketsch-g-womens-putter": {
    "form": "single",
    "crowded": true,
    "tie": false,
@@ -13456,6 +13656,14 @@
    "overflow": [],
    "spill": []
   },
+  "cal-big-bertha-driver": {
+   "form": "single",
+   "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
   "srixon-zxi-driver": {
    "form": "verdict",
    "crowded": true,
@@ -13905,8 +14113,8 @@
    "spill": []
   },
   "tit-mid-size-bag": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14001,16 +14209,16 @@
    "spill": []
   },
   "tm-qi10-max-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "tm-stealth-2-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14465,8 +14673,8 @@
    "spill": []
   },
   "tit-tsr3-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14553,16 +14761,16 @@
    "spill": []
   },
   "ping-g430-lst-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
    "spill": []
   },
   "ping-g430-sft-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14617,8 +14825,8 @@
    "spill": []
   },
   "tm-womens-qi10-max-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -14673,8 +14881,8 @@
    "spill": []
   },
   "wilson-mens-x31-set": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -15153,8 +15361,8 @@
    "spill": []
   },
   "tit-gt4-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -15705,8 +15913,8 @@
    "spill": []
   },
   "cobra-ds-adapt-ls-long-drive-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -15721,8 +15929,8 @@
    "spill": []
   },
   "tm-qi10-designer-black-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -15792,14 +16000,6 @@
    "overflow": [],
    "spill": []
   },
-  "clev-zipcore-xl-irons": {
-   "form": "verdict",
-   "crowded": false,
-   "tie": false,
-   "intersections": [],
-   "overflow": [],
-   "spill": []
-  },
   "cal-edge-10-set": {
    "form": "soldout",
    "crowded": false,
@@ -15849,8 +16049,8 @@
    "spill": []
   },
   "tm-qi35-max-designer-driver": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -16275,6 +16475,14 @@
   "pxg-wildcat-irons": {
    "form": "single",
    "crowded": true,
+   "tie": false,
+   "intersections": [],
+   "overflow": [],
+   "spill": []
+  },
+  "clev-zipcore-xl-irons": {
+   "form": "verdict",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -17505,8 +17713,8 @@
    "spill": []
   },
   "bagboy-volt-cart": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -17777,8 +17985,8 @@
    "spill": []
   },
   "cobra-3dp-tour-irons": {
-   "form": "soldout",
-   "crowded": false,
+   "form": "single",
+   "crowded": true,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -17865,8 +18073,8 @@
    "spill": []
   },
   "xxio-prime-royal-edition-irons": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],
@@ -17953,8 +18161,8 @@
    "spill": []
   },
   "xxio-prime-royal-edition-ladies-10-set": {
-   "form": "single",
-   "crowded": true,
+   "form": "soldout",
+   "crowded": false,
    "tie": false,
    "intersections": [],
    "overflow": [],

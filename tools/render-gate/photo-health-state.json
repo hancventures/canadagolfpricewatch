@@ -126,7 +126,7 @@
 "skechers-go-golf-max-fairway-4-shoes",
 "skechers-go-golf-pivot-shoes"
 ],
-"generated_date": "2027-01-01",
+"generated_date": "2027-01-02",
 "max_age_days": 7,
 "products": {
 "accufli-max-soft-balls": {
@@ -981,6 +981,28 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"axglo-a181-cart-bag": {
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12494-large_default/axglo-a181-blueblack-cart-bag.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-bags-and-trolleys/35400-axglo-a181-blueblack-cart-bag-640516456610.html",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
+"axglo-a211-cart-bag": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12471-large_default/axglo-a211-cart-bag-red.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-bags-and-trolleys/35393-axglo-a211-cart-bag-red.html",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "alive"
+},
 "axglo-v2-cart": {
 "checked_date": "2026-12-29",
 "content_type": "image/jpeg",
@@ -1728,6 +1750,28 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"cal-big-bertha-driver": {
+"checked_date": "2027-01-02",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/files/Callaway-Big-Bertha-Driver.webp?v=1786820295&width=1200",
+"page_url": "https://canadianproshoponline.com/products/callaway-big-bertha-driver",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"cal-big-bertha-hybrid": {
+"checked_date": "2027-01-02",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/files/Callaway-Big-Bertha-Hybrids.png?v=1769157234&width=1200",
+"page_url": "https://canadianproshoponline.com/products/callaway-big-bertha-hybrids",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "cal-cargo-cart-bag": {
 "checked_date": "2026-12-30",
 "content_type": "image/jpeg",
@@ -2100,7 +2144,7 @@
 "verdict": "alive"
 },
 "cal-elyte-max-fast-womens-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2111,7 +2155,7 @@
 "verdict": "alive"
 },
 "cal-elyte-night-edition-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2122,7 +2166,7 @@
 "verdict": "alive"
 },
 "cal-elyte-sandstorm-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2378,6 +2422,17 @@
 "retailer": "Niagara Golf Warehouse",
 "verdict": "alive"
 },
+"cal-fairway-plus-stand-bag": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/files/Callaway-Fairway-Plus-Stand-Bag-10.jpg?v=1790901747&width=1200",
+"page_url": "https://canadianproshoponline.com/products/callaway-fairway-plus-stand-bag",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "cal-full-toe-sp-chrome-wedge": {
 "checked_date": "2026-12-29",
 "content_type": "image/jpeg",
@@ -2514,7 +2569,7 @@
 "verdict": "alive"
 },
 "cal-paradym-ai-smoke-max-d-womens-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -2581,7 +2636,7 @@
 "verdict": "alive"
 },
 "cal-paradym-star-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2603,7 +2658,7 @@
 "verdict": "alive"
 },
 "cal-paradym-star-womens-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -2962,7 +3017,7 @@
 "verdict": "alive"
 },
 "cal-quantum-mini-womens-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -3267,6 +3322,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"cal-tour-authentic-womens-glove": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12521-medium_default/callaway-glove-lady-tour-authentic-ultra-soft-cabretta-leather.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-accessories/35421-52304-callaway-glove-lady-tour-authentic-ultra-soft-cabretta-leather.html#/1587-grandeurgants-s/1717-hand-right",
+"photo_date": "2027-01-02",
+"retailer": "Bulzai Golf",
+"verdict": "alive"
+},
 "cal-warbird-distance-plus-balls": {
 "checked_date": "2026-12-30",
 "content_type": "image/jpeg",
@@ -3536,15 +3602,15 @@
 "verdict": "alive"
 },
 "cal-xr-26-steel-set": {
-"checked_date": "2026-12-25",
-"content_type": "image/jpeg",
+"checked_date": "2027-01-02",
+"content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/15275-large_default/callaway-xr-26-package-set-steel-shafts.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34914-51153-callaway-xr-26-package-set-steel-shafts.html#/1422-flex-regular/1717-hand-right",
 "photo_date": "2026-12-25",
 "retailer": "Bulzai Golf",
-"verdict": "alive"
+"verdict": "unproven_not_image"
 },
 "cal-xr-complete-13-set": {
 "checked_date": "2026-12-30",
@@ -4058,6 +4124,17 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"clev-hb-soft-milled-105-slant-graphite-putter": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/products/Cleveland-HB-Soft-Milled-Putter-10_5-Slant-Neck-Graphite.jpg?v=1769153090&width=1200",
+"page_url": "https://canadianproshoponline.com/products/cleveland-hb-soft-milled-putter-10-5-slant-neck-graphite",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "clev-hb-soft-milled-105-slant-womens-putter": {
 "checked_date": "2026-12-27",
 "content_type": "image/jpeg",
@@ -4113,6 +4190,39 @@
 "retailer": "Dunlop Sports Canada",
 "verdict": "alive"
 },
+"clev-hb-soft-milled-11-sb-graphite-putter": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/products/Cleveland-HB-Soft-Milled-Putter-11-Single-Bend-Graphite.jpg?v=1769153073&width=1200",
+"page_url": "https://canadianproshoponline.com/products/cleveland-hb-soft-milled-putter-11-single-bend-graphite",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"clev-hb-soft-milled-11-slant-graphite-putter": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/products/Cleveland-HB-Soft-Milled-Putter-11-Slant-Neck-Graphite.jpg?v=1769153066&width=1200",
+"page_url": "https://canadianproshoponline.com/products/cleveland-hb-soft-milled-putter-11-slant-neck-graphite",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
+"clev-hb-soft-milled-14-graphite-putter": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/products/Cleveland-HB-Soft-Milled-Putter-14-Graphite.jpg?v=1769153043&width=1200",
+"page_url": "https://canadianproshoponline.com/products/cleveland-hb-soft-milled-putter-14-graphite",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "clev-hb-soft-milled-4-putter": {
 "checked_date": "2026-12-28",
 "content_type": "image/jpeg",
@@ -4122,6 +4232,17 @@
 "page_url": "https://ca.dunlopsports.com/products/cleveland-golf-hb-soft-milled-4-putter",
 "photo_date": "2026-11-30",
 "retailer": "Dunlop Sports Canada",
+"verdict": "alive"
+},
+"clev-hb-soft-milled-5-graphite-putter": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/products/Cleveland-HB-Soft-Milled-Putter-5-Graphite.jpg?v=1769153012&width=1200",
+"page_url": "https://canadianproshoponline.com/products/cleveland-hb-soft-milled-putter-5-graphite",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "clev-hb-soft-milled-8-allin-putter": {
@@ -4225,7 +4346,7 @@
 "verdict": "unproven_refused"
 },
 "clev-launcher-xl-2-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -4438,13 +4559,13 @@
 "verdict": "alive"
 },
 "clev-womens-cbz-graphite-tour-satin-wedge": {
-"checked_date": "2026-12-25",
-"content_type": "image/jpeg",
+"checked_date": "2027-01-02",
+"content_type": "image/png",
 "get_status": null,
 "head_status": 200,
-"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Cleveland-CBZ-Wedges-Graphite-Tour-Satin-Free-Custom-Options.jpg?v=1781457743",
+"image_url": "https://cdn.shopify.com/s/files/1/0161/7730/files/Cleveland-CBZ.webp?v=1758028847",
 "page_url": "https://canadianproshoponline.com/products/cleveland-cbz-wedges-graphite-tour-satin-womens",
-"photo_date": "2026-12-24",
+"photo_date": "2027-01-02",
 "retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
@@ -5695,7 +5816,7 @@
 "verdict": "alive"
 },
 "cobra-king-x-womens-wedge": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -6860,6 +6981,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"ecco-street-vibe-laced-womens-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/15457-large_default/ecco-women-s-golf-s-casual-sport-102863-61620-concretenavy.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-shoes/34190-23718-ecco-women-s-golf-s-casual-sport-102863-61620-concretenavy.html#/1679-grandeurchaussuresfemme-6_65",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "ecco-street-vibe-slipon-womens-shoes": {
 "checked_date": "2026-12-30",
 "content_type": "image/jpeg",
@@ -7262,6 +7394,17 @@
 "photo_date": "2026-11-23",
 "placeholder_checked": true,
 "retailer": "Golf Town",
+"verdict": "alive"
+},
+"fj-links-womens-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/14226-large_default/footjoy-links-golf-shoes-98150-black.jpg",
+"page_url": "https://bulzaigolf.com/en/womens-golf-shoes/35833-56425-footjoy-links-golf-shoes-98150-black.html#/1686-grandeurchaussuresfemme-8",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
 "verdict": "alive"
 },
 "fj-originals-shoes": {
@@ -7924,7 +8067,7 @@
 "verdict": "unproven_refused"
 },
 "full-wedge-golf-wedge": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -8187,6 +8330,28 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"gfore-gallivan2r-debossed-heart-womens-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/15461-large_default/gfore-gallivan2r-debossed-heart-golf-shoes-whiteblack-snowonyx.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-shoes/35829-56407-gfore-gallivan2r-debossed-heart-golf-shoes-whiteblack-snowonyx.html#/1687-grandeurchaussuresfemme-8_1_2",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "alive"
+},
+"gfore-kiltie-disruptor-womens-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/14204-large_default/gfore-women-s-kiltie-distruptor-golf-shoes-onyx.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-shoes/35830-56410-gfore-women-s-kiltie-distruptor-golf-shoes-onyx.html#/1693-grandeurchaussuresfemme-9_1_2",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "gfore-men-g112-hybrid-shoes": {
 "checked_date": "2026-12-29",
 "content_type": "image/jpeg",
@@ -8252,6 +8417,17 @@
 "photo_date": "2026-12-20",
 "retailer": "GreenTee Golf Shop",
 "verdict": "alive"
+},
+"gfore-women-mg4x2-nylon-hybrid-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/14212-large_default/gfore-mg4x2-nylon-hybrid-golf-shoes-twilightpink.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-shoes/35831-56413-gfore-mg4x2-nylon-hybrid-golf-shoes-twilightpink.html#/1687-grandeurchaussuresfemme-8_1_2",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "gfore-women-mg4x2-skull-tees-shoes": {
 "checked_date": "2026-12-29",
@@ -13612,7 +13788,7 @@
 "verdict": "alive"
 },
 "honma-beres-09-3-star-ladies-set": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13766,7 +13942,7 @@
 "verdict": "alive"
 },
 "honma-beres-10-2-star-mens-set": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13898,7 +14074,7 @@
 "verdict": "alive"
 },
 "honma-beres-10-4-star-mens-set": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -13997,7 +14173,7 @@
 "verdict": "alive"
 },
 "honma-beres-aizu-5-star-mens-individual-iron": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14338,7 +14514,7 @@
 "verdict": "alive"
 },
 "honma-x-bugatti-mens-set": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14349,7 +14525,7 @@
 "verdict": "alive"
 },
 "honma-x-malbon-mens-set": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14360,7 +14536,7 @@
 "verdict": "alive"
 },
 "honma-x-malbon-womens-set": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -14777,6 +14953,17 @@
 "retailer": "Decathlon",
 "verdict": "alive"
 },
+"jazz-pro-tech-org-15-cart-bag": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/14718-large_default/jazz-pro-tech-org-15-full-divider-cart-bag-black.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-bags-and-trolleys/36020-jazz-pro-tech-org-15-full-divider-cart-bag-black.html",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "alive"
+},
 "jones-classic-stand-cart-bag": {
 "checked_date": "2026-12-30",
 "content_type": "image/png",
@@ -14924,7 +15111,7 @@
 "verdict": "alive"
 },
 "kyoei-dual-weighted-irons": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -15781,7 +15968,7 @@
 "verdict": "alive"
 },
 "miz-m-craft-tokyo-s-nickel-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16312,7 +16499,7 @@
 "verdict": "alive"
 },
 "miz-st-z-230-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -16640,6 +16827,17 @@
 "page_url": "https://www.golfvault.com/products/nike-air-max-90-g-spikeless-golf-shoes",
 "photo_date": "2026-12-11",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"nike-air-max-90-g-womens-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/12286-large_default/nike-air-max-90-g-photon-dust-pencil-point-red-stardust-shoes.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-shoes/35248-52140-nike-air-max-90-g-photon-dust-pencil-point-red-stardust-shoes.html#/1675-grandeurchaussuresfemme-6",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
 "verdict": "alive"
 },
 "nike-air-max-95-g-shoes": {
@@ -17077,7 +17275,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-1-ch-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17088,7 +17286,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-7-half-ball-slant-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17099,7 +17297,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-7-slant-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17110,7 +17308,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-cruiser-7-half-ball-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17121,7 +17319,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-cruiser-jailbird-half-ball-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17132,7 +17330,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-double-wide-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17143,7 +17341,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-double-wide-half-ball-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17154,7 +17352,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-jailbird-cruiser-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17165,7 +17363,7 @@
 "verdict": "alive"
 },
 "ody-ai-dual-jailbird-mini-half-ball-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17188,7 +17386,7 @@
 "verdict": "alive"
 },
 "ody-ai-one-2-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17270,7 +17468,7 @@
 "verdict": "alive"
 },
 "ody-damascus-milled-jailbird-mini-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17281,7 +17479,7 @@
 "verdict": "alive"
 },
 "ody-damascus-milled-one-wide-sb-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17292,7 +17490,7 @@
 "verdict": "alive"
 },
 "ody-damascus-milled-rossie-slant-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17303,7 +17501,7 @@
 "verdict": "alive"
 },
 "ody-damascus-milled-s2s-seven-zt-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17314,7 +17512,7 @@
 "verdict": "alive"
 },
 "ody-damascus-milled-seven-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17325,7 +17523,7 @@
 "verdict": "alive"
 },
 "ody-damascus-milled-two-ch-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17359,7 +17557,7 @@
 "verdict": "alive"
 },
 "ody-microhinge-double-wide-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17370,7 +17568,7 @@
 "verdict": "alive"
 },
 "ody-microhinge-one-ch-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17381,7 +17579,7 @@
 "verdict": "alive"
 },
 "ody-microhinge-seven-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17392,7 +17590,7 @@
 "verdict": "alive"
 },
 "ody-microhinge-v-line-2-ball-db-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17438,7 +17636,7 @@
 "verdict": "alive"
 },
 "ody-s2s-tri-hot-rossie-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17449,7 +17647,7 @@
 "verdict": "alive"
 },
 "ody-s2s-tri-hot-rossie-sb-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17460,7 +17658,7 @@
 "verdict": "alive"
 },
 "ody-s2s-tri-hot-seven-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -17471,7 +17669,7 @@
 "verdict": "alive"
 },
 "ody-s2s-trtl-max-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -17482,9 +17680,9 @@
 "verdict": "alive"
 },
 "ody-tri-hot-black-square-2-square-7-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
-"get_status": 206,
+"get_status": null,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/12080-home_default/odyssey-tri-hot-black-square-2-square-7-putter-may-2026.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34532-26425-odyssey-tri-hot-black-square-2-square-7-putter-may-2026.html#/1700-lenght-34/1717-hand-right",
@@ -17791,6 +17989,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/ping-womens-g-le3-hybrid",
 "photo_date": "2026-11-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"ping-g-le3-ketsch-g-womens-putter": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/files/PING-GLe-3-KETSCH-G-Putter-33-inch-Womens.webp?v=1790901193&width=1200",
+"page_url": "https://canadianproshoponline.com/products/ping-g-le3-ketsch-g-putter-33-inch-womens",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "ping-g-le3-louise-womens-putter": {
@@ -18120,6 +18329,17 @@
 "page_url": "https://www.niagaragolfwarehouse.com/products/ping-g440-hl-max-driver",
 "photo_date": "2026-11-23",
 "retailer": "Niagara Golf Warehouse",
+"verdict": "alive"
+},
+"ping-g440-max-hl-fairway": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/files/PING-G440-MAX-HL-Fairway-Demo-Used-Fairway.jpg?v=1798718232&width=1200",
+"page_url": "https://canadianproshoponline.com/products/ping-g440-max-hl-fairway",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "ping-g440-sft-driver": {
@@ -18615,6 +18835,17 @@
 "retailer": "Golf Town",
 "verdict": "alive"
 },
+"ping-scottsdale-b63-putter": {
+"checked_date": "2027-01-02",
+"content_type": "image/png",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/files/PING-Scottsdale-B63-Putter-Putter.png?v=1793793034&width=1200",
+"page_url": "https://canadianproshoponline.com/products/ping-scottsdale-b63-putter",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
+"verdict": "alive"
+},
 "ping-scottsdale-craz-e-2025-putter": {
 "checked_date": "2026-12-29",
 "content_type": "image/jpeg",
@@ -18992,7 +19223,7 @@
 "verdict": "alive"
 },
 "proto-concept-c05-forged-irons": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -20054,7 +20285,7 @@
 "verdict": "alive"
 },
 "pxg-secret-weapon-mini-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20487,7 +20718,7 @@
 "verdict": "alive"
 },
 "sc-phantom-2026-55-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -20721,9 +20952,9 @@
 "verdict": "alive"
 },
 "sc-studio-style-2026-santa-fe-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
-"get_status": null,
+"get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/11661-large_default/scotty-cameron-studio-style-2026-santa-fe-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34939-51259-scotty-cameron-studio-style-2026-santa-fe-putter.html#/1701-lenght-35/1717-hand-right",
@@ -20878,6 +21109,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"skechers-go-golf-elite-5-score-womens-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/2637-large_default/soulier-w-skechers-elite-5-score-123032-bkw-black-white.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-shoes/4022-14736-soulier-w-skechers-elite-5-score-123032-bkw-black-white.html#/1673-grandeurchaussuresfemme-5_1_2",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "skechers-go-golf-elite-5-shoes": {
 "checked_date": "2026-12-30",
 "content_type": "image/jpeg",
@@ -20977,6 +21219,17 @@
 "retailer": "Golf Vault",
 "verdict": "alive"
 },
+"skechers-go-golf-max-2-womens-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/13303-large_default/skechers-womens-max2-golf-shoe-max2-123030wmlt-whitemulti.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-shoes/35620-53456-skechers-womens-max2-golf-shoe-max2-123030wmlt-whitemulti.html#/1673-grandeurchaussuresfemme-5_1_2",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
+},
 "skechers-go-golf-max-fairway-4-shoes": {
 "checked_date": "2026-12-30",
 "content_type": "text/html",
@@ -21020,6 +21273,17 @@
 "photo_date": "2026-11-26",
 "retailer": "Golf Vault",
 "verdict": "alive"
+},
+"skechers-go-golf-pure-si-womens-shoes": {
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/10219-large_default/women-s-skechers-pure-si-123147-wlby-white-light-blue.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-shoes/34586-26743-women-s-skechers-pure-si-123147-wlby-white-light-blue.html#/1673-grandeurchaussuresfemme-5_1_2",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
+"verdict": "unproven_not_image"
 },
 "skechers-go-golf-sandal-womens-shoes": {
 "checked_date": "2026-12-30",
@@ -21644,6 +21908,17 @@
 "page_url": "https://www.golfstuff.ca/products/srixon-soft-feel-womens-golf-balls-2025",
 "photo_date": "2026-12-29",
 "retailer": "Golf Stuff",
+"verdict": "alive"
+},
+"srixon-srx-all-weather-womens-glove": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": 206,
+"head_status": 200,
+"image_url": "https://bulzaigolf.com/8245-large_default/gant-srixon-srx-all-weather.jpg",
+"page_url": "https://bulzaigolf.com/en/golf-gloves/34276-24274-gant-srixon-srx-all-weather.html#/1583-grandeurgants-m/1718-hand-left",
+"photo_date": "2027-01-01",
+"retailer": "Bulzai Golf",
 "verdict": "alive"
 },
 "srixon-travel-cover": {
@@ -22962,7 +23237,7 @@
 "verdict": "alive"
 },
 "tit-t100-black-vapor-irons": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -23656,15 +23931,15 @@
 "verdict": "alive"
 },
 "tm-kalea-gold-womens-fairway": {
-"checked_date": "2026-12-25",
-"content_type": "image/jpeg",
-"get_status": null,
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/9415-home_default/taylormade-kalea-gold-fairway-wood.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34437-26206-taylormade-kalea-gold-fairway-wood.html#/1425-flex-lady/1717-hand-right/2074-degres-3_16",
 "photo_date": "2026-12-15",
 "retailer": "Bulzai Golf",
-"verdict": "alive"
+"verdict": "unproven_not_image"
 },
 "tm-kalea-gold-womens-hybrid": {
 "checked_date": "2027-01-01",
@@ -23958,9 +24233,9 @@
 "verdict": "alive"
 },
 "tm-qi-max-graphite-irons": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
-"get_status": null,
+"get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/7652-large_default/ensemble-de-fers-taylor-made-qi-max.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34151-23640-ensemble-de-fers-taylor-made-qi-max.html",
@@ -23981,9 +24256,9 @@
 "verdict": "alive"
 },
 "tm-qi-max-hl-womens-graphite-irons": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
-"get_status": null,
+"get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/10830-home_default/women-s-qi-max-hl-taylor-made-graphite-iron-set.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34703-50545-women-s-qi-max-hl-taylor-made-graphite-iron-set.html#/1184-composition-5_pwaw/1435-flex-women/1717-hand-right",
@@ -24050,7 +24325,7 @@
 "verdict": "alive"
 },
 "tm-qi10-ls-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24069,6 +24344,17 @@
 "page_url": "https://www.golfvault.com/products/taylormade-qi10-max-driver-stock-pre-order",
 "photo_date": "2026-12-20",
 "retailer": "Golf Vault",
+"verdict": "alive"
+},
+"tm-qi10-max-fairway": {
+"checked_date": "2027-01-02",
+"content_type": "image/jpeg",
+"get_status": null,
+"head_status": 200,
+"image_url": "https://canadianproshoponline.com/cdn/shop/files/TaylorMade-Qi10-MAX-Fairway.jpg?v=1769161589&width=1200",
+"page_url": "https://canadianproshoponline.com/products/taylormade-qi10-max-fairway",
+"photo_date": "2027-01-01",
+"retailer": "Canadian Pro Shop Online",
 "verdict": "alive"
 },
 "tm-qi10-rescue": {
@@ -24210,7 +24496,7 @@
 "verdict": "alive"
 },
 "tm-qi35-max-lite-womens-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -24951,9 +25237,9 @@
 "verdict": "alive"
 },
 "tm-spider-zt-silver-black-center-shaft-putter": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
-"get_status": null,
+"get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/9388-home_default/taylor-made-spider-zt-silver-black-center-shaft-putter.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/34435-26194-taylor-made-spider-zt-silver-black-center-shaft-putter.html#/1700-lenght-34/1717-hand-right",
@@ -25272,7 +25558,7 @@
 "verdict": "alive"
 },
 "tm-tp5-2026-pix-canada-balls": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "text/html",
 "get_status": 206,
 "head_status": 200,
@@ -25526,7 +25812,7 @@
 "verdict": "alive"
 },
 "tour-edge-exotics-c725-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -25537,7 +25823,7 @@
 "verdict": "alive"
 },
 "tour-edge-exotics-c725-fairway": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -25548,7 +25834,7 @@
 "verdict": "alive"
 },
 "tour-edge-exotics-e725-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
@@ -25559,7 +25845,7 @@
 "verdict": "alive"
 },
 "tour-edge-exotics-max-driver": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/png",
 "get_status": null,
 "head_status": 200,
@@ -25801,15 +26087,15 @@
 "verdict": "alive"
 },
 "tour-edge-striker-elite-se002-putter": {
-"checked_date": "2026-12-25",
-"content_type": "image/jpeg",
-"get_status": null,
+"checked_date": "2027-01-02",
+"content_type": "text/html",
+"get_status": 206,
 "head_status": 200,
 "image_url": "https://bulzaigolf.com/4981-home_default/putter-tour-edge-striker-elite-se002-mrh-35.jpg",
 "page_url": "https://bulzaigolf.com/en/golf-clubs/9576-23323-putter-tour-edge-striker-elite-se002-mrh-35-285924006005.html#/1699-lenght-33/1717-hand-right",
 "photo_date": "2026-12-17",
 "retailer": "Bulzai Golf",
-"verdict": "alive"
+"verdict": "unproven_not_image"
 },
 "tour-edge-te-200-set": {
 "checked_date": "2026-12-26",
@@ -27212,7 +27498,7 @@
 "verdict": "alive"
 },
 "wilson-profile-sgi-set": {
-"checked_date": "2027-01-01",
+"checked_date": "2027-01-02",
 "get_status": null,
 "head_status": null,
 "image_url": "",
@@ -27665,7 +27951,7 @@
 "verdict": "alive"
 },
 "xxio-14-mens-package-set-8pc": {
-"checked_date": "2026-12-25",
+"checked_date": "2027-01-02",
 "content_type": "image/jpeg",
 "get_status": null,
 "head_status": 200,
